@@ -1,0 +1,13 @@
+Bu klasördeki şu sesler OpenGameArt.org'dan alınmıştır ve CC0 (kamu malı) lisanslıdır:
+
+engine_0, enginein_0, horn_0  — "Car Sound Effects Pack (Low Quality)", GGBotNet
+  https://opengameart.org/content/car-sound-effects-pack-low-quality
+siren_0, alarm_0              — "Sirens and Alarm Noise", aquinn
+  https://opengameart.org/content/sirens-and-alarm-noise
+dog_0, dog_1                  — "Dog barking mono", HaelDB (CC0 seçeneği)
+  https://opengameart.org/content/dog-barking-mono
+radio_0, radio_1              — "Static", xhunterko
+  https://opengameart.org/content/static
+
+Kesildi, ses seviyesi eşitlendi ve m4a'ya çevrildi.
+https://creativecommons.org/publicdomain/zero/1.0/
