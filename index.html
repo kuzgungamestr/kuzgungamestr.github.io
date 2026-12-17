@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuzgun Games</title>
 <meta name="claude:search" content="Turkce ve Ingilizce. Kuzgun Games adli bagimsiz anlati odakli oyun studyosunun web sitesi. Studyonun vizyonunu, tasarim ilkelerini ve ilk oyunu Kulube'yi tanitir; basin kiti, gelistirme gunlugu, SSS, yayinci izni, e-posta ve Instagram iletisimi ve Google Play icin gizlilik politikasi icerir. Siyah zemin, kirmizi daire onunde kulube catisinda kuzgun ve sari pencere isigi olan cizimlerle gece atmosferli bir tasarim. Oyun studyosu sitesi, landing page, privacy policy.">
+<meta name="description" content="Kuzgun Games, Türkiye'den bağımsız oyun stüdyosu. İlk oyunu Kulübe: Güvenlik Simülatörü, Android için kapalı testte.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuzgun Games">
+<meta property="og:title" content="Kulübe: Güvenlik Simülatörü · Kuzgun Games">
+<meta property="og:description" content="Gündüz ve gece vardiyası, 6 bölüm, reklamsız. Android kapalı testi açık.">
+<meta property="og:url" content="https://kuzgungamestr.github.io/">
+<meta property="og:image" content="https://kuzgungamestr.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,6 +123,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
 .faq details[open] summary::after{content:"–"}
 .faq summary:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 .faq details p{color:var(--mute);padding-bottom:12px}
+.game .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,56px)}
+.shots img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(236,230,216,.15);aspect-ratio:16/9;background:#111}
+@media(max-width:600px){.game .shots{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.cast .in,.press .in{grid-template-columns:minmax(0,1fr)}.log article{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:600px){.press dl div{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -223,27 +234,39 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
 <section class="band game" id="kulube">
   <div class="in">
     <div>
-      <span class="pill"><b><span class="tr">Geliştiriliyor</span><span class="en">In development</span></b> · <span class="tr">Yakında Google Play'de</span><span class="en">Coming soon to Google Play</span></span>
+      <span class="pill"><b><span class="tr">Kapalı test açık</span><span class="en">Closed test open</span></b> · <span class="tr">Android</span><span class="en">Android</span></span>
       <h2>Kulübe</h2>
+      <p class="k" style="margin-top:-6px"><span class="tr">Güvenlik Simülatörü</span><span class="en">Security Guard Simulator</span></p>
       <p class="open"><span class="tr">Saat 19:58. Vardiyan iki dakika sonra başlıyor.<small>Gece uzun. Kulübe senin.</small></span><span class="en">19:58. Your shift starts in two minutes.<small>The night is long. The booth is yours.</small></span></p>
       <div class="tr">
         <p>Kulübe, Türkiye'de geçen bir güvenlik görevlisi deneyimi. Nöbet kulübesine geçiyor, işi devralıyorsun. Gözün dışarıda, sorumluluk sende.</p>
-        <p>İlk bölüm bir AVM'de geçiyor. Kulübe, Kuzgun Games'in sıradan bir mesleğin içindeki gerilimi nasıl gördüğünün ilk örneği.</p>
+        <p>Altı bölüm boyunca AVM'den hastaneye, şantiyeden parka ve bakanlığa uzanan görevler seni bekliyor; sonunda kendi güvenlik şirketini kuruyorsun. Gündüz vardiyası da var, gece vardiyası da.</p>
       </div>
       <div class="en">
         <p>Kulübe ("the booth") is a security guard experience set in Türkiye. You step into the guard booth and take over the job. Your eyes are outside, the responsibility is yours.</p>
-        <p>The first chapter takes place in a shopping mall. Kulübe is the first example of how Kuzgun Games sees the tension inside an ordinary job.</p>
+        <p>Across six chapters you guard a shopping mall, a hospital, a construction site, a park and a ministry, and finally build your own security company. There are day shifts and night shifts.</p>
       </div>
-      <div class="row"><a class="btn p" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
-      <p class="soon"><span class="tr">Ekran görüntüleri ve fragman yakında burada.</span><span class="en">Screenshots and a trailer will be here soon.</span></p>
+      <div class="row"><a class="btn p" href="test/"><span class="tr">Kapalı teste katıl</span><span class="en">Join the closed test</span></a><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
     </div>
     <dl class="spec">
       <div><dt>Platform</dt><dd><span class="tr">Android, Google Play'de ilk çıkış</span><span class="en">Android, launching first on Google Play</span></dd></div>
       <div><dt><span class="tr">Oyun</span><span class="en">Play</span></dt><dd><span class="tr">Tek kişilik, internetsiz oynanır</span><span class="en">Single player, plays offline</span></dd></div>
-      <div><dt><span class="tr">Model</span><span class="en">Model</span></dt><dd><span class="tr">Ücretsiz başla: AVM bölümü ücretsiz, diğer bölümler tek seferlik Tam Sürüm ile açılır</span><span class="en">Start free: the mall chapter is free, the rest unlocks with a one-time Full Version</span></dd></div>
+      <div><dt><span class="tr">Bölümler</span><span class="en">Chapters</span></dt><dd><span class="tr">6 bölüm, gündüz ve gece vardiyası</span><span class="en">6 chapters, day and night shifts</span></dd></div>
+      <div><dt><span class="tr">Model</span><span class="en">Model</span></dt><dd><span class="tr">Ücretsiz başla: AVM ve Hastane ücretsiz, kalan 4 bölüm tek seferlik Tam Sürüm ile açılır</span><span class="en">Start free: the Mall and Hospital chapters are free, the other 4 unlock with a one-time Full Version</span></dd></div>
+      <div><dt><span class="tr">Diller</span><span class="en">Languages</span></dt><dd><span class="tr">Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca</span><span class="en">Turkish, English, Spanish, Portuguese, German, French</span></dd></div>
       <div><dt><span class="tr">Reklam</span><span class="en">Ads</span></dt><dd><span class="tr">Yok</span><span class="en">None</span></dd></div>
       <div><dt><span class="tr">Hedef çıkış</span><span class="en">Target release</span></dt><dd><span class="tr">Ocak 2027 sonu</span><span class="en">End of January 2027</span></dd></div>
     </dl>
+  </div>
+  <div class="in shots">
+      <img src="img/1-stadyum.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Maç günü kapı kontrolü" data-en="Match day gate check">
+      <img src="img/2-xray.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Hastanede x-ray çanta kontrolü" data-en="Hospital x-ray bag check">
+      <img src="img/3-park.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Millet bahçesinde devriye" data-en="Park patrol">
+      <img src="img/4-bakanlik.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Gece vardiyasında bakanlık arşivi" data-en="Ministry archive on a night shift">
+      <img src="img/5-ambulans.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Ambulans yolunu açık tutmak" data-en="Keeping the ambulance lane clear">
+      <img src="img/6-site.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Site girişinde nöbet devri" data-en="Shift handover at the gate">
+      <img src="img/7-ev.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Vardiya sonrası evde" data-en="Home after the shift">
+      <img src="img/8-menu.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Ana menü" data-en="Main menu">
   </div>
 </section>
 
@@ -268,6 +291,22 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
   <div class="in">
     <p class="k"><span class="tr">Geliştirme günlüğü</span><span class="en">Devlog</span></p>
     <h2><span class="tr">Yapım sürecini açık açık paylaşıyoruz.</span><span class="en">We build in the open.</span></h2>
+    <article>
+      <time datetime="2026-12-17"><span class="tr">17 Aralık 2026</span><span class="en">17 December 2026</span></time>
+      <div>
+        <h3><span class="tr">Kapalı test kapısı açıldı</span><span class="en">The closed test is open</span></h3>
+        <ul class="tr">
+          <li>Kulübe artık 6 bölüm: AVM, Hastane, Şantiye, Park, Bakanlık ve kendi şirketin.</li>
+          <li>Gündüz ve gece vardiyaları, 6 dil desteği ve yeni mağaza görselleri hazır.</li>
+          <li>Android kapalı testine katılmak için <a href="test/">bu sayfadaki üç adımı</a> izleyebilirsin.</li>
+        </ul>
+        <ul class="en">
+          <li>Kulübe now has 6 chapters: Mall, Hospital, Construction Site, Park, Ministry and your own company.</li>
+          <li>Day and night shifts, 6 languages and new store images are ready.</li>
+          <li>To join the Android closed test, follow <a href="test/">the three steps on this page</a>.</li>
+        </ul>
+      </div>
+    </article>
     <article>
       <time datetime="2026-12-15"><span class="tr">15 Aralık 2026</span><span class="en">15 December 2026</span></time>
       <div>
@@ -319,9 +358,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
         <div><dt><span class="tr">Konum</span><span class="en">Based in</span></dt><dd><span class="tr">Türkiye</span><span class="en">Türkiye</span></dd></div>
         <div><dt><span class="tr">Kurucu</span><span class="en">Founder</span></dt><dd>Batuhan</dd></div>
         <div><dt><span class="tr">Ekip</span><span class="en">Team</span></dt><dd><span class="tr">1 kişi</span><span class="en">1 person</span></dd></div>
-        <div><dt><span class="tr">İlk oyun</span><span class="en">First game</span></dt><dd><span class="tr">Kulübe, güvenlik görevlisi deneyimi</span><span class="en">Kulübe, a security guard experience</span></dd></div>
+        <div><dt><span class="tr">İlk oyun</span><span class="en">First game</span></dt><dd><span class="tr">Kulübe: Güvenlik Simülatörü (6 bölüm, 6 dil)</span><span class="en">Kulübe: Security Guard Simulator (6 chapters, 6 languages)</span></dd></div>
         <div><dt>Platform</dt><dd>Android (Google Play)</dd></div>
-        <div><dt><span class="tr">Durum</span><span class="en">Status</span></dt><dd><span class="tr">Geliştiriliyor, hedef çıkış Ocak 2027 sonu</span><span class="en">In development, targeting end of January 2027</span></dd></div>
+        <div><dt><span class="tr">Durum</span><span class="en">Status</span></dt><dd><span class="tr">Android kapalı testte, hedef çıkış Ocak 2027 sonu</span><span class="en">In Android closed testing, targeting end of January 2027</span></dd></div>
         <div><dt><span class="tr">Basın iletişimi</span><span class="en">Press contact</span></dt><dd><a href="mailto:kuzgungamestr@gmail.com">kuzgungamestr@gmail.com</a><br><a href="https://www.instagram.com/kuzgungamestr/">Instagram @kuzgungamestr</a></dd></div>
       </dl>
       <p style="margin-top:20px"><span class="tr">Kısa tanım: Kuzgun Games, gündelik hayatın görünmeyen sorumluluklarını atmosferik oyunlara dönüştüren Türkiye'den bağımsız bir anlatı stüdyosu. İlk oyunu Kulübe, Türkiye'de geçen bir güvenlik görevlisi deneyimi.</span><span class="en">Boilerplate: Kuzgun Games is an independent narrative studio from Türkiye that turns the unseen responsibilities of everyday life into atmospheric games. Its first game, Kulübe, is a security guard experience set in Türkiye.</span></p>
@@ -340,7 +379,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
     <div class="tr">
       <details><summary>Kulübe ne zaman çıkıyor?</summary><p>Hedefimiz Ocak 2027 sonunda Google Play'de yayınlamak. Kesin tarihi Instagram'dan duyuracağız.</p></details>
       <details><summary>iPhone'a gelecek mi?</summary><p>Önce Android'de çıkıyoruz. iOS için şimdilik bir tarih yok.</p></details>
-      <details><summary>Oyun ücretli mi?</summary><p>AVM bölümü ücretsiz. Diğer bölümler tek seferlik Tam Sürüm satın alımıyla açılır. Abonelik ve reklam yok.</p></details>
+      <details><summary>Teste nasıl katılırım?</summary><p>Android telefonundan <a href="test/">kapalı test sayfasını</a> aç ve üç adımı izle. Telefonundaki Play Store ile aynı Google hesabını kullan.</p></details>
+      <details><summary>Oyun hangi dillerde?</summary><p>Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Fransızca.</p></details>
+      <details><summary>Oyun ücretli mi?</summary><p>AVM ve Hastane bölümleri ücretsiz. Kalan 4 bölüm tek seferlik Tam Sürüm satın alımıyla açılır. Abonelik ve reklam yok.</p></details>
       <details><summary>İnternet gerekiyor mu?</summary><p>Hayır, Kulübe internetsiz oynanır. Sadece Tam Sürüm'ü satın alırken bağlantı gerekir.</p></details>
       <details><summary>Telefonumu değiştirdim, Tam Sürüm ne olacak?</summary><p>Tam Sürüm, satın aldığın Google hesabına bağlıdır. Yeni telefonda aynı Google hesabıyla oyunu yükle. Bir sorun olursa kuzgungamestr@gmail.com adresine yaz.</p></details>
       <details><summary>İade alabilir miyim?</summary><p>Satın alma Google Play üzerinden yapıldığı için iade talepleri de Google Play'den yapılır ve Google'ın iade kurallarına tabidir.</p></details>
@@ -349,7 +390,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
     <div class="en">
       <details><summary>When does Kulübe come out?</summary><p>We are aiming for the end of January 2027 on Google Play. We'll announce the exact date on Instagram.</p></details>
       <details><summary>Will it come to iPhone?</summary><p>We are launching on Android first. There is no date for iOS yet.</p></details>
-      <details><summary>Is the game paid?</summary><p>The mall chapter is free. The other chapters unlock with a one-time Full Version purchase. No subscriptions, no ads.</p></details>
+      <details><summary>How do I join the test?</summary><p>Open the <a href="test/">closed test page</a> on your Android phone and follow the three steps. Use the same Google account as the Play Store on your phone.</p></details>
+      <details><summary>Which languages does it support?</summary><p>Turkish, English, Spanish, Portuguese, German and French.</p></details>
+      <details><summary>Is the game paid?</summary><p>The Mall and Hospital chapters are free. The other 4 chapters unlock with a one-time Full Version purchase. No subscriptions, no ads.</p></details>
       <details><summary>Do I need an internet connection?</summary><p>No, Kulübe plays offline. You only need a connection when buying the Full Version.</p></details>
       <details><summary>I changed phones. What happens to my Full Version?</summary><p>The Full Version is tied to the Google account you bought it with. Install the game on your new phone with the same Google account. If anything goes wrong, email kuzgungamestr@gmail.com.</p></details>
       <details><summary>Can I get a refund?</summary><p>Purchases are made through Google Play, so refund requests also go through Google Play and follow Google's refund rules.</p></details>
@@ -476,6 +519,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
   const set=l=>{
     if(l==='en')root.dataset.l='en';else delete root.dataset.l;
     root.lang=l;bt.setAttribute('aria-pressed',l!=='en');be.setAttribute('aria-pressed',l==='en');
+    document.querySelectorAll('img[data-en]').forEach(i=>{if(!i.dataset.tr)i.dataset.tr=i.alt;i.alt=l==='en'?i.dataset.en:i.dataset.tr});
     try{localStorage.setItem('kg-lang',l)}catch(e){}
   };
   let saved=null;try{saved=localStorage.getItem('kg-lang')}catch(e){}
