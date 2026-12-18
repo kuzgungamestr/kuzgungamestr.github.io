@@ -47,7 +47,7 @@ nav ul a:hover{color:var(--ink);background:var(--line)}
 .hero{background:var(--deep);padding-top:clamp(32px,5vw,72px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1 span{color:var(--red)}
-.hero svg{width:100%;height:auto;display:block;border-radius:16px}
+.hero-art{position:relative}.hero-art>svg{width:100%;height:auto;display:block;border-radius:16px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
 .btn.p{background:var(--red);color:#fff}
 .btn.p:hover{background:#a81218}
@@ -92,7 +92,7 @@ footer .visits{display:flex;align-items:center;gap:8px;font-size:14px;color:var(
 footer .visits[hidden]{display:none}
 footer .visits::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 8px var(--win)}
 footer .visits b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:860px){.hero .in,.vision .in,.game .in,.studio .in,.contact .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.mark{max-width:220px}}
+@media(max-width:860px){.hero .in,.vision .in,.game .in,.studio .in,.contact .in{grid-template-columns:minmax(0,1fr)}.hero-art{order:-1}.mark{max-width:220px}}
 @media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}.pr div,.pr div:nth-child(2n){padding:22px 0;border-left:0}dl.spec div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:420px){nav ul a{padding:10px 7px;font-size:15px}}
 
@@ -145,7 +145,7 @@ nav ul a.on::after{transform:scaleX(1)}
 .btn{transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease}
 .btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(200,22,29,.7)}
 .btn:active{transform:translateY(0) scale(.98)}
-.hero svg{translate:var(--px,0) var(--py,0);transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.hero-art>svg{translate:var(--px,0) var(--py,0);transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 .clock{display:block;font:800 clamp(44px,6vw,72px)/1 Archivo,sans-serif;color:var(--win);letter-spacing:.02em;margin-bottom:10px;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(244,184,28,.35)}
 .clock i{font-style:normal;animation:tick 1s steps(1) infinite}
 .clock.live{color:var(--red);text-shadow:0 0 24px rgba(200,22,29,.45)}
@@ -180,7 +180,7 @@ nav ul a.on::after{transform:scaleX(1)}
   .js .rv.in-v{opacity:1;transform:none}
   .js .hero h1,.js .hero .k,.js .hero .lead,.js .hero .row{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
   .js .hero .k{animation-delay:.05s}.js .hero h1{animation-delay:.15s}.js .hero .lead{animation-delay:.3s}.js .hero .row{animation-delay:.45s}
-  .js .hero svg{animation:fadein 1.4s ease .2s both}
+  .js .hero-art>svg{animation:fadein 1.4s ease .2s both}
   .stars circle{animation:twinkle 4s ease-in-out infinite}
   .stars circle:nth-child(2n){animation-delay:1.3s;animation-duration:5s}
   .stars circle:nth-child(3n){animation-delay:2.4s;animation-duration:3.2s}
@@ -204,6 +204,25 @@ nav ul a.on::after{transform:scaleX(1)}
 @keyframes barrier{0%,80%,100%{transform:rotate(-4deg)}86%,94%{transform:rotate(-38deg)}}
 @keyframes sheen{to{background-position:-200% 0}}
 
+.kz-hi{position:absolute;left:-10px;bottom:-26px;width:78px;border:0;padding:0;background:none;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.kz-hi .kz-mrig{position:relative;display:block;width:100%;transform-origin:50% 100%}
+.kz-hi .kz-body{filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.kz-hi-say{position:absolute;left:82%;top:-6px;white-space:nowrap;background:var(--paper);color:#111;font:700 14px/1.2 Archivo,sans-serif;padding:8px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 8px 20px -10px rgba(0,0,0,.7);z-index:3;transform-origin:0 100%}
+.kz-hi:focus-visible{outline:3px solid var(--win);outline-offset:4px;border-radius:12px}
+@media(max-width:860px){.kz-hi{width:60px;left:-4px;bottom:-20px}.kz-hi-say{font-size:13px;padding:6px 10px}}
+@media(max-width:600px){nav ul{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}nav ul::-webkit-scrollbar{display:none}nav ul a{white-space:nowrap}}
+@media(prefers-reduced-motion:no-preference){
+  .js .kz-hi{opacity:0}
+  .js .kz-hi .kz-hi-say{opacity:0;scale:.5;transition:opacity .3s ease,scale .45s cubic-bezier(.3,1.6,.5,1)}
+  .js .kz-hi.go{opacity:1;animation:kzhifly 1.5s cubic-bezier(.35,.1,.35,1) both}
+  .js .kz-hi.talk .kz-hi-say{opacity:1;scale:1}
+  .js .kz-hi.quiet .kz-hi-say{opacity:0;scale:.8}
+  .js .kz-hi.quiet:hover .kz-hi-say,.js .kz-hi.quiet:focus-visible .kz-hi-say{opacity:1;scale:1}
+  .kz-hi.flying .kz-w{opacity:1;transition:opacity .1s ease;animation:kzflap .18s ease-in-out infinite alternate}
+  .kz-hi.landed .kz-mrig{animation:kzmini 5s ease-in-out infinite}
+  .kz-hi:hover .kz-mrig{animation:kzhop .7s cubic-bezier(.3,.9,.4,1)}
+}
+@keyframes kzhifly{0%{opacity:0;transform:translate(560%,-420%) rotate(-14deg) scale(.6)}10%{opacity:1}40%{transform:translate(330%,-300%) rotate(-10deg) scale(.75)}65%{transform:translate(120%,-120%) rotate(-8deg) scale(.9)}84%{transform:translate(0,-8%) rotate(4deg) scale(1)}90%{transform:scale(1.1,.88)}96%{transform:translateY(-3%) scale(.97,1.04)}100%{opacity:1;transform:none}}
 /* ---- Maskot: Kuzgo ---- */
 .kuzgo{background:radial-gradient(120% 90% at 78% 40%,#1a1630 0%,var(--bg) 60%);overflow:hidden;position:relative}
 .kuzgo .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -347,6 +366,7 @@ nav ul a.on::after{transform:scaleX(1)}
         <a class="btn s" href="#vizyon"><span class="tr">Vizyonumuz</span><span class="en">Our vision</span></a>
       </div>
     </div>
+    <div class="hero-art">
     <svg viewBox="0 0 600 520" role="img" aria-label="Gece, bir AVM önündeki güvenlik kulübesi. Arkada kırmızı daire, çatıda bir kuzgun, pencerede sarı ışık.">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050506"/><stop offset="1" stop-color="#17171b"/></linearGradient>
@@ -385,6 +405,11 @@ nav ul a.on::after{transform:scaleX(1)}
       </g></g>
       <g class="fog" fill="#ece6d8"><ellipse cx="120" cy="430" rx="220" ry="18" opacity=".05"/><ellipse cx="470" cy="445" rx="200" ry="14" opacity=".04"/></g>
     </svg>
+    <button class="kz-hi" type="button" aria-label="Kuzgo: Hoş geldin, maskotumuzla tanış / Welcome, meet our mascot">
+      <span class="kz-hi-say" aria-hidden="true"><span class="tr">Hoş geldin!</span><span class="en">Welcome!</span></span>
+      <span class="kz-mrig"><span class="kz-w l" aria-hidden="true"><svg viewBox="0 0 200 160"><use href="#kz-wing"/></svg></span><span class="kz-w r" aria-hidden="true"><svg viewBox="0 0 200 160"><use href="#kz-wing"/></svg></span><img class="kz-body" src="img/kuzgo-s.webp?v=1" alt="" width="172" height="279"><img class="kz-eyes" src="img/kuzgo-s-blink.webp?v=1" alt="" width="172" height="279"></span>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -799,7 +824,7 @@ nav ul a.on::after{transform:scaleX(1)}
   groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*0.07+'s');rv.observe(el)}));
 
   /* Hero: fareyle hafif derinlik */
-  const hero=document.querySelector('.hero'),art=hero.querySelector('svg');
+  const hero=document.querySelector('.hero'),art=hero.querySelector('.hero-art>svg');
   if(!calm&&matchMedia('(pointer:fine)').matches){
     hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();art.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-14+'px');art.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-10+'px')});
     hero.addEventListener('pointerleave',()=>{art.style.setProperty('--px','0px');art.style.setProperty('--py','0px')});
@@ -873,6 +898,19 @@ nav ul a.on::after{transform:scaleX(1)}
       setTimeout(()=>{bird.classList.remove('hop');say.classList.remove('re');busy=false},720);
     });
   }
+  /* Girişte küçük Kuzgo selam verir */
+  const hi=document.querySelector('.kz-hi');
+  if(hi){
+    hi.addEventListener('click',()=>{const t=document.getElementById('kuzgo');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})});
+    if(calm){hi.classList.add('talk')}else{
+      setTimeout(()=>{hi.classList.add('go','flying');setTimeout(()=>{hi.classList.remove('flying');hi.classList.add('landed','talk');blinker(hi);setTimeout(()=>hi.classList.add('quiet'),6000)},1260)},1100);
+    }
+  }
+  /* Sabit menünün yüksekliği kadar kaydırma payı */
+  const navEl=document.querySelector('nav');
+  const pad=()=>document.documentElement.style.scrollPaddingTop=(navEl.offsetHeight+12)+'px';
+  pad();addEventListener('resize',pad);
+  if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),60)}
   const top=document.createElement('button');top.type='button';top.className='kz-top';top.setAttribute('aria-label','Yukarı çık / Back to top');
   top.innerHTML='<span class="lbl"><span class="tr">Yukarı uç</span><span class="en">Fly up</span></span><span class="kz-mrig"><span class="kz-w l" aria-hidden="true"><svg viewBox="0 0 200 160"><use href="#kz-wing"/></svg></span><span class="kz-w r" aria-hidden="true"><svg viewBox="0 0 200 160"><use href="#kz-wing"/></svg></span><img class="kz-body" src="img/kuzgo-mini.webp?v=2" alt="" width="86" height="140"><img class="kz-eyes" src="img/kuzgo-mini-blink.webp?v=1" alt="" width="86" height="140"></span>';
   document.body.appendChild(top);
