@@ -512,8 +512,8 @@ nav ul a.on::after{transform:scaleX(1)}
     <p>Kulübe kimseden kişisel bilgi toplamadığı için çocuklardan da bilgi toplamaz.</p>
 
     <h3>Bu web sitesi</h3>
-    <p>Bu sitede çerez yoktur. Sayfanın altındaki ziyaret sayacı için tarayıcın her ziyarette, sayacı tutan ücretsiz Abacus hizmetine (abacus.jasoncameron.dev) yalnızca sayıyı bir artırma isteği gönderir. Bu hizmet sadece toplam ziyaret sayısını saklar; ad, e-posta ya da hangi sayfaları gezdiğin gibi bilgiler toplanmaz. Her internet isteğinde olduğu gibi IP adresin bu hizmete ulaşır ve hizmet bunu kötüye kullanımı sınırlamak için kullanır. Sayfayı yenilediğinde tekrar sayılmaman için tarayıcı sekmende geçici bir işaret tutulur; sekmeyi kapatınca silinir ve kimseye gönderilmez.</p>
-    <p>Aynı hizmetle "Kapalı teste katıl", basın kiti ve e-posta bağlantılarına kaç kez tıklandığını da anonim olarak sayarız. Yalnızca toplam tıklama sayısı tutulur, tıklayanın kim olduğu kaydedilmez.</p>
+    <p>Bu sitede çerez yoktur. Ziyaretleri saymak için gizlilik odaklı GoatCounter hizmetini (goatcounter.com) kullanırız. GoatCounter girilen sayfayı, siteye hangi bağlantıdan gelindiğini, tarayıcı ve işletim sistemi türünü, ekran boyutunu ve IP adresinden çıkarılan ülkeyi kaydeder. IP adresin saklanmaz; aynı ziyaretin iki kez sayılmaması için kısa süreli, kimliğini göstermeyen bir özet kullanılır. Ad, e-posta gibi kişisel bilgiler toplanmaz ve bu veriler reklam için kullanılmaz.</p>
+    <p>Aynı hizmetle "Kapalı teste katıl", basın kiti ve e-posta bağlantılarına kaç kez tıklandığını da anonim olarak sayarız. Sayfanın altındaki toplam ziyaret sayısı da GoatCounter'dan gelir.</p>
 
     <h3>Değişiklikler</h3>
     <p>Oyuna bilgi toplayan yeni bir özellik eklenirse bu politikayı güncelleriz ve yürürlük tarihini değiştiririz.</p>
@@ -537,8 +537,8 @@ nav ul a.on::after{transform:scaleX(1)}
     <h3>Children</h3>
     <p>Because Kulübe collects no personal information from anyone, it collects none from children either.</p>
     <h3>This website</h3>
-    <p>This site uses no cookies. For the visit counter at the bottom of the page, your browser sends one request per visit to Abacus (abacus.jasoncameron.dev), a free counting service, asking it to add one to the count. The service stores only the total number of visits; it collects nothing like your name, email address or the pages you browse. As with any web request, your IP address reaches the service, which uses it to limit abuse. To avoid counting you again when you reload, a temporary marker is kept in your browser tab; it is deleted when you close the tab and is never sent anywhere.</p>
-    <p>The same service also counts, anonymously, how many times the "Join the closed test", press kit and email links are clicked. Only the total number of clicks is kept; nothing records who clicked.</p>
+    <p>This site uses no cookies. We use GoatCounter (goatcounter.com), a privacy-focused service, to count visits. GoatCounter records the page visited, the link you came from, your browser and operating system type, screen size, and the country derived from your IP address. Your IP address is not stored; a short-lived anonymous hash is used so the same visit is not counted twice. No personal information such as your name or email address is collected, and this data is not used for advertising.</p>
+    <p>The same service also counts, anonymously, how many times the "Join the closed test", press kit and email links are clicked. The total visit count at the bottom of the page also comes from GoatCounter.</p>
     <h3>Changes</h3>
     <p>If we add a feature that collects information, we will update this policy and its effective date.</p>
     <h3>Contact</h3>
@@ -598,31 +598,31 @@ nav ul a.on::after{transform:scaleX(1)}
 </footer>
 
 <script>
-/* Ziyaret sayaci: cerezsiz, Abacus (sekme basina bir kez sayar) */
+/* Ziyaret sayaci: GoatCounter (cerezsiz). GC_KOD = GoatCounter kod adi */
 {
+  const GC='GC_KOD';
+  const base='https://'+GC+'.goatcounter.com';
+  window.goatcounter={no_onload:false};
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=base+'/count';document.head.appendChild(sc);
   const box=document.getElementById('kg-visits');
-  const api='https://abacus.jasoncameron.dev/';
-  const ns='kuzgungames-tr/site-ziyaret';
-  let seen=false;try{seen=sessionStorage.getItem('kg-seen')==='1'}catch(e){}
-  fetch(api+(seen?'get/':'hit/')+ns,{cache:'no-store'})
+  fetch(base+'/counter/TOTAL.json')
     .then(r=>r.ok?r.json():Promise.reject())
     .then(d=>{
-      if(typeof d.value!=='number')return;
-      try{sessionStorage.setItem('kg-seen','1')}catch(e){}
+      const n=parseInt(String(d.count).replace(/\D/g,''),10);if(!(n>0))return;
       const lang=()=>document.documentElement.lang==='en'?'en-US':'tr-TR';
-      const draw=()=>box.querySelectorAll('[data-n]').forEach(b=>b.textContent=d.value.toLocaleString(lang()));
+      const draw=()=>box.querySelectorAll('[data-n]').forEach(b=>b.textContent=n.toLocaleString(lang()));
       draw();box.hidden=false;
       document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,0)));
     })
     .catch(()=>{});
-  /* Tiklama sayaclari (sitede gosterilmez) */
-  const tap=k=>{try{fetch(api+'hit/kuzgungames-tr/'+k,{keepalive:true,mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(e){}};
+  /* Tiklama sayaclari (sitede gosterilmez, GoatCounter panelinde olay olarak gorunur) */
+  const tap=(k,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:k,title:t,event:true})}catch(e){}};
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
     const h=a.getAttribute('href');
-    if(h==='test/'||h==='test/index.html')tap('tik-teste-katil');
-    else if(h==='#basin')tap('tik-basin-kiti');
-    else if(h.startsWith('mailto:'))tap('tik-eposta');
+    if(h==='test/'||h==='test/index.html')tap('tik-teste-katil','Kapali teste katil');
+    else if(h==='#basin')tap('tik-basin-kiti','Basin kiti');
+    else if(h.startsWith('mailto:'))tap('tik-eposta','E-posta');
   },{capture:true});
 }
 {
