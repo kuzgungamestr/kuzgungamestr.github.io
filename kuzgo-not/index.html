@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuzgo Not · Yakında · Kuzgun Games</title>
+<meta name="claude:search" content="Turkce ve Ingilizce. Kuzgun Games'in Kuzgo Not adli Turkce, internetsiz calisan not uygulamasi icin yakinda sayfasi ve e-posta bekleme listesi. Koyu mavi-siyah zemin, kirmizi gunes, Kuzgo kuzgun maskotu ve uygulama ekranlarini gosteren telefon cizimleri. Coming soon landing page, waitlist, Notion benzeri uygulama.">
+<meta name="description" content="Kuzgo Not: cebindeki Türkçe not defteri. Sayfalar, listeler, tablolar ve takvim tek uygulamada, internet olmadan da çalışır. Android için 2027'de geliyor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuzgun Games">
+<meta property="og:title" content="Kuzgo Not · Yakında">
+<meta property="og:description" content="Cebindeki Türkçe not defteri. İnternetsiz çalışır, Android için 2027'de geliyor. Bekleme listesine katıl.">
+<meta property="og:url" content="https://kuzgungames.com.tr/kuzgo-not/">
+<meta property="og:image" content="https://kuzgungames.com.tr/kuzgo-not/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0E13;--sf:#151A22;--sf2:#1D2430;--line:#262E3B;--ink:#EDF0F5;--mute:#9AA3B2;--red:#FF5233}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1;margin:0 0 .4em;letter-spacing:-.03em}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:root[data-l=en] .tr{display:none}:root:not([data-l=en]) .en{display:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--mute);margin:0 0 14px;text-transform:uppercase}
+
+/* ust cubuk */
+.top{position:sticky;top:0;z-index:5;background:rgba(11,14,19,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);font-size:14px}
+.home img{width:32px;height:32px;border-radius:50%}
+.home:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 13px Inter,sans-serif;background:none;color:var(--mute);border:0;min-height:38px;min-width:44px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* telefon */
+.ph{--s:.7;position:relative;width:calc(390px * var(--s));height:calc(844px * var(--s));border-radius:calc(48px * var(--s));overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px #2A3342,0 0 0 calc(10px * var(--s)) #05070A,0 0 0 calc(10px * var(--s) + 1px) #2A3342,0 30px 80px rgba(0,0,0,.55);flex:none}
+.ph iframe{position:absolute;inset:0;width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;background:var(--bg)}
+
+/* giris */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sun{position:absolute;width:clamp(360px,44vw,620px);aspect-ratio:1;border-radius:50%;background:var(--red);right:max(-120px,calc(50% - 760px));top:50%;transform:translateY(-50%);pointer-events:none}
+.mark{display:inline-flex;align-items:center;gap:10px;font:600 17px 'Space Grotesk',sans-serif;margin-bottom:28px}
+.mark .dot{width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.hero h1{font-size:clamp(64px,11vw,148px);font-weight:700;letter-spacing:-.055em;margin-bottom:.15em}
+.hero .sub{font-size:clamp(19px,1.9vw,23px);line-height:1.45;color:#C9D0DB;max-width:30ch;margin-bottom:30px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 30px;padding:0}
+.tags li{border:1px solid #2A3342;border-radius:999px;padding:6px 14px;font-size:13.5px;color:#C9D0DB}
+.hero .art{position:relative;display:flex;justify-content:center}
+.hero .ph{--s:.74}
+.kz{position:absolute;left:calc(50% - 250px);bottom:-36px;width:150px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));pointer-events:none}
+.end .kz2{display:block;width:120px;height:auto;margin-bottom:20px}
+
+/* form */
+.wl{max-width:520px}
+.wl .row{display:flex;gap:8px;background:var(--sf);border:1px solid #2A3342;border-radius:999px;padding:6px}
+.wl input[type=email]{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 10px 0 18px;min-height:48px}
+.wl input[type=email]::placeholder{color:#8F99A8}
+.wl input[type=email]:focus-visible{outline:none}
+.wl .row:focus-within{border-color:var(--ink)}
+.wl button{border:0;border-radius:999px;background:var(--red);color:var(--bg);font:600 16px Inter,sans-serif;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap}
+.wl button:hover{filter:brightness(1.08)}
+.wl button[disabled]{opacity:.6;cursor:default}
+.wl .note{font-size:13.5px;color:var(--mute);margin:12px 4px 0}
+.wl .msg{font-size:15px;margin:12px 4px 0;min-height:1.5em}
+.wl .msg.ok{color:var(--ink)}.wl .msg.err{color:#FF8A73}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ozellikler */
+.feats{padding:clamp(48px,7vw,104px) 0}
+.feats h2{font-size:clamp(36px,5vw,60px);max-width:16ch;margin-bottom:clamp(40px,6vw,80px)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,96px);align-items:center;padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.f:nth-of-type(even){grid-template-columns:auto minmax(0,1fr)}
+.f:nth-of-type(even) .ph{order:-1}
+.f .n{font:600 14px 'Space Grotesk',sans-serif;color:var(--red);margin-bottom:14px}
+.f h3{font-size:clamp(28px,3.4vw,42px);max-width:18ch}
+.f p{color:#C9D0DB;font-size:17.5px;max-width:44ch}
+.f .ph{--s:.62}
+
+/* son cagri */
+.end{padding:clamp(56px,8vw,112px) 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.end h2{font-size:clamp(40px,6vw,76px);margin:0}
+.end h2 em{font-style:normal;color:var(--red)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
+
+@media(max-width:860px){
+  .hero .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+  .sun{width:560px;right:-260px;top:auto;bottom:-120px;transform:none}
+  .hero .art{order:2}
+  .hero .ph{--s:.66}
+  .kz{width:118px;left:calc(50% - 205px);bottom:-24px}
+  .f,.f:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .f .ph,.f:nth-of-type(even) .ph{order:2;justify-self:center;--s:.6}
+}
+@media(max-width:420px){
+  .wl .row{flex-direction:column;border-radius:24px;padding:8px}
+  .wl input[type=email]{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../logo.png" alt="" width="32" height="32"><span class="tr">Kuzgun Games</span><span class="en">Kuzgun Games</span></a>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="l-tr" type="button" aria-pressed="true">TR</button>
+      <button id="l-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="baslik">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="mark"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span><span class="tr">Yakında · Android · 2027</span><span class="en">Coming soon · Android · 2027</span></div>
+      <h1 id="baslik">Kuzgo Not</h1>
+      <p class="sub tr">Cebindeki Türkçe not defteri. Sayfalar, listeler, tablolar ve takvim tek uygulamada. İnternet olmadan da çalışır.</p>
+      <p class="sub en">A Turkish-first notebook for your pocket. Pages, lists, tables and a calendar in one app, and it works without internet.</p>
+      <ul class="tags">
+        <li><span class="tr">Tamamen Türkçe</span><span class="en">Turkish-first</span></li>
+        <li><span class="tr">İnternetsiz</span><span class="en">Works offline</span></li>
+        <li><span class="tr">Hesap gerekmez</span><span class="en">No account needed</span></li>
+      </ul>
+      <form class="wl" data-wl novalidate>
+        <p class="lbl" id="wl1-l"><span class="tr">Çıktığında haber verelim</span><span class="en">Get notified at launch</span></p>
+        <div class="row">
+          <label class="sr" for="wl1-e"><span class="tr">E-posta adresin</span><span class="en">Your email</span></label>
+          <input id="wl1-e" type="email" name="email" autocomplete="email" required data-ph-tr="E-posta adresin" data-ph-en="Your email" placeholder="E-posta adresin">
+          <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+          <button type="submit"><span class="tr">Listeye katıl</span><span class="en">Join the list</span></button>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="note"><span class="tr">Sadece çıkışta bir e-posta atarız, başka bir şey göndermeyiz. <a href="../#gizlilik">Gizlilik</a></span><span class="en">We'll send one email at launch and nothing else. <a href="../#gizlilik">Privacy</a></span></p>
+      </form>
+    </div>
+    <div class="art">
+      <div class="ph"><iframe src="ekran/bugun.html" title="Kuzgo Not Bugün ekranı" loading="eager" tabindex="-1" inert></iframe></div>
+      <img class="kz" src="../img/kuzgo.webp" alt="" width="432" height="700">
+    </div>
+  </div>
+</section>
+
+<section class="feats" aria-labelledby="neler">
+  <div class="wrap">
+    <p class="lbl"><span class="tr">Neler var</span><span class="en">What's inside</span></p>
+    <h2 id="neler"><span class="tr">Notion gibi düzenli, not defteri kadar hızlı.</span><span class="en">Organized like Notion, quick as a notepad.</span></h2>
+
+    <article class="f">
+      <div>
+        <p class="n">01</p>
+        <h3><span class="tr">Sayfalarını tek elle düzenle</span><span class="en">Edit pages with one thumb</span></h3>
+        <p class="tr">Başlık, yapılacaklar, tablo, not: her şey blok blok. Komut ezberlemen gerekmez, alttaki artı düğmesiyle istediğin bloğu eklersin.</p>
+        <p class="en">Headings, to-dos, tables and notes are all blocks. No commands to memorize: tap the plus button at the bottom to add any block.</p>
+      </div>
+      <div class="ph"><iframe src="ekran/sayfa.html" title="Kuzgo Not sayfa ekranı" loading="lazy" tabindex="-1" inert></iframe></div>
+    </article>
+
+    <article class="f">
+      <div>
+        <p class="n">02</p>
+        <h3><span class="tr">Sayfa, tablo ve takvim bir arada</span><span class="en">Pages, tables and a calendar together</span></h3>
+        <p class="tr">Bir listeyi tabloya, tabloyu takvime çevir. İçerik planı, ev bütçesi ya da sınav programı için hazır Türkçe şablonlarla başla.</p>
+        <p class="en">Turn a list into a table and a table into a calendar. Start from ready-made templates for content plans, a home budget or an exam schedule.</p>
+      </div>
+      <div class="ph"><iframe src="ekran/takvim.html" title="Kuzgo Not takvim ekranı" loading="lazy" tabindex="-1" inert></iframe></div>
+    </article>
+
+    <article class="f">
+      <div>
+        <p class="n">03</p>
+        <h3><span class="tr">İnternet yokken de çalışır</span><span class="en">Works with no internet</span></h3>
+        <p class="tr">Her şey telefonunda saklanır. Metroda, köyde ya da kotan bittiğinde notların açılır ve beklemeden yüklenir.</p>
+        <p class="en">Everything is stored on your phone. On the subway or out of data, your notes still open and load instantly.</p>
+      </div>
+      <div class="ph"><iframe src="ekran/sayfalar.html" title="Kuzgo Not sayfalar ekranı" loading="lazy" tabindex="-1" inert></iframe></div>
+    </article>
+
+    <article class="f">
+      <div>
+        <p class="n">04</p>
+        <h3><span class="tr">Uygulamayı açmadan not al</span><span class="en">Take notes without opening the app</span></h3>
+        <p class="tr">Ana ekrandaki widget'a yaz, kaydet. Not, sonra bakman için Bugün listesine düşer.</p>
+        <p class="en">Type into the home screen widget and save. The note lands on your Today list for later.</p>
+      </div>
+      <div class="ph"><iframe src="ekran/widget.html" title="Kuzgo Not widget ekranı" loading="lazy" tabindex="-1" inert></iframe></div>
+    </article>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="son">
+  <div class="wrap">
+    <div><img class="kz2" src="../img/kuzgo-s.webp" alt="" width="172" height="279" loading="lazy"><h2 id="son"><span class="tr">Çıktığında <em>ilk sen</em> duy.</span><span class="en">Be <em>the first</em> to know.</span></h2></div>
+    <form class="wl" data-wl novalidate>
+      <div class="row">
+        <label class="sr" for="wl2-e"><span class="tr">E-posta adresin</span><span class="en">Your email</span></label>
+        <input id="wl2-e" type="email" name="email" autocomplete="email" required data-ph-tr="E-posta adresin" data-ph-en="Your email" placeholder="E-posta adresin">
+        <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+        <button type="submit"><span class="tr">Listeye katıl</span><span class="en">Join the list</span></button>
+      </div>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="note"><span class="tr">Android için 2027'de geliyor. Bir kuzgun sözü: spam yok.</span><span class="en">Coming to Android in 2027. A raven's promise: no spam.</span></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kuzgun Games</span>
+    <span><a href="../"><span class="tr">Ana sayfa</span><span class="en">Home</span></a> · <a href="../#gizlilik"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a> · <a href="../#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a></span>
+  </div>
+</footer>
+
+<script>
+/* Bekleme listesi ayari.
+   FORM_ACTION bos ise form, e-posta uygulamasini hazir bir mesajla acar.
+   Google Forms kullanilirsa: FORM_ACTION = ".../formResponse", FORM_FIELD = "entry.123456789". */
+const WL = {
+  FORM_ACTION: '',
+  FORM_FIELD: '',
+  MAIL_TO: 'kuzgungamestr@gmail.com'
+};
+
+/* Ziyaret sayaci: GoatCounter (cerezsiz), ana siteyle ayni hesap */
+const GC = 'https://kuzgungames.goatcounter.com';
+window.goatcounter = {no_onload: false};
+{
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = GC + '/count';
+  document.head.appendChild(sc);
+}
+const tap = (k, t) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: k, title: t, event: true}) } catch (e) {} };
+
+/* Dil */
+const root = document.documentElement;
+const bt = document.getElementById('l-tr'), be = document.getElementById('l-en');
+const setLang = l => {
+  if (l === 'en') root.dataset.l = 'en'; else delete root.dataset.l;
+  root.lang = l;
+  bt.setAttribute('aria-pressed', l !== 'en'); be.setAttribute('aria-pressed', l === 'en');
+  document.querySelectorAll('[data-ph-tr]').forEach(i => i.placeholder = l === 'en' ? i.dataset.phEn : i.dataset.phTr);
+  document.title = l === 'en' ? 'Kuzgo Notes · Coming soon · Kuzgun Games' : 'Kuzgo Not · Yakında · Kuzgun Games';
+  try { localStorage.setItem('kg-lang', l) } catch (e) {}
+};
+bt.addEventListener('click', () => setLang('tr'));
+be.addEventListener('click', () => setLang('en'));
+{
+  let saved = null; try { saved = localStorage.getItem('kg-lang') } catch (e) {}
+  if (saved === 'en' || (!saved && !/^tr/i.test(navigator.language || 'tr'))) setLang('en');
+}
+
+/* Form */
+const T = {
+  bad: {tr: 'Geçerli bir e-posta adresi yazar mısın?', en: 'Please enter a valid email address.'},
+  ok: {tr: 'Listedesin. Kuzgo Not çıktığında sana haber vereceğiz.', en: "You're on the list. We'll email you when Kuzgo Notes launches."},
+  mail: {tr: 'E-posta uygulaman açıldı. Hazır mesajı gönderdiğinde listeye eklenirsin.', en: 'Your email app opened. Send the ready message to join the list.'},
+  fail: {tr: 'Bir sorun çıktı. Biraz sonra tekrar dener misin?', en: 'Something went wrong. Please try again in a moment.'}
+};
+const say = (el, key, cls) => { const l = root.lang === 'en' ? 'en' : 'tr'; el.textContent = T[key][l]; el.className = 'msg ' + cls; };
+const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+document.querySelectorAll('form[data-wl]').forEach(f => {
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = f.querySelector('.msg'), btn = f.querySelector('button');
+    const email = f.email.value.trim();
+    if (f.website.value) return;
+    if (!okMail(email)) { say(msg, 'bad', 'err'); f.email.focus(); return; }
+    tap('kuzgo-not-bekleme', 'Kuzgo Not bekleme listesi');
+    if (!WL.FORM_ACTION) {
+      const en = root.lang === 'en';
+      const sub = en ? 'Kuzgo Notes waitlist' : 'Kuzgo Not bekleme listesi';
+      const body = (en ? 'Please email me when Kuzgo Notes launches: ' : 'Kuzgo Not çıktığında bana haber verin: ') + email;
+      location.href = 'mailto:' + WL.MAIL_TO + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+      say(msg, 'mail', 'ok');
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const fd = new FormData(); fd.append(WL.FORM_FIELD, email);
+      await fetch(WL.FORM_ACTION, {method: 'POST', mode: 'no-cors', body: fd});
+      say(msg, 'ok', 'ok'); f.reset();
+    } catch (err) { say(msg, 'fail', 'err'); }
+    btn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
