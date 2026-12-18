@@ -113,6 +113,14 @@ footer .visits b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-n
 .open{font:700 clamp(22px,2.6vw,30px)/1.3 Archivo,sans-serif;border-left:4px solid var(--win);padding-left:18px;margin:0 0 26px;max-width:30ch}
 .open small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:6px}
 .soon{margin-top:22px;color:var(--mute);font-size:15px;border:1px dashed rgba(236,230,216,.3);border-radius:12px;padding:14px 16px}
+.kn{background:#0B0E13;border-block:1px solid #262E3B;padding-block:clamp(36px,5vw,64px)}
+.kn .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center}
+.kn-sun{width:72px;height:72px;border-radius:50%;background:#FF5233;color:#0B0E13;display:flex;align-items:center;justify-content:center}
+.kn .k{color:#9AA3B2;margin:0 0 6px}
+.kn h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 6px}
+.kn p.d{color:#C9D0DB;margin:0}
+.kn .btn.p{background:#FF5233;color:#0B0E13}.kn .btn.p:hover{background:#ff6a4f}
+@media(max-width:700px){.kn .in{grid-template-columns:minmax(0,1fr)}.kn-sun{width:56px;height:56px}}
 .cast{background:var(--win);color:#111}
 .cast .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
 .cast h2{color:#111}.cast p{color:#2a2410}
@@ -501,6 +509,18 @@ nav ul a.on::after{transform:scaleX(1)}
   </div>
 </section>
 
+<section class="band kn" id="kuzgo-not" aria-labelledby="kn-h">
+  <div class="in">
+    <div class="kn-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div>
+    <div>
+      <p class="k"><span class="tr">Stüdyodan yakında · Android · 2027</span><span class="en">Coming soon from the studio · Android · 2027</span></p>
+      <h2 id="kn-h"><span class="tr">Kuzgo Not</span><span class="en">Kuzgo Notes</span></h2>
+      <p class="d"><span class="tr">Cebindeki Türkçe not defteri. Sayfalar, listeler, tablolar ve takvim tek uygulamada, internet olmadan da çalışır.</span><span class="en">A Turkish-first notebook for your pocket. Pages, lists, tables and a calendar in one app, even without internet.</span></p>
+    </div>
+    <a class="btn p" href="kuzgo-not/"><span class="tr">Bekleme listesine katıl</span><span class="en">Join the waitlist</span></a>
+  </div>
+</section>
+
 <section class="band log" id="gunluk">
   <div class="in">
     <p class="k"><span class="tr">Geliştirme günlüğü</span><span class="en">Devlog</span></p>
@@ -800,6 +820,7 @@ nav ul a.on::after{transform:scaleX(1)}
     const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
     const h=a.getAttribute('href');
     if(h==='test/'||h==='test/index.html')tap('tik-teste-katil','Kapali teste katil');
+    else if(h==='kuzgo-not/')tap('tik-kuzgo-not','Kuzgo Not sayfasi');
     else if(h==='#basin')tap('tik-basin-kiti','Basin kiti');
     else if(h.startsWith('mailto:'))tap('tik-eposta','E-posta');
   },{capture:true});
