@@ -789,7 +789,9 @@ nav ul a.on::after{transform:scaleX(1)}
   top.innerHTML='<span><span class="tr">Yukarı uç</span><span class="en">Fly up</span></span><img src="img/kuzgo-mini.webp?v=2" alt="" width="86" height="140">';
   document.body.appendChild(top);
   const hero=document.querySelector('.hero');
-  new IntersectionObserver(es=>{top.classList.toggle('is-on',!es[0].isIntersecting)}).observe(hero);
+  let hv=true,sv=false;const upd=()=>top.classList.toggle('is-on',!hv&&!sv);
+  new IntersectionObserver(es=>{hv=es[0].isIntersecting;upd()}).observe(hero);
+  if(stage)new IntersectionObserver(es=>{sv=es[0].isIntersecting;upd()},{threshold:.2}).observe(stage);
   top.addEventListener('click',()=>{
     if(calm){scrollTo(0,0);document.querySelector('.brand').focus();return}
     top.classList.add('fly');scrollTo({top:0,behavior:'smooth'});
