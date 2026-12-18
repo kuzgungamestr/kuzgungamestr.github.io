@@ -132,6 +132,14 @@ footer .visits b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-n
 .log li{margin-bottom:.4em}
 .founder{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute)}
 .founder b{color:var(--ink)}
+.credits{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.credits .k{margin-bottom:10px}
+.credits ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.credits li{display:flex;flex-direction:column;gap:2px;border:1px solid rgba(236,230,216,.18);border-radius:14px;padding:12px 18px;background:rgba(236,230,216,.03);transition:border-color .3s ease,translate .3s cubic-bezier(.3,1.6,.5,1)}
+.credits li:hover{border-color:var(--win);translate:0 -3px}
+.credits li b{font:700 18px/1.2 Archivo,sans-serif;color:var(--ink)}
+.credits li span{font-size:14px;color:var(--win)}
+.credits .thx{color:var(--mute);font-size:15px;margin:12px 0 0}
 .press .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
 .press dl div{grid-template-columns:9em minmax(0,1fr)}
 .press figure{margin:0;background:#000;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
@@ -570,12 +578,22 @@ nav ul a.on::after{transform:scaleX(1)}
         <p class="lead">Kuzgun gece uyumaz, izler, hatırlar. Stüdyomuzun adı da bu bakıştan geliyor: herkesin önünden geçip gittiği anları dikkatle izlemek ve onlara bir hikaye vermek.</p>
         <p>Kuzgun Games bağımsız bir stüdyo. Küçük kalmayı bir eksik değil, bir tercih olarak görüyoruz. Her projeye tam odaklanmak, her kararı oyuncu için vermek ve bitmiş, cilalı oyunlar çıkarmak istiyoruz.</p>
         <p class="founder"><b>Kurucu:</b> Kuzgun Games'i Batuhan kurdu. Stüdyo şu an tek kişilik ve Kulübe onun ilk oyunu.</p>
+        <div class="credits">
+          <p class="k">Katkıda bulunanlar</p>
+          <ul><li><b>Abdülbaki Güleç</b><span>Fikir ve test desteği</span></li></ul>
+          <p class="thx">Kulübe'ye fikirleriyle ve ilk testlerdeki emeğiyle katkı verdi. Teşekkürler!</p>
+        </div>
       </div>
       <div class="en">
         <h2>Why a raven?</h2>
         <p class="lead">The raven doesn't sleep at night. It watches and it remembers. Our name comes from that gaze: paying close attention to the moments everyone walks past, and giving them a story.</p>
         <p>Kuzgun ("raven" in Turkish) Games is an independent studio. We see staying small as a choice, not a limit. We want to focus fully on each project, make every decision for the player, and ship finished, polished games.</p>
         <p class="founder"><b>Founder:</b> Kuzgun Games was founded by Batuhan. The studio is currently a one-person team and Kulübe is its first game.</p>
+        <div class="credits">
+          <p class="k">Contributors</p>
+          <ul><li><b>Abdülbaki Güleç</b><span>Ideas and testing</span></li></ul>
+          <p class="thx">Helped shape Kulübe with his ideas and early playtesting. Thank you!</p>
+        </div>
       </div>
     </div>
   </div>
@@ -855,7 +873,7 @@ nav ul a.on::after{transform:scaleX(1)}
   secs.forEach(s=>spy.observe(s));
 
   /* Bölümler kaydırdıkça yumuşakça belirsin */
-  const groups=['.vision h2','.vision .big','.pr div','.game .pill','.game h2','.game .open','.game dl div','.shots img','.cast h2','.cast li','.log article','.studio .mark','.studio h2','.press dl div','.press figure','.faq details','.contact h2','.contact .ig','.kuzgo .k','.kuzgo h2','.kuzgo .lead','.kuzgo .facts li','.kuzgo .row','.kz-hint'];
+  const groups=['.vision h2','.vision .big','.pr div','.game .pill','.game h2','.game .open','.game dl div','.shots img','.cast h2','.cast li','.log article','.studio .mark','.studio h2','.credits li','.press dl div','.press figure','.faq details','.contact h2','.contact .ig','.kuzgo .k','.kuzgo h2','.kuzgo .lead','.kuzgo .facts li','.kuzgo .row','.kz-hint'];
   const rv=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in-v');rv.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in-v');el.style.removeProperty('--d')},1400)}})},{rootMargin:'0px 0px -8% 0px'});
   groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*0.07+'s');rv.observe(el)}));
 
