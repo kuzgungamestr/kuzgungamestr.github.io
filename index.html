@@ -513,6 +513,7 @@ nav ul a.on::after{transform:scaleX(1)}
 
     <h3>Bu web sitesi</h3>
     <p>Bu sitede çerez yoktur. Sayfanın altındaki ziyaret sayacı için tarayıcın her ziyarette, sayacı tutan ücretsiz Abacus hizmetine (abacus.jasoncameron.dev) yalnızca sayıyı bir artırma isteği gönderir. Bu hizmet sadece toplam ziyaret sayısını saklar; ad, e-posta ya da hangi sayfaları gezdiğin gibi bilgiler toplanmaz. Her internet isteğinde olduğu gibi IP adresin bu hizmete ulaşır ve hizmet bunu kötüye kullanımı sınırlamak için kullanır. Sayfayı yenilediğinde tekrar sayılmaman için tarayıcı sekmende geçici bir işaret tutulur; sekmeyi kapatınca silinir ve kimseye gönderilmez.</p>
+    <p>Aynı hizmetle "Kapalı teste katıl", basın kiti ve e-posta bağlantılarına kaç kez tıklandığını da anonim olarak sayarız. Yalnızca toplam tıklama sayısı tutulur, tıklayanın kim olduğu kaydedilmez.</p>
 
     <h3>Değişiklikler</h3>
     <p>Oyuna bilgi toplayan yeni bir özellik eklenirse bu politikayı güncelleriz ve yürürlük tarihini değiştiririz.</p>
@@ -537,6 +538,7 @@ nav ul a.on::after{transform:scaleX(1)}
     <p>Because Kulübe collects no personal information from anyone, it collects none from children either.</p>
     <h3>This website</h3>
     <p>This site uses no cookies. For the visit counter at the bottom of the page, your browser sends one request per visit to Abacus (abacus.jasoncameron.dev), a free counting service, asking it to add one to the count. The service stores only the total number of visits; it collects nothing like your name, email address or the pages you browse. As with any web request, your IP address reaches the service, which uses it to limit abuse. To avoid counting you again when you reload, a temporary marker is kept in your browser tab; it is deleted when you close the tab and is never sent anywhere.</p>
+    <p>The same service also counts, anonymously, how many times the "Join the closed test", press kit and email links are clicked. Only the total number of clicks is kept; nothing records who clicked.</p>
     <h3>Changes</h3>
     <p>If we add a feature that collects information, we will update this policy and its effective date.</p>
     <h3>Contact</h3>
@@ -613,6 +615,15 @@ nav ul a.on::after{transform:scaleX(1)}
       document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,0)));
     })
     .catch(()=>{});
+  /* Tiklama sayaclari (sitede gosterilmez) */
+  const tap=k=>{try{fetch(api+'hit/kuzgungames-tr/'+k,{keepalive:true,mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(e){}};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    const h=a.getAttribute('href');
+    if(h==='test/'||h==='test/index.html')tap('tik-teste-katil');
+    else if(h==='#basin')tap('tik-basin-kiti');
+    else if(h.startsWith('mailto:'))tap('tik-eposta');
+  },{capture:true});
 }
 {
   const root=document.documentElement;
