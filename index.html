@@ -248,6 +248,20 @@ nav ul a.on::after{transform:scaleX(1)}
   .kz-hi:hover .kz-mrig{animation:kzhop .7s cubic-bezier(.3,.9,.4,1)}
 }
 @keyframes kzhifly{0%{opacity:0;transform:translate(560%,-420%) rotate(-14deg) scale(.6)}10%{opacity:1}40%{transform:translate(330%,-300%) rotate(-10deg) scale(.75)}65%{transform:translate(120%,-120%) rotate(-8deg) scale(.9)}84%{transform:translate(0,-8%) rotate(4deg) scale(1)}90%{transform:scale(1.1,.88)}96%{transform:translateY(-3%) scale(.97,1.04)}100%{opacity:1;transform:none}}
+.ig-h{margin:26px 0 10px;color:var(--mute);font-size:15px}
+.ig-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
+.ig-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px 40px 12px 12px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(236,230,216,.04);border:1px solid rgba(236,230,216,.18);transition:border-color .3s ease,translate .3s cubic-bezier(.3,1.6,.5,1),background .3s ease}
+.ig-card:hover,.ig-card:focus-visible{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7) border-box;translate:0 -3px;outline:none}
+.ig-card:focus-visible{box-shadow:0 0 0 3px var(--win)}
+.ig-card img{flex:none;width:44px;height:56px;object-fit:contain}
+.ig-card .ig-logo{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.ig-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ig-t b{font:700 16px/1.2 Archivo,sans-serif}
+.ig-u{color:var(--win);font-size:14px;font-weight:600}
+.ig-d{color:var(--mute);font-size:13px;line-height:1.35}
+.ig-go{position:absolute;right:14px;top:50%;translate:0 -50%;color:var(--mute);font-size:18px;transition:color .3s ease,translate .3s ease}
+.ig-card:hover .ig-go{color:var(--ink);translate:3px -50%}
+@media(max-width:600px){.ig-cards{grid-template-columns:minmax(0,1fr)}}
 /* ---- Maskot: Kuzgo ---- */
 .kuzgo{background:radial-gradient(120% 90% at 78% 40%,#1a1630 0%,var(--bg) 60%);overflow:hidden;position:relative}
 .kuzgo .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -613,7 +627,19 @@ nav ul a.on::after{transform:scaleX(1)}
       </div>
       <ul class="facts tr"><li><b>Tür:</b> Kuzgun</li><li><b>Görevi:</b> Anlatıcı</li><li><b>Uyku:</b> Gece hiç</li></ul>
       <ul class="facts en"><li><b>Species:</b> Raven</li><li><b>Role:</b> Narrator</li><li><b>Sleep:</b> Never at night</li></ul>
-      <div class="row"><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Kuzgo'yu Instagram'da izle</span><span class="en">Watch Kuzgo on Instagram</span></a></div>
+      <p class="ig-h"><span class="tr">Kuzgo'yu Instagram'da izle</span><span class="en">Follow Kuzgo on Instagram</span></p>
+      <div class="ig-cards">
+        <a class="ig-card" href="https://www.instagram.com/kuzgoanlatiyor/" target="_blank" rel="noopener">
+          <img src="img/kuzgo-s.webp?v=1" alt="" width="172" height="279" loading="lazy">
+          <span class="ig-t"><b>Kuzgo Anlatıyor</b><span class="ig-u">@kuzgoanlatiyor</span><span class="ig-d tr">Kuzgo'nun anlattığı kısa animasyonlar</span><span class="ig-d en">Short animated stories told by Kuzgo</span></span>
+          <span class="ig-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/kuzgungamestr/" target="_blank" rel="noopener">
+          <img class="ig-logo" src="logo.png" alt="" width="56" height="56" loading="lazy">
+          <span class="ig-t"><b>Kuzgun Games</b><span class="ig-u">@kuzgungamestr</span><span class="ig-d tr">Oyun haberleri ve geliştirme günlüğü</span><span class="ig-d en">Game news and devlog</span></span>
+          <span class="ig-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
     <div>
       <div class="kz-stage">
@@ -873,7 +899,7 @@ nav ul a.on::after{transform:scaleX(1)}
   secs.forEach(s=>spy.observe(s));
 
   /* Bölümler kaydırdıkça yumuşakça belirsin */
-  const groups=['.vision h2','.vision .big','.pr div','.game .pill','.game h2','.game .open','.game dl div','.shots img','.cast h2','.cast li','.log article','.studio .mark','.studio h2','.credits li','.press dl div','.press figure','.faq details','.contact h2','.contact .ig','.kuzgo .k','.kuzgo h2','.kuzgo .lead','.kuzgo .facts li','.kuzgo .row','.kz-hint'];
+  const groups=['.vision h2','.vision .big','.pr div','.game .pill','.game h2','.game .open','.game dl div','.shots img','.cast h2','.cast li','.log article','.studio .mark','.studio h2','.credits li','.press dl div','.press figure','.faq details','.contact h2','.contact .ig','.kuzgo .k','.kuzgo h2','.kuzgo .lead','.kuzgo .facts li','.kuzgo .row','.ig-card','.kz-hint'];
   const rv=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in-v');rv.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in-v');el.style.removeProperty('--d')},1400)}})},{rootMargin:'0px 0px -8% 0px'});
   groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*0.07+'s');rv.observe(el)}));
 
