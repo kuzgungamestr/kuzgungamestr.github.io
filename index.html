@@ -88,6 +88,10 @@ dd{margin:0;font-weight:500}
 .terms{border-top:1px solid #d8d2c4}
 footer{background:var(--deep);color:var(--mute);font-size:15px;padding-block:32px}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .visits{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);width:100%}
+footer .visits[hidden]{display:none}
+footer .visits::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 8px var(--win)}
+footer .visits b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.hero .in,.vision .in,.game .in,.studio .in,.contact .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.mark{max-width:220px}}
 @media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}.pr div,.pr div:nth-child(2n){padding:22px 0;border-left:0}dl.spec div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:420px){nav ul a{padding:10px 7px;font-size:15px}}
@@ -488,7 +492,7 @@ nav ul a.on::after{transform:scaleX(1)}
 <section class="band priv" id="gizlilik">
   <div class="in tr">
     <h2>Gizlilik politikası</h2>
-    <p class="meta">Kulübe mobil oyunu için geçerlidir. Yürürlük tarihi: 15 Aralık 2026</p>
+    <p class="meta">Kulübe mobil oyunu ve bu web sitesi için geçerlidir. Yürürlük tarihi: 15 Aralık 2026 · Son güncelleme: 18 Aralık 2026</p>
     <p>Bu politika, Kuzgun Games tarafından geliştirilen Kulübe oyununu kullandığında bilgilerinin nasıl ele alındığını anlatır.</p>
 
     <h3>Topladığımız bilgiler</h3>
@@ -507,6 +511,9 @@ nav ul a.on::after{transform:scaleX(1)}
     <h3>Çocuklar</h3>
     <p>Kulübe kimseden kişisel bilgi toplamadığı için çocuklardan da bilgi toplamaz.</p>
 
+    <h3>Bu web sitesi</h3>
+    <p>Bu sitede çerez yoktur. Sayfanın altındaki ziyaret sayacı için tarayıcın her ziyarette, sayacı tutan ücretsiz Abacus hizmetine (abacus.jasoncameron.dev) yalnızca sayıyı bir artırma isteği gönderir. Bu hizmet sadece toplam ziyaret sayısını saklar; ad, e-posta ya da hangi sayfaları gezdiğin gibi bilgiler toplanmaz. Her internet isteğinde olduğu gibi IP adresin bu hizmete ulaşır ve hizmet bunu kötüye kullanımı sınırlamak için kullanır. Sayfayı yenilediğinde tekrar sayılmaman için tarayıcı sekmende geçici bir işaret tutulur; sekmeyi kapatınca silinir ve kimseye gönderilmez.</p>
+
     <h3>Değişiklikler</h3>
     <p>Oyuna bilgi toplayan yeni bir özellik eklenirse bu politikayı güncelleriz ve yürürlük tarihini değiştiririz.</p>
 
@@ -515,7 +522,7 @@ nav ul a.on::after{transform:scaleX(1)}
   </div>
   <div class="in en">
     <h2>Privacy policy</h2>
-    <p class="meta">Applies to the Kulübe mobile game. Effective date: 15 December 2026</p>
+    <p class="meta">Applies to the Kulübe mobile game and this website. Effective date: 15 December 2026 · Last updated: 18 December 2026</p>
     <p>This policy explains how your information is handled when you use Kulübe, a game developed by Kuzgun Games.</p>
     <h3>Information we collect</h3>
     <p>Kulübe does not ask you to create an account. It does not ask for or send us personal information such as your name, email address, phone number, location or contacts. We do not run any servers.</p>
@@ -528,6 +535,8 @@ nav ul a.on::after{transform:scaleX(1)}
     <p>When you download the game or make a purchase on Google Play, Google processes the related data under its own policy. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for details.</p>
     <h3>Children</h3>
     <p>Because Kulübe collects no personal information from anyone, it collects none from children either.</p>
+    <h3>This website</h3>
+    <p>This site uses no cookies. For the visit counter at the bottom of the page, your browser sends one request per visit to Abacus (abacus.jasoncameron.dev), a free counting service, asking it to add one to the count. The service stores only the total number of visits; it collects nothing like your name, email address or the pages you browse. As with any web request, your IP address reaches the service, which uses it to limit abuse. To avoid counting you again when you reload, a temporary marker is kept in your browser tab; it is deleted when you close the tab and is never sent anywhere.</p>
     <h3>Changes</h3>
     <p>If we add a feature that collects information, we will update this policy and its effective date.</p>
     <h3>Contact</h3>
@@ -582,10 +591,29 @@ nav ul a.on::after{transform:scaleX(1)}
   <div class="in band" style="padding-block:0">
     <a class="brand" href="#ust"><img src="logo.png" alt="" width="40" height="40">Kuzgun Games</a>
     <span>© 2026 Kuzgun Games · <a href="#gizlilik"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a> · <a href="#sartlar"><span class="tr">Kullanım şartları</span><span class="en">Terms of use</span></a> · <a href="#sss"><span class="tr">Destek</span><span class="en">Support</span></a> · <a href="#basin"><span class="tr">Basın</span><span class="en">Press</span></a></span>
+    <span class="visits" id="kg-visits" hidden><span class="tr">Bu sayfa <b data-n></b> kez ziyaret edildi</span><span class="en">This page has been visited <b data-n></b> times</span></span>
   </div>
 </footer>
 
 <script>
+/* Ziyaret sayaci: cerezsiz, Abacus (sekme basina bir kez sayar) */
+{
+  const box=document.getElementById('kg-visits');
+  const api='https://abacus.jasoncameron.dev/';
+  const ns='kuzgungames-tr/site-ziyaret';
+  let seen=false;try{seen=sessionStorage.getItem('kg-seen')==='1'}catch(e){}
+  fetch(api+(seen?'get/':'hit/')+ns,{cache:'no-store'})
+    .then(r=>r.ok?r.json():Promise.reject())
+    .then(d=>{
+      if(typeof d.value!=='number')return;
+      try{sessionStorage.setItem('kg-seen','1')}catch(e){}
+      const lang=()=>document.documentElement.lang==='en'?'en-US':'tr-TR';
+      const draw=()=>box.querySelectorAll('[data-n]').forEach(b=>b.textContent=d.value.toLocaleString(lang()));
+      draw();box.hidden=false;
+      document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,0)));
+    })
+    .catch(()=>{});
+}
 {
   const root=document.documentElement;
   const bt=document.getElementById('l-tr'),be=document.getElementById('l-en');
