@@ -59,7 +59,7 @@ nav ul a{display:inline-block;padding:10px 12px;text-decoration:none;color:var(-
 nav ul a:hover{color:var(--ink);background:var(--line)}
 .hero{background:var(--deep);padding-top:clamp(32px,5vw,72px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero h1 span{color:var(--red)}
+.hero h1 em{color:var(--red);font-style:normal}
 .hero-art{position:relative}.hero-art>svg{width:100%;height:auto;display:block;border-radius:16px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
 .btn.p{background:var(--red);color:#fff}
@@ -210,6 +210,7 @@ nav ul a.on::after{transform:scaleX(1)}
   .js .hero h1,.js .hero .k,.js .hero .lead,.js .hero .row{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
   .js .hero .k{animation-delay:.05s}.js .hero h1{animation-delay:.15s}.js .hero .lead{animation-delay:.3s}.js .hero .row{animation-delay:.45s}
   .js .hero-art>svg{animation:fadein 1.4s ease .2s both}
+  @media(max-width:860px){.js .hero-art>svg,.js .hero h1{animation:none}.js .hero .k,.js .hero .lead,.js .hero .row{animation-duration:.5s;animation-delay:0s}}
   .stars circle{animation:twinkle 4s ease-in-out infinite}
   .stars circle:nth-child(2n){animation-delay:1.3s;animation-duration:5s}
   .stars circle:nth-child(3n){animation-delay:2.4s;animation-duration:3.2s}
@@ -219,7 +220,7 @@ nav ul a.on::after{transform:scaleX(1)}
   .eye{animation:blink 6s infinite}
   .fog{animation:drift 18s ease-in-out infinite alternate}
   .bar{transform-box:fill-box;transform-origin:0 50%;animation:barrier 12s ease-in-out infinite}
-  .hero h1 span{background:linear-gradient(90deg,var(--red),#ff4a50,var(--red));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+  .hero h1 em{background:linear-gradient(90deg,var(--red),#ff4a50,var(--red));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
 }
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes fadein{from{opacity:0;transform:scale(.98)}}
@@ -356,6 +357,13 @@ nav ul a.on::after{transform:scaleX(1)}
 @keyframes kzup{25%{transform:translateY(6px) scale(1.06,.9)}100%{transform:translateY(-110vh) rotate(-8deg)}}
 @keyframes kzmini{0%,100%{transform:none}40%{transform:rotate(-4deg)}55%{transform:translateY(-3px)}70%{transform:rotate(3deg)}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://kuzgungames.com.tr/#org","name":"Kuzgun Games","url":"https://kuzgungames.com.tr/","logo":"https://kuzgungames.com.tr/img/logo-512.webp","email":"kuzgungamestr@gmail.com","sameAs":["https://www.instagram.com/kuzgungamestr/"]},
+{"@type":"WebSite","@id":"https://kuzgungames.com.tr/#site","url":"https://kuzgungames.com.tr/","name":"Kuzgun Games","inLanguage":["tr","en"],"publisher":{"@id":"https://kuzgungames.com.tr/#org"}},
+{"@type":"VideoGame","name":"Kulübe: Güvenlik Simülatörü","alternateName":"Kulübe: Security Guard Simulator","url":"https://kuzgungames.com.tr/#kulube","image":"https://kuzgungames.com.tr/img/og-kuzgun.jpg","genre":["Simülasyon","Simulation"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","value":1},"inLanguage":["tr","en","es","pt","de","fr"],"author":{"@id":"https://kuzgungames.com.tr/#org"},"publisher":{"@id":"https://kuzgungames.com.tr/#org"}}
+]}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -394,14 +402,12 @@ nav ul a.on::after{transform:scaleX(1)}
 <header class="band hero" id="ust">
   <div class="in">
     <div>
+      <p class="k"><span class="tr">Bağımsız oyun stüdyosu · Türkiye</span><span class="en">Independent game studio · Türkiye</span></p>
+      <h1><span class="tr">Sıradan hayatın içindeki <em>gerilimi</em> oynuyoruz.</span><span class="en">We play the <em>tension</em> inside ordinary life.</span></h1>
       <div class="tr">
-        <p class="k">Bağımsız oyun stüdyosu · Türkiye</p>
-        <h1>Sıradan hayatın içindeki <span>gerilimi</span> oynuyoruz.</h1>
         <p class="lead">Kuzgun Games, gündelik hayatın görünmeyen sorumluluklarını, sessiz gecelerini ve küçük ama ağır kararlarını atmosferik, odaklı ve oyuncuya saygılı oyunlara dönüştüren bir anlatı stüdyosu.</p>
       </div>
       <div class="en">
-        <p class="k">Independent game studio · Türkiye</p>
-        <h1>We play the <span>tension</span> inside ordinary life.</h1>
         <p class="lead">Kuzgun Games is a narrative studio that turns the unseen responsibilities, quiet nights and small but heavy decisions of everyday life into atmospheric, focused games that respect the player.</p>
       </div>
       <div class="row">
@@ -855,7 +861,7 @@ nav ul a.on::after{transform:scaleX(1)}
   fetch(base+'/counter/TOTAL.json')
     .then(r=>r.ok?r.json():Promise.reject())
     .then(d=>{
-      const n=parseInt(String(d.count).replace(/\D/g,''),10);if(!(n>0))return;
+      const n=parseInt(String(d.count).replace(/\D/g,''),10);if(!(n>=1000))return;
       const lang=()=>document.documentElement.lang==='en'?'en-US':'tr-TR';
       const draw=()=>box.querySelectorAll('[data-n]').forEach(b=>b.textContent=n.toLocaleString(lang()));
       draw();box.hidden=false;
