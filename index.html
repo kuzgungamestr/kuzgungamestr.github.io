@@ -500,7 +500,7 @@ nav ul a.on::after{transform:scaleX(1)}
         <p>Kulübe ("the booth") is a security guard experience set in Türkiye. You step into the guard booth and take over the job. Your eyes are outside, the responsibility is yours.</p>
         <p>Across six chapters you guard a shopping mall, a hospital, a construction site, a park and a ministry, and finally build your own security company. There are day shifts and night shifts.</p>
       </div>
-      <div class="row"><a class="btn p" href="test/"><span class="tr">Kapalı teste katıl</span><span class="en">Join the closed test</span></a><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
+      <div class="row"><a class="btn p" href="test/"><span class="tr">Kapalı teste katıl</span><span class="en">Join the closed test</span></a><a class="btn s" href="https://docs.google.com/forms/d/e/1FAIpQLSeLeuuCirMO9msD9fSqZVoxmzSS7lN5nz1cHDTmN6ngw0pIBQ/viewform" target="_blank" rel="noopener" data-kwl><span class="tr">Çıkınca haber ver</span><span class="en">Notify me at launch</span></a><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
     </div>
     <dl class="spec">
       <div><dt>Platform</dt><dd><span class="tr">Android, Google Play'de ilk çıkış</span><span class="en">Android, launching first on Google Play</span></dd></div>
@@ -764,6 +764,7 @@ nav ul a.on::after{transform:scaleX(1)}
 
     <h3>Kuzgo Not bekleme listesi</h3>
     <p><a href="kuzgo-not/">Kuzgo Not</a> sayfasındaki bekleme listesine katılırsan yalnızca e-posta adresini alırız. Bu adresi sadece Kuzgo Not çıktığında sana haber vermek için kullanırız; başka bir amaçla kullanmaz, kimseyle paylaşmaz ve satmayız. Adresler Google Forms ile toplanır, Kuzgun Games'in Google hesabında saklanır ve çıkış duyurusunu gönderdikten sonra silinir. Adresini listeden çıkarmak için istediğin zaman <a href="mailto:kuzgungamestr@gmail.com">kuzgungamestr@gmail.com</a> adresine yazabilirsin. Bekleme listesi düğmesine kaç kez tıklandığını da GoatCounter ile anonim olarak sayarız.</p>
+    <p>Kulübe bölümündeki "Çıkınca haber ver" listesine katılırsan da yalnızca e-posta adresini alırız. Bu adresi sadece Kulübe Google Play'de çıktığında sana haber vermek için kullanırız; başka bir amaçla kullanmaz, kimseyle paylaşmaz ve satmayız. Adresler Google Forms ile toplanır, Kuzgun Games'in Google hesabında saklanır ve çıkış duyurusunu gönderdikten sonra silinir. Adresini listeden çıkarmak için istediğin zaman <a href="mailto:kuzgungamestr@gmail.com">kuzgungamestr@gmail.com</a> adresine yazabilirsin.</p>
 
     <h3>Değişiklikler</h3>
     <p>Oyuna bilgi toplayan yeni bir özellik eklenirse bu politikayı güncelleriz ve yürürlük tarihini değiştiririz.</p>
@@ -792,6 +793,7 @@ nav ul a.on::after{transform:scaleX(1)}
 
     <h3>Kuzgo Notes waitlist</h3>
     <p>If you join the waitlist on the <a href="kuzgo-not/">Kuzgo Notes</a> page, we collect only your email address. We use it only to tell you when Kuzgo Notes launches; we don't use it for anything else, share it or sell it. Addresses are collected with Google Forms, kept in Kuzgun Games' Google account and deleted after the launch announcement is sent. To remove your address at any time, email <a href="mailto:kuzgungamestr@gmail.com">kuzgungamestr@gmail.com</a>. We also count, anonymously with GoatCounter, how many times the waitlist button is clicked.</p>
+    <p>If you join the "Notify me at launch" list in the Kulübe section, we likewise collect only your email address. We use it only to tell you when Kulübe launches on Google Play; we don't use it for anything else, share it or sell it. Addresses are collected with Google Forms, kept in Kuzgun Games' Google account and deleted after the launch announcement is sent. To remove your address at any time, email <a href="mailto:kuzgungamestr@gmail.com">kuzgungamestr@gmail.com</a>.</p>
     <h3>Changes</h3>
     <p>If we add a feature that collects information, we will update this policy and its effective date.</p>
     <h3>Contact</h3>
@@ -870,6 +872,7 @@ nav ul a.on::after{transform:scaleX(1)}
     .catch(()=>{});
   /* Tiklama sayaclari (sitede gosterilmez, GoatCounter panelinde olay olarak gorunur) */
   const tap=(k,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:k,title:t,event:true})}catch(e){}};
+  document.querySelectorAll('[data-kwl]').forEach(a=>a.addEventListener('click',()=>tap('kulube-haber-ver','Kulube cikinca haber ver')));
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
     const h=a.getAttribute('href');
