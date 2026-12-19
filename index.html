@@ -103,6 +103,7 @@ dd{margin:0;font-weight:500}
 .terms{border-top:1px solid #d8d2c4}
 footer{background:var(--deep);color:var(--mute);font-size:15px;padding-block:32px}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer span a{display:inline-block;padding-block:4px}
 footer .visits{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);width:100%}
 footer .visits[hidden]{display:none}
 footer .visits::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 8px var(--win)}
@@ -184,9 +185,11 @@ nav ul a.on::after{transform:scaleX(1)}
 .open .s2,.open.started .s1{display:none}
 .open.started .s2{display:inline;animation:drop .5s cubic-bezier(.2,.7,.2,1)}
 .shots img{cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease,filter .4s ease;filter:saturate(.85) brightness(.92)}
-.shots img:hover,.shots img:focus-visible{transform:scale(1.02);border-color:var(--win);filter:none;outline:none}
+.shots .shot{display:block;width:100%;padding:0;border:0;background:none;border-radius:12px;cursor:zoom-in;color:inherit}
+.shots .shot:hover img,.shots .shot:focus-visible img{transform:scale(1.02);border-color:var(--win);filter:none}
+.shots .shot:focus-visible{outline:3px solid var(--win);outline-offset:4px}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(6,6,7,.94);display:grid;place-items:center;padding:56px 16px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
-.lb.is-on{opacity:1;visibility:visible}
+.lb.is-on{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
 .lb figure{margin:0;max-width:min(1200px,100%);text-align:center}
 .lb img{max-height:78vh;width:auto;border-radius:12px;transform:scale(.96);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .lb.is-on img{transform:none}
@@ -914,6 +917,7 @@ nav ul a.on::after{transform:scaleX(1)}
   const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(s=>spy.observe(s));
+  const top0=document.getElementById('ust');if(top0)spy.observe(top0);
 
   /* Bölümler kaydırdıkça yumuşakça belirsin */
   const groups=['.vision h2','.vision .big','.pr div','.game .pill','.game h2','.game .open','.game dl div','.shots img','.cast h2','.cast li','.log article','.studio .mark','.studio h2','.credits li','.press dl div','.press figure','.faq details','.contact h2','.contact .ig','.kuzgo .k','.kuzgo h2','.kuzgo .lead','.kuzgo .facts li','.kuzgo .row','.ig-card','.kz-hint'];
@@ -946,7 +950,7 @@ nav ul a.on::after{transform:scaleX(1)}
     const show=i=>{cur=(i+shots.length)%shots.length;const s=shots[cur];big.src=s.src;big.alt=s.alt;cap.textContent=s.alt+' · '+(cur+1)+'/'+shots.length};
     const open=i=>{back=document.activeElement;show(i);lb.classList.add('is-on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()};
     const close=()=>{lb.classList.remove('is-on');document.body.style.overflow='';back&&back.focus()};
-    shots.forEach((s,i)=>{s.tabIndex=0;s.setAttribute('role','button');s.addEventListener('click',()=>open(i));s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+    shots.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='shot';s.parentNode.insertBefore(b,s);b.appendChild(s);b.addEventListener('click',()=>open(i))});
     lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
     lb.addEventListener('click',e=>{if(e.target===lb)close()});
     addEventListener('keydown',e=>{if(!lb.classList.contains('is-on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
