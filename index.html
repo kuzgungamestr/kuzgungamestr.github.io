@@ -249,7 +249,11 @@ nav ul a.on::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference){
   .js .kz-hi{opacity:0}
   .js .kz-hi .kz-hi-say{opacity:0;scale:.5;transition:opacity .3s ease,scale .45s cubic-bezier(.3,1.6,.5,1)}
-  .js .kz-hi.go{opacity:1;animation:kzhifly 1.5s cubic-bezier(.35,.1,.35,1) both}
+  .js .kz-hi{transform-origin:50% 100%}
+  .js .kz-hi.go{opacity:1;animation:kzhifly 1.9s linear both}
+  .kz-hi .kz-w{transition:opacity .2s ease .15s,transform .28s cubic-bezier(.3,.7,.4,1)}
+  .kz-hi.glide .kz-w{opacity:1;animation:none;transform:rotate(-30deg) scale(1,.92)}
+  .kz-hi.flare .kz-w{opacity:1;animation:kzflare .11s ease-in-out infinite alternate}
   .js .kz-hi.talk .kz-hi-say{opacity:1;scale:1}
   .js .kz-hi.quiet .kz-hi-say{opacity:0;scale:.8}
   .js .kz-hi.quiet:hover .kz-hi-say,.js .kz-hi.quiet:focus-visible .kz-hi-say{opacity:1;scale:1}
@@ -257,7 +261,8 @@ nav ul a.on::after{transform:scaleX(1)}
   .kz-hi.landed .kz-mrig{animation:kzmini 5s ease-in-out infinite}
   .kz-hi:hover .kz-mrig{animation:kzhop .7s cubic-bezier(.3,.9,.4,1)}
 }
-@keyframes kzhifly{0%{opacity:0;transform:translate(560%,-420%) rotate(-14deg) scale(.6)}10%{opacity:1}40%{transform:translate(330%,-300%) rotate(-10deg) scale(.75)}65%{transform:translate(120%,-120%) rotate(-8deg) scale(.9)}84%{transform:translate(0,-8%) rotate(4deg) scale(1)}90%{transform:scale(1.1,.88)}96%{transform:translateY(-3%) scale(.97,1.04)}100%{opacity:1;transform:none}}
+@keyframes kzhifly{0%{opacity:0;transform:translate(560%,-440%) rotate(-16deg) scale(.55);animation-timing-function:cubic-bezier(.3,.1,.6,.9)}8%{opacity:1}55%{transform:translate(170%,-150%) rotate(-6deg) scale(.85);animation-timing-function:cubic-bezier(.2,0,.4,1)}78%{transform:translate(18%,-30%) rotate(2deg) scale(.98);animation-timing-function:ease-out}86%{transform:translate(0,-4%) rotate(12deg) scale(1);animation-timing-function:ease-in}90%{transform:rotate(3deg) scale(1.12,.86)}95%{transform:translateY(-3%) rotate(-3deg) scale(.96,1.05)}100%{opacity:1;transform:none}}
+@keyframes kzflare{from{transform:rotate(-62deg) scale(1.05,1)}to{transform:rotate(-12deg) scale(.95,.85)}}
 .ig-h{margin:26px 0 10px;color:var(--mute);font-size:15px}
 .ig-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
 .ig-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px 40px 12px 12px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(236,230,216,.04);border:1px solid rgba(236,230,216,.18);transition:border-color .3s ease,translate .3s cubic-bezier(.3,1.6,.5,1),background .3s ease}
@@ -300,7 +305,7 @@ nav ul a.on::after{transform:scaleX(1)}
 .kz-hint{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
 .kz-fx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
 .kz-f{position:absolute;width:30px;height:30px;left:var(--x);top:var(--y);animation:kzfall var(--t,2s) cubic-bezier(.3,.2,.6,1) forwards}
-.kz-hi .kz-f{width:18px;height:18px;pointer-events:none;z-index:3;filter:brightness(2.6)}
+.kz-hf{width:18px;height:18px;pointer-events:none;z-index:3;filter:brightness(2.6)}
 .kz-f svg{width:100%;height:100%;display:block;animation:kzsway .7s ease-in-out infinite alternate}
 .kz-top{position:fixed;right:16px;bottom:16px;z-index:6;width:52px;height:84px;border:0;padding:0;background:none;cursor:pointer;opacity:0;visibility:hidden;translate:0 30px;transition:opacity .35s ease,translate .45s cubic-bezier(.2,.7,.2,1),visibility .35s}
 .kz-top.is-on{opacity:1;visibility:visible;translate:0 0}
@@ -1005,7 +1010,7 @@ nav ul a.on::after{transform:scaleX(1)}
   if(hi){
     hi.addEventListener('click',()=>{const t=document.getElementById('kuzgo');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})});
     if(calm){hi.classList.add('talk')}else{
-      setTimeout(()=>{hi.classList.add('go','flying');setTimeout(()=>{hi.classList.remove('flying');hi.classList.add('landed','talk');for(let k=0;k<3;k++){const f=document.createElement('span');f.className='kz-f';f.style.cssText='--x:'+(30+Math.random()*40).toFixed(0)+'%;--y:'+(35+Math.random()*15).toFixed(0)+'%;--dx:'+(-40+Math.random()*80).toFixed(0)+'px;--dy:'+(40+Math.random()*50).toFixed(0)+'px;--r0:'+(-60+Math.random()*120).toFixed(0)+'deg;--r1:'+(120+Math.random()*200).toFixed(0)+'deg;--t:'+(1.4+Math.random()*.8).toFixed(2)+'s;animation-delay:'+(k*.08).toFixed(2)+'s';f.innerHTML='<svg viewBox="0 0 32 32"><use href="#kz-feather"/></svg>';f.addEventListener('animationend',e=>{if(e.target===f)f.remove()});hi.appendChild(f)}blinker(hi);setTimeout(()=>hi.classList.add('quiet'),6000)},1260)},1100);
+      const D=1900,box=hi.parentElement;const drop=()=>{const b=hi.getBoundingClientRect(),p=box.getBoundingClientRect(),f=document.createElement('span');f.className='kz-f kz-hf';f.style.cssText='left:'+(b.left-p.left+b.width*(.35+Math.random()*.3)).toFixed(0)+'px;top:'+(b.top-p.top+b.height*(.3+Math.random()*.2)).toFixed(0)+'px;--dx:'+(10+Math.random()*50).toFixed(0)+'px;--dy:'+(110+Math.random()*70).toFixed(0)+'px;--r0:'+(-40+Math.random()*80).toFixed(0)+'deg;--r1:'+(160+Math.random()*200).toFixed(0)+'deg;--t:'+(2.6+Math.random()*.8).toFixed(2)+'s';f.innerHTML='<svg viewBox="0 0 32 32"><use href="#kz-feather"/></svg>';f.addEventListener('animationend',e=>{if(e.target===f)f.remove()});box.appendChild(f)};setTimeout(()=>{hi.classList.add('go','flying');setTimeout(drop,D*.28);setTimeout(drop,D*.46);setTimeout(()=>{hi.classList.remove('flying');hi.classList.add('glide')},D*.55);setTimeout(()=>{hi.classList.remove('glide');hi.classList.add('flare');drop()},D*.78);setTimeout(()=>{hi.classList.remove('flare');hi.classList.add('glide')},D*.88);setTimeout(()=>{hi.classList.remove('glide');hi.classList.add('landed','talk');blinker(hi);setTimeout(()=>hi.classList.add('quiet'),6000)},D*.93)},1100);
     }
   }
   /* Sabit menünün yüksekliği kadar kaydırma payı */
