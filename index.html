@@ -62,6 +62,7 @@ nav ul a:hover{color:var(--ink);background:var(--line)}
 .hero h1 em{color:var(--red);font-style:normal}
 .hero-art{position:relative}.hero-art>svg{width:100%;height:auto;display:block;border-radius:16px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn[hidden]{display:none}
 .btn.p{background:var(--red);color:#fff}
 .btn.p:hover{background:#a81218}
 .btn.s{border:1px solid #3a3a40;color:var(--ink)}
@@ -91,7 +92,8 @@ dd{margin:0;font-weight:500}
 .contact a.ig{font:800 clamp(26px,3.6vw,44px)/1.1 Archivo,sans-serif;text-decoration:none;border-bottom:3px solid var(--red);overflow-wrap:anywhere}
 .contact a.ig:hover{color:var(--win)}
 .contact .mail{margin:18px 0 0;font:600 clamp(18px,2vw,22px) Inter,sans-serif;overflow-wrap:anywhere}
-.contact .mail a{color:var(--win)}
+.contact .mail a{color:var(--win);display:inline-block;padding-block:12px}
+.contact a.ig{display:inline-block;padding-top:8px}
 .priv{background:var(--paper);color:#1b1b1d}
 .priv .in{max-width:780px}
 .priv h2{color:#111}
@@ -361,7 +363,8 @@ nav ul a.on::after{transform:scaleX(1)}
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://kuzgungames.com.tr/#org","name":"Kuzgun Games","url":"https://kuzgungames.com.tr/","logo":"https://kuzgungames.com.tr/img/logo-512.webp","email":"kuzgungamestr@gmail.com","sameAs":["https://www.instagram.com/kuzgungamestr/"]},
 {"@type":"WebSite","@id":"https://kuzgungames.com.tr/#site","url":"https://kuzgungames.com.tr/","name":"Kuzgun Games","inLanguage":["tr","en"],"publisher":{"@id":"https://kuzgungames.com.tr/#org"}},
-{"@type":"VideoGame","name":"Kulübe: Güvenlik Simülatörü","alternateName":"Kulübe: Security Guard Simulator","url":"https://kuzgungames.com.tr/#kulube","image":"https://kuzgungames.com.tr/img/og-kuzgun.jpg","genre":["Simülasyon","Simulation"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","value":1},"inLanguage":["tr","en","es","pt","de","fr"],"author":{"@id":"https://kuzgungames.com.tr/#org"},"publisher":{"@id":"https://kuzgungames.com.tr/#org"}}
+{"@type":"VideoGame","name":"Kulübe: Güvenlik Simülatörü","alternateName":"Kulübe: Security Guard Simulator","url":"https://kuzgungames.com.tr/#kulube","image":"https://kuzgungames.com.tr/img/og-kuzgun.jpg","genre":["Simülasyon","Simulation"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","value":1},"inLanguage":["tr","en","es","pt","de","fr"],"author":{"@id":"https://kuzgungames.com.tr/#org"},"publisher":{"@id":"https://kuzgungames.com.tr/#org"}},
+{"@type": "FAQPage", "@id": "https://kuzgungames.com.tr/#sss", "inLanguage": "tr", "mainEntity": [{"@type": "Question", "name": "Kulübe ne zaman çıkıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Hedefimiz Ocak 2027 sonunda Google Play'de yayınlamak. Kesin tarihi Instagram'dan duyuracağız."}}, {"@type": "Question", "name": "iPhone'a gelecek mi?", "acceptedAnswer": {"@type": "Answer", "text": "Önce Android'de çıkıyoruz. iOS için şimdilik bir tarih yok."}}, {"@type": "Question", "name": "Teste nasıl katılırım?", "acceptedAnswer": {"@type": "Answer", "text": "Android telefonundan kapalı test sayfasını aç ve üç adımı izle. Telefonundaki Play Store ile aynı Google hesabını kullan."}}, {"@type": "Question", "name": "Oyun hangi dillerde?", "acceptedAnswer": {"@type": "Answer", "text": "Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Fransızca."}}, {"@type": "Question", "name": "Oyun ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "AVM ve Hastane bölümleri ücretsiz. Kalan 4 bölüm tek seferlik Tam Sürüm satın alımıyla açılır. Abonelik ve reklam yok."}}, {"@type": "Question", "name": "İnternet gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, Kulübe internetsiz oynanır. Sadece Tam Sürüm'ü satın alırken bağlantı gerekir."}}, {"@type": "Question", "name": "Telefonumu değiştirdim, Tam Sürüm ne olacak?", "acceptedAnswer": {"@type": "Answer", "text": "Tam Sürüm, satın aldığın Google hesabına bağlıdır. Yeni telefonda aynı Google hesabıyla oyunu yükle. Bir sorun olursa kuzgungamestr@gmail.com adresine yaz."}}, {"@type": "Question", "name": "İade alabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Satın alma Google Play üzerinden yapıldığı için iade talepleri de Google Play'den yapılır ve Google'ın iade kurallarına tabidir."}}, {"@type": "Question", "name": "Bir hata buldum, nasıl bildiririm?", "acceptedAnswer": {"@type": "Answer", "text": "kuzgungamestr@gmail.com adresine e-posta at ya da Instagram'dan @kuzgungamestr hesabına yaz. Telefonunun modelini, Android sürümünü ve hatanın ne zaman olduğunu eklersen hızlıca bakarız."}}]}
 ]}
 </script>
 </head>
@@ -500,7 +503,7 @@ nav ul a.on::after{transform:scaleX(1)}
         <p>Kulübe ("the booth") is a security guard experience set in Türkiye. You step into the guard booth and take over the job. Your eyes are outside, the responsibility is yours.</p>
         <p>Across six chapters you guard a shopping mall, a hospital, a construction site, a park and a ministry, and finally build your own security company. There are day shifts and night shifts.</p>
       </div>
-      <div class="row"><a class="btn p" href="test/"><span class="tr">Kapalı teste katıl</span><span class="en">Join the closed test</span></a><a class="btn s" href="https://docs.google.com/forms/d/e/1FAIpQLSeLeuuCirMO9msD9fSqZVoxmzSS7lN5nz1cHDTmN6ngw0pIBQ/viewform" target="_blank" rel="noopener" data-kwl><span class="tr">Çıkınca haber ver</span><span class="en">Notify me at launch</span></a><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
+      <div class="row"><!-- CIKIS GUNU: asagidaki satirdan hidden kelimesini sil, "Kapali teste katil" dugmesini kaldir --><a class="btn p" hidden href="https://play.google.com/store/apps/details?id=com.kuzgungames.kulube" target="_blank" rel="noopener"><span class="tr">Google Play'de indir</span><span class="en">Get it on Google Play</span></a><a class="btn p" href="test/"><span class="tr">Kapalı teste katıl</span><span class="en">Join the closed test</span></a><a class="btn s" href="https://docs.google.com/forms/d/e/1FAIpQLSeLeuuCirMO9msD9fSqZVoxmzSS7lN5nz1cHDTmN6ngw0pIBQ/viewform" target="_blank" rel="noopener" data-kwl><span class="tr">Çıkınca haber ver</span><span class="en">Notify me at launch</span></a><a class="btn s" href="https://www.instagram.com/kuzgungamestr/"><span class="tr">Geliştirmeyi takip et</span><span class="en">Follow development</span></a></div>
     </div>
     <dl class="spec">
       <div><dt>Platform</dt><dd><span class="tr">Android, Google Play'de ilk çıkış</span><span class="en">Android, launching first on Google Play</span></dd></div>
@@ -691,7 +694,7 @@ nav ul a.on::after{transform:scaleX(1)}
     </div>
     <figure>
       <img src="img/logo-512.webp" alt="Kuzgun Games logo" width="260" height="260">
-      <figcaption><span class="tr">Yüksek çözünürlüklü logo ve oyun görselleri için kuzgungamestr@gmail.com adresine yazın.</span><span class="en">For high-resolution logos and game images, email kuzgungamestr@gmail.com.</span></figcaption>
+      <figcaption><a class="btn s" href="presskit/kuzgun-games-basin-kiti.zip" download data-pk><span class="tr">Basın kitini indir (ZIP)</span><span class="en">Download press kit (ZIP)</span></a><br><span class="tr">Logo, 8 ekran görüntüsü, Kuzgo maskotu ve bilgi notu. Daha fazlası için kuzgungamestr@gmail.com.</span><span class="en">Logo, 8 screenshots, the Kuzgo mascot and a fact sheet. For more, email kuzgungamestr@gmail.com.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -872,6 +875,7 @@ nav ul a.on::after{transform:scaleX(1)}
     .catch(()=>{});
   /* Tiklama sayaclari (sitede gosterilmez, GoatCounter panelinde olay olarak gorunur) */
   const tap=(k,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:k,title:t,event:true})}catch(e){}};
+  document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>tap('tik-basin-kiti-zip','Basin kiti ZIP')));
   document.querySelectorAll('[data-kwl]').forEach(a=>a.addEventListener('click',()=>tap('kulube-haber-ver','Kulube cikinca haber ver')));
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
