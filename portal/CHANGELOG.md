@@ -14,3 +14,9 @@
 - Geometrik kuş logosu, daha keskin retro salon kimliği, yerel favoriler, son oynananlar, oyun önerileri ve büyütülmüş oyun alanı.
 - Favori ekle/sil, kalıcılık, geçmiş, oyun alanı, eski skorlar ve 390×844 tarayıcı önizlemesi test edildi.
 - Sitemap'e Günün Nöbeti eklendi; özgün görsel kimlik kılavuzu portal/DESIGN.md.
+
+## V1.2 — 24 Aralık 02:22 TRT
+- Kullanıcı V1.1'i fazla AI slop/kalitesiz buldu; yalnızca renk değişimi değil, font, animasyon, gerçek oyun ve kapak istedi. Eski koyu/olive tasarım yerini sıcak kırık beyaz, lacivert ve mercan, Space Grotesk + Barlow Condensed (SIL OFL yerel WOFF subset, /portal-font-licenses.txt) tipografi ve daha sıkı katalog aldı. Yeni kapaklar oyun mekaniğini gösterir (Çatı Kuryesi gerçek oyun renderer sahnesi); önceki basit 5 oyun korunuyor. Hafif kart giriş/hover animasyonları ve hareket azaltma desteği.
+- 6. oyun /cati-kuryesi/ bağımsız özgün pixel-art platform oyunu; 6 bölüm, paket ve teslimat, çarpışma, fizik, düşüp yeniden başla, kayıtlı bölüm açılması ve en iyi süre, klavye/dokunmatik, duraklatma, favori ve yerel geçmiş. Oyun renderer'ı kapak.svg ve afis.svg ile aynı görsel dünyayı kullanır. game.js çekirdek; index.html arayüz.
+- Node doğrulama: 6/6 bölüm simülasyon çözücü tamamladı, yeniden başlatma/düşüş kontrolü geçti. Gerçek tarayıcı ilk bölümü klavye ile 9.1 sn bitirdi, paket toplandı ve 2. bölüm açıldı; duraklat/devam, düşüş/tekrar, favori, geçmiş, mobil 390×844 iki görünüm ve yerel WOFF fon yüklenmesi kontrol edildi. Tüm 6 bölüm gerçek fizik testi; fiziksel iPhone test edilmedi. 
+- Yayın ana commit 7c08c323a729ed10a243f22c7a45b3c655b5d747. Sitemap'e /cati-kuryesi/ eklendi. Sonraki tur önce canlı doğrulama (katalog, oyun, font, görseller), sonra kaliteli ikinci çok bölümlü oyun; basit diğer oyunları daha iyi görsel ve mekaniklerle geliştir. 4 eski query oyununu ayrı gerçek adres ve metadata, ItemList SEO; geriye uyumluluk. Hrafel/Play/DNS değişmez.
