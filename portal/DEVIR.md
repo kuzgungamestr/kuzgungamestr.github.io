@@ -20,3 +20,5 @@
 - c78283550c2d6d589527d8498940ddb971cf5a74 katalog: retro salon görsel kimliği, özel geometrik kuş işareti, favori ekle/sil, son oynananlar, ilgili oyunlar, büyütülmüş oyun alanı; yeni özellikler yerel storage, hesap/analitik yok. Nöbet 9d968f2c6a4db0b194fc0a78df3e4513ade29f94 tarihçeyi vardiya başlatınca ekler.
 - Tarayıcı önizlemede favorilere ekle, filtre, yenileme sonrası kalıcılık, oyundaki favoriyi kaldır, son oynanan sırası (Nöbet ve hafıza), ilgili kartlar, büyütme aç/kapat, eski 15 hamle hafıza rekoru ve 446 nöbet sonucu, 390×844 iki görünüm doğrulandı. Portal canlı yayın kontrolü yapılacak.
 - Sıradaki: gerçek kalıcı oyun sayfaları, oyun bazlı canonical, OG ve schema/ItemList, site map; özgün daha güçlü kapaklar ve yeni bir nitelikli oyun. Firecrawl raporunun P1/P2 adımlarını uygulayarak devam et. Ana sayfayı reklam/sayaçlarla bozma.
+
+**Canlı 24 Aralık 02:12:** katalog v1.1 HTTPS 200, ayrı Günün Nöbeti yeni geçmiş kodu 200, /test/ 200. Canlı katalog tarayıcıda favorilerle açıldı. Sıradaki tur 03:10; Firecrawl raporunu yeniden çıkarmadan P1/P2'ye geç, DESIGN.md kimliğini daha özgün kapaklarla geliştir.
