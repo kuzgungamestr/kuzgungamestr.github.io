@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuzgo Not · Yakında · Kuzgun Games</title>
-<meta name="claude:search" content="Turkce ve Ingilizce. Kuzgun Games'in Kuzgo Not adli Turkce, internetsiz calisan not uygulamasi icin yakinda sayfasi ve e-posta bekleme listesi. Koyu mavi-siyah zemin, kirmizi gunes, Kuzgo kuzgun maskotu ve uygulama ekranlarini gosteren telefon cizimleri. Coming soon landing page, waitlist, Notion benzeri uygulama.">
+<title>Kuzgo Not · Yakında · Hrafel Studio</title>
+<meta name="claude:search" content="Turkce ve Ingilizce. Hrafel Studio'in Kuzgo Not adli Turkce, internetsiz calisan not uygulamasi icin yakinda sayfasi ve e-posta bekleme listesi. Koyu mavi-siyah zemin, kirmizi gunes, Kuzgo kuzgun maskotu ve uygulama ekranlarini gosteren telefon cizimleri. Coming soon landing page, waitlist, Notion benzeri uygulama.">
 <meta name="description" content="Kuzgo Not: cebindeki Türkçe not defteri. Sayfalar, listeler, tablolar ve takvim tek uygulamada, internet olmadan da çalışır. Android için 2027'de geliyor.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Kuzgun Games">
+<meta property="og:site_name" content="Hrafel Studio">
 <meta property="og:title" content="Kuzgo Not · Yakında">
 <meta property="og:description" content="Cebindeki Türkçe not defteri. İnternetsiz çalışır, Android için 2027'de geliyor. Bekleme listesine katıl.">
 <meta property="og:url" content="https://kuzgungames.com.tr/kuzgo-not/">
 <meta property="og:image" content="https://kuzgungames.com.tr/kuzgo-not/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="../favicon-32.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico?v=hrafel" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png?v=hrafel">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=hrafel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
 
 <header class="top">
   <div class="wrap">
-    <a class="home" href="../"><img src="../img/logo-128.webp" alt="" width="32" height="32"><span class="tr">Kuzgun Games</span><span class="en">Kuzgun Games</span></a>
+    <a class="home" href="../"><img src="../img/hrafel-logo-128.webp" alt="" width="32" height="32"><span class="tr">Hrafel Studio</span><span class="en">Hrafel Studio</span></a>
     <div class="lang" role="group" aria-label="Dil / Language">
       <button id="l-tr" type="button" aria-pressed="true">TR</button>
       <button id="l-en" type="button" aria-pressed="false">EN</button>
@@ -200,7 +200,7 @@ footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Kuzgun Games</span>
+    <span>© 2026 Hrafel Studio</span>
     <span><a href="../"><span class="tr">Ana sayfa</span><span class="en">Home</span></a> · <a href="../#gizlilik"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a> · <a href="../#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a></span>
   </div>
 </footer>
@@ -223,7 +223,7 @@ const setLang = l => {
   if (l === 'en') root.dataset.l = 'en'; else delete root.dataset.l;
   root.lang = l;
   bt.setAttribute('aria-pressed', l !== 'en'); be.setAttribute('aria-pressed', l === 'en');
-  document.title = l === 'en' ? 'Kuzgo Notes · Coming soon · Kuzgun Games' : 'Kuzgo Not · Yakında · Kuzgun Games';
+  document.title = l === 'en' ? 'Kuzgo Notes · Coming soon · Hrafel Studio' : 'Kuzgo Not · Yakında · Hrafel Studio';
   try { localStorage.setItem('kg-lang', l) } catch (e) {}
 };
 bt.addEventListener('click', () => setLang('tr'));

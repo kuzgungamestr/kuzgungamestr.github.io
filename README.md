@@ -1,2 +1,2 @@
 # kuzgungamestr.github.io
-Kuzgun Games resmi web sitesi
+Hrafel Studio resmi web sitesi
