@@ -1,0 +1,36 @@
+# Kuzgun Oyun — Organik büyüme ve SEO stratejisi (24 Aralık 2026)
+
+Hedef: Google'dan gerçek ziyaretçiler kazanıp oynanabilir kaliteli oyunlarla geri dönüş sağlamak. Birinci sıra garantisi yok; arama verisi ve gerçek kullanıcı deneyimi öncelikli.
+
+## Firecrawl ve DataForSEO Türkiye verisi
+Google Ads/DataForSEO aylık ortalama arama hacmi tahminleri; Türkiye konumu ve Türkçe, 24 Aralık'ta alınan 35 terim. Bunlar sitemize gelecek tıklama sayısı değildir. Veri sağlayıcının organik zorluk skoru 0–100 model tahminidir; 0 kesin kolay veya ilk sıra garantisi değildir. Reklam rekabeti organik rekabet değildir. Birden fazla eş anlamlı terimi toplayarak talebi şişirme.
+
+| Arama niyeti | Tahmini aylık arama | Üretim/SEO kararı |
+|---|---:|---|
+| ücretsiz oyunlar | 823.000 | Ana sayfa, uzun vadeli yüksek rekabet; önce kaliteli katalog |
+| araba oyunları | 550.000 | kaliteli yarış/park oyunu, geniş kategoride acele etme |
+| kelime bulmaca | 246.000 | yeni Türkçe kelime bulmaca, gerçek sözlük/oynanış ağırlıklı |
+| iki kişilik oyunlar | 165.000 | aynı cihazda iki oyuncu, özgün güvenli mekanik |
+| sudoku oyna | 135.000 | doğrulanmış çözülebilir günlük Sudoku |
+| balon patlatma oyunu | 90.500 | özgün arcade/bulmaca, acele kopya değil |
+| parkur oyunu | 12.100 | mevcut Çatı Kuryesi'ni bu doğru arama niyetiyle sun |
+| indirmeden oyun oyna | 5.400 | ana sayfa mesajı |
+| tarayıcı oyunları | 5.400 | ana sayfa ve kategori |
+| hafıza oyunu | 5.400 | Çiftini Bul ayrı kalıcı sayfa |
+| labirent oyunu | 5.400 | yeni özel labirent |
+| reklamsız oyunlar | 4.400 | doğruysa özgün değer teklifimiz, reklam yok |
+| araba park etme oyunu | 2.900 | Şerit Kaçışı bununla aynı değil; ancak gerçek park oyunu olursa hedefle |
+| günlük kelime oyunu | 1.900 | günlük bulmaca ve paylaşılabilir sonuç |
+| refleks testi | 1.300 | Yıldırım Refleks ayrı sayfa, ms ölçümü, açıklama |
+| kart eşleştirme oyunu | 590 | Çiftini Bul |
+| güvenlikçi oyunu | 480 | Günün Nöbeti |
+| reaksiyon testi | 390 | Yıldırım Refleks ikincil niyet |
+
+Kaynaklar: Firecrawl Alexandria / DataForSEO keywords/search-volume, keywords/difficulty, domains/ranked-keywords; https://docs.dataforseo.com/v3/keywords_data/google_ads/locations/ ve https://dataforseo.com/. Domain ranked-keywords sonucu 0 satır (bu, Google'da hiç görünmüyor demek değil). Firecrawl web aramasında alan adımızın eski Kulübe/stüdyo başlığı hâlâ görülüyor; kuzgungames.com aynı isimde farklı kart oyunu firması. Gerçek Google Search Console raporları olmadan konum/CTR/tıklama iddia etme; Kuzgun Oyun marka adını tutarlı kullan, rakip markayı anahtar kelime doldurmak için kullanma.
+
+## Uygulama
+1. Mevcut 6 oyunun her biri için kalıcı HTTPS URL, benzersiz Türkçe title ve description, canonical, H1, doğrudan HTML bağlantıları, gerçek nasıl oynanır ve cihaz kontrolleri; oyun içi ilgili oyunlar. Eski ?oyun= linkleri çalışsın. Sitemap'e yalnızca kanonik, gerçek sayfaları ekle. Katalogda gerçek oyunlar JavaScript olmadan da HTML linki olarak görülebilsin.
+2. Yeni oyun üretim sırası: günlük Türkçe kelime bulmaca ve aynı cihazda iki kişilik özgün oyun; sonra kaliteli park/arabacılık, günlük Sudoku, balon patlatma/labirent. Çatı Kuryesi gibi gerçek fizik/ilerleme/başarı, özgün oyun sahnesi, mobil test ve tekrar oynama; sırf yüksek hacim için kalitesiz oyun ekleme. Çok genel aramalar yerine niyete uyan özgün sayfalar. Yeni oyun yayına alınmadan doğru oynanış ve telif/lisans kontrolü.
+3. Görünüm: portal/DESIGN.md V1.2; gerçek oyun sahnesi/kapak, doğal tipografi, hızlı yükleme, düşük trafikte gereksiz servis/izleme yok. Core Web Vitals mobilde kontrol; gerçek ölçüm yoksa ölçülmüş gibi rapor verme. Sosyal paylaşma, günlük oyun, arkadaşa meydan okuma; yerel rekor/favori. Paylaşımlarda gerçek sonuç; sahte oynanma sayısı yok.
+4. Search Console alan adı zaten doğrulandı. Yetkili erişim varsa yeniden sitemap gönderimi ve ana/oyun sayfalarının URL denetimi; kota israfına neden olacak tekrar tekrar indeks isteme. Haftalık gösterim, tıklama, CTR, ortalama pozisyon ve sorgu/sayfa raporu; yeni marka dönemini ayır. Trafik yokken mevcut veri yok de. İlk sıralar zaman ve rekabet gerektirir, değişikliklerin etkisi haftalar/aylar alabilir.
+5. Doğruluk: Google'ın [SEO başlangıç rehberi](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [tarama bağlantıları](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [site haritası](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals). Siteye değer kat, spam/kopya/sahte backlink, rakip marka ve yapay içerik doldurma yok. Firecrawl raporları ile önceki kanıtları tekrar tarama. Süreç için ölçülebilir kabul kriterleri, gerçek tarayıcı ve canlı yayın kontrolü.
