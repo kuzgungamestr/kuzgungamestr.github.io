@@ -10,3 +10,6 @@ Batuhan 24 Aralık'ta siteyi AI slop hissinden kurtarmayı, Adobe ya da özgün 
 - Her yeni sürümde 390×844 mobil + masaüstü, gerçek oyun başlangıç/bitirme/yeniden oynama ve rekor korunumu. A/B veya Firecrawl çıkarımını kanıt olarak kaydet; kullanıcı deneyimi ölçülmeden kesin optimizasyon iddiası yok.
 
 V1.1: 24 Aralık 02:09 TRT, renk ve geometrik kuş işareti ile daha keskin katalog. Favoriler, son oynananlar, ilgili oyunlar, oyun alanını büyüt. Bir sonraki görsel turda tüm oyun kapaklarını gerçek gameplay/piksel illüstrasyonuna yaklaştır; bağımsız kalıcı oyun sayfalarına geçerken bu kimliği koru.
+
+## V1.2 — Yeni tasarım, önceki V1.1 taslağının yerine geçer
+Kullanıcı görsel kaliteyi beğenmedi. Artık sıcak kırık beyaz ##f7f4ec, koyu lacivert #12243b, mercan #e65835 editoryal oyun salonu; Space Grotesk gövde, Barlow Condensed başlıklar. Oyun sayfası atmosferine uygun ayrı palet. Öncelik: gerçek oynanış/özgün sahne kapakları, kısa kompakt hero, az dekor, animasyon yalnızca işlevsel, hareket azaltma. Yeni kaliteli oyunlar ve özgün sanat, sayıdan önemli. V1.1 koyu olive görünümünü geri getirme.
