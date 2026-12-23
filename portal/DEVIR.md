@@ -12,3 +12,5 @@
 2. Tek dosyadan yönetilebilir ayrı oyun modülleri ve gerçek oyun sayfalarına geçişi planla; önce mevcut URL'ler geriye uyumlu kalsın. Oyun kalitesi için görseller, animasyon, ses kapalı varsayılan, erişilebilir kontroller. Uygun yeni özgün oyunlar: kelime tahmin, kayan blok, top sektirme, labirent, mini golf, sayı birleştirme. Her özellikte başlangıç/bitirme/yeniden oynama ve mobil taşma testi.
 3. Favoriler, son oynananlar, günün oyunu, oynanan oyunlara göre öneriler (yerel veri), sonuç paylaşımı. Ölçülmemiş popülerlik iddia etme. SEO başlık/açıklama, ayrı kalıcı URL, sitemap/robots, gerçek içerik; ücretsiz araçlar.
 4. Geliştirmeleri küçük anlamlı commit'lerle yap; canlı dağıtımı doğrula. Başka hesap eşzamanlı yazıyorsa son SHA'yı yeniden alıp koru. Her turda bu dosya ve portal/CHANGELOG.md güncellenir.
+
+**02:00 TRT canlı doğrulama:** HTTPS 200 ile katalog, beş oyun kartı, Günün Nöbeti ayrı adresi, /test/ ve hrafel.com doğrulandı. Son mobil kompakt katalog 390×844 ekranında kontrol edildi; hafıza tam oyun 15 hamlede bitirildi ve rekor 15 anında gösterildi. Sonraki tur 03:00 civarı.
