@@ -14,3 +14,9 @@
 4. Geliştirmeleri küçük anlamlı commit'lerle yap; canlı dağıtımı doğrula. Başka hesap eşzamanlı yazıyorsa son SHA'yı yeniden alıp koru. Her turda bu dosya ve portal/CHANGELOG.md güncellenir.
 
 **02:00 TRT canlı doğrulama:** HTTPS 200 ile katalog, beş oyun kartı, Günün Nöbeti ayrı adresi, /test/ ve hrafel.com doğrulandı. Son mobil kompakt katalog 390×844 ekranında kontrol edildi; hafıza tam oyun 15 hamlede bitirildi ve rekor 15 anında gösterildi. Sonraki tur 03:00 civarı.
+
+## V1.1 — 24 Aralık 02:09 TRT
+- Firecrawl 11 sayfalık kanıt raporu: portal/FIRECRAWL-2026-12-24-ILK-RAPOR.md. Önce bunu oku, aynı sayfaları tekrarlama. Kullanıcı daha az AI şablonu gibi tasarım istedi; portal/DESIGN.md yönünü takip et.
+- c78283550c2d6d589527d8498940ddb971cf5a74 katalog: retro salon görsel kimliği, özel geometrik kuş işareti, favori ekle/sil, son oynananlar, ilgili oyunlar, büyütülmüş oyun alanı; yeni özellikler yerel storage, hesap/analitik yok. Nöbet 9d968f2c6a4db0b194fc0a78df3e4513ade29f94 tarihçeyi vardiya başlatınca ekler.
+- Tarayıcı önizlemede favorilere ekle, filtre, yenileme sonrası kalıcılık, oyundaki favoriyi kaldır, son oynanan sırası (Nöbet ve hafıza), ilgili kartlar, büyütme aç/kapat, eski 15 hamle hafıza rekoru ve 446 nöbet sonucu, 390×844 iki görünüm doğrulandı. Portal canlı yayın kontrolü yapılacak.
+- Sıradaki: gerçek kalıcı oyun sayfaları, oyun bazlı canonical, OG ve schema/ItemList, site map; özgün daha güçlü kapaklar ve yeni bir nitelikli oyun. Firecrawl raporunun P1/P2 adımlarını uygulayarak devam et. Ana sayfayı reklam/sayaçlarla bozma.
