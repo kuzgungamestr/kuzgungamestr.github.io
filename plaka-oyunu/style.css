@@ -198,3 +198,12 @@ dialog textarea{background:#1e1a18;border-color:#54483e;color:#f2e6d1}
 .collection-bar span{background:var(--verm)}
 .col-plate{background:#2d2722;color:#baa991;border-color:#4d4236}
 .col-plate.earned{background:#f2e8d4;color:#27211e;box-shadow:inset 3px 0 #28558a,0 1px 0 #897762;border-color:#baaa90}
+
+/* A target is visible only on a friend challenge link. */
+.friend-target{display:grid;gap:4px;border-left:3px solid #f07857;padding:7px 10px;margin:0 0 10px;background:#2d2723;color:#f7ecd8;border-radius:0 5px 5px 0;text-align:left}
+.friend-target[hidden]{display:none}
+.friend-target span{font:750 10px var(--number);letter-spacing:.06em;color:#ff946d}
+.friend-target b{font:850 clamp(18px,5vw,24px) var(--number);line-height:1.14}
+.friend-target small{font:12px/1.3 system-ui,sans-serif;color:#d2c5b3}
+.friend-result{margin:12px 0}
+@media(max-height:500px) and (orientation:landscape){.friend-target{padding:4px 8px;gap:2px;margin-bottom:5px}.friend-target small{font-size:10px}.friend-target b{font-size:18px}}

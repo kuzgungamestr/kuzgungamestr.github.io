@@ -9,3 +9,12 @@ assert(P.compare(P.summarize(s),r)>0);assert(P.compare({correct:8,elapsed:15},{c
 for(let k=0;k<=81;k++){const known=Array.from({length:k},(_,i)=>i+1),seed=P.routeSeed(known,'0123456789abcdef'),ns=P.routeNumbers(seed);assert.equal(ns.length,10);assert.equal(new Set(ns).size,10);assert.equal(ns.filter(n=>n>k).length,Math.min(81-k,10));assert.deepEqual(P.deck(seed).map(q=>q.n),ns)}
 let route=P.make(P.routeSeed([1,2,3],'f123456789abcdef'),'practice',1000),routeQs=P.deck(route.seed);for(let i=0;i<10;i++)route=P.answer(route,i===4?(routeQs[i].answer+1)%4:routeQs[i].answer,1000+i*500);
 assert.equal(P.earned(route).length,9);assert.deepEqual(P.chain(route),{current:5,best:5});assert.deepEqual(P.earned(P.make('x','practice',1000)),[]);console.log('82 collection routes, 9 earned, correct streak, no unfinished reward: passed');
+// V1.25: challenge share targets are strictly bounded self-reported scores.
+assert.deepEqual(P.challengeTarget('#meydan=9-123',10),{correct:9,elapsed:12.3});
+assert.deepEqual(P.challengeTarget('#meydan=81-3000',81),{correct:81,elapsed:300});
+for(const hash of ['#meydan=11-2','#meydan=1-601','#meydan=01-1','#meydan=1--1','#meydan=1-2x','#meydan=1-2&x=123','<script>',''])assert.equal(P.challengeTarget(hash,10),null,hash);
+assert.equal(P.challengeTarget('#meydan=82-3000',81),null);assert.equal(P.challengeTarget('#meydan=81-3001',81),null);
+assert.equal(P.challengeFragment({correct:9,elapsed:10.1},10),'#meydan=9-101');
+assert.equal(P.compare({correct:7,elapsed:3.3},P.challengeTarget('#meydan=7-33',10)),0);
+assert(P.compare({correct:7,elapsed:3.2},P.challengeTarget('#meydan=7-33',10))>0);
+console.log('Challenge score, bounds, malformed inputs, equal-score time tiebreak: passed');

@@ -20,6 +20,9 @@ function summarize(s){const qs=deck(s.seed,s.length),marks=qs.map((q,i)=>i>=s.an
 function earned(s){if(!restore(s)||s.ended===null)return [];const qs=deck(s.seed,s.length);return s.answers.flatMap((a,i)=>a===qs[i].answer?[qs[i].n]:[])}
 function chain(s){if(!s)return {current:0,best:0};const qs=deck(s.seed,s.length);let current=0,best=0;for(let i=0;i<s.answers.length;i++){current=s.answers[i]===qs[i].answer?current+1:0;best=Math.max(best,current)}return{current,best}}
 function compare(a,b){return a.correct-b.correct||(b.elapsed-a.elapsed)}
+// A challenge is a self-reported target, not an authenticated score.
+function challengeTarget(hash,length){if(length!==10&&length!==81)return null;const m=/^#meydan=(0|[1-9][0-9]?)-(0|[1-9][0-9]{0,3})$/.exec(hash||'');if(!m)return null;const correct=Number(m[1]),tenths=Number(m[2]);return correct<=length&&tenths<=(length===81?3000:600)?{correct,elapsed:tenths/10}:null}
+function challengeFragment(r,length){const hash='#meydan='+r.correct+'-'+Math.round(r.elapsed*10);return challengeTarget(hash,length)?hash:''}
 function restore(s){if(!s||typeof s.seed!=='string'||s.seed.length>100||!['daily','practice','duel','marathon'].includes(s.mode)||s.length!==(s.mode==='marathon'?81:10)||s.limit!==(s.mode==='marathon'?300:60)||!Number.isFinite(s.started)||s.started<0||s.deadline!==s.started+s.limit*1000||!Array.isArray(s.answers)||s.answers.length>s.length||s.answers.some(a=>!Number.isInteger(a)||a<0||a>3)||s.ended!==null&&(!Number.isFinite(s.ended)||s.ended<s.started||s.ended>s.deadline)||s.answers.length===s.length&&s.ended===null)return null;return s}
-return {cities,code,city,day,validDay,deck,make,remaining,finish,answer,tick,summarize,compare,restore,routeNumbers,routeSeed,earned,chain}
+return {cities,code,city,day,validDay,deck,make,remaining,finish,answer,tick,summarize,compare,restore,routeNumbers,routeSeed,earned,chain,challengeTarget,challengeFragment}
 });
