@@ -37,3 +37,6 @@ Fener ve Poyraz sıçrama/inişleri mevcut üç Kenney ayak kaydından sırayla 
 - plate-tick.mp3: Ben Burnes Flashlight Clicky 1, 0–0.075 s, kısa fiziksel düğme dokunuşu, son 5 saniye. Yeni sentez veya müzik yok.
 - plate-timeout.mp3: Ben Burnes Metal Hinge 1, 2.40–2.80 s, yumuşatılmış tok fiziksel mandal sesi, yalnız sürenin bittiği gerçek olayda. Hatalı yanıt sesinden farklı. Süre bitince ayrı tur kutlaması katmanlanmaz.
 - Oyun modları/garaj/kurallar/favori açıkça tıklanınca mevcut mekanik click. Sayaç yalnız 5, 4, 3, 2, 1'de her saniyede en fazla bir defa; yeniden yüklenen/devam edilen turda bu saniyenin sesi tekrar verilmez. Ses kapalıysa veya sayfa arka plandaysa çalmaz, sonradan kuyruğa alınmaz. İki oyuncunun sayaç/timeout ses düzeni aynıdır, doğru yanıtı belli etmez.
+
+### Kutu Kapışması V1.31
+Yeni ses üretimi yok; mevcut CC0 kayıtların yeni olay eşlemeleri: click (menü), plate-start (başlangıç), card (kutu seçimi), gate-open (kapak açılması), plate-round (teklif), gate-latch (karar), thunk (sonuç). Yukarıdaki orijinal kayıt kaynakları ve lisansları geçerlidir. Her puana aynı açılma/sonuç sesi; bahis, gerçek ödül, müzik veya programın korunan sesi yok. Opt-in, azaltılmış hareket tercihi, mute; 7/7 WebAudio decode ve sessizken yeni oynatma yok.

@@ -153,3 +153,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Çatı Kuryesi: ayrı Gece Vardiyası modu, altı adresi sırayla tamamla. Düşüşler ve başarısız denemenin aktif süresi dahil, mola/ara ekran süreleri hariç; daha az düşüş, eşitlikte daha hızlı tur. Kişisel vardiya rekoru yalnız tamamlanınca kaydolur, terk edilen tur yazılmaz; normal bölüm rekorları değişmez.
 - Paket alındığında kısa görsel onay ve var olan lisanslı ses, ayrı gece seçeneği ve gerçek skor paylaşımı; fizik motoru ve altı bölüm aynı.
 - 6/6 motor gerçek fizik simülasyonu, 390px tarayıcı klavye girişleriyle 6/6 teslimat 18,6 sn / 1 düşüş, mola, yeniden deneme ve ayrı rekor; 320px gerçek ilk bölüm/reload ve yarım vardiya korunumu, 740×390 kontrol/sahne, 1366px normal bölüm devamı. Eski kayıt byte-eşit. 12 Node regresyon seti; paylaşım başarı bildirimi görüldü. Fiziksel telefon oynanmadı.
+
+## V1.31 — 24 Aralık 17:31 TRT
+- Batu'nun açık yeni oyun isteği üzerine Kutu Kapışması: 20 numaralı özgün kutu, 6 teklif, teklif kabulü ya da son iki kutuda tut/değiştir. Tamamen ücretsiz kurgusal puan; gerçek para/bahis/ödül veya süre baskısı yok. Her puan başlangıçta bir kez dağıtılır, teklif açık kalan ortalamadan sabit yüzdeyle hesaplanır, kayıp/kazanç sesi ayrımı yok.
+- Özgün lacivert/altın stüdyo tasarımı, kutu kapağı açılma animasyonu, yedi mevcut CC0 gerçek kayıtlı Foley ve ses kapama, gerçek sonuç paylaşımı. Programın logo/müzik/görsel/markası kullanılmadı.
+- 13. oyun, ayrı canonical, sitemap, JSON-LD, katalog arama/favori/son oynanan ve Yarışma kategorisi; ana portal tasarımı ve eski oyunlar korunur.
+- 100 motor dağıtımı, 600 teklif, 13 Node seti; gerçek tarayıcı 390px teklif kabulü, 320px 18 kutu açıp 6 teklifi reddederek değişim, 740×390 teklif kontrolü, 1366px son kutu tutma, katalog 13/arama/link. 7/7 ses decode ve 11 gerçek WebAudio start, sessizde sayı sabit; fiziksel telefon dinlenmedi.
