@@ -23,34 +23,237 @@ h1,h2,p{margin:0}h1{font-size:clamp(2.35rem,7vw,4.8rem);line-height:.92;letter-s
 @media(max-width:740px){.layout{grid-template-columns:1fr}.terminal{display:none}.card{padding:18px}.wrap{width:calc(100% - 24px)}main{padding:12px 0}.top{padding:12px 0}.top-right{font-size:11px}.brand{font-size:12px}.brand img{height:28px;width:28px}.scenario{font-size:16px}.hud .stat{padding:7px}.hud b{font-size:20px}.hud .stat span{font-size:11px}.case-head{gap:6px}.docs{gap:7px}.doc{padding:10px}.choice{font-size:13px;padding:10px 4px;min-height:50px}.key{display:none!important}.feedback .secondary{min-width:74px;font-size:14px}.feedback p{font-size:13px}h1{font-size:clamp(2.6rem,14vw,4.4rem)}.stat b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .legacy-policy{display:none;margin:18px 0;line-height:1.6;scroll-margin-top:15px}.legacy-policy:target{display:block}.legacy-policy h2,.legacy-policy h3{margin:20px 0 8px;line-height:1.2}.legacy-policy p{margin:10px 0}.legacy-policy .en{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.legacy-policy a{text-decoration:underline}.legacy-policy .meta{color:var(--muted);font-size:14px}body:has(.legacy-policy:target) main{display:none}
+
+/* Günün Nöbeti — independent booth interface. */
+:root{--booth:#192724;--desk:#39443b;--glass:#33453d;--receipt:#f1e5c7;--bronze:#e9b76e;--booth-line:#52645a;--paper-ink:#24332c}
+body{background:#1d2b27;color:#f3ebd4}body:not(:has(.legacy-policy:target)){min-height:100vh}
+body:not(:has(.legacy-policy:target)) .wrap{width:min(900px,100% - 32px)}
+body:not(:has(.legacy-policy:target)) .top{padding:14px 0;min-height:52px;border-bottom:1px solid #52645a}
+body:not(:has(.legacy-policy:target)) .top .brand{font-size:11px;letter-spacing:.075em;color:#e2d9c1;white-space:nowrap;text-transform:uppercase}
+body:not(:has(.legacy-policy:target)) .top-right{display:flex;align-items:center;gap:12px;letter-spacing:.03em;color:#b9c7b8;font-size:11px;white-space:nowrap}
+body:not(:has(.legacy-policy:target)) .top-right button{margin:0}
+main{padding:22px 0;color:#f3ebd4}
+main .card{border:1px solid #57675a;background:#26372e;box-shadow:0 10px 30px #0c1a1366;border-radius:10px;padding:20px}
+main .micro{color:var(--bronze);font-weight:800;letter-spacing:.09em}
+main .pill{color:#e8c990;letter-spacing:.05em}
+main .pill::before{background:#cfa473;box-shadow:0 0 0 3px #cfa47322}
+main .start-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center}
+main .briefing{padding:26px 0}
+main .briefing h1{font-size:clamp(2.7rem,6vw,4.5rem);font-weight:880;line-height:.96;letter-spacing:-.055em;margin:13px 0 12px;color:#f3ebd4}
+main .briefing h1 span{color:var(--bronze)}
+main .lead{font-size:16px;color:#c9d1c4;max-width:33ch;line-height:1.4}
+main .start-stats{display:flex;gap:0;margin:19px 0 20px;border-block:1px solid #4c6554;padding:13px 0}
+main .stat{background:transparent;border:0;border-radius:0;padding:0 15px;min-width:0}
+main .start-stats .stat{flex:1;text-align:center}
+main .start-stats .stat:first-child{padding-left:0;text-align:left}
+main .stat + .stat{border-left:1px solid #52645a}
+main .stat b{font-family:ui-monospace,monospace;font-size:22px;line-height:1.1;color:#f3ebd4}
+main .stat span{font-size:11px;color:#b1bfb2;line-height:1.4}
+main .cta{border:1px solid #f2c37f;background:#e7b36e;color:#212b24;min-height:52px;border-radius:6px;box-shadow:0 4px 0 #946837;font-size:16px;font-weight:850;padding:12px 16px;transition:transform .12s ease,background .12s ease}
+main .cta:hover{background:#f6c984}main .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #946837}
+main .hint{font-size:12px;color:#aebfb1;margin-top:12px;line-height:1.45}
+main #lastResult:empty{display:none}
+main .booth-art{position:relative;background:#34443b;border:1px solid #6f8374;border-radius:10px;overflow:hidden;box-shadow:0 8px 0 #18231d;isolation:isolate}
+main .booth-art svg{display:block;width:100%;height:auto}
+main .art-label{position:absolute;top:12px;left:13px;padding:6px 9px;font:700 10px ui-monospace,monospace;letter-spacing:.07em;color:#f7e5bc;background:#1b2b24e8;border:1px solid #6c8076;border-radius:3px}
+main .art-sign{position:absolute;right:13px;bottom:12px;font:700 10px ui-monospace,monospace;color:#20372d;background:#f6d89c;border:1px solid #4d614c;padding:5px 8px;border-radius:3px}
+main .play-area{max-width:720px;margin:auto}
+main .hud{background:#273a32;border:1px solid #5a6a60;border-radius:7px 7px 0 0;margin:0;padding:12px 0;gap:0;line-height:1;text-align:center}
+main .hud .stat{padding:0 8px}
+main .hud .stat b{font-size:24px;display:block;margin-bottom:4px}
+main #timer{color:var(--bronze)}
+main .meter{height:5px;border-radius:0 0 5px 5px;margin-bottom:11px;background:#0e2a20}
+main .meter>div{background:#e5b36e}
+main .desk{background:linear-gradient(110deg,#3c473d,#343e35);border-color:#617265;padding:18px}
+main .case-head{margin-bottom:7px}
+main .badge{background:#28382e;border:1px solid #617b61;color:#d3e1c9;border-radius:3px;font-size:10px;padding:5px 7px;letter-spacing:.04em}
+main .case-head .micro{font-size:11px;color:#edc88d}
+main .desk h2{font-size:clamp(1.4rem,4.4vw,1.9rem);font-weight:850;color:#f4ecd8;line-height:1.05;letter-spacing:-.04em}
+main .scenario{font-size:14px;color:#d0d9cb;line-height:1.35;margin:6px 0 12px}
+main .docs{gap:10px;align-items:stretch}
+main .doc{background:#f1e4c8;color:#20332b;border:1px solid #aaa18a;border-radius:3px;padding:12px;box-shadow:0 4px 0 #14231b55}
+main .doc.dark{background:#d9e1c6;color:#20332b;border-color:#9daa97;box-shadow:inset 5px 0 0 #adbaa5,0 4px 0 #14231b55;padding-left:16px}
+main .doc-title{display:flex;align-items:center;gap:6px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.05em;color:#28493e;border-bottom:1px solid #9f9d83;padding-bottom:7px;margin-bottom:8px;white-space:normal}
+main .doc.dark .doc-title{color:#28493e;border-color:#9aa88a}
+main .doc-symbol{display:inline-grid;place-items:center;width:19px;height:19px;flex:none;background:#3d6757;color:#f4e5c6;border-radius:2px;font-size:12px;line-height:1}
+main .doc.dark .doc-symbol{background:#5b755f;color:#f2ead1}
+main .field{border-bottom:1px dotted #aaae9866;margin:0;padding:5px 0}
+main .field:last-child{border:0;padding-bottom:0}
+main .field span,main .dark .field span{font-size:11px;color:#53675a;font-weight:700;line-height:1.2;margin-bottom:2px}
+main .field strong{font-family:system-ui,-apple-system,sans-serif;font-size:clamp(.82rem,3.5vw,1.06rem);font-weight:800;line-height:1.15;letter-spacing:-.025em;overflow-wrap:break-word}
+main .rules{border:0;background:#202d27;color:#e6e1ce;padding:9px 11px;border-left:3px solid #d9aa66;border-radius:2px;font-size:12px;line-height:1.35;margin:12px 0}
+main .rules::before{content:"VARDİYA TALİMATI";display:block;color:#eecb8a;letter-spacing:.08em;font:700 10px ui-monospace,monospace;margin-bottom:3px}
+main .choices{gap:7px}
+main .choice{min-height:52px;background:#27372e;color:#f6efdb;border-radius:4px;border:1px solid #6f8c75;box-shadow:0 3px 0 #19251e;font-size:14px;line-height:1.2;padding:8px 4px;white-space:normal}
+main .choice.good{background:#365b49;border-color:#7e9e86}
+main .choice.wait{background:#615237;border-color:#b5a378}
+main .choice.bad{background:#63443c;border-color:#a98276}
+main .choice:hover:not([disabled]){filter:brightness(1.1);border-color:#f4ecd8}
+main .choice:active:not([disabled]){transform:translateY(2px);box-shadow:none}
+main .choice[disabled]{opacity:.55}
+main .choice .key{font-size:10px;line-height:1.1;color:#e9e5d1;opacity:.7}
+main .feedback{border-radius:3px;background:#202d27;border-left:3px solid #d9aa66;min-height:55px;padding:9px 11px;margin-top:10px;gap:8px}
+main .feedback p{font-size:13px;line-height:1.3}
+main .feedback b{font-size:12px;margin-bottom:3px}
+main .secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#31463a;border:1px solid #6a8171;border-radius:5px;color:#f5ead4;font-weight:750;padding:8px 10px}
+main .feedback .secondary{min-width:78px;min-height:42px;font-size:13px}
+main .summary{max-width:540px;background:#f1e4c8;color:#273a2f;border-color:#b9ac92;border-radius:6px;text-align:left;padding:24px;box-shadow:0 8px 0 #15251c}
+main .summary .micro{color:#49654f}
+main .summary-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid #c6bba0}
+main .report-code{font:700 10px ui-monospace,monospace;color:#68775c;letter-spacing:.05em;white-space:nowrap}
+main .score-block{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0}
+main .score-block .score{color:#28483a;font-size:clamp(3.1rem,12vw,4.5rem);line-height:1;margin:0;letter-spacing:-.07em}
+main .score-block .score-unit{color:#68775c;font:700 10px ui-monospace,monospace;letter-spacing:.1em}
+main .summary h2{font-size:25px;margin:0;color:#23382e;line-height:1.1}
+main .tiles{font-size:21px;letter-spacing:.15em;margin:7px 0 0;white-space:nowrap}
+main .summary .result-msg{font-size:14px;color:#354a3e;margin:0}
+main .summary .streak{font-size:13px;color:#875d22;margin:4px 0 0}
+main .result-list{gap:0;margin:15px 0;border-top:1px solid #c6bba0}
+main .row{background:transparent;color:#26392f;border:0;border-bottom:1px solid #c6bba0;border-radius:0;padding:10px 0;font-size:13px;gap:10px}
+main .row strong{white-space:nowrap;font-size:12px}
+main .summary .correct{color:#225d40}main .summary .incorrect{color:#9e3a2b}
+main .summary .cta{box-shadow:0 3px 0 #9c6b34;background:#d99a4f;border-color:#b17b3e}
+main .summary .secondary{width:auto;flex:1;background:#e5dac0;box-shadow:none;border-color:#b5b298;color:#2e4334;margin:0;font-size:12px;min-height:44px;text-align:center}
+main .report-actions{display:flex;gap:7px;margin-top:10px}
+main .summary .sharetext{background:#f9f0da;color:#26392f;border-color:#8d9c87}
+main .summary .hint{color:#6c785f;font-size:11px}
+main .summary .hint a{text-decoration:underline}
+@media(max-width:740px){
+ body:not(:has(.legacy-policy:target)) .wrap{width:calc(100% - 22px)}
+ body:not(:has(.legacy-policy:target)) .top{min-height:48px;padding:8px 0;gap:6px}
+ body:not(:has(.legacy-policy:target)) .top .brand{font-size:10px;letter-spacing:.05em}
+ body:not(:has(.legacy-policy:target)) .top-right{font-size:10px;gap:6px}
+ main{padding:13px 0}
+ main .start-layout{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ main .briefing{display:contents}
+ main .pill{order:0;font-size:10px}
+ main .briefing h1{order:1;font-size:clamp(2.4rem,10.8vw,3.6rem);margin:10px 0 7px}
+ main .lead{order:2;font-size:14px;line-height:1.3;max-width:none;margin-bottom:12px}
+ main .booth-art{order:3}
+ main .booth-art svg{max-height:184px;object-fit:cover}
+ main .art-label{font-size:9px;left:9px;top:9px;padding:4px 6px}
+ main .art-sign{font-size:9px;right:9px;bottom:9px;padding:4px 6px}
+ main .start-stats{order:4;margin:16px 0 12px;padding:10px 0}
+ main .start-stats .stat b{font-size:19px}
+ main .start-stats .stat span{font-size:10px}
+ main #startBtn{order:5}
+ main .hint{order:6;font-size:11px;margin-top:9px}
+ main .start-stats .stat{padding:0 8px}
+ main .card{padding:11px}
+ main .hud{padding:8px 0}
+ main .hud .stat{padding:0 5px}
+ main .hud .stat b{font-size:21px}
+ main .hud .stat span{font-size:10px}
+ main .desk .case-head{margin-bottom:6px}
+ main .desk h2{font-size:20px}
+ main .scenario{margin:5px 0 9px;font-size:12px;line-height:1.3}
+ main .docs{gap:7px}
+ main .doc{padding:9px 8px}
+ main .doc.dark{padding:9px 8px 9px 11px}
+ main .doc-title{font-size:9px;margin-bottom:3px;gap:4px;padding-bottom:6px;letter-spacing:0}
+ main .doc-symbol{width:15px;height:15px;font-size:10px}
+ main .field{padding:4px 0}
+ main .field span,main .dark .field span{font-size:10px}
+ main .field strong{font-size:13px}
+ main .rules{margin:9px 0;padding:7px 8px;font-size:11px}
+ main .rules::before{font-size:9px}
+ main .choices{gap:5px}
+ main .choice{font-size:12px;min-height:46px}
+ main .feedback{padding:7px 8px;gap:7px}
+ main .feedback p{font-size:11px}
+ main .feedback b{font-size:11px}
+ main .feedback .secondary{min-width:64px;padding:6px;font-size:12px}
+ main .summary{padding:15px}
+ main .summary h2{font-size:22px}
+ main .report-code{font-size:9px}
+ main .score-block{gap:8px;margin:10px 0}
+ main .summary .result-msg{font-size:13px}
+ main .summary .row{padding:9px 0}
+}
+@media(max-width:350px){
+ main .lead{font-size:13px}
+ main .booth-art svg{max-height:154px}
+ main .choice{font-size:11px}
+ main .report-actions .secondary{font-size:11px;padding-inline:5px}
+ main .field strong{font-size:12px}
+ body:not(:has(.legacy-policy:target)) .top-right{gap:5px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Günün Nöbeti","url":"https://kuzgungames.com.tr/gunun-nobeti/","description":"60 saniyede üç ziyaretçinin evraklarını kontrol et. Her gün yeni vaka kombinasyonuyla ücretsiz güvenlikçi simülasyonu oyna.","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Simülasyon","inLanguage":"tr","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script><link rel="stylesheet" href="/portal/sound.css?v=15"><script src="/portal/sound.js?v=15"></script></head>
 <body><div class="wrap">
-<header class="top"><a class="brand" href="/" aria-label="Tüm oyunlar">← TÜM OYUNLAR</a><div class="top-right"><button type="button" data-sound-toggle aria-pressed="false" aria-label="Oyun sesini aç">♪ Ses kapalı</button><br>MİNİ OYUN ARŞİVİ<br><strong id="dateLabel">GÜNLÜK NÖBET</strong></div></header>
+<header class="top"><a class="brand" href="/" aria-label="Tüm oyunlar">← Tüm oyunlar</a><div class="top-right"><strong id="dateLabel">GÜNLÜK NÖBET</strong><button type="button" data-sound-toggle aria-pressed="false" aria-label="Oyun sesini aç">♪ Ses kapalı</button></div></header>
 <main>
 <section id="startScreen" class="screen">
-<div class="layout"><article class="card">
-<div class="pill">BUGÜN GÖREV SENDE</div>
-<h1>Günün<br><span>Nöbeti.</span></h1>
-<p class="lead">Kapıdaki üç ziyaretçinin evraklarını kontrol et. Gerçeği ayrıntılardan bul, doğru kararı ver. Her gün başka bir dosya kombinasyonu.</p>
+<div class="start-layout">
+<article class="briefing">
+<div class="pill">GÜNLÜK KONTROL NOKTASI</div>
+<h1>Günün <span>Nöbeti.</span></h1>
+<p class="lead">Üç ziyaretçi. İki belge. Kapı senin kararına bağlı. Kayıtları karşılaştır, doğru kararı ver.</p>
 <div class="start-stats"><div class="stat"><b>60 sn</b><span>Süre</span></div><div class="stat"><b>3</b><span>Dosya</span></div><div class="stat"><b id="streakStart">0</b><span>Günlük seri</span></div></div>
-<button id="startBtn" class="cta">Vardiyaya başla</button><p id="lastResult" class="hint"></p><p class="hint">Hesap açmak gerekmez. Sonuçlar yalnızca bu cihazda saklanır.</p>
-</article><aside class="terminal card"><div class="micro">Kontrol noktası / 07</div><div class="window" aria-hidden="true"><div></div><div></div></div><hr><div><small>VARDİYA TALİMATI</small><p>Şüpheli bir evrak varsa teyit iste. Her dosyayı dikkatle oku.</p></div><small>GÜNLÜK VAKA SİSTEMİ • BETA</small></aside></div>
+<button id="startBtn" class="cta">Vardiyaya başla</button><p id="lastResult" class="hint"></p><p class="hint">Her gün yeni dosyalar. Hesap yok, skorun bu cihazda.</p>
+</article>
+<div class="booth-art" role="img" aria-label="Güvenlik kulübesinin nöbet masası ve gece kontrol noktası">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263f45"/><stop offset="1" stop-color="#738d81"/></linearGradient><linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#f4daa0" stop-opacity=".3"/><stop offset="1" stop-color="#f4daa0" stop-opacity="0"/></linearGradient></defs>
+<path fill="#27342f" d="M0 0H560V300H0Z"/>
+<path fill="#405446" d="M0 0H26V240H0Z M534 0H560V240H534Z"/>
+<rect x="35" y="24" width="490" height="160" rx="4" fill="#152b29" stroke="#718478" stroke-width="4"/>
+<path fill="url(#sky)" d="M42 30H518V176H42Z"/>
+<circle cx="435" cy="57" r="28" fill="#d8d5b0"/>
+<path fill="#4c665f" d="M42 91l28-24 24 20 27-9 31 26 39-46 32 38 33-13 30 21 33-38 30 25 36-13 38 13 37-21 58 37v69H42Z"/>
+<path fill="#354c42" d="M42 122l50-22 43 19 47-13 43 23 56-23 46 16 45-12 45 15 62-21 39 16v56H42Z"/>
+<path fill="#56645c" d="M130 133H405L518 176H42Z"/>
+<path stroke="#b5c4b9" stroke-width="2" stroke-dasharray="8 8" d="M268 142l15 32"/>
+<path fill="#b3b6a6" d="M344 103h20v61h-20z M462 98h12v65h-12z"/>
+<path fill="#673e31" d="M354 123l110-19 2 8-109 19z"/><path stroke="#f5e6c7" stroke-width="8" stroke-dasharray="13 11" d="M357 126l106-18"/>
+<path fill="#253d35" d="M42 174H518V189H42Z"/>
+<path fill="#152d25" d="M272 26h16v154h-16z M36 104H524v12H36z"/>
+<path fill="#4b5545" d="M0 195H560V300H0Z"/>
+<path fill="#8a8168" d="M0 216L560 204V300H0Z"/>
+<path fill="#9f9477" d="M0 216L560 204V211L0 223Z"/>
+<path fill="#776f5a" d="M0 286H560V300H0Z"/>
+<path fill="#273c32" d="M78 198H156L155 238H78Z" stroke="#172b24" stroke-width="3"/>
+<rect x="91" y="208" width="52" height="17" rx="2" fill="#152d23"/>
+<path stroke="#adcf8c" stroke-width="2" stroke-dasharray="5 2" d="M98 215h37"/>
+<circle cx="110" cy="232" r="3" fill="#e0bb75"/><circle cx="122" cy="232" r="3" fill="#e0bb75"/>
+<path fill="#ebe1c4" stroke="#b2a78c" stroke-width="2" d="M190 214L290 219 285 286 181 281Z"/>
+<path fill="#4f7762" d="M199 226l25 1-1 30-25-1z"/>
+<circle cx="211" cy="237" r="6" fill="#d1d1a8"/><path fill="#d1d1a8" d="M201 252q10-15 19 0z"/>
+<path stroke="#756e59" stroke-width="3" stroke-linecap="round" d="M233 230l43 2m-43 8 36 2m-36 9 40 2m-74 18 72 3"/>
+<path fill="#bbc6a6" stroke="#334f3d" stroke-width="3" d="M306 221L407 215 417 280 312 287Z"/>
+<path fill="#e3e8d0" d="M312 225l87-5 9 55-91 6z"/>
+<path stroke="#86977c" stroke-width="2" d="M317 236l76-4m-75 15 78-4m-77 15 80-4m-79 15 81-4"/>
+<path stroke="#57765b" stroke-width="3" d="M327 232l5 43m36-44 4 41"/>
+<path stroke="#28392d" stroke-width="5" stroke-linecap="round" d="M454 227l-30 49"/>
+<path stroke="#baa775" stroke-width="2" stroke-linecap="round" d="M454 227l-6 10"/>
+<path fill="#34463b" stroke="#1b2e26" stroke-width="3" d="M464 205h45l-6 50h-31Z"/>
+<path fill="none" stroke="#34463b" stroke-width="6" d="M508 214q25 0 17 21-5 12-19 10"/>
+<ellipse cx="486" cy="206" rx="22" ry="6" fill="#202e26" stroke="#52665a" stroke-width="3"/>
+<path fill="url(#lamp)" d="M129 2H220L326 280H20Z"/>
+<path fill="#252d24" stroke="#69745b" stroke-width="3" d="M148 0h54l16 19H132Z"/>
+<path fill="#f4d6a0" d="M134 17h82v5h-82z"/>
+</svg>
+<span class="art-label">KULÜBE • 07</span><span class="art-sign">NÖBET MASASI / AÇIK</span>
+</div></div>
 </section>
 <section id="gameScreen" class="screen" hidden aria-label="Oyun">
+<div class="play-area">
 <div class="hud"><div class="stat"><b id="timer">60</b><span>Saniye</span></div><div class="stat"><b id="progress">1/3</b><span>Dosya</span></div><div class="stat"><b id="score">0</b><span>Puan</span></div></div>
 <div class="meter" aria-hidden="true"><div id="timeBar"></div></div>
-<article class="card"><div class="case-head"><div class="micro" id="caseType">DOSYA 01</div><div class="badge">GİRİŞ KONTROLÜ</div></div>
+<article class="desk card"><div class="case-head"><div class="micro" id="caseType">DOSYA 01</div><div class="badge">KONTROL NOKTASI 07</div></div>
 <h2 id="caseTitle"></h2><p id="caseScene" class="scenario"></p>
-<div class="docs"><div class="doc"><div class="doc-title">Ziyaretçi belgesi</div><div id="visitorDoc"></div></div><div class="doc dark"><div class="doc-title">Nöbet defteri</div><div id="registerDoc"></div></div></div>
+<div class="docs"><div class="doc"><div class="doc-title"><span class="doc-symbol" aria-hidden="true">▤</span>Ziyaretçi belgesi</div><div id="visitorDoc"></div></div><div class="doc dark"><div class="doc-title"><span class="doc-symbol" aria-hidden="true">▥</span>Nöbet defteri</div><div id="registerDoc"></div></div></div>
 <p id="caseRule" class="rules"></p>
-<div id="choices" class="choices"><button data-choice="pass" class="choice good">İÇERİ AL<span class="key">1</span></button><button data-choice="verify" class="choice wait">TEYİT İSTE<span class="key">2</span></button><button data-choice="deny" class="choice bad">GERİ ÇEVİR<span class="key">3</span></button></div>
+<div id="choices" class="choices"><button data-choice="pass" class="choice good">İçeri al<span class="key">1</span></button><button data-choice="verify" class="choice wait">Teyit iste<span class="key">2</span></button><button data-choice="deny" class="choice bad">Geri çevir<span class="key">3</span></button></div>
 <div id="feedback" class="feedback" hidden role="status" aria-live="polite"><div><b id="feedbackTitle"></b><p id="feedbackText"></p></div><button id="nextBtn" class="secondary">Devam</button></div>
-</article></section>
+</article></div></section>
 <section id="endScreen" class="screen" hidden>
-<article class="summary card"><div class="micro" id="resultLabel">NÖBET TAMAMLANDI</div><div class="score" id="finalScore">0</div><h2 id="resultTitle">Vardiya raporu</h2><div class="tiles" id="tiles" aria-hidden="true"></div><p id="resultMsg" class="result-msg"></p><p class="streak" id="streakEnd"></p><div id="resultList" class="result-list"></div>
-<button id="shareBtn" class="cta">Sonucumu paylaş</button><textarea id="shareText" class="sharetext" readonly hidden aria-label="Paylaşım metni"></textarea><p id="shareStatus" class="hint" aria-live="polite"></p>
-<button id="practiceBtn" class="secondary">Bugünü tekrar oyna (antrenman)</button><a href="https://hrafel.com/#kulube" class="secondary" style="display:block;margin-top:10px">Kulübe oyununu keşfet</a><p class="hint">Yarın yeni üç dosya seni bekliyor.</p><div class="hint"><a href="/">Diğer oyunları keşfet →</a></div></article></section>
+<article class="summary card"><div class="summary-head"><div class="micro" id="resultLabel">NÖBET TAMAMLANDI</div><div class="report-code">VARDİYA RAPORU • 07</div></div>
+<div class="score-block"><div><div class="score" id="finalScore">0</div><span class="score-unit">PUAN</span></div><div><h2 id="resultTitle">Vardiya raporu</h2><div class="tiles" id="tiles" aria-hidden="true"></div></div></div>
+<p id="resultMsg" class="result-msg"></p><p class="streak" id="streakEnd"></p><div id="resultList" class="result-list"></div>
+<button id="practiceBtn" class="cta">Bugünü tekrar oyna</button><div class="report-actions"><button id="shareBtn" class="secondary">Sonucunu paylaş</button><a href="https://hrafel.com/#kulube" class="secondary">Kulübe oyununu keşfet</a></div>
+<textarea id="shareText" class="sharetext" readonly hidden aria-label="Paylaşım metni"></textarea><p id="shareStatus" class="hint" aria-live="polite"></p>
+<p class="hint">Tekrar oynarsan antrenman olur; günlük ilk skorun değişmez. Yarın yeni üç dosya var.</p><div class="hint"><a href="/">Diğer oyunlar →</a></div></article></section>
 </main><section class="legacy-policy card" id="gizlilik">
   <div class="in tr">
     <h2>Gizlilik politikası</h2><p>Günün Nöbeti mini oyununda puan ve günlük seri yalnızca tarayıcının yerel depolamasında tutulur; oyun kodu bu sonuçları sunucuya göndermez. Bu mini oyun sayfasında GoatCounter kullanılmaz. Aşağıdaki mevcut Kulübe ve eski site politikası geriye dönük erişim için korunmaktadır.</p>
