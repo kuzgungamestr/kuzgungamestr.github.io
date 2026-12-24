@@ -13,7 +13,7 @@ const games=[
 {id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<picture><source media="(max-width:580px)" srcset="/fener-ve-poyraz/mobile.svg"><img src="/fener-ve-poyraz/kapak.svg" alt=""></picture>',desc:'İki arkadaş, yedi oda. Zaman kilidini ve köprüleri aç.',href:'/fener-ve-poyraz/'},
 {id:'kurye',title:'Çatı Kuryesi',cat:'Platform',type:'Yeni',art:'<img src="/cati-kuryesi/kapak.svg" alt="">',desc:'6 bölümde paketi teslim et. Çatılardan atla.',href:'/cati-kuryesi/'},
 {id:'nobet',title:'Günün Nöbeti',cat:'Simülasyon',type:'Günlük',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-duty.svg"><img src="/portal/cover-duty.svg" alt=""></picture>',desc:'Üç dosya. Altmış saniye. Doğru kararı ver.',href:'/gunun-nobeti/'},
-{id:'dolmus',title:'Mahalle Dolmuşu',cat:'Simülasyon',type:'Yeni',art:'<img src="/dolmus-oyunu/kapak.svg" alt="">',desc:'Dört mahalle hattında yolcuları taşı. Trafiğe dikkat et.',href:'/dolmus-oyunu/'},
+{id:'dolmus',title:'Mahalle Dolmuşu',cat:'Simülasyon',type:'Yeni',art:'<img src="/dolmus-oyunu/kapak.svg" alt="">',desc:'Beş mahalle hattında yolcuları taşı. Trafiğe dikkat et.',href:'/dolmus-oyunu/'},
 {id:'okey',title:'Kahve Masası: Okey',cat:'Masa',type:'Okey',art:'<img src="/okey-oyna/kapak.svg" alt="">',desc:'Üç rakip, gerçek taşlar ve klasik okey.',href:'/okey-oyna/'},
 {id:'tavla',title:'Klasik Tavla',cat:'Masa',type:'İki kişilik',art:'<img src="/tavla-oyna/kapak.svg" alt="">',desc:'Gerçek tavla kuralları. Arkadaşına veya bilgisayara karşı.',href:'/tavla-oyna/'},
 {id:'mangala',title:'Mangala',cat:'Masa',type:'İki kişilik',art:'<img src="/mangala-oyna/kapak.svg" alt="">',desc:'48 taş, iki hazine. Tek kişi veya iki kişi.',href:'/mangala-oyna/'},
