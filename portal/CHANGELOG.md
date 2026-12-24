@@ -75,3 +75,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Plaka Kapışması: 81 resmi il kodu, aynı tarihli 60 saniyede 10 soru, günlük ilk sonuç, yenilemeden devam, iki kişi aynı set, antrenman, tüm 81 il maratonu, 1080×1920 gerçek sonuç PNG ve meydan okuma linki.
 - 390px günlük 9/10, 320px iki kişi 8–9, 81 soru gerçek masaüstünde 79/81, kart indirme, kayıt ve aynı seed, 9 Node test dosyası başarılı.
 - 14 oyun, Bilgi kategorisi, kanonik/meta/schema/sitemap; önceki oyunlar ve yasal metinler korundu.
+
+## V1.15 — 24 Aralık 2026 — Yıldırım Refleks Arenası
+- Eski refleks-testi adresinde 5 geçerli ölçüm, 12 sinyalli günlük yarış ve antrenman, aynı ekranda eşzamanlı iki kişi. Özgün kontrol panosu, doğru/yanlış geri bildirim, gerçek sonuç kartı ve diziyi açan link.
+- Eski milisaniye rekoru yeni daha hızlı geçerli klasik sonuç olana kadar korunur; ilk günlük skor ve yerel kayıtlar. Katalogda Günlük ve İki kişilik filtreleri; aynı 14 oyun.
+- 370 deterministik günlük dizi ve 10 Node test dosyası, 390px gerçek günlük 12/12, 320px gerçek çift oyuncu 12 sinyal ve erken tepki, masaüstü klasik 5 ölçüm + bir geçersiz deneme, PNG indirme. Fiziksel telefon ve insan reaksiyon ölçümü yapılmadı.

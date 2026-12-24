@@ -20,7 +20,7 @@ const games=[
 {id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak.svg" alt="">',desc:'Aynı cihazda arkadaşına karşı veya tek kişilik futbol.',href:'/iki-kisilik-futbol/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kelime-bulmaca/kapak.svg" alt="">',desc:'Her gün altı çapraz kelime. 14 özgün tema.',href:'/kelime-bulmaca/'},
 {id:'eslestir',title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
-{id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Rekor',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-reaction.svg"><img src="/portal/cover-reaction.svg" alt=""></picture>',desc:'Yeşili bekle ve tepkini ölç. 5 deneme.'},
+{id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/refleks-testi/kapak.svg" alt="">',desc:'12 sinyal, günlük meydan okuma ve iki kişilik kapışma.'},
 {id:'isiklar',title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
 {id:'serit',title:'Şerit Kaçışı: Anadolu Etapları',cat:'Yarış',type:'Arcade',art:'<picture><source media="(max-width:580px)" srcset="/serit-kacisi/kapak.webp"><img src="/serit-kacisi/afis.webp" alt=""></picture>',desc:'Dört kapalı yarış pisti, gaz, fren ve üç yıldız.',href:'/serit-kacisi/'}
 ];
