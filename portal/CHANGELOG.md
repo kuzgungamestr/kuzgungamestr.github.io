@@ -70,3 +70,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Fener ve Poyraz / Sarnıç Macerası: beş özgün iş birliği platform odası, farklı karakter yetenekleri, kapı, levha, köprü, mühür, iki kişilik aynı cihaz ve tek kişi modları, mobil kontrol, üç hak, yerel yıldızlar ve paylaşılabilir aynı oda.
 - Gerçek 390px solo ilk oda ve 740×390 yatay iki kişi 5/5 tam oyun, 3 yıldız; düşüş/tekrar, kayıt, challenge linki ve sonuç kopyalama doğrulandı. Sekiz Node test paketi geçti.
 - Ana vitrinde yeni özgün karakter/oyun sahnesi kapağı, 13 oyun, SEO kalıcı URL/schema/sitemap. Mevcut politika ve test aynen korunur.
+
+## 1.14 — 2026-12-24
+- Plaka Kapışması: 81 resmi il kodu, aynı tarihli 60 saniyede 10 soru, günlük ilk sonuç, yenilemeden devam, iki kişi aynı set, antrenman, tüm 81 il maratonu, 1080×1920 gerçek sonuç PNG ve meydan okuma linki.
+- 390px günlük 9/10, 320px iki kişi 8–9, 81 soru gerçek masaüstünde 79/81, kart indirme, kayıt ve aynı seed, 9 Node test dosyası başarılı.
+- 14 oyun, Bilgi kategorisi, kanonik/meta/schema/sitemap; önceki oyunlar ve yasal metinler korundu.
