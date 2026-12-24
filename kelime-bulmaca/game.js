@@ -5,7 +5,9 @@ const sound=e=>window.KuzgunSound?.play(e);
 function get(k,fallback){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:fallback}catch{return fallback}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let days=get(key,{}),today=E.dateKey(),dailyId=Number.isInteger(days[today]?.id)&&PUZZLES[days[today].id]?days[today].id:E.choose(today,PUZZLES.length),puzzle=PUZZLES[dailyId],state=E.sanitize(puzzle,days[today]),mode='daily',active=null,recentMarked=false,finishedBefore=false;
-const board=$('board'),clues=$('clues'),answer=$('answer');
+const board=$('board'),clues=$('clues'),answer=$('answer');let inGame=false;
+function menuRender(){const d=E.sanitize(PUZZLES[dailyId],get(key,{})[today]);$('menuTheme').textContent=PUZZLES[dailyId].theme;$('menuStreak').textContent=E.streak(get(key,{}),today)+' gün';$('start').firstChild.textContent=d.finished?'Bugünkü sonucu gör ': d.solved.length||d.hints.length||Object.values(d.drafts).some(Boolean)?'Kaldığın yerden devam et ':'Bulmacayı çöz ';}
+function showGame(on){inGame=on;$('menu').hidden=on;$('gamePanel').hidden=!on;$('about').hidden=on;document.body.classList.toggle('playing-view',on);menuRender();if(!on)answer.blur();window.scrollTo({top:0,behavior:'auto'})}
 function persist(){if(mode!=='daily')return;const latest=get(key,{}),stored=E.sanitize(puzzle,latest[today]);if(stored.finished){state=stored}days={...latest,[today]:state};const sorted=Object.keys(days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-60);days=Object.fromEntries(sorted.map(k=>[k,days[k]]));put(key,days)}
 function playMark(){if(recentMarked)return;recentMarked=true;const p=get(prefsKey,{});p.favorites=Array.isArray(p.favorites)?p.favorites:[];p.recent=['kelime',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='kelime')].slice(0,8);put(prefsKey,p)}
 function favorite(){const p=get(prefsKey,{}),on=Array.isArray(p.favorites)&&p.favorites.includes('kelime');$('favorite').setAttribute('aria-pressed',String(on));$('favorite').setAttribute('aria-label',on?'Favorilerden çıkar':'Favorilere ekle');$('favorite').textContent=on?'♥':'♡'}
@@ -15,7 +17,7 @@ function nextOpen(){const entries=puzzle.entries.filter(e=>!state.solved.include
 function msg(t='',bad=false){$('message').textContent=t;$('message').classList.toggle('bad',bad)}
 function renderBoard(){
  const cells=E.cells(puzzle),known=E.letters(puzzle,state),selected=new Set(E.positions(current()).map(p=>p.key));
- board.replaceChildren();board.style.setProperty('--cols',puzzle.w);board.style.setProperty('--rows',puzzle.h);
+ board.replaceChildren();board.style.setProperty('--cols',puzzle.w);board.style.setProperty('--rows',puzzle.h);board.style.setProperty('--ratio',puzzle.w/puzzle.h);$('playArea').classList.toggle('tall-board',puzzle.h>puzzle.w);
  for(let y=0;y<puzzle.h;y++)for(let x=0;x<puzzle.w;x++){
   const k=x+','+y,c=cells.get(k);
   if(!c){const div=document.createElement('div');div.className='cell blank';div.setAttribute('aria-hidden','true');board.append(div);continue}
@@ -35,7 +37,7 @@ function renderClue(){
 }
 function renderSummary(){
  $('count').textContent=state.solved.length+'/'+puzzle.entries.length;$('meter').style.width=(state.solved.length/puzzle.entries.length*100)+'%';$('score').textContent=E.score(state)+' puan';$('streak').textContent='Günlük seri: '+E.streak(days,today);
- $('result').hidden=!state.finished;
+ $('result').hidden=!state.finished;$('playArea').hidden=state.finished;$('clueList').hidden=state.finished;menuRender();
  $('resultTitle').textContent=mode==='daily'?'Bugünün rotası tamam!':'Antrenman tamam!';
  $('resultText').textContent=state.finished?E.score(state)+' puan · '+state.hints.length+' ipucu · '+state.errors+' yanlış. '+(mode==='daily'?'Bugünkü sonucun bu cihazda kaydedildi.':'Bu antrenman günlük sonucunu değiştirmez.'):'';
 }
@@ -48,19 +50,20 @@ function enterMode(next,id){
 }
 answer.addEventListener('input',()=>{const v=E.normalize(answer.value).slice(0,current().answer.length);if(answer.value!==v)answer.value=v;state.drafts[active]=v;persist();msg()});
 $('answerForm').addEventListener('submit',e=>{
- e.preventDefault();playMark();const result=E.submit(puzzle,state,active,answer.value);if(result==='ignored')return;
+ e.preventDefault();if(!inGame)return;playMark();const result=E.submit(puzzle,state,active,answer.value);if(result==='ignored')return;
  if(result==='length'){msg('Tam '+current().answer.length+' harf yaz.',true);return}
  persist();
  if(result==='wrong'){sound('wrong');renderSummary();msg('Bu kelime değil. Kesişen harflere bir daha bak.',true);answer.focus();answer.select();return}
- sound(result==='finished'?'win':'confirm');if(result==='correct'){const n=nextOpen();active=n.id;redraw();msg('Doğru! Yeni ipucu seçildi.')}else{redraw();msg('Son kelimeyi de buldun!');if(!finishedBefore){finishedBefore=true;$('result').scrollIntoView({block:'nearest',behavior:'auto'})}}
+ sound(result==='finished'?'win':'confirm');if(result==='correct'){const n=nextOpen();active=n.id;redraw();msg('Doğru! Yeni ipucu seçildi.')}else{redraw();msg('Son kelimeyi de buldun!');if(!finishedBefore){finishedBefore=true;answer.blur();window.scrollTo({top:0,behavior:'auto'})}}
 });
 $('hint').onclick=()=>{playMark();const pos=E.hint(puzzle,state,active);if(!pos)return;persist();sound('pickup');redraw();msg('Bir harf açıldı. −20 puan.')};
 $('next').onclick=()=>{select(nextOpen().id);sound('click')};
 for(const p of PUZZLES){const o=document.createElement('option');o.value=String(p.id);o.textContent=p.theme;$('archiveSelect').append(o)}$('archiveSelect').value=String((dailyId+1)%PUZZLES.length);
-$('archivePlay').onclick=()=>{const i=Number($('archiveSelect').value);if(!PUZZLES[i])return;enterMode('practice',i);sound('click');$('board').scrollIntoView({block:'nearest'})};
+$('archivePlay').onclick=()=>{const i=Number($('archiveSelect').value);if(!PUZZLES[i])return;enterMode('practice',i);showGame(true);playMark();sound('click')};
 $('practiceBtn').onclick=()=>{$('archiveSelect').value=String((puzzle.id+1)%PUZZLES.length);$('archivePlay').click()};
-$('daily').onclick=()=>{enterMode('daily',dailyId);sound('click')};
+$('daily').onclick=()=>{enterMode('daily',dailyId);showGame(true);sound('click')};$('start').onclick=()=>{enterMode('daily',dailyId);showGame(true);playMark();sound('click')};$('backMenu').onclick=$('resultMenu').onclick=()=>showGame(false);
 $('share').onclick=async()=>{const txt='Kelime Rotası · '+(mode==='daily'?today:'Antrenman')+'\n'+puzzle.entries.map(e=>state.solved.includes(e.id)?'🟩':'⬜').join('')+' '+E.score(state)+' puan\n'+state.hints.length+' ipucu · '+state.errors+' yanlış\n'+location.origin+'/kelime-bulmaca/';try{if(navigator.share){await navigator.share({title:'Kelime Rotası',text:txt});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);$('shareStatus').textContent='Sonucun kopyalandı.'}catch{prompt('Sonucu kopyala:',txt)}};
 window.addEventListener('storage',e=>{if(e.key!==key)return;days=get(key,{});if(mode!=='daily'){renderSummary();return}state=E.sanitize(puzzle,days[today]);if(state.finished||state.solved.includes(active))active=puzzle.entries.find(x=>!state.solved.includes(x.id))?.id||puzzle.entries[0].id;redraw()});
-favorite();enterMode('daily',dailyId);
+favorite();enterMode('daily',dailyId);showGame(false);
 })();
+

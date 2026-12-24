@@ -22,3 +22,5 @@ Plaka'nın tasarım yaklaşımı tüm 12 aktif oyuna uygulanacak; aynı paleti k
 4/12 tamamlanan: Plaka, Çatı Kuryesi, Günün Nöbeti, Mahalle Dolmuşu. 18 vaka ve dört hat/önceki kayıtlar korunur. Fener ve Mahalle Maçı sırada, Reflex/Kelime hazırlıkta.
 
 6/12 tamam: Plaka, Fener ve Poyraz, Mahalle Maçı, Günün Nöbeti, Mahalle Dolmuşu, Çatı Kuryesi. Kalan Refleks, Kelime, Şerit, Okey, Tavla, Mangala. Ana katalog yalnız Batu'nun 12:31'de açıkça istediği küçük editör seçimi vitrini eklenerek güncellendi; sahte oyuncu/indirme yok.
+
+9/12 tamam: Plaka, Fener, Mahalle Maçı, Nöbeti, Dolmuş, Çatı, Refleks, Kelime, Şerit. Üç masa oyunu Okey, Tavla, Mangala son doğrulamada.

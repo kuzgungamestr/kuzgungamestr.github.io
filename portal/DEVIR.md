@@ -110,3 +110,7 @@ Batu tüm 12 aktif oyun için canlı V1.19 Plaka sade yaklaşımını açıkça 
 ## V1.22 — 24 Aralık 12:38 TRT
 Fener ayrı kimlik gerçek ilk oda 8,70sn 930pt 3 yıldız tamam, eski skorlar korundu, 7/7 motor QA.
 Mahalle Maçı tam gerçek tarayıcı zor maç 5–0, rövanş 0–0 1:30, istatistik bir kez; mobil 320/390/yatay/masaüstü. Motor/SEO/ses değişmedi. 6/12 bağımsız tasarım tamam: Plaka, Fener, Mahalle Maçı, Günün Nöbeti, Dolmuş, Çatı. Öne çıkan oyunlar Editör seçimi etiketiyle 4 gerçek oyun, sahte sayı yok, 3 boyut ve gerçek filtre/açılış testleri geçti. Refleks, Kelime, Şerit, Okey, Tavla, Mangala ayrı staging; yayın yalnız gerçek test sonrası. Sıradaki preview sırası Reflex/Kelime/Şerit/Okey/Tavla/Mangala.
+
+## V1.23 — 24 Aralık 12:42 TRT
+Yıldırım Refleks gerçek 3 mod QA geçti: klasik 5 sinyal, iki kişi ve günlük 12 sinyal, paylaşım/kayıt/erken basış. Sinyal zamanlaması ve ses/game motoru byte-identical.
+Kelime Rotası gerçek DOM 6/6 570pt, 4 boyut, eski günlük/taslak/alternatif arşiv doğrulandı; 14/14 engine. Şerit gerçek Bozkır 18,74sn 1348pt 3★, hasarsız 6/6, eski rekor byte-exact, Ege ve 740×390 tam viewport; 4/4 motor. 9/12 tamam; Okey gerçek legacy el, bitiş/istatistik, reload/replay ve dört viewport testi PASS, Tavla ve Mangala son browser QA, ardından 12/12. Öne çıkanlar editör seçimi canlı V1.22; sahte trafik yok.
