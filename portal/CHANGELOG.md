@@ -90,3 +90,10 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 7 oda: zaman kilidi (4 sn ve kalıcı mandal), çifte köprü (iki ayrı rol mekanizması). 5 eski oda/rekor/URL korunur.
 - Sıçrama tamponu ve kenar toleransı, yürüyüş, iniş animasyonu, kaydırmalı yön kontrolü, fiziksel tuşlar, kampanya yıldızları, mod korunarak sonraki oda ve 1080×1920 gerçek sonuç PNG.
 - 7/7 Node çözümü, 390px oda 6 solo 16.83 sn üç yıldız, 740×390 oda 7 duo 15.95 sn üç yıldız; masaüstü oda 6 duo 6.37 sn, eski oda 1 solo 15.52 sn; rekor, pause ve PNG testleri.
+
+## V1.18 — 24 Aralık 11:44 TRT, bağımsız Plaka kimliği ve gerçek Foley
+- Plaka Kapışması özgün koyu asfalt/kehribar, krem plaka, yol tabelası temalı ana menü/oyun/sonuç ekranı. Oyun sırasında portal navigasyonu ve SEO alanı gizli, ses ve menü erişilebilir; garaj/kurallar ayrı panel. Eski günlük, maraton, koleksiyon ve paylaşım kayıtları korunur.
+- 390×844 gerçek tarayıcı antrenman turu 10/10, sonuç 20,8 sn, önceki 81/81 koleksiyon ve 9/10 günlük korunuyor; 320×740/yatay ekran düzeni, oyun ekranı viewport taşması yok. 11 Node test paketi başarılı.
+- Oyun açılışında orijinal Kuzgo ve renkli iki analoglu kumanda ayrı katman olarak kısa animasyon; navigasyon yapay bekletilmez, hareket azaltma desteği. Yeni logo yayımlanmadı.
+- Plaka ve Fener–Poyraz özgün ses profilleri: önceden yetkili gerçek CC0 kayıtlarından düzenlenmiş 14 kısa efekt, toplam 90.262 bayt; Plaka doğru/yanlış/seri/tur, Fener taş/mandal/kapı/mühür/adım. Kaynaklar portal/sfx/SOURCES.md. Düelloda cevabı ele veren doğruluk sesi yok, geçmiş sonuç açarken sahte ödül yok. 10 oyun + ses motoru testleri geçti; gerçek WebAudio test sayfasında kapalı varsayılan (fetch yok), dokunuşla ses açma, 18 dosya çözümleme, farklı olay sesleri ve susturma sonrası yeni ses başlamaması, hata yok. Fiziksel iPhone ses dengesi henüz dinlenmedi.
+- Aktif 12 oyun, eski arşiv ve /test/ korunur. Sonraki Fener bağımsız oyun kimliği ve yayıncı modu prototipi (Kick gerçek bağlantı değil, demo); gerçek OAuth/veri işleme ayrı aşama.

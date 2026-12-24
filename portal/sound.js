@@ -2,8 +2,19 @@
 'use strict';
 (()=>{
 const KEY='kuzgun-portal-sound-v1';
-const files={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'reject',land:'step1',jump:'step2',step:'step3',pickup:'click',crash:'thunk',win:'thunk'};
-const levels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
+const baseFiles={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'reject',land:'step1',jump:'step2',step:'step3',pickup:'click',crash:'thunk',win:'thunk'};
+const baseLevels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
+// Each game's sounds carry its own physical character; no synthesized notes or music.
+const profiles={
+ plaka:{files:{click:'plate-touch',start:'plate-start',confirm:['plate-lock','plate-lock-alt'],series:'plate-series',wrong:'plate-dull',round:'plate-round',win:'plate-finish'},
+ levels:{click:.78,start:.78,confirm:.93,series:.9,wrong:.78,round:.75,win:.9}},
+ fener:{files:{click:'plate-touch',start:'stone-plate',confirm:'gate-latch',gate:'gate-open',plate:'stone-plate',wrong:'stone-fall',land:['step1','step2','step3'],jump:['step2','step3','step1'],pickup:'seal-pickup',win:'gate-finish'},
+ levels:{click:.65,start:.78,confirm:.9,gate:.8,plate:.73,wrong:.86,land:.5,jump:.34,pickup:.88,win:.82}}
+};
+const profile=document.documentElement.dataset.soundProfile;
+const selected=profiles[profile]||{files:baseFiles,levels:baseLevels};
+const files=selected.files,levels=selected.levels;
+const rotations=new Map();
 const Context=window.AudioContext||window.webkitAudioContext;
 let enabled=false,ctx=null,master=null,loaded=new Map(),loading=new Map(),sources=new Set(),generation=0,last=new Map();
 try{enabled=localStorage.getItem(KEY)==='on'}catch{}
@@ -25,18 +36,20 @@ function getBuffer(name){
 function activate(){
  if(!enabled||!Context||document.hidden)return;
  try{
-  if(!ctx){ctx=new Context();master=ctx.createGain();master.gain.value=.74;master.connect(ctx.destination)}
+  if(!ctx){ctx=new Context();master=ctx.createGain();master.gain.value=.65;master.connect(ctx.destination)}
   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
  }catch{return}
  // Begin loading only after sound is enabled and a deliberate input happened.
- for(const n of new Set(Object.values(files)))getBuffer(n);
+ for(const n of new Set(Object.values(files).flat()))getBuffer(n);
 }
 function play(event,preview=false){
  if(!enabled||!ctx||!files[event]||document.hidden)return;
  const now=performance.now(), prior=last.get(event)??-Infinity;if(now-prior<65)return;last.set(event,now);
- const token=generation;getBuffer(files[event]).then(buffer=>{
+ const entry=files[event];let file=entry;if(Array.isArray(entry)){let i=rotations.get(event)||0;file=entry[i%entry.length];rotations.set(event,i+1)}
+ const token=generation;getBuffer(file).then(buffer=>{
   if(!buffer||!enabled||token!==generation||document.hidden||ctx.state!=='running'||(!preview&&performance.now()-now>380))return;
   try{
+   if(sources.size>=4){const oldest=sources.values().next().value;try{oldest.stop()}catch{};sources.delete(oldest)}
    const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;g.gain.value=levels[event]||.45;src.connect(g);g.connect(master);sources.add(src);
    src.onended=()=>{sources.delete(src);try{src.disconnect();g.disconnect()}catch{}};
    src.start();
@@ -50,7 +63,7 @@ function toggle(){
 }
 function onInput(e){if(e.isTrusted&&enabled)activate()}
 document.addEventListener('pointerdown',onInput,{capture:true,passive:true});document.addEventListener('keydown',onInput,{capture:true});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-toggle]');if(b){toggle();return}if(e.isTrusted&&enabled&&e.target.closest('[data-fav],.chip,#gameFavorite,#focus')){activate();play('click')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-toggle]');if(b){if(e.isTrusted)toggle();return}if(e.isTrusted&&enabled&&e.target.closest('[data-fav],.chip,#gameFavorite,#focus')){activate();play('click')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
 window.addEventListener('pagehide',halt);
 window.addEventListener('storage',e=>{if(e.key===KEY){enabled=e.newValue==='on';if(!enabled)halt();refresh()}});

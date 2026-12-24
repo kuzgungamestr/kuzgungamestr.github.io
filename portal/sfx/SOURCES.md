@@ -11,3 +11,24 @@ Kaynak: Kullanıcının mevcut Kuzgun-Ses-v1.1-Ek-Paket ses kütüphanesindeki C
 - Arşiv: https://github.com/Robj1925/free-sfx-library
 - Lisans: https://creativecommons.org/publicdomain/zero/1.0/
 Varsayılan sessiz; sadece kullanıcı etkinleştirince kayıtlı ayar ve tarayıcıda kısa efekt oynatma. Sonuç, rekor veya kişisel veri dışarı gönderilmez. Refleks oyunu yeşil sinyal için ses üretmez, böylece sesli oyuncuya ölçüm avantajı verilmez. Ana sayfada müzik yok.
+
+## V2 — Oyun başına fiziksel kimlik (Plaka / Sarnıç)
+Aşağıdaki 14 yeni efekt **aynı CC0 kaynak paketinden gerçek kayıtlar**; yeni ses üretimi yapılmadı. Gerçek sesler kesildi, kısa fade ve EQ uygulandı, mono 44,1 kHz 96 kbps MP3 çıktısı alındı; bazı olaylar iki gerçek kayıt birlikte düzenlenerek zenginleştirildi. İsimler oyundaki kullanımı anlatır; ör. metal menteşe kaydı gerçek plaka kaydı değil, plaka oturma hissi için Foley'dir.
+| Dosya | Kayıt ve kesit (sn) | Olay |
+|---|---|---|
+| plate-touch.mp3 | Ben Burnes Flashlight Clicky 1, .075–.225 | Menü / düello yanıtı |
+| plate-lock.mp3 | Ben Burnes Metal Hinge, 3.29–3.55 | Doğru yanıt |
+| plate-lock-alt.mp3 | Aynı kayıt, 3.60–3.89 | İkinci doğru yanıt alternatifi |
+| plate-dull.mp3 | Ben Burnes Good Thunk, 0–.205, düşük geçiren EQ | Yanlış yanıt |
+| plate-round.mp3 | Ben Burnes Page Turn 1, 1.12–1.68 | Tur bitişi / oyuncu değişimi |
+| plate-start.mp3 | Ben Burnes Metal Hinge, 1.68–2.18 | Tur başlatma |
+| plate-series.mp3 | plate-lock + plate-touch, +70 ms | 3/5/10 doğru beceri serisi |
+| plate-finish.mp3 | plate-round + plate-lock, +340 ms | Kusursuz tur |
+| stone-plate.mp3 | Ben Burnes Good Thunk, 0–.32 | Taş levha / başlama |
+| stone-fall.mp3 | Kenney concrete footstep 002, 0–.112, düşük geçiren EQ | Düşüş |
+| seal-pickup.mp3 | Ben Burnes Flashlight Clicky 1, .69–.91 | Mühür toplama |
+| gate-open.mp3 | Ben Burnes Metal Hinge, 1.55–2.65 | Zaman kilidi |
+| gate-latch.mp3 | Ben Burnes Metal Hinge, 3.28–3.94 | Kalıcı mekanizma |
+| gate-finish.mp3 | gate-open + gate-latch, +650 ms | Oda bitişi |
+
+Fener ve Poyraz sıçrama/inişleri mevcut üç Kenney ayak kaydından sırayla gelir. Dosyalar toplam ~88 KiB. Bütün sesler isteğe bağlı, kullanıcı dokunmadan hiç yüklenmez; dördü geçerse en eski ses kesilir, aynı olay 65 ms’den kısa aralıkla tekrarlanmaz. Doğru ve yanlış düello sesi tamamen aynıdır; sonuç gizli kalır. Kullanıcı sesi kapatırsa çalışan sesler de kesilir. Görsel geri bildirim ses olmadan aynı biçimde çalışır. Sonuçları yeniden incelemek kutlama sesini tekrar tetiklemez. Rastlantıya dayalı ödül, sahte kazanma ya da kumarhane sesi yok.
