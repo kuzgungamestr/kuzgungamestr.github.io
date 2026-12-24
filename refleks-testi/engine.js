@@ -13,5 +13,7 @@ function result(answers){let points=0;const hits=answers.filter(x=>x.kind==='hit
 function winner(a,b){if(a.points!==b.points)return a.points>b.points?1:2;if(a.errors!==b.errors)return a.errors<b.errors?1:2;if((a.avg??Infinity)!==(b.avg??Infinity))return(a.avg??Infinity)<(b.avg??Infinity)?1:2;return 0}
 function day(d=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
 function validDay(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s}
-return{avg,deck,create,arm,reveal,tap,close,canClose,result,winner,day,validDay};
+function validSeed(seed,today){return typeof seed==='string'&&(/^[a-f0-9]{16}$/.test(seed)||seed.startsWith('daily-')&&validDay(seed.slice(6))&&seed.slice(6)<=today)}
+function target(hash,seed,today){if(!validSeed(seed,today)||typeof hash!=='string')return null;const m=/^#meydan=(\d{1,4})-(\d{1,2})-(\d{1,4})$/.exec(hash);if(!m)return null;const [points,errors,time]=m.slice(1).map(Number),good=12-errors;if(errors>12||time>1500||points>2200)return null;for(let hits=Math.max(0,good-4);hits<=Math.min(8,good);hits++){const safe=good-hits;if((hits===0)===(time===0)&&points>=safe*150+hits*100&&points<=safe*150+hits*200)return{points,errors,avg:time||null}}return null}
+return{avg,deck,create,arm,reveal,tap,close,canClose,result,winner,day,validDay,validSeed,target};
 });

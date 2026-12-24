@@ -180,3 +180,7 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 14. özgün oyun Bilgi Merdiveni: 48 özgün soru, 12 basamak, 1 milyon sanal puan, üç joker ve aynı tur hedef paylaşımı.
 - 10 yeni, oyuna özel gerçek CC0 ses kesiti; 14 özel paket, 114 benzersiz PCM. Müzik yok.
 - 390/320/740×390/1366 gerçek browser senaryo testleri, 100 tam motor turu ve 15 Node seti. Katalog 14, Yarışma filtresi, sitemap.
+
+## 2026-12-24 19:14 TRT — 1.36
+- Yıldırım Refleks: gerçek aynı 12 sinyal hedefi, puan/hata/ms karşılaştırması, aynı dizide rövanş; geçmiş günlük kayıt korunur.
+- Yatay ekranda kontrol taşması giderildi; 390/320/740×390/1366 tarayıcı senaryoları, 100 hedef ve 15 motor seti geçti.
