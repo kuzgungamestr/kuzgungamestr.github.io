@@ -15,6 +15,14 @@ function submit(p,s,id,word){const e=p.entries.find(e=>e.id===id);if(!e||s.finis
 function hint(p,s,id){if(s.finished||s.hints.length>=3)return null;const e=p.entries.find(x=>x.id===id);if(!e||s.solved.includes(id))return null;const known=letters(p,s);const pos=positions(e).find(pos=>!known.has(pos.key));if(!pos)return null;s.hints.push(pos.key);return pos}
 const score=(s)=>Math.max(0,s.solved.length*100-s.hints.length*20-s.errors*10);
 function streak(days,key){let n=dayNumber(key);if(!days[key]?.finished)n--;let sum=0;while(sum<60&&days[dayKey(n)]?.finished){sum++;n--}return sum}
-return {normalize,positions,dateKey,dayNumber,dayKey,choose,cells,initial,sanitize,letters,submit,hint,score,streak};
+// Every shared target describes a completed six-word board, not a verified server record.
+const compare=(s,t)=>Math.sign(score(s)-t.points||t.hints-s.hints.length||t.errors-s.errors);
+function target(id,raw,total){
+ if(typeof id!=='string'||!/^(0|[1-9]\d{0,2})$/.test(id)||+id>=total||typeof raw!=='string'||!/^\d{1,3}-[0-3]-\d{1,4}$/.test(raw))return null;
+ const [points,hints,errors]=raw.split('-').map(Number);
+ if(points>600||errors>9999||points!==Math.max(0,600-hints*20-errors*10))return null;
+ return {id:+id,points,hints,errors};
+}
+return {compare,target,normalize,positions,dateKey,dayNumber,dayKey,choose,cells,initial,sanitize,letters,submit,hint,score,streak};
 })();
 if(typeof module==='object'&&module.exports)module.exports=KROTA;

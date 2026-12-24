@@ -184,3 +184,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## 2026-12-24 19:14 TRT — 1.36
 - Yıldırım Refleks: gerçek aynı 12 sinyal hedefi, puan/hata/ms karşılaştırması, aynı dizide rövanş; geçmiş günlük kayıt korunur.
 - Yatay ekranda kontrol taşması giderildi; 390/320/740×390/1366 tarayıcı senaryoları, 100 hedef ve 15 motor seti geçti.
+
+## V1.37 — 24 Aralık 2026
+- Kelime Rotası tamamlanan altı kelimelik bulmacayı aynı tema ve gerçek puan/ipucu/yanlış hedefiyle paylaşır. Daha yüksek puan, eşitse daha az ipucu, sonra daha az yanlış kazanır; süre sınırı yok. Hedef kullanıcı bildirimi, sunucu doğrulaması yok. Aynı hedef rövanşı ve normal sonuçtan aynı bulmacayı temiz antrenman olarak yeniden oynama eklendi. Günlük ilk sonuç/seri değişmez; 14 temanın asıl 84 ipucu ve puan formülü aynı.
+- Paylaşım metni görünür, yerel kopyalama veya cihazın paylaşım menüsü; geçersiz hedefler reddedilir. 390 sender570 / 320 600 win + 570 tie / 740×390 540 lose, 1366 invalid+daily replay, günlük kayıt byte-eşit. Önceki dört ekran (320×568, 390×844, 844×390, 1366×768) taslak, ipucu ve günlük kayıt regresyonları başarılı. 4536 hedef kombinasyonu/15 Node seti. Yatay giriş taşması düzeltildi.
+- Ana sayfa meta açıklaması mevcut katalog niyetiyle eşleşir; görünür tasarım değişmedi. 14 aktif oyun, 114 gerçek efekt kesiti korunuyor. Sound eklentisi erişilemediğinden özgün müzik eklenmedi.

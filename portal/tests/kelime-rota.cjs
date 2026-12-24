@@ -13,3 +13,10 @@ for(const p of P){
 assert.equal(E.dateKey(new Date('2026-12-23T21:30:00Z')),'2026-12-24');assert.equal(E.choose('2026-12-24',14),0);assert.equal(E.choose('2026-12-23',14),13);assert.equal(E.choose('2027-01-07',14),0);
 assert.equal(E.streak({'2026-12-23':{finished:true},'2026-12-24':{finished:true}},'2026-12-24'),2);
 console.log('14/14 puzzle, 84 clues, hints, scoring, restoration, date, streak passed');
+for(const p of P)for(let h=0;h<=3;h++)for(let er=0;er<=80;er++){
+ const points=Math.max(0,600-20*h-10*er),t=E.target(String(p.id),[points,h,er].join('-'),P.length);
+ assert.ok(t);assert.equal(t.id,p.id);const s={solved:p.entries.map(e=>e.id),hints:Array(h).fill('x'),errors:er};assert.equal(E.compare(s,t),0);
+ if(er>0)assert.ok(E.compare({...s,errors:er-1},t)>0);
+}
+for(const [id,t] of [['14','600-0-0'],['01','600-0-0'],['-1','600-0-0'],['0','600-3-9'],['0','601-0-0'],['0','0-4-100'],['0','0-0-10000'],['0','1-0-0'],['0','600-0-0x']])assert.equal(E.target(id,t,P.length),null);
+console.log('4536 target combinations, strict input, score and tie ordering passed');
