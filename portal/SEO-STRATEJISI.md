@@ -34,3 +34,40 @@ Kaynaklar: Firecrawl Alexandria / DataForSEO keywords/search-volume, keywords/di
 3. Görünüm: portal/DESIGN.md V1.2; gerçek oyun sahnesi/kapak, doğal tipografi, hızlı yükleme, düşük trafikte gereksiz servis/izleme yok. Core Web Vitals mobilde kontrol; gerçek ölçüm yoksa ölçülmüş gibi rapor verme. Sosyal paylaşma, günlük oyun, arkadaşa meydan okuma; yerel rekor/favori. Paylaşımlarda gerçek sonuç; sahte oynanma sayısı yok.
 4. Search Console alan adı zaten doğrulandı. Yetkili erişim varsa yeniden sitemap gönderimi ve ana/oyun sayfalarının URL denetimi; kota israfına neden olacak tekrar tekrar indeks isteme. Haftalık gösterim, tıklama, CTR, ortalama pozisyon ve sorgu/sayfa raporu; yeni marka dönemini ayır. Trafik yokken mevcut veri yok de. İlk sıralar zaman ve rekabet gerektirir, değişikliklerin etkisi haftalar/aylar alabilir.
 5. Doğruluk: Google'ın [SEO başlangıç rehberi](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [tarama bağlantıları](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [site haritası](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals). Siteye değer kat, spam/kopya/sahte backlink, rakip marka ve yapay içerik doldurma yok. Firecrawl raporları ile önceki kanıtları tekrar tarama. Süreç için ölçülebilir kabul kriterleri, gerçek tarayıcı ve canlı yayın kontrolü.
+
+
+## Türkiye'ye özgü oyun talebi – 24 Aralık 03:40 TRT
+Kullanıcı yerel oyuncuyu çeken temalara ağırlık verilmesini istedi. Firecrawl Alexandria DataForSEO Google Ads / keywords/search-volume, Türkiye 2792, Türkçe, 28 terim. Aylık tahmin; gerçek portal ziyareti, organik sıralama, satış veya oyuncu sayısı değil. Birbirine yakın eş anlamlıları toplama. Mevcut ücretsiz krediyle araştırma, yeni ücret yok.
+
+| Terim | Tahmini aylık arama |
+|---|---:|
+| okey oyna | 201.000 |
+| tavla oyna | 165.000 |
+| kelime oyunu | 74.000 |
+| futbol oyunları | 60.500 |
+| futbol oyunu | 60.500 |
+| batak oyna | 49.500 |
+| 101 okey oyna | 40.500 |
+| tır oyunları | 40.500 |
+| dama oyna | 18.100 |
+| mangala oyna | 18.100 |
+| bilgi yarışması | 12.100 |
+| isim şehir oyunu | 12.100 |
+| adam asmaca oyunu | 9.900 |
+| otobüs oyunları | 9.900 |
+| basketbol oyunları | 5.400 |
+| iki kişilik araba oyunu | 4.400 |
+| penaltı oyunu | 2.900 |
+| araba park etme oyunu | 2.900 |
+| taksi oyunu | 2.400 |
+| dolmuş oyunu | 720 |
+| kafa topu oyunu | 480 |
+| bakkal oyunu | 260 |
+| iki kişilik futbol oyunu | 170 |
+| halı saha oyunu | 70 |
+| türkçe bilgi yarışması | 50 |
+| market simülatörü | 20 |
+| mahalle futbol oyunu | 10 |
+| çay ocağı oyunu | 10 |
+
+Karar: futbol oyunları (60.500) ve aynı cihazda iki kişilik oyun talebi (önceki 165.000) birleştirilerek Mahalle Maçı özgün bir arcade masa futbolu olarak üretildi. Türkiye'de asıl güçlü diğer talepler Okey (201.000), Tavla (165.000), Batak (49.500), 101 Okey (40.500), Mangala/Dama (18.100'er). Bir sonraki oyun: **Tavla**, tüm klasik yasal hamleler, zara göre hamle seçimi/zar hakkı, kırık taş, toplama, aynı cihazda iki kişi ve tek kişi bot, gerçek tahta ve taş animasyonu. Sonra Okey/101 yalnızca kuralları eksiksiz doğrulanabilirse, Mangala, İsim-Şehir ve otobüs/tır/park etme gibi tanıdık gerçek mekanikler. Yalnızca ücretsiz, eğlence amaçlı, para/ödül/kumar/gerçek bahis yok; çevrimiçi çok oyuncu diye yanlış sunma. Kullanıcının kalite beklentisi nedeniyle çok sayıda basit demo yerine bu sırayı uygulayarak zengin oyunlar. Kültürel yerellik sadece başlık değil, gerçek oynanış, doğal Türkçe ve özgün görsel tasarım olmalı.
