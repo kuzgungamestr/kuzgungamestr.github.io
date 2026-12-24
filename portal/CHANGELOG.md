@@ -170,3 +170,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 13 oyun için ayrı gerçek fiziksel ses profilleri. 16 yeni CC0 kayıt kesiti/atmosfer: futbol vuruş/düdük, gerçek zar, taş/ahşap/seramik, kalem, korna, araç içi ve havalandırma.
 - Nöbet ve Şerit Kaçışı aktif oyun düşük sesli ortam döngüsü, mute/pause/sonuçta durma. Müzik yok.
 - 13/13 gerçek WebAudio profil ve 10/10 giriş-oyun olayı testleri, 14 regresyon seti. Kaynak/lisans/hashes belgeli, fiziksel iPhone dinlenmedi.
+
+## 2026-12-24 18:35 TRT — 1.34
+- 13 oyuna ayrı ses dünyası; 104 benzersiz fiziksel CC0 kesiti, farklı oyunlar arasında aynı birebir PCM yok. Ortak menü/başlangıç/sonuç sesleri de ayrıştırıldı.
+- Oyun başına tek kısa ses paketi, gerçek WebAudio offset/süre ve mute; Nöbet/Şerit ayrı gerçek ortam sesi. Müzik henüz yok.
+- 13/13 gerçek ses profili ve 13/13 390px oyun giriş/etkileşim smoke, 14 Node regresyon; kaynaklar ve hash belgeli.

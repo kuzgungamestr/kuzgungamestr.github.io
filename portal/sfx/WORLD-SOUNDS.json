@@ -1,0 +1,2209 @@
+{
+  "plaka": {
+    "file": "world-plaka",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.186009
+        ]
+      ],
+      "start": [
+        [
+          0.186009,
+          0.536009
+        ]
+      ],
+      "confirm": [
+        [
+          0.722018,
+          0.296009
+        ],
+        [
+          1.018027,
+          0.326009
+        ]
+      ],
+      "series": [
+        [
+          1.344036,
+          0.296009
+        ]
+      ],
+      "wrong": [
+        [
+          1.640045,
+          0.24102
+        ]
+      ],
+      "round": [
+        [
+          1.881066,
+          0.596009
+        ]
+      ],
+      "win": [
+        [
+          2.477075,
+          0.636009
+        ]
+      ],
+      "tick": [
+        [
+          3.113084,
+          0.11102
+        ]
+      ],
+      "timeout": [
+        [
+          3.224104,
+          0.436009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "plate-touch.mp3",
+          "source_sha256": "667005f0516cfffc07b345d98f2a377d7803650e4722443d460c0190661169e1",
+          "source_start": 0,
+          "source_duration": 0.15,
+          "pcm_sha256": "e1075f2d9d2781d871132c27011abad3b0e41f6d2118e94216858d3a644f56db",
+          "peak": 0.23669,
+          "rms": 0.00906,
+          "gain_db": 5.77,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "plate-start.mp3",
+          "source_sha256": "a812f2260d21cd2022cab9b43242e9789edf5d0f164f862b847283c0415cf688",
+          "source_start": 0,
+          "source_duration": 0.5,
+          "pcm_sha256": "48befeb4fd1e308492729b82e106bbad44fae178d3e3b7a5fac49dd37fc20920",
+          "peak": 0.29808,
+          "rms": 0.02293,
+          "gain_db": 3.77,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "plate-lock.mp3",
+          "source_sha256": "4afa934dde96d48e64644fb3330a6a5712b559a16c58a9d7c3e0ed4c704fe678",
+          "source_start": 0,
+          "source_duration": 0.26,
+          "pcm_sha256": "bae1eda400f35fa54dbbf0bfed925f0ec789ae32d57b368c5176ed0a77776007",
+          "peak": 0.3869,
+          "rms": 0.02617,
+          "gain_db": 1.5,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "plate-lock-alt.mp3",
+          "source_sha256": "df3c52191a45c7b2aa47179e1f9d5cb1adc8b2cb26835a04195a2cdcf43a5ff7",
+          "source_start": 0,
+          "source_duration": 0.29,
+          "pcm_sha256": "b0a1e654f2346734a9bfa969f3e028112a2384a09a1f1d22104d32dc042a696d",
+          "peak": 0.40013,
+          "rms": 0.02174,
+          "gain_db": 1.21,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "series": [
+        {
+          "source": "plate-series.mp3",
+          "source_sha256": "73ce1d96eef36baee245f8229e5e8e8491b9f3d74468e772b4c6e1138521741c",
+          "source_start": 0,
+          "source_duration": 0.26,
+          "pcm_sha256": "9702019ea18f2f8afacddee93a1fcef66a2e72b9f95569f34948eaccaccc421d",
+          "peak": 0.32505,
+          "rms": 0.02135,
+          "gain_db": 3.02,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "plate-dull.mp3",
+          "source_sha256": "cbf785b4a761edac9ccc53a85aaccafe9acd7dd6c439b0f5922449ff4085b9a0",
+          "source_start": 0,
+          "source_duration": 0.205011,
+          "pcm_sha256": "b45e90babfa505f38655560b56c63e45c978962d72b8f3db98334ec7bfe30eea",
+          "peak": 0.26653,
+          "rms": 0.03112,
+          "gain_db": 4.74,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "round": [
+        {
+          "source": "plate-round.mp3",
+          "source_sha256": "0eec5914a4ca3c3fe9e06bc67850166fbda534d22db5f13d0002ad12292bac9e",
+          "source_start": 0,
+          "source_duration": 0.56,
+          "pcm_sha256": "6e395752cab0b6742b50673b6296a742bd9a9ce73ea95993f710c6b973748353",
+          "peak": 0.26806,
+          "rms": 0.01238,
+          "gain_db": 4.69,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "plate-finish.mp3",
+          "source_sha256": "2ca14d4f7c052bbbc116abf34b4769cce81562a11d0e1770535d82666be00c7e",
+          "source_start": 0,
+          "source_duration": 0.6,
+          "pcm_sha256": "5cf19e41701b8279b8ca9a5128d35ef7b4c03983c2128c4f9fa1461dcb3b1d63",
+          "peak": 0.28803,
+          "rms": 0.01589,
+          "gain_db": 4.07,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "tick": [
+        {
+          "source": "plate-tick.mp3",
+          "source_sha256": "5de377203ca92fa541344777f592150720355b80f7dc25b69cda30023213b2ac",
+          "source_start": 0,
+          "source_duration": 0.075011,
+          "pcm_sha256": "a6352b07553f6089492ae2e00619039c25d94fae70be9adf57175dafeeb2c08a",
+          "peak": 0.19089,
+          "rms": 0.00766,
+          "gain_db": 7.64,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "timeout": [
+        {
+          "source": "plate-timeout.mp3",
+          "source_sha256": "856299f96a8c7e81942f13986a4b6bb525536465eb1e6a41c4a2e15bc8d54ab8",
+          "source_start": 0,
+          "source_duration": 0.4,
+          "pcm_sha256": "f582f99971f4edd27f09f6ffcbce95b3554a5cbdcb1b7c1c5d57fe770ebc5134",
+          "peak": 0.28329,
+          "rms": 0.02766,
+          "gain_db": 4.21,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 44870,
+    "sha256": "4ea2f8d1fe33f57de02b72b12ecb71f485bd2c0a38037388326c9061c847f05b",
+    "duration": 3.660113
+  },
+  "fener": {
+    "file": "world-fener",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.276009
+        ]
+      ],
+      "start": [
+        [
+          0.276009,
+          0.436009
+        ]
+      ],
+      "confirm": [
+        [
+          0.712018,
+          0.696009
+        ]
+      ],
+      "gate": [
+        [
+          1.408027,
+          1.136009
+        ]
+      ],
+      "plate": [
+        [
+          2.544036,
+          0.356009
+        ]
+      ],
+      "wrong": [
+        [
+          2.900045,
+          0.145896
+        ]
+      ],
+      "land": [
+        [
+          3.045941,
+          0.139025
+        ],
+        [
+          3.184966,
+          0.141565
+        ],
+        [
+          3.326531,
+          0.145896
+        ]
+      ],
+      "jump": [
+        [
+          3.472426,
+          0.111565
+        ],
+        [
+          3.583991,
+          0.105896
+        ],
+        [
+          3.689887,
+          0.119025
+        ]
+      ],
+      "pickup": [
+        [
+          3.808912,
+          0.256009
+        ]
+      ],
+      "win": [
+        [
+          4.064921,
+          1.346009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 16.45,
+          "source_duration": 0.24,
+          "pcm_sha256": "dce9c8fb98320ebcc3dda96c83aa30073ab9e8b446fc04bead0be3b3ab894d96",
+          "peak": 1.01512,
+          "rms": 0.10037,
+          "gain_db": -6.88,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "02_Metal_Mentese.wav",
+          "source_sha256": "c1fcb7d7234a74435e71650e529d5c5b1c5d54a297105ca418f7b68a26f9b522",
+          "source_start": 0.82,
+          "source_duration": 0.4,
+          "pcm_sha256": "faf7d14a31306a623e6e612cf5ee4296e9f627978e9d4c1530b8892cb322a085",
+          "peak": 0.10153,
+          "rms": 0.01241,
+          "gain_db": 13.12,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "gate-latch.mp3",
+          "source_sha256": "07d512dd55143a82bb4ed3905024582e696ec0dcc552cbcdf8d14efccf314b6b",
+          "source_start": 0,
+          "source_duration": 0.66,
+          "pcm_sha256": "8f8f8ea5b24eec9b0132553196f13dcdaf8a5b60ef58531b9f958030bba6e2af",
+          "peak": 0.36396,
+          "rms": 0.02154,
+          "gain_db": 2.03,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "gate": [
+        {
+          "source": "gate-open.mp3",
+          "source_sha256": "72ff32b831afbad651f46e04deee9494d1c83d0caff15996112d9a212b1c541e",
+          "source_start": 0,
+          "source_duration": 1.1,
+          "pcm_sha256": "8058657924c08d99c86d529a343d835942d44d8ed7c1ee669dc7924be40b29aa",
+          "peak": 0.34386,
+          "rms": 0.01782,
+          "gain_db": 2.53,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "plate": [
+        {
+          "source": "stone-plate.mp3",
+          "source_sha256": "378db19ca20e3c01c9a535ce45bb78203a6b54d0c763aa4467794d5fbe623326",
+          "source_start": 0,
+          "source_duration": 0.32,
+          "pcm_sha256": "ac2d53ebabbb119b1e5006f0d91fcbf724b7cf2daa47d45a764897d4f9568834",
+          "peak": 0.29667,
+          "rms": 0.02675,
+          "gain_db": 3.81,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "stone-fall.mp3",
+          "source_sha256": "e85423237b5bb761544781e6a76d799eb0a9ec3d77637004570da89344981aff",
+          "source_start": 0,
+          "source_duration": 0.109887,
+          "pcm_sha256": "4c4ffd040d39de52ef7f582d169f1cee6e38f1b1e4b73d4a93b9debc71189ebf",
+          "peak": 0.21166,
+          "rms": 0.02454,
+          "gain_db": 6.74,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "land": [
+        {
+          "source": "step1.mp3",
+          "source_sha256": "6ae5d006a5bb18c97f58bb635b230f2f90c9847941b679afbb51b4304a0d2b1b",
+          "source_start": 0,
+          "source_duration": 0.103016,
+          "pcm_sha256": "0fef250672a03f4097121fcc786219f30fd850d4f4f149dd6f3f2779fd139f5d",
+          "peak": 0.53532,
+          "rms": 0.05368,
+          "gain_db": -1.32,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "step2.mp3",
+          "source_sha256": "901c67d7a6073ea3806c4aadfe3f5aade86a508e200af1b74a208e5012f19481",
+          "source_start": 0,
+          "source_duration": 0.105556,
+          "pcm_sha256": "5e2d95ce3352d7e721a09428a6c7e911142e523e675738931fbf4e89086b1172",
+          "peak": 0.52119,
+          "rms": 0.04554,
+          "gain_db": -1.08,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "step3.mp3",
+          "source_sha256": "d3c48b0df6b298706c79248d69ffab8a3f7a92fe7c032efad9846feff210d074",
+          "source_start": 0,
+          "source_duration": 0.109887,
+          "pcm_sha256": "9e21dc4a322e077ab2e03a4fd7d2b1550e9592c9022a6278423b3e0c9ae7bea4",
+          "peak": 0.52679,
+          "rms": 0.04322,
+          "gain_db": -1.18,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "jump": [
+        {
+          "source": "step2.mp3",
+          "source_sha256": "901c67d7a6073ea3806c4aadfe3f5aade86a508e200af1b74a208e5012f19481",
+          "source_start": 0.03,
+          "source_duration": 0.075556,
+          "pcm_sha256": "326e4ab91006108e87f4b541c86843f8085b9ad450c8e48cef52fef44c3cfc68",
+          "peak": 0.01918,
+          "rms": 0.00633,
+          "gain_db": 18.0,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "step3.mp3",
+          "source_sha256": "d3c48b0df6b298706c79248d69ffab8a3f7a92fe7c032efad9846feff210d074",
+          "source_start": 0.04,
+          "source_duration": 0.069887,
+          "pcm_sha256": "ffa93005688329029fc1c81ba37f6ea81f5b2bec9914d59f22881b712b870297",
+          "peak": 0.01738,
+          "rms": 0.00545,
+          "gain_db": 18.0,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "step1.mp3",
+          "source_sha256": "6ae5d006a5bb18c97f58bb635b230f2f90c9847941b679afbb51b4304a0d2b1b",
+          "source_start": 0.02,
+          "source_duration": 0.083016,
+          "pcm_sha256": "cbe7238c445dd7bbbae318e39e9da1fb0bb45b5e1d50a71ede9ceccaefbae402",
+          "peak": 0.02097,
+          "rms": 0.00645,
+          "gain_db": 18.0,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "seal-pickup.mp3",
+          "source_sha256": "7a1601c9cfac3bc07478a88e571468b0dfd6908fe0e940200267d26e893a78db",
+          "source_start": 0,
+          "source_duration": 0.22,
+          "pcm_sha256": "f0b76eea3089973753f4f6a507ff7ec6cc5050d823ff56adec7883e6d8f817a7",
+          "peak": 0.34693,
+          "rms": 0.01598,
+          "gain_db": 2.45,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "gate-finish.mp3",
+          "source_sha256": "dfb557693793d830bfc7b84145e5ed9e09e85257d3a2f6144d23b649d27e199f",
+          "source_start": 0,
+          "source_duration": 1.31,
+          "pcm_sha256": "d8a500b757b46ca8351666fc101ad6205760f7b3d5a16b7bf6ba65f7b4d3a9a2",
+          "peak": 0.27535,
+          "rms": 0.01548,
+          "gain_db": 4.46,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 65872,
+    "sha256": "790f0890c6c5d2f0b99e7b91dbe7c0e527a8d96613793ede736a36d80286fa14",
+    "duration": 5.41093
+  },
+  "courier": {
+    "file": "world-courier",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.186009
+        ]
+      ],
+      "start": [
+        [
+          0.186009,
+          0.686009
+        ]
+      ],
+      "jump": [
+        [
+          0.872018,
+          0.256009
+        ],
+        [
+          1.128027,
+          0.296009
+        ]
+      ],
+      "land": [
+        [
+          1.424036,
+          0.316009
+        ],
+        [
+          1.740045,
+          0.346009
+        ],
+        [
+          2.086054,
+          0.366009
+        ]
+      ],
+      "step": [
+        [
+          2.452063,
+          0.236009
+        ],
+        [
+          2.688073,
+          0.256009
+        ],
+        [
+          2.944082,
+          0.276009
+        ]
+      ],
+      "pickup": [
+        [
+          3.220091,
+          0.456009
+        ]
+      ],
+      "crash": [
+        [
+          3.6761,
+          0.586009
+        ]
+      ],
+      "win": [
+        [
+          4.262109,
+          0.666009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "switch.mp3",
+          "source_sha256": "fa92881d360d0644c3225bb06df957bdd33e65276302aa8bc97111efd8204ce0",
+          "source_start": 0.24,
+          "source_duration": 0.15,
+          "pcm_sha256": "90da8ff0ecaf30de4ec2e5d184183c441fb17d9e244f6e5c30ee724ce6859ddb",
+          "peak": 0.73802,
+          "rms": 0.04951,
+          "gain_db": -4.11,
+          "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "lightdoor.mp3",
+          "source_sha256": "cfda948eac7b5c6f431276f15ad1745cf3db970ec4125e14d697865ea0b384fa",
+          "source_start": 1.96,
+          "source_duration": 0.65,
+          "pcm_sha256": "b68dc71978d26d59f82a99ca4818a6af0b41fc10da4321e9bc1aeaebbbdeb212",
+          "peak": 0.99943,
+          "rms": 0.13693,
+          "gain_db": -6.74,
+          "source_url": "https://bigsoundbank.com/light-door-s0224.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "jump": [
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 0.2,
+          "source_duration": 0.22,
+          "pcm_sha256": "40a1250c2ccf48b51da49d05c4c3fc3e4ca11b81a05c76f086c7f02aab31ddde",
+          "peak": 0.19872,
+          "rms": 0.02758,
+          "gain_db": 7.29,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 2.95,
+          "source_duration": 0.26,
+          "pcm_sha256": "d2e07e2bf8df3606aa4570df0ff136d7dd2754d84267acb4ede3cb1216f68fd5",
+          "peak": 0.40091,
+          "rms": 0.03329,
+          "gain_db": 1.19,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "land": [
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 1.0,
+          "source_duration": 0.28,
+          "pcm_sha256": "701e6154a82e932478ae21d62ea857e3e6f22159b7a12a9e263d0ee856e1968e",
+          "peak": 0.22865,
+          "rms": 0.02848,
+          "gain_db": 6.07,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 4.6,
+          "source_duration": 0.31,
+          "pcm_sha256": "c2bc9131900a342a1c5af69bc8d70db23cf77efe1ea092edf9ea7ae0db771523",
+          "peak": 0.3554,
+          "rms": 0.03858,
+          "gain_db": 2.24,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 5.52,
+          "source_duration": 0.33,
+          "pcm_sha256": "c22860fd1e600b88004d71e5de6a7ba81736a3f453e8632bf558c9910293ca3e",
+          "peak": 1.05678,
+          "rms": 0.09424,
+          "gain_db": -7.22,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "step": [
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 0.6,
+          "source_duration": 0.2,
+          "pcm_sha256": "50c2be8a842a6fa7c5eb0aaaebf166b00252329a5f7ba29cb8bf9e7e6c34c30a",
+          "peak": 0.41658,
+          "rms": 0.05559,
+          "gain_db": 0.86,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 2.1,
+          "source_duration": 0.22,
+          "pcm_sha256": "1ae0a5ad4a9a31e0b22a89e3060b78d023e15d2dad8df235b8cd2c45b72f1caf",
+          "peak": 0.055,
+          "rms": 0.0053,
+          "gain_db": 18.0,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 6.3,
+          "source_duration": 0.24,
+          "pcm_sha256": "87ee2edbcd61eceb14fc8579fb989f0e047afb8a55d3e2a80eef8c61d9adcfbe",
+          "peak": 0.2848,
+          "rms": 0.02858,
+          "gain_db": 4.16,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "07_Sayfa_Cevirme.wav",
+          "source_sha256": "5dabe0b0a2b89d9ede1e6420a5f815a8d4da924a12b636136eb423fce7235c69",
+          "source_start": 1.6,
+          "source_duration": 0.42,
+          "pcm_sha256": "9f9c34e9f4a84736444051ea5728cb964838d331d25fe0824cdcb42caa274cd8",
+          "peak": 0.13409,
+          "rms": 0.00708,
+          "gain_db": 10.71,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "crash": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 11.65,
+          "source_duration": 0.55,
+          "pcm_sha256": "af1727f04e3cb3d828dd5931d60f69dfa929cbea63fbdd27290a786b42c7caf3",
+          "peak": 1.00919,
+          "rms": 0.055,
+          "gain_db": -6.82,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "lightdoor.mp3",
+          "source_sha256": "cfda948eac7b5c6f431276f15ad1745cf3db970ec4125e14d697865ea0b384fa",
+          "source_start": 7.63,
+          "source_duration": 0.63,
+          "pcm_sha256": "faf50ca5597f426abc8c56be64ecdf7c6046bdcd9a02751f33b23e68c90ba1e3",
+          "peak": 0.39887,
+          "rms": 0.03657,
+          "gain_db": 1.24,
+          "source_url": "https://bigsoundbank.com/light-door-s0224.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 59916,
+    "sha256": "3712dbcb48f246ecd277ed2eef830949c779cc8c6ca50370099876f5a646e059",
+    "duration": 4.928118
+  },
+  "dolmus": {
+    "file": "world-dolmus",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.176009
+        ]
+      ],
+      "start": [
+        [
+          0.176009,
+          0.616009
+        ]
+      ],
+      "drive": [
+        [
+          0.792018,
+          0.176009
+        ]
+      ],
+      "wait": [
+        [
+          0.968027,
+          0.176009
+        ]
+      ],
+      "pickup": [
+        [
+          1.144036,
+          1.186009
+        ]
+      ],
+      "wrong": [
+        [
+          2.330045,
+          0.566009
+        ]
+      ],
+      "win": [
+        [
+          2.896054,
+          0.636009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 0.4,
+          "source_duration": 0.14,
+          "pcm_sha256": "d11986b5ab0b5ec2447ff10b6c88ad8bb74aea3c7b2bba7f58bb0c44b0ffd070",
+          "peak": 0.44185,
+          "rms": 0.04682,
+          "gain_db": 0.35,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 0.28,
+          "source_duration": 0.58,
+          "pcm_sha256": "4f74c3f5808e693c530c643f57eba2e9890ebf53f8dfc259a3bbe559acb4d610",
+          "peak": 0.9981,
+          "rms": 0.10328,
+          "gain_db": -6.73,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "drive": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 1.08,
+          "source_duration": 0.14,
+          "pcm_sha256": "810d58bb9455e0b6303d9e453e8a3a7e05e82e48628251d025907d3cef07611e",
+          "peak": 0.42728,
+          "rms": 0.04679,
+          "gain_db": 0.64,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wait": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 1.76,
+          "source_duration": 0.14,
+          "pcm_sha256": "ffdb3b07ca02e868614c3a3c259b783e8670883ab5a12e8722a8d495164eecf7",
+          "peak": 0.45755,
+          "rms": 0.04606,
+          "gain_db": 0.05,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "slide.mp3",
+          "source_sha256": "76bc15bcd6cea2965212855a905bf379c9d5c3b6efa1522a6e276dc75eca28a5",
+          "source_start": 0.12,
+          "source_duration": 1.15,
+          "pcm_sha256": "17fd07db252d0b163ebcaf96d4428be8990d60fff3fbeb9432c1f8f91f7ef64a",
+          "peak": 0.25969,
+          "rms": 0.05181,
+          "gain_db": 4.97,
+          "source_url": "https://bigsoundbank.com/car-sliding-door-closing-s1511.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "traffic-horn.mp3",
+          "source_sha256": "6f972025946dc74813a14ef8ae592966b3a0f66cc40ca2da76bf0c29e4c685e7",
+          "source_start": 0,
+          "source_duration": 0.53,
+          "pcm_sha256": "2d899d63840c5b1cf4c304d4682655bd1a4f47823b0ac0556932731b70a4e331",
+          "peak": 0.32769,
+          "rms": 0.13748,
+          "gain_db": 2.95,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 6.02,
+          "source_duration": 0.6,
+          "pcm_sha256": "474ea0dd87f129214c0059eb9cefbb799aa67db7b6cec7ac3c3e3e56a53f11f5",
+          "peak": 0.27117,
+          "rms": 0.01419,
+          "gain_db": 4.59,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 43302,
+    "sha256": "f7b571798b84303a3eeda7630e93db1cdcd225ebd4cb14800ce00aba6200ea6c",
+    "duration": 3.532063
+  },
+  "football": {
+    "file": "world-football",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.186009
+        ]
+      ],
+      "start": [
+        [
+          0.186009,
+          0.466009
+        ]
+      ],
+      "confirm": [
+        [
+          0.652018,
+          0.246054
+        ],
+        [
+          0.898073,
+          0.256009
+        ],
+        [
+          1.154082,
+          0.256009
+        ]
+      ],
+      "wall": [
+        [
+          1.410091,
+          0.276009
+        ]
+      ],
+      "goal": [
+        [
+          1.6861,
+          1.086009
+        ]
+      ],
+      "win": [
+        [
+          2.772109,
+          0.536009
+        ]
+      ],
+      "wrong": [
+        [
+          3.308118,
+          0.356009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "switch.mp3",
+          "source_sha256": "fa92881d360d0644c3225bb06df957bdd33e65276302aa8bc97111efd8204ce0",
+          "source_start": 0.78,
+          "source_duration": 0.15,
+          "pcm_sha256": "22857251cc047857c4dfa0152c202c089d769ac6ceec674cc28341dffa4e3a72",
+          "peak": 0.70858,
+          "rms": 0.03962,
+          "gain_db": -3.75,
+          "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "match-whistle.mp3",
+          "source_sha256": "869dd1c91ddc8639b685d2414eaf65bc9f3c665868871d77f15b139c57ce2a18",
+          "source_start": 0,
+          "source_duration": 0.43,
+          "pcm_sha256": "76521842d054a7f5496966c03bdcd8c11bc683f999e906995ee6304270dd7157",
+          "peak": 0.47745,
+          "rms": 0.14745,
+          "gain_db": -0.32,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "ball-kick1.mp3",
+          "source_sha256": "d42ac90a9ecf654e42dd777c705fb3800445210fa0d6515b0d320cdef4783e71",
+          "source_start": 0,
+          "source_duration": 0.210045,
+          "pcm_sha256": "45e3db640f4392e9dafcfdbbd47bfa635c9af4d8edfdef61768e6a9f63da9b22",
+          "peak": 0.47719,
+          "rms": 0.05846,
+          "gain_db": -0.32,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "ball-kick2.mp3",
+          "source_sha256": "3d8800de91571d445931127237ea0db1a68b08649f582a7c49be4d4ebffecd73",
+          "source_start": 0,
+          "source_duration": 0.22,
+          "pcm_sha256": "5223fcd60f4be3005379a2faa9ecf90955a47d687fd76e27f307ff6c9696894b",
+          "peak": 0.48867,
+          "rms": 0.06763,
+          "gain_db": -0.53,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "ball-kick3.mp3",
+          "source_sha256": "36a1a070bd1d0c667e7939e21b5ac378ac39a319a78b33249341543aa9124531",
+          "source_start": 0,
+          "source_duration": 0.22,
+          "pcm_sha256": "ae5993cb2359d6ae77b37e7587f1ab64299e7eb2d1e61a5e6d7acd1e89287c7a",
+          "peak": 0.47031,
+          "rms": 0.06365,
+          "gain_db": -0.19,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wall": [
+        {
+          "source": "ball.mp3",
+          "source_sha256": "ac31ec762a4bea334faa35024f9ecdc151cad2f6d40db7a47f92155728b434ab",
+          "source_start": 5.18,
+          "source_duration": 0.24,
+          "pcm_sha256": "1c6c3ab64146df017d8a36644d4be7817fa23966cb32976c125a10a69ab0356d",
+          "peak": 0.65978,
+          "rms": 0.05753,
+          "gain_db": -3.13,
+          "source_url": "https://bigsoundbank.com/ball-kicked-s1044.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "goal": [
+        {
+          "source": "applause.mp3",
+          "source_sha256": "39a42980f56583234a64e8f01e0ad26504f7bf3d4a7d08fdfd5c298a740dce10",
+          "source_start": 1.0,
+          "source_duration": 1.05,
+          "pcm_sha256": "ed5451d01a6d67a8864921a71897d12672af1d38abafca28a4cb5f60e0e2ca22",
+          "peak": 0.66046,
+          "rms": 0.02333,
+          "gain_db": -3.14,
+          "source_url": "https://bigsoundbank.com/applause-about-25-50-people-2-s0813.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "match-finish.mp3",
+          "source_sha256": "4fbd0714bf7e55d6cd8f153108d60851e58c340b7b70b18092584c83c39b2e2e",
+          "source_start": 0,
+          "source_duration": 0.5,
+          "pcm_sha256": "19a8d24c1a355eba021029d7869a353eaf68403d7cf189a76d601c77e90663b9",
+          "peak": 0.47354,
+          "rms": 0.22018,
+          "gain_db": -0.25,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "whistle.mp3",
+          "source_sha256": "b97927bdba23363780cfa28dbab24cac2f958ea89a48b18473d1da29a69ff9cc",
+          "source_start": 3.61,
+          "source_duration": 0.32,
+          "pcm_sha256": "364756f144edf85e7f4997746241d9a6838a5e7920cff9f0623f64c3a9b41373",
+          "peak": 0.764,
+          "rms": 0.27233,
+          "gain_db": -4.41,
+          "source_url": "https://bigsoundbank.com/plastic-whistle-s1017.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 44870,
+    "sha256": "ecdd0ae4c346fd8b7585fc67649ef4fd9b91a3c789847adabc09b2d7c9e66397",
+    "duration": 3.664127
+  },
+  "kelime": {
+    "file": "world-kelime",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.256009
+        ]
+      ],
+      "start": [
+        [
+          0.256009,
+          0.536009
+        ]
+      ],
+      "confirm": [
+        [
+          0.792018,
+          0.416009
+        ]
+      ],
+      "pickup": [
+        [
+          1.208027,
+          0.466009
+        ]
+      ],
+      "wrong": [
+        [
+          1.674036,
+          0.416009
+        ]
+      ],
+      "win": [
+        [
+          2.090045,
+          0.636009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "marker.mp3",
+          "source_sha256": "3a9f3b146178046b7a1b4613983c838e222ed9c363f4021a28011d4930de568e",
+          "source_start": 1.62,
+          "source_duration": 0.22,
+          "pcm_sha256": "263bf6bdb85504e8c967e5f381fa88c9ee401c5e7729c991d2beba4e8d74fe24",
+          "peak": 0.45944,
+          "rms": 0.04961,
+          "gain_db": 0.01,
+          "source_url": "https://bigsoundbank.com/marker-indelible-marker-s0220.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "07_Sayfa_Cevirme.wav",
+          "source_sha256": "5dabe0b0a2b89d9ede1e6420a5f815a8d4da924a12b636136eb423fce7235c69",
+          "source_start": 0.98,
+          "source_duration": 0.5,
+          "pcm_sha256": "d0609ffb90f4d12f1c7b00bb152663260b68a747d2bf7c36a90a827874ad7886",
+          "peak": 0.77085,
+          "rms": 0.03415,
+          "gain_db": -4.48,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "pencil-mark.mp3",
+          "source_sha256": "528ed08a3e68c6cc2b193b4e3861dbf52352afeec2b452b9fbfbc3660706230e",
+          "source_start": 0,
+          "source_duration": 0.38,
+          "pcm_sha256": "8aa4f8d99d53a05de252aed94bf48ad1a624c8ca605647f88eb19937e75fc9b8",
+          "peak": 0.36804,
+          "rms": 0.03102,
+          "gain_db": 1.94,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "marker.mp3",
+          "source_sha256": "3a9f3b146178046b7a1b4613983c838e222ed9c363f4021a28011d4930de568e",
+          "source_start": 4.08,
+          "source_duration": 0.43,
+          "pcm_sha256": "9c6f11c6e9f6e8149cbd4165a0cd79a70330acc0dbfd7a0053ea1eb55edab373",
+          "peak": 0.34038,
+          "rms": 0.04811,
+          "gain_db": 2.62,
+          "source_url": "https://bigsoundbank.com/marker-indelible-marker-s0220.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "07_Sayfa_Cevirme.wav",
+          "source_sha256": "5dabe0b0a2b89d9ede1e6420a5f815a8d4da924a12b636136eb423fce7235c69",
+          "source_start": 2.55,
+          "source_duration": 0.38,
+          "pcm_sha256": "c95a3c053433d9fdccd1183f4e03dda6cdf3a90c200dea1c9c99359fc7d289ae",
+          "peak": 0.0391,
+          "rms": 0.0057,
+          "gain_db": 18.0,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "08_Kalem_Yazi.wav",
+          "source_sha256": "8d9d87ccca58c0eae92ad3da4a8ddc81855db8aeb81cd495cfe80b53cdce8e5f",
+          "source_start": 5.0,
+          "source_duration": 0.6,
+          "pcm_sha256": "f91a9c69cd773a7cc5d68dcbd916f16ae24dd24d6c87aac512959d45571a9172",
+          "peak": 0.03561,
+          "rms": 0.00281,
+          "gain_db": 18.0,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 33585,
+    "sha256": "7112aaffae214c764c29b2b2c52689c328f86ff7319565ff8a3063a0c1cba5ec",
+    "duration": 2.726054
+  },
+  "mangala": {
+    "file": "world-mangala",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.266009
+        ]
+      ],
+      "start": [
+        [
+          0.266009,
+          0.496009
+        ]
+      ],
+      "card": [
+        [
+          0.762018,
+          0.386009
+        ],
+        [
+          1.148027,
+          0.536009
+        ]
+      ],
+      "confirm": [
+        [
+          1.684036,
+          0.686009
+        ]
+      ],
+      "pickup": [
+        [
+          2.370045,
+          0.586009
+        ]
+      ],
+      "win": [
+        [
+          2.956054,
+          0.536009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 0.18,
+          "source_duration": 0.23,
+          "pcm_sha256": "5c37f8a4ce393281b3f99c01e02d1379adb53a33123f23071cecb84035a8df55",
+          "peak": 0.55348,
+          "rms": 0.03483,
+          "gain_db": -1.61,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 1.69,
+          "source_duration": 0.46,
+          "pcm_sha256": "2eb9952e8185bef64b9c6e1981f6af91e2b1c091c89bd0d95113c05fe857d5b4",
+          "peak": 1.00493,
+          "rms": 0.05396,
+          "gain_db": -6.79,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "card": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 3.08,
+          "source_duration": 0.35,
+          "pcm_sha256": "d563ee55c44040cb395ed9c3ac77fab809989772ec07ed833e3e21950448ae71",
+          "peak": 0.40262,
+          "rms": 0.01967,
+          "gain_db": 1.16,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 4.6,
+          "source_duration": 0.5,
+          "pcm_sha256": "6e7bdeca7ba1f81be7bcc15d9be3b95baef38a100d3704901a03490de75d515d",
+          "peak": 0.76591,
+          "rms": 0.03233,
+          "gain_db": -4.43,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 6.17,
+          "source_duration": 0.65,
+          "pcm_sha256": "b9bae763e01b05b6da17f726a70ec5f18aeeaa12c418f9e05885f19f91916666",
+          "peak": 0.63913,
+          "rms": 0.02357,
+          "gain_db": -2.86,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 13.17,
+          "source_duration": 0.55,
+          "pcm_sha256": "45dcd3f5f7f6d975e4fddf11dc717283dac51c6577aca251187c94aa42f80db9",
+          "peak": 1.02958,
+          "rms": 0.05311,
+          "gain_db": -7.0,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "stone.mp3",
+          "source_sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+          "source_start": 18.57,
+          "source_duration": 0.5,
+          "pcm_sha256": "9737b7f19f58e51995d764de7bc468a07bfac7b798e2cca3ecbb7ecad2c14bb7",
+          "peak": 1.01841,
+          "rms": 0.04611,
+          "gain_db": -6.9,
+          "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 42675,
+    "sha256": "4538ec9511ba26d259edec97059dbc342ca2d0818e43711dc5ac76b7367c3266",
+    "duration": 3.492063
+  },
+  "okey": {
+    "file": "world-okey",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.186009
+        ]
+      ],
+      "start": [
+        [
+          0.186009,
+          0.506009
+        ]
+      ],
+      "card": [
+        [
+          0.692018,
+          0.306009
+        ],
+        [
+          0.998027,
+          0.276009
+        ]
+      ],
+      "pickup": [
+        [
+          1.274036,
+          0.356009
+        ]
+      ],
+      "win": [
+        [
+          1.630045,
+          0.606009
+        ]
+      ],
+      "wrong": [
+        [
+          2.236054,
+          0.276009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "tile.mp3",
+          "source_sha256": "404543c424e41c342c64cf3ab5ac5bb1c5e2b640c23770a0fbef551eb1e0aaa7",
+          "source_start": 1.02,
+          "source_duration": 0.15,
+          "pcm_sha256": "3f7c87db5d6d210517e28a11117a349b9163bd5504570c4060ca4c5d60cceb8c",
+          "peak": 0.52227,
+          "rms": 0.04725,
+          "gain_db": -1.1,
+          "source_url": "https://bigsoundbank.com/small-plate-set-on-table-s1190.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "tile.mp3",
+          "source_sha256": "404543c424e41c342c64cf3ab5ac5bb1c5e2b640c23770a0fbef551eb1e0aaa7",
+          "source_start": 3.93,
+          "source_duration": 0.47,
+          "pcm_sha256": "d2c4dca4bc5afc90cc01c8f12fae6cbe61a197c33cb2e5ead99beaed33632d9b",
+          "peak": 0.25549,
+          "rms": 0.0213,
+          "gain_db": 5.11,
+          "source_url": "https://bigsoundbank.com/small-plate-set-on-table-s1190.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "card": [
+        {
+          "source": "ceramic-tap.mp3",
+          "source_sha256": "14994badf7f3cff1278666a5096b20c641b4136f002922c8171866b82f4cd023",
+          "source_start": 0,
+          "source_duration": 0.27,
+          "pcm_sha256": "56b9d373c5bee1ec133e33419f2e03486fce663542e1ba316c5e62979a24e98a",
+          "peak": 0.49238,
+          "rms": 0.04484,
+          "gain_db": -0.59,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "ceramic-tap2.mp3",
+          "source_sha256": "15666cfbaa67faec3c532390884ca9b4ca0ff3e198ef52445d12d2814898c1b3",
+          "source_start": 0,
+          "source_duration": 0.24,
+          "pcm_sha256": "7ac20c21ba34a87eac57a653abcb169bc954b80ac505d513960d47b9746aed5e",
+          "peak": 0.4701,
+          "rms": 0.042,
+          "gain_db": -0.19,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "pickup": [
+        {
+          "source": "tile.mp3",
+          "source_sha256": "404543c424e41c342c64cf3ab5ac5bb1c5e2b640c23770a0fbef551eb1e0aaa7",
+          "source_start": 5.83,
+          "source_duration": 0.32,
+          "pcm_sha256": "da433f2d4c043609f92e6229538c6c519fff81f6f4c2c3c68158720854102c62",
+          "peak": 0.39903,
+          "rms": 0.02436,
+          "gain_db": 1.24,
+          "source_url": "https://bigsoundbank.com/small-plate-set-on-table-s1190.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "tile.mp3",
+          "source_sha256": "404543c424e41c342c64cf3ab5ac5bb1c5e2b640c23770a0fbef551eb1e0aaa7",
+          "source_start": 9.45,
+          "source_duration": 0.57,
+          "pcm_sha256": "01f05ee7da2e7dae5556a92d4140e3b76d1b82ad2367a9ddcb8fab4c22d47903",
+          "peak": 0.77404,
+          "rms": 0.04795,
+          "gain_db": -4.52,
+          "source_url": "https://bigsoundbank.com/small-plate-set-on-table-s1190.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "tile.mp3",
+          "source_sha256": "404543c424e41c342c64cf3ab5ac5bb1c5e2b640c23770a0fbef551eb1e0aaa7",
+          "source_start": 12.76,
+          "source_duration": 0.24,
+          "pcm_sha256": "eaf12670d549e079a16816eab462682d95adc13f421099f3c015a241be21c356",
+          "peak": 0.47103,
+          "rms": 0.02602,
+          "gain_db": -0.21,
+          "source_url": "https://bigsoundbank.com/small-plate-set-on-table-s1190.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 31077,
+    "sha256": "e33f8a9be2672bc2e492848d6705954e3e6564af47076f39057ace44cbb5eb32",
+    "duration": 2.512063
+  },
+  "tavla": {
+    "file": "world-tavla",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.206009
+        ]
+      ],
+      "roll": [
+        [
+          0.206009,
+          0.646009
+        ],
+        [
+          0.852018,
+          1.056009
+        ]
+      ],
+      "move": [
+        [
+          1.908027,
+          0.316009
+        ]
+      ],
+      "confirm": [
+        [
+          2.224036,
+          0.386009
+        ]
+      ],
+      "win": [
+        [
+          2.610045,
+          0.716009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "wood-tap.mp3",
+          "source_sha256": "7e6f7e67a5f33a039b7a27644da97bf133676e4e3cc45ccea11db06a7d5098d3",
+          "source_start": 0,
+          "source_duration": 0.17,
+          "pcm_sha256": "4293c02afafac473f120c5d70e63ddb8c21a6b7adb6042bb8a3f0e69a1c7d389",
+          "peak": 0.48824,
+          "rms": 0.04197,
+          "gain_db": -0.52,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "roll": [
+        {
+          "source": "dice-roll1.mp3",
+          "source_sha256": "0d06d9989817b07814027a6e6f44301eb81a0fa2f37cad74791b78229d1be6e6",
+          "source_start": 0,
+          "source_duration": 0.61,
+          "pcm_sha256": "f21800958a4965d22b5b71453d6132789701947f6fb89938cb0a9034f9a06001",
+          "peak": 0.46207,
+          "rms": 0.01191,
+          "gain_db": -0.04,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        },
+        {
+          "source": "dice-roll2.mp3",
+          "source_sha256": "c294461a2322f4a710d960a05be06230fbf9cb9cadd7607d500a4a0a377cea8d",
+          "source_start": 0,
+          "source_duration": 1.02,
+          "pcm_sha256": "e3ce4939d2e94e55328e2d3f0f017dfe937b411a3a6a2d57358cf8afa2bb6ef3",
+          "peak": 0.49542,
+          "rms": 0.00912,
+          "gain_db": -0.64,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "move": [
+        {
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 7.26,
+          "source_duration": 0.28,
+          "pcm_sha256": "5a2e4ccf4815917d563ebf72cb65d1101a2d5f02e07bc8ccc27de9ed6e11be83",
+          "peak": 0.87383,
+          "rms": 0.03077,
+          "gain_db": -5.57,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 10.25,
+          "source_duration": 0.35,
+          "pcm_sha256": "5ee6f91cca3fb775325b511ca6607b878cf8172135e1e9597eedcb0c5327719a",
+          "peak": 0.82151,
+          "rms": 0.0274,
+          "gain_db": -5.04,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 12.8,
+          "source_duration": 0.68,
+          "pcm_sha256": "d994cfef3d012fe683f8f87cf534e5c5386a8fdb583e56df2709ec0aca255431",
+          "peak": 0.60418,
+          "rms": 0.01581,
+          "gain_db": -2.37,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 40795,
+    "sha256": "9db095c1abc80eb8d3fb1ba35dd94fcf32bd8e60a1c48bae8538cb738679926c",
+    "duration": 3.326054
+  },
+  "refleks": {
+    "file": "world-refleks",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.186009
+        ]
+      ],
+      "confirm": [
+        [
+          0.186009,
+          0.216009
+        ]
+      ],
+      "wrong": [
+        [
+          0.402018,
+          0.196009
+        ]
+      ],
+      "win": [
+        [
+          0.598027,
+          0.436009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "switch.mp3",
+          "source_sha256": "fa92881d360d0644c3225bb06df957bdd33e65276302aa8bc97111efd8204ce0",
+          "source_start": 1.26,
+          "source_duration": 0.15,
+          "pcm_sha256": "b5388b7dc18f1c91010e0b31c183177af807651c5ff0f68969a4d6ea56ff5706",
+          "peak": 0.74715,
+          "rms": 0.04185,
+          "gain_db": -4.21,
+          "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "clock.mp3",
+          "source_sha256": "86d8c2af45b11f2abc7ba09acd060d02665e52cebeca162dfde478fcf1c86458",
+          "source_start": 2.2,
+          "source_duration": 0.18,
+          "pcm_sha256": "f361abed10ff48ce92a603d85e65c90bf55ebff1a0944f2e6981cd54688939cc",
+          "peak": 0.99301,
+          "rms": 0.08867,
+          "gain_db": -6.68,
+          "source_url": "https://bigsoundbank.com/clock-s0007.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "switch.mp3",
+          "source_sha256": "fa92881d360d0644c3225bb06df957bdd33e65276302aa8bc97111efd8204ce0",
+          "source_start": 2.3,
+          "source_duration": 0.16,
+          "pcm_sha256": "4e1968335bbeb181cffb978e2a9d854395f987a8466b186868a0aa9f14fd57ac",
+          "peak": 0.76845,
+          "rms": 0.04235,
+          "gain_db": -4.46,
+          "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "alarm.mp3",
+          "source_sha256": "0f53e4ba07ff4e091f5a359a4937d812de318e9a887e924dbf3592b2a84df616",
+          "source_start": 0.6,
+          "source_duration": 0.4,
+          "pcm_sha256": "fea2c7c41ff0bb73aa0b753f4431565bb456cb7c7ee6a379319598468a84c68a",
+          "peak": 1.04414,
+          "rms": 0.16149,
+          "gain_db": -7.12,
+          "source_url": "https://bigsoundbank.com/mechanical-alarm-clock-short-ring-s1373.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 13209,
+    "sha256": "0b807fe94df4bb28588f2ed3eebd751e0cb71f48f7b82db99866e65c308a35af",
+    "duration": 1.034036
+  },
+  "serit": {
+    "file": "world-serit",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.196009
+        ]
+      ],
+      "start": [
+        [
+          0.196009,
+          0.456009
+        ]
+      ],
+      "confirm": [
+        [
+          0.652018,
+          0.196009
+        ]
+      ],
+      "crash": [
+        [
+          0.848027,
+          0.586009
+        ]
+      ],
+      "win": [
+        [
+          1.434036,
+          0.556009
+        ]
+      ],
+      "wrong": [
+        [
+          1.990045,
+          0.466009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 2.1,
+          "source_duration": 0.16,
+          "pcm_sha256": "e86f4614e73b96ee6f4a918290b46ca342d262a0fe2868c9fac502d20e56e46b",
+          "peak": 0.60547,
+          "rms": 0.06532,
+          "gain_db": -2.39,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 2.44,
+          "source_duration": 0.42,
+          "pcm_sha256": "e39575000766c02807a2ec641ff7a685e88e260c17507295228e7519367ac6e9",
+          "peak": 0.46416,
+          "rms": 0.0229,
+          "gain_db": -0.08,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 3.12,
+          "source_duration": 0.16,
+          "pcm_sha256": "5357e0611ae20b2ea5150960286be0cf7339244d2f026d66cfe537237325f23a",
+          "peak": 0.44322,
+          "rms": 0.04324,
+          "gain_db": 0.32,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "crash": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 4.38,
+          "source_duration": 0.55,
+          "pcm_sha256": "316bdaebe9e22fd214cb0a48e8cb983483df3bf688568c5041a0978c763ec381",
+          "peak": 0.69057,
+          "rms": 0.09094,
+          "gain_db": -3.53,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "lightdoor.mp3",
+          "source_sha256": "cfda948eac7b5c6f431276f15ad1745cf3db970ec4125e14d697865ea0b384fa",
+          "source_start": 9.45,
+          "source_duration": 0.52,
+          "pcm_sha256": "4ca2071f26bd4241adda4a998a1010ca3297b5108c8e310dee6f798e64727310",
+          "peak": 1.00009,
+          "rms": 0.14749,
+          "gain_db": -6.75,
+          "source_url": "https://bigsoundbank.com/light-door-s0224.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "horn.mp3",
+          "source_sha256": "178ef05252903c5c81e1b4f18bb1242c907b88868afe558b9fde1a2bdeb2b72d",
+          "source_start": 5.36,
+          "source_duration": 0.43,
+          "pcm_sha256": "68f14cf5e1170c038c0fe1e19c7876141215ab0f48cfff6575b6e16416792c6d",
+          "peak": 0.93746,
+          "rms": 0.32639,
+          "gain_db": -6.18,
+          "source_url": "https://bigsoundbank.com/klaxons-inside-car-s0558.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 30450,
+    "sha256": "28b1e5c0d3676b1f00935fe288edbd52592455ba48e2c111bcd04eddb06b31a0",
+    "duration": 2.456054
+  },
+  "nobet": {
+    "file": "world-nobet",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.236009
+        ]
+      ],
+      "start": [
+        [
+          0.236009,
+          0.456009
+        ]
+      ],
+      "page": [
+        [
+          0.692018,
+          0.826009
+        ]
+      ],
+      "confirm": [
+        [
+          1.518027,
+          0.456009
+        ]
+      ],
+      "wrong": [
+        [
+          1.974036,
+          0.286009
+        ]
+      ],
+      "win": [
+        [
+          2.260045,
+          0.406009
+        ]
+      ],
+      "tick": [
+        [
+          2.666054,
+          0.236009
+        ]
+      ],
+      "timeout": [
+        [
+          2.902063,
+          0.596009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "10_El_Feneri_Tik.wav",
+          "source_sha256": "99224869c97ecee7a941e676fd33e3b096e4af28e232eb613caef52d1162e5b5",
+          "source_start": 0.04,
+          "source_duration": 0.2,
+          "pcm_sha256": "0e75158b1b2d031fa9bf05195cac274ea30e61cf685add4f1cab99fc2636195e",
+          "peak": 0.63488,
+          "rms": 0.02378,
+          "gain_db": -2.8,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "02_Metal_Mentese.wav",
+          "source_sha256": "c1fcb7d7234a74435e71650e529d5c5b1c5d54a297105ca418f7b68a26f9b522",
+          "source_start": 0.15,
+          "source_duration": 0.42,
+          "pcm_sha256": "f24f3854bcd888c414bf0fbb8546b9aa27d949ff9eba06b09891964b1fab8b44",
+          "peak": 0.12242,
+          "rms": 0.01507,
+          "gain_db": 11.5,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "page": [
+        {
+          "source": "page.mp3",
+          "source_sha256": "8f5fbe4e0656a562d33d5a2b1773b92dae0f1e6decc3b19a3657d8018d261041",
+          "source_start": 0,
+          "source_duration": 0.79,
+          "pcm_sha256": "f0c172d059153ea07b91da7f9af333015db4d8fc8253a002d0361409fe316bf8",
+          "peak": 0.25572,
+          "rms": 0.01032,
+          "gain_db": 5.1,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "08_Kalem_Yazi.wav",
+          "source_sha256": "8d9d87ccca58c0eae92ad3da4a8ddc81855db8aeb81cd495cfe80b53cdce8e5f",
+          "source_start": 0.38,
+          "source_duration": 0.42,
+          "pcm_sha256": "1ac11f8503fb4339f98ee87e6b5ff7e921377065df755c44b37e2d9d1b9e10d8",
+          "peak": 0.06918,
+          "rms": 0.0055,
+          "gain_db": 16.46,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "06_Telsiz_Parazit.wav",
+          "source_sha256": "9713d72804bb4dfd400b62e5622e37beaac756fff017bfd5fb40ead49271eb59",
+          "source_start": 0.29,
+          "source_duration": 0.25,
+          "pcm_sha256": "c0996d902aea4017692951c0cf9d8504544449faab66fa088f67404dd15b5928",
+          "peak": 0.72965,
+          "rms": 0.22837,
+          "gain_db": -4.01,
+          "source_url": "https://github.com/soundza/soundkit/blob/main/LICENSE-AUDIO",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "07_Sayfa_Cevirme.wav",
+          "source_sha256": "5dabe0b0a2b89d9ede1e6420a5f815a8d4da924a12b636136eb423fce7235c69",
+          "source_start": 2.04,
+          "source_duration": 0.37,
+          "pcm_sha256": "c944fa3292cc4d0d178061616e4c59d67923e2343712606bb7ab0716d09a7d03",
+          "peak": 0.04068,
+          "rms": 0.00538,
+          "gain_db": 18.0,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "tick": [
+        {
+          "source": "clock.mp3",
+          "source_sha256": "86d8c2af45b11f2abc7ba09acd060d02665e52cebeca162dfde478fcf1c86458",
+          "source_start": 0.21,
+          "source_duration": 0.2,
+          "pcm_sha256": "0cb00b5743b50b1ed57b60f02dd8c62f3f57b51ba7d4eda3dc4a5001adcfe0fc",
+          "peak": 0.47073,
+          "rms": 0.05415,
+          "gain_db": -0.2,
+          "source_url": "https://bigsoundbank.com/clock-s0007.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "timeout": [
+        {
+          "source": "alarm.mp3",
+          "source_sha256": "0f53e4ba07ff4e091f5a359a4937d812de318e9a887e924dbf3592b2a84df616",
+          "source_start": 2.06,
+          "source_duration": 0.56,
+          "pcm_sha256": "e0df7102d0b4e425e4b203b8638763e97729ec7142aea08a23fbe3718f2601e3",
+          "peak": 1.00258,
+          "rms": 0.13599,
+          "gain_db": -6.77,
+          "source_url": "https://bigsoundbank.com/mechanical-alarm-clock-short-ring-s1373.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 42675,
+    "sha256": "4f062b5bd7774f38216f5c3620fb2f52140649472e43a2b43603128cac093ccf",
+    "duration": 3.498073
+  },
+  "kutu": {
+    "file": "world-kutu",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.216009
+        ]
+      ],
+      "start": [
+        [
+          0.216009,
+          0.386009
+        ]
+      ],
+      "select": [
+        [
+          0.602018,
+          0.306009
+        ]
+      ],
+      "reveal": [
+        [
+          0.908027,
+          0.386009
+        ]
+      ],
+      "offer": [
+        [
+          1.294036,
+          0.176009
+        ]
+      ],
+      "decision": [
+        [
+          1.470045,
+          0.676009
+        ]
+      ],
+      "finish": [
+        [
+          2.146054,
+          0.586009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "boxlid.mp3",
+          "source_sha256": "7092868b74e2219bd1e73cd16ecf4e2a48e01fc94a1b0f4c6c196eba5985b818",
+          "source_start": 0.25,
+          "source_duration": 0.18,
+          "pcm_sha256": "9f1130eccbddfb591a1322af03bb5a36933e901d385da53e0f0edd47bacebe07",
+          "peak": 0.01884,
+          "rms": 0.0027,
+          "gain_db": 18.0,
+          "source_url": "https://bigsoundbank.com/metal-box-lid-s0053.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "boxlid.mp3",
+          "source_sha256": "7092868b74e2219bd1e73cd16ecf4e2a48e01fc94a1b0f4c6c196eba5985b818",
+          "source_start": 1.63,
+          "source_duration": 0.35,
+          "pcm_sha256": "4817f371f1b2a950b72848c03411fd0438f3535805188018fd2a0404211eae54",
+          "peak": 0.02405,
+          "rms": 0.00233,
+          "gain_db": 18.0,
+          "source_url": "https://bigsoundbank.com/metal-box-lid-s0053.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "select": [
+        {
+          "source": "card.mp3",
+          "source_sha256": "ec191ed88ed24e6ab0f5350c3316ea2bfd31811c95cdd645be57f03bd3a6f5e5",
+          "source_start": 0,
+          "source_duration": 0.27,
+          "pcm_sha256": "880783d606caa19dd6c632030ac7024ead382c6e0f48733da7d4b822fa67d6ba",
+          "peak": 0.0215,
+          "rms": 0.00237,
+          "gain_db": 18.0,
+          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
+          "license": "CC0-1.0"
+        }
+      ],
+      "reveal": [
+        {
+          "source": "boxlid.mp3",
+          "source_sha256": "7092868b74e2219bd1e73cd16ecf4e2a48e01fc94a1b0f4c6c196eba5985b818",
+          "source_start": 3.76,
+          "source_duration": 0.35,
+          "pcm_sha256": "2a5dc203d936189cca37cb349fcc8f6b8f270afe986a4858e91268799e7bcc23",
+          "peak": 0.02155,
+          "rms": 0.0022,
+          "gain_db": 18.0,
+          "source_url": "https://bigsoundbank.com/metal-box-lid-s0053.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "offer": [
+        {
+          "source": "07_Sayfa_Cevirme.wav",
+          "source_sha256": "5dabe0b0a2b89d9ede1e6420a5f815a8d4da924a12b636136eb423fce7235c69",
+          "source_start": 0,
+          "source_duration": 0.14,
+          "pcm_sha256": "3e0b2410f5afb23a9c422a09060d3d1edf2c3b213fba20aea06e476698fa00fa",
+          "peak": 0.4578,
+          "rms": 0.01914,
+          "gain_db": 0.04,
+          "source_url": "https://ben-burnes.gumroad.com/l/MicroPacks2021",
+          "license": "CC0-1.0"
+        }
+      ],
+      "decision": [
+        {
+          "source": "lightdoor.mp3",
+          "source_sha256": "cfda948eac7b5c6f431276f15ad1745cf3db970ec4125e14d697865ea0b384fa",
+          "source_start": 3.52,
+          "source_duration": 0.64,
+          "pcm_sha256": "b3a27e566a0968c1b5cf59d04265a30d46ce0689edf137da726f49715636357e",
+          "peak": 0.37178,
+          "rms": 0.04811,
+          "gain_db": 1.85,
+          "source_url": "https://bigsoundbank.com/light-door-s0224.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "finish": [
+        {
+          "source": "lightdoor.mp3",
+          "source_sha256": "cfda948eac7b5c6f431276f15ad1745cf3db970ec4125e14d697865ea0b384fa",
+          "source_start": 12.6,
+          "source_duration": 0.55,
+          "pcm_sha256": "ceae63c49dbd092bbe81b78284ffbc30e2d47b889027c2d34025666578f226dc",
+          "peak": 0.99929,
+          "rms": 0.12022,
+          "gain_db": -6.74,
+          "source_url": "https://bigsoundbank.com/light-door-s0224.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 33585,
+    "sha256": "9449bb5178df890ef10b4174ed31a8af9e95bba1745bfefb70ed5a98a411cfbd",
+    "duration": 2.732063
+  }
+}

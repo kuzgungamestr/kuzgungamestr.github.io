@@ -23,7 +23,9 @@ const profiles={
  fener:{files:{click:'plate-touch',start:'stone-plate',confirm:'gate-latch',gate:'gate-open',plate:'stone-plate',wrong:'stone-fall',land:['step1','step2','step3'],jump:['step2','step3','step1'],pickup:'seal-pickup',win:'gate-finish'},
  levels:{click:.65,start:.78,confirm:.9,gate:.8,plate:.73,wrong:.86,land:.5,jump:.34,pickup:.88,win:.82}}
 };
+const soundWorlds={"plaka":{"file":"world-plaka","events":{"click":[[0.0,0.186009]],"start":[[0.186009,0.536009]],"confirm":[[0.722018,0.296009],[1.018027,0.326009]],"series":[[1.344036,0.296009]],"wrong":[[1.640045,0.24102]],"round":[[1.881066,0.596009]],"win":[[2.477075,0.636009]],"tick":[[3.113084,0.11102]],"timeout":[[3.224104,0.436009]]}},"fener":{"file":"world-fener","events":{"click":[[0.0,0.276009]],"start":[[0.276009,0.436009]],"confirm":[[0.712018,0.696009]],"gate":[[1.408027,1.136009]],"plate":[[2.544036,0.356009]],"wrong":[[2.900045,0.145896]],"land":[[3.045941,0.139025],[3.184966,0.141565],[3.326531,0.145896]],"jump":[[3.472426,0.111565],[3.583991,0.105896],[3.689887,0.119025]],"pickup":[[3.808912,0.256009]],"win":[[4.064921,1.346009]]}},"courier":{"file":"world-courier","events":{"click":[[0.0,0.186009]],"start":[[0.186009,0.686009]],"jump":[[0.872018,0.256009],[1.128027,0.296009]],"land":[[1.424036,0.316009],[1.740045,0.346009],[2.086054,0.366009]],"step":[[2.452063,0.236009],[2.688073,0.256009],[2.944082,0.276009]],"pickup":[[3.220091,0.456009]],"crash":[[3.6761,0.586009]],"win":[[4.262109,0.666009]]}},"dolmus":{"file":"world-dolmus","events":{"click":[[0.0,0.176009]],"start":[[0.176009,0.616009]],"drive":[[0.792018,0.176009]],"wait":[[0.968027,0.176009]],"pickup":[[1.144036,1.186009]],"wrong":[[2.330045,0.566009]],"win":[[2.896054,0.636009]]}},"football":{"file":"world-football","events":{"click":[[0.0,0.186009]],"start":[[0.186009,0.466009]],"confirm":[[0.652018,0.246054],[0.898073,0.256009],[1.154082,0.256009]],"wall":[[1.410091,0.276009]],"goal":[[1.6861,1.086009]],"win":[[2.772109,0.536009]],"wrong":[[3.308118,0.356009]]}},"kelime":{"file":"world-kelime","events":{"click":[[0.0,0.256009]],"start":[[0.256009,0.536009]],"confirm":[[0.792018,0.416009]],"pickup":[[1.208027,0.466009]],"wrong":[[1.674036,0.416009]],"win":[[2.090045,0.636009]]}},"mangala":{"file":"world-mangala","events":{"click":[[0.0,0.266009]],"start":[[0.266009,0.496009]],"card":[[0.762018,0.386009],[1.148027,0.536009]],"confirm":[[1.684036,0.686009]],"pickup":[[2.370045,0.586009]],"win":[[2.956054,0.536009]]}},"okey":{"file":"world-okey","events":{"click":[[0.0,0.186009]],"start":[[0.186009,0.506009]],"card":[[0.692018,0.306009],[0.998027,0.276009]],"pickup":[[1.274036,0.356009]],"win":[[1.630045,0.606009]],"wrong":[[2.236054,0.276009]]}},"tavla":{"file":"world-tavla","events":{"click":[[0.0,0.206009]],"roll":[[0.206009,0.646009],[0.852018,1.056009]],"move":[[1.908027,0.316009]],"confirm":[[2.224036,0.386009]],"win":[[2.610045,0.716009]]}},"refleks":{"file":"world-refleks","events":{"click":[[0.0,0.186009]],"confirm":[[0.186009,0.216009]],"wrong":[[0.402018,0.196009]],"win":[[0.598027,0.436009]]}},"serit":{"file":"world-serit","events":{"click":[[0.0,0.196009]],"start":[[0.196009,0.456009]],"confirm":[[0.652018,0.196009]],"crash":[[0.848027,0.586009]],"win":[[1.434036,0.556009]],"wrong":[[1.990045,0.466009]]}},"nobet":{"file":"world-nobet","events":{"click":[[0.0,0.236009]],"start":[[0.236009,0.456009]],"page":[[0.692018,0.826009]],"confirm":[[1.518027,0.456009]],"wrong":[[1.974036,0.286009]],"win":[[2.260045,0.406009]],"tick":[[2.666054,0.236009]],"timeout":[[2.902063,0.596009]]}},"kutu":{"file":"world-kutu","events":{"click":[[0.0,0.216009]],"start":[[0.216009,0.386009]],"select":[[0.602018,0.306009]],"reveal":[[0.908027,0.386009]],"offer":[[1.294036,0.176009]],"decision":[[1.470045,0.676009]],"finish":[[2.146054,0.586009]]}}};
 const profile=document.documentElement.dataset.soundProfile;
+const world=soundWorlds[profile];
 const selected=profiles[profile]||{files:baseFiles,levels:baseLevels};
 const files=selected.files,levels=selected.levels;
 const backgrounds={nobet:{file:"booth-vent",level:.12},serit:{file:"road-interior",level:.14}};
@@ -65,20 +67,20 @@ function activate(){
   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
  }catch{return}
  // Begin loading only after sound is enabled and a deliberate input happened.
- for(const n of new Set(Object.values(files).flat()))getBuffer(n);
+ if(world)getBuffer(world.file);else for(const n of new Set(Object.values(files).flat()))getBuffer(n);
  if(ambientWanted)startAmbient();
 }
 function play(event,preview=false){
  if(!enabled||!ctx||!files[event]||document.hidden)return;
  const now=performance.now(), prior=last.get(event)??-Infinity;if(now-prior<65)return;last.set(event,now);
- const entry=files[event];let file=entry;if(Array.isArray(entry)){let i=rotations.get(event)||0;file=entry[i%entry.length];rotations.set(event,i+1)}
+ const entry=files[event];let file=entry,clip=null;const variants=world?.events[event];if(variants?.length){let i=rotations.get(event)||0;clip=variants[i%variants.length];rotations.set(event,i+1);file=world.file}else if(Array.isArray(entry)){let i=rotations.get(event)||0;file=entry[i%entry.length];rotations.set(event,i+1)}
  const token=generation;getBuffer(file).then(buffer=>{
   if(!buffer||!enabled||token!==generation||document.hidden||ctx.state!=='running'||(!preview&&performance.now()-now>380))return;
   try{
    if(sources.size>=4){const oldest=sources.values().next().value;try{oldest.stop()}catch{};sources.delete(oldest)}
    const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;g.gain.value=levels[event]||.45;src.connect(g);g.connect(master);sources.add(src);
    src.onended=()=>{sources.delete(src);try{src.disconnect();g.disconnect()}catch{}};
-   src.start();
+   if(clip){const duration=Math.min(clip[1],buffer.duration-clip[0]);if(duration>0)src.start(0,clip[0],duration)}else src.start();
   }catch{}
  });
 }
