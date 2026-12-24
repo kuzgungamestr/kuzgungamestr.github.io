@@ -85,3 +85,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Çiftini Bul ve Işıkları Söndür arşivde: 12 aktif oyun, eski URL ve rekorlar korunur. Aktif katalog, öneriler, sitemap ve yapılandırılmış veri yeni sayıya uyumlu.
 - Plaka atölyesi: metal plaka, basış hissi, animasyon ve seri, 81 il koleksiyonu, eksik iller rotası, rütbe, sonuç ödülü; eski 10 soru günlük seed ve skor korunur. 390/320 ve masaüstü tam oynanış, 81/81, paylaşım ve PNG kontrolü.
 - Kullanıcı isteğiyle kalite ve viral potansiyel sıralaması portal/KALITE-ONCELIK.md; güncel TR pazar kanıtı ve 30 günlük tıklama hedefi SEO-STRATEJISI.md.
+
+## V1.17 — 24 Aralık 2026 — Fener ve Poyraz 2.0
+- 7 oda: zaman kilidi (4 sn ve kalıcı mandal), çifte köprü (iki ayrı rol mekanizması). 5 eski oda/rekor/URL korunur.
+- Sıçrama tamponu ve kenar toleransı, yürüyüş, iniş animasyonu, kaydırmalı yön kontrolü, fiziksel tuşlar, kampanya yıldızları, mod korunarak sonraki oda ve 1080×1920 gerçek sonuç PNG.
+- 7/7 Node çözümü, 390px oda 6 solo 16.83 sn üç yıldız, 740×390 oda 7 duo 15.95 sn üç yıldız; masaüstü oda 6 duo 6.37 sn, eski oda 1 solo 15.52 sn; rekor, pause ve PNG testleri.

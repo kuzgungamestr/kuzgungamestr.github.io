@@ -12,3 +12,11 @@ let c=create(2);to(c,0,204);to(c,1,246);jumpTo(c,1,455);expect(c,c.falls===0,'ga
 let d=create(3);to(d,0,173);to(d,1,215);jumpTo(d,1,349);to(d,1,395);advance(d,0,.1,{});expect(d,E.active(d,'duet'),'duet');to(d,0,248);expect(d,d.collected.every(Boolean),'crystals #4');exit(d);log(d);
 let e=create(4);to(e,0,123);expect(e,E.active(e,'relay')&&!e.latch.relay,'hold not bridge');to(e,1,246);jumpTo(e,1,455);to(e,1,477);expect(e,e.latch.relay,'relay bridge');to(e,0,580);to(e,1,459);jumpTo(e,1,570);expect(e,e.collected.every(Boolean),'final crystals');exit(e);log(e);
 let loss=create(2);for(let j=0;j<3;j++){to(loss,0,365);advance(loss,0,1.1,{right:true})}expect(loss,loss.phase==='lost','fall limit');console.log('5/5 solved; three falls lost.');
+// Timed lock: must be activated from elevated Poyraz pad, stays active briefly after leaving, expires.
+let t=create(5);to(t,0,427);to(t,1,227);jumpTo(t,1,317);to(t,1,353);advance(t,1,.06,{});expect(t,E.active(t,'clock'),'clock initially opens');const remaining=t.timed.clock-t.time;assert(remaining>3);to(t,0,565);expect(t,t.latch.clock,'Fener latches permanent gate');to(t,0,602);expect(t,t.collected.every(Boolean),'clock crystals');exit(t);log(t);
+let expired=create(5);to(expired,1,227);jumpTo(expired,1,317);to(expired,1,353);advance(expired,1,.05,{});expect(expired,E.active(expired,'clock'),'timer active');to(expired,1,418);advance(expired,0,4.5,{});expect(expired,!E.active(expired,'clock'),'timer expires off pad');to(expired,1,353); // need jump back to platform, not simply walk below
+// Two separate bridges: Poyraz can cross first gap, Fener latches second.
+let h=create(6);to(h,0,151);to(h,1,183);jumpTo(h,1,350);expect(h,h.falls===0&&h.latch.first,'first bridge');to(h,0,414);expect(h,h.latch.second,'second bridge');to(h,1,529);jumpTo(h,1,619);expect(h,h.collected.every(Boolean),'double crystals');to(h,1,704);advance(h,1,.7,{});exit(h);log(h);
+// Jump buffer when input occurs just before first ground contact.
+let buf=E.begin(E.make(0));E.tick(buf,E.STEP,[{jump:true},{}]);E.tick(buf,E.STEP,[{},{}]);assert(buf.players[0].vy<0);
+console.log('7/7 solved; timed expiry and persistent latch, independent bridges, initial jump buffering');
