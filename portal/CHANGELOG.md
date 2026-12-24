@@ -143,3 +143,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## V1.28 — 24 Aralık 15:40 TRT, paylaşım kartları
 - Ana portal, Plaka Kapışması, Fener ve Poyraz, Mahalle Maçı için kendi mevcut vektör oyun sahnelerinden 1200×630 JPEG paylaşım önizleme kartları (81–96 KB); aynı özgün oyun renkleri ve tipografi. SVG kapaklar ve katalog tasarımı değişmedi.
 - Dört canlı HTML'nin yalnızca Open Graph image alanları değişir: JPEG URL, MIME, boyut, alt açıklaması. Canonical, oyun bağlantıları, JavaScript, SEO metinleri ve gerçek skor/oda hash/deep link'leri korunur. Meta resmi kaynak: https://developers.facebook.com/docs/sharing/webmasters/ . WhatsApp/Instagram önizlemesi veya trafik artışı henüz ölçülmedi.
+
+## V1.29 — 24 Aralık 16:09 TRT
+- Mahalle Dolmuşu: dört mevcut hattı tamamlayınca Pazar dönüşü açılır. Beşinci hatta kısa ama ışıklı ana cadde ile daha uzun, sakin arka sokak haritada ayrı izlerle gösterilir; rota serbest, gerçek hamle ve ışık kuralları geçerli.
+- Gerçek binen/inen yolcularla durak düğmesi ve canlı geri bildirim, araç doluluğu yerine mevcut yolcu sayısı, sefer puanı makbuzu (teslim edilen yolcu + kalan hamle − hata) ve gerçek sonuç paylaşımı. Önceki dört rota, puan formülü, kayıt anahtarı ve ses korunur.
+- 390px gerçek DOM 17 hamle 930pt 3★, 320px 20 hamle 885pt 3★; önceki 655pt sefer, kayıt/yeniden yükleme, rekor korunması, 740×390 harita/kontrol taşması düzeltildi, 1366px devam, paylaşım kopyalandı. Beş motor rota ve iki farklı güzergâh, 11 regresyon seti. Fiziksel telefon testi yapılmadı.
