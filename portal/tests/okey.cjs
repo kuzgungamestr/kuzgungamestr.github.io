@@ -19,3 +19,18 @@ for(let n=0;n<36;n++){
 }
 let s=O.start(rng);const badTile=s.hands[0][0],before=JSON.stringify(s);assert.equal(O.discard(s,badTile,true),false);assert.equal(JSON.stringify(s),before);assert(O.discard(s,badTile));assert(O.draw(s,'discard'));assert.equal(O.discard(s,badTile),false);
 console.log({matches:36,wins,draws,max,checks:'joker, sahte, wrap, pairs, conservation, turn, save, discard'});
+const P=require('../../okey-oyna/puzzles');
+assert.equal(P.bank.length,12);
+for(const [i,p] of P.bank.entries()){
+ assert.equal(new Set([p.indicator,...p.hand]).size,16);assert.equal(p.hand.length,15);
+ assert(p.hand.every(id=>Number.isInteger(id)&&id>=0&&id<106));
+ const winners=P.solutions(p);assert(winners.length>0&&winners.length<15);
+ for(const id of winners){const w=P.solve(p,id);assert(w&&w.groups.flat().length===14);assert.equal(new Set(w.groups.flat().map(t=>t.id)).size,14);assert(!w.groups.flat().some(t=>t.id===id));if(p.goal==='pairs')assert.equal(w.kind,'pairs');if(p.goal==='joker')assert.equal(O.real(id,p.indicator),-1)}
+ const wrong=p.hand.filter(id=>!winners.includes(id));let s=P.sanitize(p,{wrong:[wrong[0],wrong[0],winners[0],-1],hint:true,solved:winners[0]});assert.equal(s.wrong.length,1);assert.equal(P.stars(s),1);assert(P.ended(s));assert.equal(P.stars(P.sanitize(p,{solved:winners[0]})),3);
+ s=P.sanitize(p,{wrong:wrong.slice(0,3),solved:winners[0]});assert(P.ended(s));assert.equal(P.stars(s),0);
+ assert.equal(new Set(P.shuffled(p,i)).size,15);assert.deepEqual(P.shuffled(p,i),P.shuffled(p,i));
+ for(let n=0;n<=3;n++)assert.deepEqual(P.target(String(i),String(n)),{id:i,stars:n});
+}
+for(const [id,score] of [['12','3'],['01','1'],['0','4'],['0','-1'],['1','3x']])assert.equal(P.target(id,score),null);
+assert.equal(P.dailyId('2026-12-24'),0);assert.equal(P.dailyId('2026-12-23'),11);assert.equal(P.dailyId('2027-01-05'),0);assert.equal(P.day(new Date('2026-12-23T21:30:00Z')),'2026-12-24');
+console.log('12 original legal racks; exact solution, pair/joker/fake/wrap, first result and target constraints PASS');
