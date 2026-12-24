@@ -87,3 +87,5 @@ body{background:#f7f4ec;color:#12243b}.wrap{width:min(1260px,calc(100% - 36px))}
 .portal-home .hero .play{min-height:44px;align-items:center}
 .portal-home .hero .copy p{max-width:180px}
 }
+
+@media(max-width:580px){.portal-home .hero.hero-plaka{height:164px;min-height:164px}.portal-home .hero.hero-plaka .hero-art picture img{object-position:center center}.portal-home .hero.hero-plaka .hero-art:after{background:linear-gradient(90deg,#132a41 0%,#132a41f7 25%,#132a4180 49%,transparent 74%)}.portal-home .hero.hero-plaka .copy{width:74%;padding:10px 12px}.portal-home .hero.hero-plaka .copy h2{font-size:29px;line-height:.95;margin:2px 0 3px}.portal-home .hero.hero-plaka .copy p{max-width:157px;margin:4px 0 6px;font-size:11px}.portal-home .hero.hero-plaka .copy .kicker{font-size:10px;margin:0 0 2px}.portal-home .hero.hero-plaka .play{min-height:44px;padding:7px 10px;font-size:11px}.portal-home .hero.hero-plaka .hero-meta{display:none}}

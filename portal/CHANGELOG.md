@@ -80,3 +80,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Eski refleks-testi adresinde 5 geçerli ölçüm, 12 sinyalli günlük yarış ve antrenman, aynı ekranda eşzamanlı iki kişi. Özgün kontrol panosu, doğru/yanlış geri bildirim, gerçek sonuç kartı ve diziyi açan link.
 - Eski milisaniye rekoru yeni daha hızlı geçerli klasik sonuç olana kadar korunur; ilk günlük skor ve yerel kayıtlar. Katalogda Günlük ve İki kişilik filtreleri; aynı 14 oyun.
 - 370 deterministik günlük dizi ve 10 Node test dosyası, 390px gerçek günlük 12/12, 320px gerçek çift oyuncu 12 sinyal ve erken tepki, masaüstü klasik 5 ölçüm + bir geçersiz deneme, PNG indirme. Fiziksel telefon ve insan reaksiyon ölçümü yapılmadı.
+
+## V1.16 — 24 Aralık 2026 — kalite elemesi, Plaka Kapışması 2.0
+- Çiftini Bul ve Işıkları Söndür arşivde: 12 aktif oyun, eski URL ve rekorlar korunur. Aktif katalog, öneriler, sitemap ve yapılandırılmış veri yeni sayıya uyumlu.
+- Plaka atölyesi: metal plaka, basış hissi, animasyon ve seri, 81 il koleksiyonu, eksik iller rotası, rütbe, sonuç ödülü; eski 10 soru günlük seed ve skor korunur. 390/320 ve masaüstü tam oynanış, 81/81, paylaşım ve PNG kontrolü.
+- Kullanıcı isteğiyle kalite ve viral potansiyel sıralaması portal/KALITE-ONCELIK.md; güncel TR pazar kanıtı ve 30 günlük tıklama hedefi SEO-STRATEJISI.md.
