@@ -65,3 +65,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Şerit Kaçışı tamamen yenilendi: Anadolu Etapları, dört ayrı özgün 2.5D pist, gaz/fren ve 120Hz şerit fiziği, hasar, yıldız, açılan etaplar, yerel tur defteri. Eski URL, favori/geçmiş ve rekor korundu.
 - Dört etap Node simülasyonu 3 yıldız, gerçek 390px ilk etap 29.05 sn 1266 puan hasarsız, 320px gaz/fren, masaüstü kaybet/tekrar, pause, klavye, kayıt, katalog ve gerçek sahneden mobil/yatay WebP kapak.
 - 12 oyun, canonical/ItemList; yedi Node test paketi geçti, gizlilik/şartlar değişmedi.
+
+## 1.13 — 2026-12-24
+- Fener ve Poyraz / Sarnıç Macerası: beş özgün iş birliği platform odası, farklı karakter yetenekleri, kapı, levha, köprü, mühür, iki kişilik aynı cihaz ve tek kişi modları, mobil kontrol, üç hak, yerel yıldızlar ve paylaşılabilir aynı oda.
+- Gerçek 390px solo ilk oda ve 740×390 yatay iki kişi 5/5 tam oyun, 3 yıldız; düşüş/tekrar, kayıt, challenge linki ve sonuç kopyalama doğrulandı. Sekiz Node test paketi geçti.
+- Ana vitrinde yeni özgün karakter/oyun sahnesi kapağı, 13 oyun, SEO kalıcı URL/schema/sitemap. Mevcut politika ve test aynen korunur.

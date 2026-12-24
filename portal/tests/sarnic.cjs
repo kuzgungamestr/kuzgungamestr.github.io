@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),E=require('../../fener-ve-poyraz/engine.js');
+function create(i){let s=E.begin(E.make(i));advance(s,0,.05,{});return s}
+function advance(s,id,sec,input){for(let k=0;k<Math.ceil(sec/E.STEP)&&s.phase==='playing';k++)E.tick(s,E.STEP,id===0?[input,{}]:[{},input]);return s}
+function to(s,id,x,limit=6){const p=s.players[id];const direction=x>p.x?'right':'left';let count=0;while(Math.abs(s.players[id].x-x)>2.1&&count++<limit/E.STEP&&s.phase==='playing'){E.tick(s,E.STEP,id===0?[{[direction]:true},{}]:[{}, {[direction]:true}]);if(direction==='right'&&s.players[id].x>=x||direction==='left'&&s.players[id].x<=x)break}return s}
+function jumpTo(s,id,x){const a=s.players[id].x,dir=x>a?'right':'left';advance(s,id,.025,{[dir]:true,jump:true});to(s,id,x);advance(s,id,1.15,{});return s}
+function log(s){console.log(s.level,s.players.map(p=>[p.x.toFixed(1),p.y.toFixed(1)]),s.collected,s.latch,s.pressed,s.phase,s.time.toFixed(2))}
+function expect(s,cond,label){if(!cond){log(s);throw Error(label)}}
+function exit(s){to(s,0,675);to(s,1,704);advance(s,0,.1,{});expect(s,s.phase==='won','win');return s}
+let a=create(0);to(a,0,178);to(a,1,222);jumpTo(a,1,326);expect(a,a.collected.every(Boolean),'crystals #1');to(a,1,353);advance(a,0,.1,{});expect(a,E.active(a,'wind'),'wind');exit(a);log(a);
+let b=create(1);to(b,0,131);expect(b,E.active(b,'bar'),'hold');to(b,1,432);expect(b,E.active(b,'bar')&&b.latch.bar,'latch');to(b,0,212);to(b,1,380);jumpTo(b,1,490);expect(b,b.collected.every(Boolean),'crystals #2');exit(b);log(b);
+let c=create(2);to(c,0,204);to(c,1,246);jumpTo(c,1,455);expect(c,c.falls===0,'gap');to(c,1,486);expect(c,E.active(c,'bridge'),'bridge');to(c,1,450);jumpTo(c,1,558);expect(c,c.collected.every(Boolean),'crystals #3');exit(c);log(c);
+let d=create(3);to(d,0,173);to(d,1,215);jumpTo(d,1,349);to(d,1,395);advance(d,0,.1,{});expect(d,E.active(d,'duet'),'duet');to(d,0,248);expect(d,d.collected.every(Boolean),'crystals #4');exit(d);log(d);
+let e=create(4);to(e,0,123);expect(e,E.active(e,'relay')&&!e.latch.relay,'hold not bridge');to(e,1,246);jumpTo(e,1,455);to(e,1,477);expect(e,e.latch.relay,'relay bridge');to(e,0,580);to(e,1,459);jumpTo(e,1,570);expect(e,e.collected.every(Boolean),'final crystals');exit(e);log(e);
+let loss=create(2);for(let j=0;j<3;j++){to(loss,0,365);advance(loss,0,1.1,{right:true})}expect(loss,loss.phase==='lost','fall limit');console.log('5/5 solved; three falls lost.');
