@@ -1,0 +1,1469 @@
+{
+  "version": 139,
+  "master": 0.65,
+  "maxVoicePeak": 0.22,
+  "events": {
+    "plaka": {
+      "click": [
+        0.79829
+      ],
+      "start": [
+        0.76812
+      ],
+      "confirm": [
+        0.78772,
+        0.794
+      ],
+      "series": [
+        0.77984
+      ],
+      "wrong": [
+        0.77971
+      ],
+      "round": [
+        0.77541
+      ],
+      "win": [
+        0.77328
+      ],
+      "tick": [
+        0.95569
+      ],
+      "timeout": [
+        0.76173
+      ]
+    },
+    "fener": {
+      "click": [
+        0.6112
+      ],
+      "start": [
+        0.77484
+      ],
+      "confirm": [
+        0.78302
+      ],
+      "gate": [
+        0.77078
+      ],
+      "plate": [
+        0.80229
+      ],
+      "wrong": [
+        1.87027
+      ],
+      "land": [
+        2.05195,
+        2.25827,
+        2.35272
+      ],
+      "jump": [
+        0.83142,
+        0.98399,
+        0.81139
+      ],
+      "pickup": [
+        0.77457
+      ],
+      "win": [
+        0.78295
+      ]
+    },
+    "courier": {
+      "click": [
+        0.75062
+      ],
+      "start": [
+        0.77628
+      ],
+      "jump": [
+        0.57182,
+        0.7582
+      ],
+      "land": [
+        0.64906,
+        0.68376,
+        0.75475
+      ],
+      "step": [
+        0.45232,
+        0.68839,
+        0.63841
+      ],
+      "pickup": [
+        0.98164
+      ],
+      "crash": [
+        0.77326
+      ],
+      "win": [
+        0.80499
+      ]
+    },
+    "dolmus": {
+      "click": [
+        0.59734
+      ],
+      "start": [
+        0.76764
+      ],
+      "drive": [
+        0.64079
+      ],
+      "wait": [
+        0.70223
+      ],
+      "pickup": [
+        0.50718
+      ],
+      "wrong": [
+        0.2444
+      ],
+      "win": [
+        0.77396
+      ],
+      "board": [
+        0.77633
+      ],
+      "alight": [
+        0.77599
+      ],
+      "transfer": [
+        0.72361
+      ]
+    },
+    "football": {
+      "click": [
+        0.75723
+      ],
+      "start": [
+        0.37561
+      ],
+      "confirm": [
+        0.76439,
+        0.76783,
+        0.78715
+      ],
+      "wall": [
+        0.78571
+      ],
+      "goal": [
+        0.74692,
+        0.75207
+      ],
+      "win": [
+        0.31227
+      ],
+      "wrong": [
+        0.29371
+      ]
+    },
+    "kelime": {
+      "click": [
+        0.55665
+      ],
+      "start": [
+        0.77814
+      ],
+      "confirm": [
+        0.77003
+      ],
+      "pickup": [
+        0.6849
+      ],
+      "wrong": [
+        1.05315
+      ],
+      "win": [
+        1.30472
+      ]
+    },
+    "mangala": {
+      "click": [
+        0.77381
+      ],
+      "start": [
+        0.76561
+      ],
+      "card": [
+        0.78091,
+        0.77545
+      ],
+      "confirm": [
+        0.79449
+      ],
+      "pickup": [
+        0.77005
+      ],
+      "win": [
+        0.77165
+      ]
+    },
+    "okey": {
+      "click": [
+        0.68672
+      ],
+      "start": [
+        0.79015
+      ],
+      "card": [
+        0.79272,
+        0.77445
+      ],
+      "pickup": [
+        0.77301
+      ],
+      "win": [
+        0.77482
+      ],
+      "wrong": [
+        0.77381
+      ]
+    },
+    "tavla": {
+      "click": [
+        0.71515
+      ],
+      "roll": [
+        0.76197,
+        0.75416,
+        0.76027
+      ],
+      "move": [
+        0.75921
+      ],
+      "confirm": [
+        0.78235
+      ],
+      "win": [
+        0.7797
+      ]
+    },
+    "refleks": {
+      "click": [
+        0.79596
+      ],
+      "confirm": [
+        0.76475
+      ],
+      "wrong": [
+        0.7724
+      ],
+      "win": [
+        0.75819
+      ]
+    },
+    "serit": {
+      "click": [
+        0.57297
+      ],
+      "start": [
+        0.77372
+      ],
+      "confirm": [
+        0.77212
+      ],
+      "crash": [
+        0.76722
+      ],
+      "win": [
+        0.78423
+      ],
+      "wrong": [
+        0.3075
+      ],
+      "boost": [
+        0.78047
+      ],
+      "brake": [
+        0.41961
+      ],
+      "split": [
+        0.77412
+      ]
+    },
+    "nobet": {
+      "click": [
+        0.78493
+      ],
+      "start": [
+        0.72002
+      ],
+      "page": [
+        0.76381
+      ],
+      "confirm": [
+        0.78188
+      ],
+      "wrong": [
+        0.35088
+      ],
+      "win": [
+        1.25362
+      ],
+      "tick": [
+        0.52661
+      ],
+      "timeout": [
+        0.85339
+      ]
+    },
+    "kutu": {
+      "click": [
+        1.31136
+      ],
+      "start": [
+        1.66159
+      ],
+      "select": [
+        1.81336
+      ],
+      "reveal": [
+        1.77157
+      ],
+      "offer": [
+        0.77035
+      ],
+      "decision": [
+        0.75582
+      ],
+      "finish": [
+        0.77113
+      ]
+    },
+    "merdiven": {
+      "click": [
+        0.776
+      ],
+      "start": [
+        0.77291
+      ],
+      "select": [
+        0.73063
+      ],
+      "lock": [
+        0.77902
+      ],
+      "confirm": [
+        0.79947
+      ],
+      "wrong": [
+        0.33692
+      ],
+      "joker": [
+        2.16798
+      ],
+      "round": [
+        0.7746
+      ],
+      "win": [
+        0.75741
+      ],
+      "finish": [
+        0.81203
+      ]
+    }
+  },
+  "measurements": [
+    {
+      "game": "plaka",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -36.59,
+      "playback_rms_db": -42.29,
+      "playback_peak": 0.22,
+      "gain": 0.79829
+    },
+    {
+      "game": "plaka",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -29.8,
+      "playback_rms_db": -35.83,
+      "playback_peak": 0.22,
+      "gain": 0.76812
+    },
+    {
+      "game": "plaka",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -31.16,
+      "playback_rms_db": -36.97,
+      "playback_peak": 0.22,
+      "gain": 0.78772
+    },
+    {
+      "game": "plaka",
+      "event": "confirm",
+      "variant": 1,
+      "decoded_rms_db": -33.02,
+      "playback_rms_db": -38.77,
+      "playback_peak": 0.22,
+      "gain": 0.794
+    },
+    {
+      "game": "plaka",
+      "event": "series",
+      "variant": 0,
+      "decoded_rms_db": -31.24,
+      "playback_rms_db": -37.14,
+      "playback_peak": 0.22,
+      "gain": 0.77984
+    },
+    {
+      "game": "plaka",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -26.79,
+      "playback_rms_db": -32.69,
+      "playback_peak": 0.22,
+      "gain": 0.77971
+    },
+    {
+      "game": "plaka",
+      "event": "round",
+      "variant": 0,
+      "decoded_rms_db": -34.16,
+      "playback_rms_db": -40.11,
+      "playback_peak": 0.22,
+      "gain": 0.77541
+    },
+    {
+      "game": "plaka",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -32.61,
+      "playback_rms_db": -38.59,
+      "playback_peak": 0.22,
+      "gain": 0.77328
+    },
+    {
+      "game": "plaka",
+      "event": "tick",
+      "variant": 0,
+      "decoded_rms_db": -38.41,
+      "playback_rms_db": -42.55,
+      "playback_peak": 0.22,
+      "gain": 0.95569
+    },
+    {
+      "game": "plaka",
+      "event": "timeout",
+      "variant": 0,
+      "decoded_rms_db": -27.71,
+      "playback_rms_db": -33.82,
+      "playback_peak": 0.22,
+      "gain": 0.76173
+    },
+    {
+      "game": "fener",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -27.98,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.17421,
+      "gain": 0.6112
+    },
+    {
+      "game": "fener",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -26.24,
+      "playback_rms_db": -32.2,
+      "playback_peak": 0.22,
+      "gain": 0.77484
+    },
+    {
+      "game": "fener",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -31.98,
+      "playback_rms_db": -37.84,
+      "playback_peak": 0.22,
+      "gain": 0.78302
+    },
+    {
+      "game": "fener",
+      "event": "gate",
+      "variant": 0,
+      "decoded_rms_db": -32.99,
+      "playback_rms_db": -39.0,
+      "playback_peak": 0.22,
+      "gain": 0.77078
+    },
+    {
+      "game": "fener",
+      "event": "plate",
+      "variant": 0,
+      "decoded_rms_db": -28.95,
+      "playback_rms_db": -34.61,
+      "playback_peak": 0.22,
+      "gain": 0.80229
+    },
+    {
+      "game": "fener",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -32.7,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.19512,
+      "gain": 1.87027
+    },
+    {
+      "game": "fener",
+      "event": "land",
+      "variant": 0,
+      "decoded_rms_db": -36.5,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.14279,
+      "gain": 2.05195
+    },
+    {
+      "game": "fener",
+      "event": "land",
+      "variant": 1,
+      "decoded_rms_db": -37.33,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.13893,
+      "gain": 2.25827
+    },
+    {
+      "game": "fener",
+      "event": "land",
+      "variant": 2,
+      "decoded_rms_db": -37.69,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.15021,
+      "gain": 2.35272
+    },
+    {
+      "game": "fener",
+      "event": "jump",
+      "variant": 0,
+      "decoded_rms_db": -28.65,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.07584,
+      "gain": 0.83142
+    },
+    {
+      "game": "fener",
+      "event": "jump",
+      "variant": 1,
+      "decoded_rms_db": -30.12,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.06044,
+      "gain": 0.98399
+    },
+    {
+      "game": "fener",
+      "event": "jump",
+      "variant": 2,
+      "decoded_rms_db": -28.44,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.05227,
+      "gain": 0.81139
+    },
+    {
+      "game": "fener",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -34.57,
+      "playback_rms_db": -40.53,
+      "playback_peak": 0.22,
+      "gain": 0.77457
+    },
+    {
+      "game": "fener",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -32.27,
+      "playback_rms_db": -38.14,
+      "playback_peak": 0.22,
+      "gain": 0.78295
+    },
+    {
+      "game": "courier",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -31.44,
+      "playback_rms_db": -37.67,
+      "playback_peak": 0.22,
+      "gain": 0.75062
+    },
+    {
+      "game": "courier",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -24.71,
+      "playback_rms_db": -30.65,
+      "playback_peak": 0.22,
+      "gain": 0.77628
+    },
+    {
+      "game": "courier",
+      "event": "jump",
+      "variant": 0,
+      "decoded_rms_db": -25.4,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.16296,
+      "gain": 0.57182
+    },
+    {
+      "game": "courier",
+      "event": "jump",
+      "variant": 1,
+      "decoded_rms_db": -29.58,
+      "playback_rms_db": -35.73,
+      "playback_peak": 0.22,
+      "gain": 0.7582
+    },
+    {
+      "game": "courier",
+      "event": "land",
+      "variant": 0,
+      "decoded_rms_db": -26.5,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.18308,
+      "gain": 0.64906
+    },
+    {
+      "game": "courier",
+      "event": "land",
+      "variant": 1,
+      "decoded_rms_db": -26.96,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.19861,
+      "gain": 0.68376
+    },
+    {
+      "game": "courier",
+      "event": "land",
+      "variant": 2,
+      "decoded_rms_db": -28.6,
+      "playback_rms_db": -34.79,
+      "playback_peak": 0.22,
+      "gain": 0.75475
+    },
+    {
+      "game": "courier",
+      "event": "step",
+      "variant": 0,
+      "decoded_rms_db": -25.37,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.12796,
+      "gain": 0.45232
+    },
+    {
+      "game": "courier",
+      "event": "step",
+      "variant": 1,
+      "decoded_rms_db": -29.02,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.18451,
+      "gain": 0.68839
+    },
+    {
+      "game": "courier",
+      "event": "step",
+      "variant": 2,
+      "decoded_rms_db": -28.36,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.17116,
+      "gain": 0.63841
+    },
+    {
+      "game": "courier",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -34.29,
+      "playback_rms_db": -38.19,
+      "playback_peak": 0.22,
+      "gain": 0.98164
+    },
+    {
+      "game": "courier",
+      "event": "crash",
+      "variant": 0,
+      "decoded_rms_db": -32.75,
+      "playback_rms_db": -38.72,
+      "playback_peak": 0.22,
+      "gain": 0.77326
+    },
+    {
+      "game": "courier",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -28.17,
+      "playback_rms_db": -33.8,
+      "playback_peak": 0.22,
+      "gain": 0.80499
+    },
+    {
+      "game": "dolmus",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -27.78,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.16834,
+      "gain": 0.59734
+    },
+    {
+      "game": "dolmus",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -27.16,
+      "playback_rms_db": -33.2,
+      "playback_peak": 0.22,
+      "gain": 0.76764
+    },
+    {
+      "game": "dolmus",
+      "event": "drive",
+      "variant": 0,
+      "decoded_rms_db": -27.39,
+      "playback_rms_db": -35.0,
+      "playback_peak": 0.18249,
+      "gain": 0.64079
+    },
+    {
+      "game": "dolmus",
+      "event": "wait",
+      "variant": 0,
+      "decoded_rms_db": -28.19,
+      "playback_rms_db": -35.0,
+      "playback_peak": 0.19569,
+      "gain": 0.70223
+    },
+    {
+      "game": "dolmus",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -21.36,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.14394,
+      "gain": 0.50718
+    },
+    {
+      "game": "dolmus",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -15.02,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.06963,
+      "gain": 0.2444
+    },
+    {
+      "game": "dolmus",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -33.1,
+      "playback_rms_db": -39.07,
+      "playback_peak": 0.22,
+      "gain": 0.77396
+    },
+    {
+      "game": "dolmus",
+      "event": "board",
+      "variant": 0,
+      "decoded_rms_db": -25.82,
+      "playback_rms_db": -31.76,
+      "playback_peak": 0.22,
+      "gain": 0.77633
+    },
+    {
+      "game": "dolmus",
+      "event": "alight",
+      "variant": 0,
+      "decoded_rms_db": -32.27,
+      "playback_rms_db": -38.22,
+      "playback_peak": 0.22,
+      "gain": 0.77599
+    },
+    {
+      "game": "dolmus",
+      "event": "transfer",
+      "variant": 0,
+      "decoded_rms_db": -26.44,
+      "playback_rms_db": -32.99,
+      "playback_peak": 0.22,
+      "gain": 0.72361
+    },
+    {
+      "game": "football",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -33.1,
+      "playback_rms_db": -39.26,
+      "playback_peak": 0.22,
+      "gain": 0.75723
+    },
+    {
+      "game": "football",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -17.75,
+      "playback_rms_db": -30.0,
+      "playback_peak": 0.1067,
+      "gain": 0.37561
+    },
+    {
+      "game": "football",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -26.1,
+      "playback_rms_db": -32.17,
+      "playback_peak": 0.22,
+      "gain": 0.76439
+    },
+    {
+      "game": "football",
+      "event": "confirm",
+      "variant": 1,
+      "decoded_rms_db": -25.05,
+      "playback_rms_db": -31.08,
+      "playback_peak": 0.22,
+      "gain": 0.76783
+    },
+    {
+      "game": "football",
+      "event": "confirm",
+      "variant": 2,
+      "decoded_rms_db": -25.2,
+      "playback_rms_db": -31.02,
+      "playback_peak": 0.22,
+      "gain": 0.78715
+    },
+    {
+      "game": "football",
+      "event": "wall",
+      "variant": 0,
+      "decoded_rms_db": -29.16,
+      "playback_rms_db": -35.0,
+      "playback_peak": 0.21937,
+      "gain": 0.78571
+    },
+    {
+      "game": "football",
+      "event": "goal",
+      "variant": 0,
+      "decoded_rms_db": -26.89,
+      "playback_rms_db": -33.17,
+      "playback_peak": 0.22,
+      "gain": 0.74692
+    },
+    {
+      "game": "football",
+      "event": "goal",
+      "variant": 1,
+      "decoded_rms_db": -30.05,
+      "playback_rms_db": -36.26,
+      "playback_peak": 0.22,
+      "gain": 0.75207
+    },
+    {
+      "game": "football",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -14.15,
+      "playback_rms_db": -28.0,
+      "playback_peak": 0.08827,
+      "gain": 0.31227
+    },
+    {
+      "game": "football",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -16.62,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.08393,
+      "gain": 0.29371
+    },
+    {
+      "game": "kelime",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -27.17,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.1421,
+      "gain": 0.55665
+    },
+    {
+      "game": "kelime",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -34.69,
+      "playback_rms_db": -40.61,
+      "playback_peak": 0.22,
+      "gain": 0.77814
+    },
+    {
+      "game": "kelime",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -29.04,
+      "playback_rms_db": -35.05,
+      "playback_peak": 0.22,
+      "gain": 0.77003
+    },
+    {
+      "game": "kelime",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -24.45,
+      "playback_rms_db": -31.48,
+      "playback_peak": 0.22,
+      "gain": 0.6849
+    },
+    {
+      "game": "kelime",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -27.71,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.2166,
+      "gain": 1.05315
+    },
+    {
+      "game": "kelime",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -34.04,
+      "playback_rms_db": -35.47,
+      "playback_peak": 0.22,
+      "gain": 1.30472
+    },
+    {
+      "game": "mangala",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -31.83,
+      "playback_rms_db": -37.8,
+      "playback_peak": 0.22,
+      "gain": 0.77381
+    },
+    {
+      "game": "mangala",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -32.92,
+      "playback_rms_db": -38.98,
+      "playback_peak": 0.22,
+      "gain": 0.76561
+    },
+    {
+      "game": "mangala",
+      "event": "card",
+      "variant": 0,
+      "decoded_rms_db": -33.87,
+      "playback_rms_db": -39.76,
+      "playback_peak": 0.22,
+      "gain": 0.78091
+    },
+    {
+      "game": "mangala",
+      "event": "card",
+      "variant": 1,
+      "decoded_rms_db": -35.01,
+      "playback_rms_db": -40.96,
+      "playback_peak": 0.22,
+      "gain": 0.77545
+    },
+    {
+      "game": "mangala",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -36.08,
+      "playback_rms_db": -41.82,
+      "playback_peak": 0.22,
+      "gain": 0.79449
+    },
+    {
+      "game": "mangala",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -33.21,
+      "playback_rms_db": -39.22,
+      "playback_peak": 0.22,
+      "gain": 0.77005
+    },
+    {
+      "game": "mangala",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -34.38,
+      "playback_rms_db": -40.38,
+      "playback_peak": 0.22,
+      "gain": 0.77165
+    },
+    {
+      "game": "okey",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -28.99,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.19475,
+      "gain": 0.68672
+    },
+    {
+      "game": "okey",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -29.12,
+      "playback_rms_db": -34.91,
+      "playback_peak": 0.22,
+      "gain": 0.79015
+    },
+    {
+      "game": "okey",
+      "event": "card",
+      "variant": 0,
+      "decoded_rms_db": -28.47,
+      "playback_rms_db": -34.23,
+      "playback_peak": 0.22,
+      "gain": 0.79272
+    },
+    {
+      "game": "okey",
+      "event": "card",
+      "variant": 1,
+      "decoded_rms_db": -28.77,
+      "playback_rms_db": -34.73,
+      "playback_peak": 0.22,
+      "gain": 0.77445
+    },
+    {
+      "game": "okey",
+      "event": "pickup",
+      "variant": 0,
+      "decoded_rms_db": -31.94,
+      "playback_rms_db": -37.92,
+      "playback_peak": 0.22,
+      "gain": 0.77301
+    },
+    {
+      "game": "okey",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -31.61,
+      "playback_rms_db": -37.56,
+      "playback_peak": 0.22,
+      "gain": 0.77482
+    },
+    {
+      "game": "okey",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -32.95,
+      "playback_rms_db": -38.92,
+      "playback_peak": 0.22,
+      "gain": 0.77381
+    },
+    {
+      "game": "tavla",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -29.35,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.20451,
+      "gain": 0.71515
+    },
+    {
+      "game": "tavla",
+      "event": "roll",
+      "variant": 0,
+      "decoded_rms_db": -36.12,
+      "playback_rms_db": -42.22,
+      "playback_peak": 0.22,
+      "gain": 0.76197
+    },
+    {
+      "game": "tavla",
+      "event": "roll",
+      "variant": 1,
+      "decoded_rms_db": -34.41,
+      "playback_rms_db": -40.6,
+      "playback_peak": 0.22,
+      "gain": 0.75416
+    },
+    {
+      "game": "tavla",
+      "event": "roll",
+      "variant": 2,
+      "decoded_rms_db": -35.72,
+      "playback_rms_db": -41.84,
+      "playback_peak": 0.22,
+      "gain": 0.76027
+    },
+    {
+      "game": "tavla",
+      "event": "move",
+      "variant": 0,
+      "decoded_rms_db": -36.73,
+      "playback_rms_db": -42.86,
+      "playback_peak": 0.22,
+      "gain": 0.75921
+    },
+    {
+      "game": "tavla",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -37.24,
+      "playback_rms_db": -43.11,
+      "playback_peak": 0.22,
+      "gain": 0.78235
+    },
+    {
+      "game": "tavla",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -39.06,
+      "playback_rms_db": -44.97,
+      "playback_peak": 0.22,
+      "gain": 0.7797
+    },
+    {
+      "game": "refleks",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -32.94,
+      "playback_rms_db": -38.66,
+      "playback_peak": 0.22,
+      "gain": 0.79596
+    },
+    {
+      "game": "refleks",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -29.01,
+      "playback_rms_db": -35.08,
+      "playback_peak": 0.22,
+      "gain": 0.76475
+    },
+    {
+      "game": "refleks",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -33.23,
+      "playback_rms_db": -39.21,
+      "playback_peak": 0.22,
+      "gain": 0.7724
+    },
+    {
+      "game": "refleks",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -23.83,
+      "playback_rms_db": -29.97,
+      "playback_peak": 0.22,
+      "gain": 0.75819
+    },
+    {
+      "game": "serit",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -27.42,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.16294,
+      "gain": 0.57297
+    },
+    {
+      "game": "serit",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -33.68,
+      "playback_rms_db": -39.65,
+      "playback_peak": 0.22,
+      "gain": 0.77372
+    },
+    {
+      "game": "serit",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -28.21,
+      "playback_rms_db": -34.19,
+      "playback_peak": 0.22,
+      "gain": 0.77212
+    },
+    {
+      "game": "serit",
+      "event": "crash",
+      "variant": 0,
+      "decoded_rms_db": -25.09,
+      "playback_rms_db": -31.13,
+      "playback_peak": 0.22,
+      "gain": 0.76722
+    },
+    {
+      "game": "serit",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -24.16,
+      "playback_rms_db": -30.01,
+      "playback_peak": 0.22,
+      "gain": 0.78423
+    },
+    {
+      "game": "serit",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -17.02,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.08739,
+      "gain": 0.3075
+    },
+    {
+      "game": "serit",
+      "event": "boost",
+      "variant": 0,
+      "decoded_rms_db": -34.89,
+      "playback_rms_db": -40.79,
+      "playback_peak": 0.22,
+      "gain": 0.78047
+    },
+    {
+      "game": "serit",
+      "event": "brake",
+      "variant": 0,
+      "decoded_rms_db": -23.72,
+      "playback_rms_db": -35.0,
+      "playback_peak": 0.11899,
+      "gain": 0.41961
+    },
+    {
+      "game": "serit",
+      "event": "split",
+      "variant": 0,
+      "decoded_rms_db": -28.43,
+      "playback_rms_db": -34.4,
+      "playback_peak": 0.22,
+      "gain": 0.77412
+    },
+    {
+      "game": "nobet",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -36.52,
+      "playback_rms_db": -42.36,
+      "playback_peak": 0.22,
+      "gain": 0.78493
+    },
+    {
+      "game": "nobet",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -25.7,
+      "playback_rms_db": -32.3,
+      "playback_peak": 0.22,
+      "gain": 0.72002
+    },
+    {
+      "game": "nobet",
+      "event": "page",
+      "variant": 0,
+      "decoded_rms_db": -35.26,
+      "playback_rms_db": -41.34,
+      "playback_peak": 0.22,
+      "gain": 0.76381
+    },
+    {
+      "game": "nobet",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -29.58,
+      "playback_rms_db": -35.46,
+      "playback_peak": 0.22,
+      "gain": 0.78188
+    },
+    {
+      "game": "nobet",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -18.16,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.10052,
+      "gain": 0.35088
+    },
+    {
+      "game": "nobet",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -28.45,
+      "playback_rms_db": -30.23,
+      "playback_peak": 0.22,
+      "gain": 1.25362
+    },
+    {
+      "game": "nobet",
+      "event": "tick",
+      "variant": 0,
+      "decoded_rms_db": -26.69,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.14698,
+      "gain": 0.52661
+    },
+    {
+      "game": "nobet",
+      "event": "timeout",
+      "variant": 0,
+      "decoded_rms_db": -24.88,
+      "playback_rms_db": -30.0,
+      "playback_peak": 0.21989,
+      "gain": 0.85339
+    },
+    {
+      "game": "kutu",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -34.61,
+      "playback_rms_db": -36.0,
+      "playback_peak": 0.11994,
+      "gain": 1.31136
+    },
+    {
+      "game": "kutu",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -35.41,
+      "playback_rms_db": -34.74,
+      "playback_peak": 0.22,
+      "gain": 1.66159
+    },
+    {
+      "game": "kutu",
+      "event": "select",
+      "variant": 0,
+      "decoded_rms_db": -35.43,
+      "playback_rms_db": -34.0,
+      "playback_peak": 0.18911,
+      "gain": 1.81336
+    },
+    {
+      "game": "kutu",
+      "event": "reveal",
+      "variant": 0,
+      "decoded_rms_db": -36.01,
+      "playback_rms_db": -34.79,
+      "playback_peak": 0.22,
+      "gain": 1.77157
+    },
+    {
+      "game": "kutu",
+      "event": "offer",
+      "variant": 0,
+      "decoded_rms_db": -35.79,
+      "playback_rms_db": -41.8,
+      "playback_peak": 0.22,
+      "gain": 0.77035
+    },
+    {
+      "game": "kutu",
+      "event": "decision",
+      "variant": 0,
+      "decoded_rms_db": -25.2,
+      "playback_rms_db": -31.37,
+      "playback_peak": 0.22,
+      "gain": 0.75582
+    },
+    {
+      "game": "kutu",
+      "event": "finish",
+      "variant": 0,
+      "decoded_rms_db": -26.22,
+      "playback_rms_db": -32.22,
+      "playback_peak": 0.22,
+      "gain": 0.77113
+    },
+    {
+      "game": "merdiven",
+      "event": "click",
+      "variant": 0,
+      "decoded_rms_db": -33.45,
+      "playback_rms_db": -39.39,
+      "playback_peak": 0.22,
+      "gain": 0.776
+    },
+    {
+      "game": "merdiven",
+      "event": "start",
+      "variant": 0,
+      "decoded_rms_db": -34.19,
+      "playback_rms_db": -40.17,
+      "playback_peak": 0.22,
+      "gain": 0.77291
+    },
+    {
+      "game": "merdiven",
+      "event": "select",
+      "variant": 0,
+      "decoded_rms_db": -32.59,
+      "playback_rms_db": -39.06,
+      "playback_peak": 0.22,
+      "gain": 0.73063
+    },
+    {
+      "game": "merdiven",
+      "event": "lock",
+      "variant": 0,
+      "decoded_rms_db": -35.8,
+      "playback_rms_db": -41.71,
+      "playback_peak": 0.22,
+      "gain": 0.77902
+    },
+    {
+      "game": "merdiven",
+      "event": "confirm",
+      "variant": 0,
+      "decoded_rms_db": -31.06,
+      "playback_rms_db": -36.74,
+      "playback_peak": 0.22,
+      "gain": 0.79947
+    },
+    {
+      "game": "merdiven",
+      "event": "wrong",
+      "variant": 0,
+      "decoded_rms_db": -17.81,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.09506,
+      "gain": 0.33692
+    },
+    {
+      "game": "merdiven",
+      "event": "joker",
+      "variant": 0,
+      "decoded_rms_db": -33.98,
+      "playback_rms_db": -31.0,
+      "playback_peak": 0.20472,
+      "gain": 2.16798
+    },
+    {
+      "game": "merdiven",
+      "event": "round",
+      "variant": 0,
+      "decoded_rms_db": -34.43,
+      "playback_rms_db": -40.39,
+      "playback_peak": 0.22,
+      "gain": 0.7746
+    },
+    {
+      "game": "merdiven",
+      "event": "win",
+      "variant": 0,
+      "decoded_rms_db": -31.75,
+      "playback_rms_db": -37.91,
+      "playback_peak": 0.22,
+      "gain": 0.75741
+    },
+    {
+      "game": "merdiven",
+      "event": "finish",
+      "variant": 0,
+      "decoded_rms_db": -35.23,
+      "playback_rms_db": -40.78,
+      "playback_peak": 0.22,
+      "gain": 0.81203
+    }
+  ],
+  "distinctPcm": 122,
+  "eventVariants": 122
+}

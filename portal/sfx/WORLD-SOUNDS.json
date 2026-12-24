@@ -743,7 +743,7 @@
     "duration": 4.928118
   },
   "dolmus": {
-    "file": "world-dolmus",
+    "file": "world-dolmus-v2",
     "events": {
       "click": [
         [
@@ -786,6 +786,24 @@
           2.896054,
           0.636009
         ]
+      ],
+      "board": [
+        [
+          3.532063,
+          0.596009
+        ]
+      ],
+      "alight": [
+        [
+          4.128073,
+          0.356009
+        ]
+      ],
+      "transfer": [
+        [
+          4.484082,
+          1.136009
+        ]
       ]
     },
     "sources": {
@@ -800,7 +818,6 @@
           "rms": 0.04682,
           "gain_db": 0.35,
           "source_url": "https://bigsoundbank.com/blinker-s1021.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -815,7 +832,6 @@
           "rms": 0.10328,
           "gain_db": -6.73,
           "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -830,7 +846,6 @@
           "rms": 0.04679,
           "gain_db": 0.64,
           "source_url": "https://bigsoundbank.com/blinker-s1021.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -845,7 +860,6 @@
           "rms": 0.04606,
           "gain_db": 0.05,
           "source_url": "https://bigsoundbank.com/blinker-s1021.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -860,7 +874,6 @@
           "rms": 0.05181,
           "gain_db": 4.97,
           "source_url": "https://bigsoundbank.com/car-sliding-door-closing-s1511.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -889,17 +902,59 @@
           "rms": 0.01419,
           "gain_db": 4.59,
           "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
-          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "board": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 12.42,
+          "source_duration": 0.56,
+          "pcm_sha256": "39f706a869d0afee8086486bc71f668c42465ca524cb1fd877a1e2e7f5c1d140",
+          "peak": 0.78705,
+          "rms": 0.09488,
+          "gain_db": -4.66,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "license": "CC0-1.0"
+        }
+      ],
+      "alight": [
+        {
+          "source": "gravel.mp3",
+          "source_sha256": "4f7e2800f61bbda85aa47df8fddc01d9172908c7d51cb99120d8fe7695bbe788",
+          "source_start": 7.08,
+          "source_duration": 0.32,
+          "pcm_sha256": "83e155d1837ae2f4308f8a66178ad68f4f2c6a26169bdfe6a8b26994652f216c",
+          "peak": 0.55707,
+          "rms": 0.0156,
+          "gain_db": 6.93,
+          "source_url": "https://bigsoundbank.com/step-on-gravel-s0085.html",
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
+        }
+      ],
+      "transfer": [
+        {
+          "source": "slide.mp3",
+          "source_sha256": "76bc15bcd6cea2965212855a905bf379c9d5c3b6efa1522a6e276dc75eca28a5",
+          "source_start": 0.65,
+          "source_duration": 1.1,
+          "pcm_sha256": "46375b189e12248aa1461d1bdce96a418a7c4244d1e015d6d4d6d380275c93a9",
+          "peak": 1.02519,
+          "rms": 0.11346,
+          "gain_db": -6.96,
+          "source_url": "https://bigsoundbank.com/car-sliding-door-closing-s1511.html",
           "license": "CC0-1.0"
         }
       ]
     },
-    "bytes": 43302,
-    "sha256": "f7b571798b84303a3eeda7630e93db1cdcd225ebd4cb14800ce00aba6200ea6c",
-    "duration": 3.532063
+    "bytes": 68380,
+    "sha256": "297bd1212368b16b905b72989505d7c11536fbd930b47d203e691ed3f520634f",
+    "duration": 5.620091
   },
   "football": {
-    "file": "world-football",
+    "file": "world-football-v2",
     "events": {
       "click": [
         [
@@ -936,18 +991,22 @@
       "goal": [
         [
           1.6861,
-          1.086009
+          1.436009
+        ],
+        [
+          3.122109,
+          1.336009
         ]
       ],
       "win": [
         [
-          2.772109,
+          4.458118,
           0.536009
         ]
       ],
       "wrong": [
         [
-          3.308118,
+          4.994127,
           0.356009
         ]
       ]
@@ -964,7 +1023,6 @@
           "rms": 0.03962,
           "gain_db": -3.75,
           "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1031,7 +1089,6 @@
           "rms": 0.05753,
           "gain_db": -3.13,
           "source_url": "https://bigsoundbank.com/ball-kicked-s1044.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1039,15 +1096,28 @@
         {
           "source": "applause.mp3",
           "source_sha256": "39a42980f56583234a64e8f01e0ad26504f7bf3d4a7d08fdfd5c298a740dce10",
-          "source_start": 1.0,
-          "source_duration": 1.05,
-          "pcm_sha256": "ed5451d01a6d67a8864921a71897d12672af1d38abafca28a4cb5f60e0e2ca22",
-          "peak": 0.66046,
-          "rms": 0.02333,
-          "gain_db": -3.14,
+          "source_start": 2.5,
+          "source_duration": 1.4,
+          "pcm_sha256": "89cc9cc4bf3045266dae951eee5f3168d2eca1a40f8b4ce61895048ba34498c6",
+          "peak": 0.62529,
+          "rms": 0.02056,
+          "gain_db": 8.63,
           "source_url": "https://bigsoundbank.com/applause-about-25-50-people-2-s0813.html",
-          "creator": "Joseph Sardin",
-          "license": "CC0-1.0"
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
+        },
+        {
+          "source": "applause.mp3",
+          "source_sha256": "39a42980f56583234a64e8f01e0ad26504f7bf3d4a7d08fdfd5c298a740dce10",
+          "source_start": 4.0,
+          "source_duration": 1.3,
+          "pcm_sha256": "1471069d2341b145b80b88ad7c62d006eef481426728eddd4ca65663e1f3295f",
+          "peak": 0.77455,
+          "rms": 0.02315,
+          "gain_db": 7.09,
+          "source_url": "https://bigsoundbank.com/applause-about-25-50-people-2-s0813.html",
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
         }
       ],
       "win": [
@@ -1075,14 +1145,13 @@
           "rms": 0.27233,
           "gain_db": -4.41,
           "source_url": "https://bigsoundbank.com/plastic-whistle-s1017.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ]
     },
-    "bytes": 44870,
-    "sha256": "ecdd0ae4c346fd8b7585fc67649ef4fd9b91a3c789847adabc09b2d7c9e66397",
-    "duration": 3.664127
+    "bytes": 64932,
+    "sha256": "1af63539c8120588b53d9e55801abf99e867c32765cbec61a51245e94a351a7d",
+    "duration": 5.350136
   },
   "kelime": {
     "file": "world-kelime",
@@ -1521,7 +1590,7 @@
     "duration": 2.512063
   },
   "tavla": {
-    "file": "world-tavla",
+    "file": "world-tavla-v2",
     "events": {
       "click": [
         [
@@ -1532,28 +1601,32 @@
       "roll": [
         [
           0.206009,
-          0.646009
+          0.836009
         ],
         [
-          0.852018,
-          1.056009
+          1.042018,
+          0.836009
+        ],
+        [
+          1.878027,
+          1.086009
         ]
       ],
       "move": [
         [
-          1.908027,
+          2.964036,
           0.316009
         ]
       ],
       "confirm": [
         [
-          2.224036,
+          3.280045,
           0.386009
         ]
       ],
       "win": [
         [
-          2.610045,
+          3.666054,
           0.716009
         ]
       ]
@@ -1575,28 +1648,43 @@
       ],
       "roll": [
         {
-          "source": "dice-roll1.mp3",
-          "source_sha256": "0d06d9989817b07814027a6e6f44301eb81a0fa2f37cad74791b78229d1be6e6",
-          "source_start": 0,
-          "source_duration": 0.61,
-          "pcm_sha256": "f21800958a4965d22b5b71453d6132789701947f6fb89938cb0a9034f9a06001",
-          "peak": 0.46207,
-          "rms": 0.01191,
-          "gain_db": -0.04,
-          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
-          "license": "CC0-1.0"
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 3.84,
+          "source_duration": 0.8,
+          "pcm_sha256": "d9adeaa81f990c5821cebd86bb8965da2ea4f78de7f31161d42bf3cf8c6838f5",
+          "peak": 1.01733,
+          "rms": 0.02112,
+          "gain_db": 4.52,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
         },
         {
-          "source": "dice-roll2.mp3",
-          "source_sha256": "c294461a2322f4a710d960a05be06230fbf9cb9cadd7607d500a4a0a377cea8d",
-          "source_start": 0,
-          "source_duration": 1.02,
-          "pcm_sha256": "e3ce4939d2e94e55328e2d3f0f017dfe937b411a3a6a2d57358cf8afa2bb6ef3",
-          "peak": 0.49542,
-          "rms": 0.00912,
-          "gain_db": -0.64,
-          "source_url": "https://kuzgungames.com.tr/portal/sfx/SOURCES.md",
-          "license": "CC0-1.0"
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 21.45,
+          "source_duration": 0.8,
+          "pcm_sha256": "29f06e354120136c79e41f6542a897c1a42de75f2ba0971f80b9eb93fb6b4a63",
+          "peak": 0.80894,
+          "rms": 0.01952,
+          "gain_db": 4.84,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
+        },
+        {
+          "source": "dice.mp3",
+          "source_sha256": "914006317de85479305310e9593a6e2c167cc838884a08c8d02e232a6c2b77df",
+          "source_start": 26.0,
+          "source_duration": 1.05,
+          "pcm_sha256": "dab516ba677b547fb56608aa7295a177d5c61100fdf78729f959b71d535dae3e",
+          "peak": 0.782,
+          "rms": 0.01825,
+          "gain_db": 4.92,
+          "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
+          "license": "CC0-1.0",
+          "processing": "Recorded Foley transient compression; no synthesis"
         }
       ],
       "move": [
@@ -1610,7 +1698,6 @@
           "rms": 0.03077,
           "gain_db": -5.57,
           "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1625,7 +1712,6 @@
           "rms": 0.0274,
           "gain_db": -5.04,
           "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1640,14 +1726,13 @@
           "rms": 0.01581,
           "gain_db": -2.37,
           "source_url": "https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ]
     },
-    "bytes": 40795,
-    "sha256": "9db095c1abc80eb8d3fb1ba35dd94fcf32bd8e60a1c48bae8538cb738679926c",
-    "duration": 3.326054
+    "bytes": 53333,
+    "sha256": "7a10728f2bc89365852ca984c57d48ec971376903fe715e972e378c9f01fabcd",
+    "duration": 4.382063
   },
   "refleks": {
     "file": "world-refleks",
@@ -1744,7 +1829,7 @@
     "duration": 1.034036
   },
   "serit": {
-    "file": "world-serit",
+    "file": "world-serit-v2",
     "events": {
       "click": [
         [
@@ -1781,6 +1866,24 @@
           1.990045,
           0.466009
         ]
+      ],
+      "boost": [
+        [
+          2.456054,
+          0.256009
+        ]
+      ],
+      "brake": [
+        [
+          2.712063,
+          0.386009
+        ]
+      ],
+      "split": [
+        [
+          3.098073,
+          0.256009
+        ]
       ]
     },
     "sources": {
@@ -1795,7 +1898,6 @@
           "rms": 0.06532,
           "gain_db": -2.39,
           "source_url": "https://bigsoundbank.com/blinker-s1021.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1810,7 +1912,6 @@
           "rms": 0.0229,
           "gain_db": -0.08,
           "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1825,7 +1926,6 @@
           "rms": 0.04324,
           "gain_db": 0.32,
           "source_url": "https://bigsoundbank.com/blinker-s1021.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1840,7 +1940,6 @@
           "rms": 0.09094,
           "gain_db": -3.53,
           "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1855,7 +1954,6 @@
           "rms": 0.14749,
           "gain_db": -6.75,
           "source_url": "https://bigsoundbank.com/light-door-s0224.html",
-          "creator": "Joseph Sardin",
           "license": "CC0-1.0"
         }
       ],
@@ -1870,14 +1968,55 @@
           "rms": 0.32639,
           "gain_db": -6.18,
           "source_url": "https://bigsoundbank.com/klaxons-inside-car-s0558.html",
-          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "boost": [
+        {
+          "source": "switch.mp3",
+          "source_sha256": "fa92881d360d0644c3225bb06df957bdd33e65276302aa8bc97111efd8204ce0",
+          "source_start": 1.59,
+          "source_duration": 0.22,
+          "pcm_sha256": "65dc41be8853c48f1b5d58a96578c04e55e51941c68132112c9abef4ab4a0ca6",
+          "peak": 0.64823,
+          "rms": 0.02898,
+          "gain_db": -2.98,
+          "source_url": "https://bigsoundbank.com/switch-5-s0321.html",
+          "license": "CC0-1.0"
+        }
+      ],
+      "brake": [
+        {
+          "source": "door.mp3",
+          "source_sha256": "c8d9724d4825dc5586d3bbaf501fa9b07f7483383cb73f7b5df446af6e8c6b6a",
+          "source_start": 8.35,
+          "source_duration": 0.35,
+          "pcm_sha256": "b6b586086e8b2d735284ac09ed3572655163a9bd1518bfdb6d6e75dba7c42fa7",
+          "peak": 0.72898,
+          "rms": 0.11443,
+          "gain_db": -4.0,
+          "source_url": "https://bigsoundbank.com/car-door-1-s0971.html",
+          "license": "CC0-1.0"
+        }
+      ],
+      "split": [
+        {
+          "source": "indicator.mp3",
+          "source_sha256": "88f1468d6a8c38bd8bce81426010ce33676c37d17a86cedbc688f9cb9ef5607b",
+          "source_start": 9.52,
+          "source_duration": 0.22,
+          "pcm_sha256": "ced26d3e38db8ac7a9c9604ddfd2a96cdaa4730b54768a41a7ffd211b47f4c7e",
+          "peak": 0.57444,
+          "rms": 0.05374,
+          "gain_db": -1.93,
+          "source_url": "https://bigsoundbank.com/blinker-s1021.html",
           "license": "CC0-1.0"
         }
       ]
     },
-    "bytes": 30450,
-    "sha256": "28b1e5c0d3676b1f00935fe288edbd52592455ba48e2c111bcd04eddb06b31a0",
-    "duration": 2.456054
+    "bytes": 41108,
+    "sha256": "7b950c6999647e96323ca9021d1a0d361fcfa246f9a6a123741138eab8844513",
+    "duration": 3.354082
   },
   "nobet": {
     "file": "world-nobet",

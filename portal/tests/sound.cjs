@@ -31,10 +31,11 @@ async function make(profile='',stored='off'){
   for(const [event,arr] of Object.entries(world.events)){const prior=event==='click'?1:0;for(let i=0;i<arr.length;i++){await g.play(event);const r=g.ranges.at(-1),expected=arr[(i+prior)%arr.length];assert.equal(r.file,'/portal/sfx/'+world.file+'.mp3');assert(Math.abs(r.offset-expected[0])<1e-6);assert(Math.abs(r.duration-expected[1])<1e-6)}}
   assert(g.stops.length>=1||g.plays.length<=4,'voice cap');let n=g.plays.length;await g.toggle();await g.play('click');assert.equal(g.plays.length,n);assert.equal(g.state.enabled,'off');assert.equal(g.button['aria-pressed'],'false');
  }
- assert(hashOwners.size>=114,'distinct physical samples');
+ assert.equal(hashOwners.size,122,'distinct physical samples');
+ const mix=JSON.parse(fs.readFileSync(path.join(__dirname,'../sfx/MIX-LEVELS.json'),'utf8'));assert.equal(mix.measurements.length,122);for(const m of mix.measurements){assert(m.playback_peak<=.22001&&m.gain>0&&m.gain<=4);assert.equal(mix.events[m.game][m.event][m.variant],m.gain)}
  const restored=await make('plaka','on');assert.equal(restored.reads.length,0);await restored.play('start');assert.equal(restored.plays.length,0);await restored.input();await restored.play('start');assert.equal(restored.plays.length,1);restored.document.hidden=true;restored.events.visibilitychange.forEach(fn=>fn());const c=restored.plays.length;await restored.play('win');assert.equal(restored.plays.length,c);
  const other=await make('');await other.toggle();await other.play('confirm');await other.play('wrong');assert.equal(other.plays.at(-2),'/portal/sfx/thunk.mp3');assert.equal(other.plays.at(-1),'/portal/sfx/reject.mp3');
  for(const name of ['nobet','serit']){const a=await make(name);await a.ambience(true);assert.equal(a.reads.length,0);await a.toggle();await a.flush();assert(a.plays.some(x=>x.includes(name==='nobet'?'booth-vent':'road-interior')),name+' loop starts');await a.ambience(false);assert(a.stops.some(x=>x.includes(name==='nobet'?'booth-vent':'road-interior')),name+' stop');await a.ambience(true);await a.toggle();assert.equal(a.state.enabled,'off');let n=a.plays.length;await a.ambience(true);assert.equal(a.plays.length,n)}
- console.log('14 unique world packs / all 114 event variants / no cross-game PCM duplicates / both ambience lifecycle mock tests PASS');
+ console.log('14 unique world packs / all 122 event variants / no cross-game PCM duplicates / both ambience lifecycle mock tests PASS');
  console.log('PASS audio event profile routes, alternating recordings, gesture gate, untrusted ignored, persistent opt-in without autoplay, mute, visibility halt, 4 voice limit, legacy fallback (mocked WebAudio).');
 })().catch(e=>{console.error(e);process.exitCode=1})
