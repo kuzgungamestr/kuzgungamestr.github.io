@@ -209,3 +209,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 
 - 12 legal, reachable tactical boards using the existing move engine. Six distinct objectives, deterministic İstanbul daily rotation, three tries, hints, illustrative solutions, separate 60-day local records/drafts, same-board share targets and practice. No real money, no changes to ordinary matches or sound assets.
 - Browser QA: 12/12 real UI solutions in 320/390/740/1366, daily draft/hint/reload, first daily preserved, malformed target fallback, 3-attempt failure, 3-star rematch, 44px move options, no horizontal overflow, share clipboard confirmation. Classic UI 297 moves/127 turns/128 rolls, save/undo/restore/result/rematch; existing engine and stats preserved. 16 test suites.
+
+## V1.42 — Plaka yayıncı sahnesi ve yeni ses tasarımı
+- 10 aynı soru, gerçek 15/20/30 saniye, elle işaretli sohbet seçimi, duraklat/aç/ilerle/yeniden oyna, büyük 16:9 sahne, aynı soruları paylaş; 14 oyun korunur.
+- Plaka için ayrı ElevenLabs orijinal müzik ve altı kısa anlamlı ses; gereksiz tıkırtı kaldırıldı, bağımsız müzik/efekt ve seviye kontrolü. Diğer oyunlar bu sürümde değişmedi.
+- Gerçek A/B browser 4 boyut (1366 seçenek fontu 18 → 36.2px); normal A 10/10, B 4/3/3 kontrollü sonuç; 15sn timeout, ses decode/loop, pause, son 5 saniye tick; kayıt korunur. 18 motor/mock test seti. Gerçek oyuncu trafiği ölçülmedi.

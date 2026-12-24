@@ -1,0 +1,2 @@
+/* Per-game approved audio. Required cues only; click sounds intentionally omitted. */
+window.KuzgunAudioProfiles=Object.freeze({"plaka":{"music":"/portal/audio/plaka-music-v1.mp3","effects":"/portal/audio/plaka-fx-v1.mp3","events":{"start":[0.0,0.3914059],"confirm":[0.3914059,0.31133787],"wrong":[0.70274376,0.4892517],"tick":[1.19199546,0.14600907],"timeout":[1.33800454,0.65736961],"finish":[1.99537415,0.3130839]},"aliases":{"series":"confirm","round":"finish","win":"finish"}}});
