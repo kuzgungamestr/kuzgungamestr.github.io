@@ -55,3 +55,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## V1.10 — Mangala
 - Klasik Türk Mangalası (48 taş, dört temel kural), üç bilgisayar seviyesi, aynı cihazda iki kişi, tek/5 set, ipucu, animasyon, ses, devam ve yerel kayıt.
 - 42 tam motor maçı, 320/390 gerçek tarayıcı, zor botla 29 hamlelik tam maç, 5. set masaüstü ve rövanş. Portal 11 oyun, ayrı SEO sayfası ve sitemap.
+
+## 1.11 — 2026-12-24
+- Mahalle Dolmuşu: dört özgün hamle tabanlı mahalle hattı, sıralı duraklar, gerçek yolcu al/indir, trafik ışıkları ve araçlar, yol kapanmaları, puan/yıldız, açılan seferler, yerel devam ve rekor, mobil/klavye, özgün SVG sahneler ve mevcut sesler.
+- Dört rotanın tamamı gerçek 390px tarayıcıda 3 yıldızla bitirildi, 320px koyu ve masaüstü klavye, kaybet/tekrar, kayıt, filtre ve favori doğrulandı. Altı Node test paketi geçti.
+- 12 oyun; kalıcı URL, canonical, açıklama, schema ve sitemap. Mevcut yasal metinler aynen korundu.
