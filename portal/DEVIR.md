@@ -106,3 +106,7 @@ Batu tüm 12 aktif oyun için canlı V1.19 Plaka sade yaklaşımını açıkça 
 
 ## V1.21 — 24 Aralık 12:32 TRT
 4/12 bağımsız kimlik: Plaka, Çatı Kuryesi, Günün Nöbeti, Mahalle Dolmuşu. Nöbeti orijinal 18 vaka ve yasal metin/oyun JS aynen, 320/390/masaüstü gerçek üç karar ve tekrar; Dolmuş dört ekran boyutu gerçek 15 hamle 3 yıldız, 4 motor rota regresyon, eski kayıt/sonraki hat, fiziksel iPhone test edilmedi. Fener/Mahalle Maçı tarayıcı QA; Refleks ve Kelime Rotası ayrı staging hazırlanıyor. Batu ayrıca 12:31'de en çok indirilenler tarzı bölüm istedi. Sitede indirme yok, trafik ölçülmüş değil; sahte istatistik veya yanıltıcı popülerlik yerine açıkça Editör seçimi etiketli Öne çıkan oyunlar vitrini, gerçek trafik verisi gelince gerçek listeye dönüşebilir. Yeni izleme, ücret, hesap veya yasal metin değişikliği yok.
+
+## V1.22 — 24 Aralık 12:38 TRT
+Fener ayrı kimlik gerçek ilk oda 8,70sn 930pt 3 yıldız tamam, eski skorlar korundu, 7/7 motor QA.
+Mahalle Maçı tam gerçek tarayıcı zor maç 5–0, rövanş 0–0 1:30, istatistik bir kez; mobil 320/390/yatay/masaüstü. Motor/SEO/ses değişmedi. 6/12 bağımsız tasarım tamam: Plaka, Fener, Mahalle Maçı, Günün Nöbeti, Dolmuş, Çatı. Öne çıkan oyunlar Editör seçimi etiketiyle 4 gerçek oyun, sahte sayı yok, 3 boyut ve gerçek filtre/açılış testleri geçti. Refleks, Kelime, Şerit, Okey, Tavla, Mangala ayrı staging; yayın yalnız gerçek test sonrası. Sıradaki preview sırası Reflex/Kelime/Şerit/Okey/Tavla/Mangala.

@@ -20,3 +20,5 @@ Sıralama: Plaka bağımsız kitapçık ve oyun sahnesi ilk, Fener ayrı sarnı�
 Plaka'nın tasarım yaklaşımı tüm 12 aktif oyuna uygulanacak; aynı paleti kopyalamadan. Sade menüde tek OYNA; modlar, kayıtlar ve yardım ikincil; oyun sırasında oyun HUD, ses ve kontroller. Sonuç ve tekrar net, gerçek oyun dünyasıyla uyumlu. 2/12 tamam: Plaka, Çatı Kuryesi. Diğer oyunlar kalite sırasıyla; ana katalog değişmeyecek.
 
 4/12 tamamlanan: Plaka, Çatı Kuryesi, Günün Nöbeti, Mahalle Dolmuşu. 18 vaka ve dört hat/önceki kayıtlar korunur. Fener ve Mahalle Maçı sırada, Reflex/Kelime hazırlıkta.
+
+6/12 tamam: Plaka, Fener ve Poyraz, Mahalle Maçı, Günün Nöbeti, Mahalle Dolmuşu, Çatı Kuryesi. Kalan Refleks, Kelime, Şerit, Okey, Tavla, Mangala. Ana katalog yalnız Batu'nun 12:31'de açıkça istediği küçük editör seçimi vitrini eklenerek güncellendi; sahte oyuncu/indirme yok.

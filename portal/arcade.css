@@ -89,3 +89,35 @@ body{background:#f7f4ec;color:#12243b}.wrap{width:min(1260px,calc(100% - 36px))}
 }
 
 @media(max-width:580px){.portal-home .hero.hero-plaka{height:164px;min-height:164px}.portal-home .hero.hero-plaka .hero-art picture img{object-position:center center}.portal-home .hero.hero-plaka .hero-art:after{background:linear-gradient(90deg,#132a41 0%,#132a41f7 25%,#132a4180 49%,transparent 74%)}.portal-home .hero.hero-plaka .copy{width:74%;padding:10px 12px}.portal-home .hero.hero-plaka .copy h2{font-size:29px;line-height:.95;margin:2px 0 3px}.portal-home .hero.hero-plaka .copy p{max-width:157px;margin:4px 0 6px;font-size:11px}.portal-home .hero.hero-plaka .copy .kicker{font-size:10px;margin:0 0 2px}.portal-home .hero.hero-plaka .play{min-height:44px;padding:7px 10px;font-size:11px}.portal-home .hero.hero-plaka .hero-meta{display:none}}
+
+/* Home editorial picks. Rankings are editorial, never synthetic traffic. */
+.portal-home .spotlight{margin:13px 0 16px}
+.portal-home .spotlight .section-head{margin-bottom:8px}
+.portal-home .spotlight .section-head h2{font-size:25px}
+.portal-home .spotlight-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0}
+.portal-home .spotlight-game{min-height:78px;display:flex;align-items:center;gap:8px;position:relative;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px;transition:transform .14s ease,border-color .14s ease}
+.portal-home .spotlight-game:hover{transform:translateY(-2px);border-color:#e65835}
+.portal-home .spotlight-game:focus-visible{outline:3px solid #e65835;outline-offset:1px}
+.portal-home .spotlight-rank{font-family:'Kuzgun Display',sans-serif;font-size:25px;font-weight:700;color:var(--accent);line-height:1;flex:none;min-width:20px}
+.portal-home .spotlight-game img{display:block;width:56px;height:48px;flex:none;object-fit:cover;border-radius:5px;border:1px solid var(--line)}
+.portal-home .spotlight-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.portal-home .spotlight-copy strong{font-size:13px;line-height:1.15}
+.portal-home .spotlight-copy small{font-size:10px;line-height:1.2;color:var(--muted)}
+.portal-home .spotlight-arrow{font-size:15px;color:var(--muted);flex:none}
+.portal-home.is-filtered .spotlight{display:none}
+@media(max-width:1000px){.portal-home .spotlight-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+.portal-home .spotlight{margin:10px 0 12px}
+.portal-home .spotlight .section-head h2{font-size:21px}
+.portal-home .spotlight .section-head span{font-size:10px}
+.portal-home .spotlight-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 3px;gap:7px}
+.portal-home .spotlight-list::-webkit-scrollbar{display:none}
+.portal-home .spotlight-list li{flex:0 0 164px;scroll-snap-align:start}
+.portal-home .spotlight-game{min-height:66px;padding:6px;gap:6px}
+.portal-home .spotlight-game img{width:39px;height:43px}
+.portal-home .spotlight-rank{font-size:23px;min-width:18px}
+.portal-home .spotlight-copy strong{font-size:11px}
+.portal-home .spotlight-copy small{font-size:9px}
+.portal-home .spotlight-arrow{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.portal-home .spotlight-game{transition:none}.portal-home .spotlight-game:hover{transform:none}}
