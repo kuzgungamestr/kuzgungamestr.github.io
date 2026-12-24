@@ -30,3 +30,7 @@ A: eski Foley, 3 yeni oyunda müzik yok. B: ayrı 3 özgün loop, 14 ayrı efekt
 
 ### V1.45 teknik ses A/B
 A: eski Foley ve müzik yok. B: 3 distinct original track loops and 16 cue assets, click fallback removed. 24/24 menu/play mobile/desktop layout at 320/390/740/1366, 16/16 actual decoded audio offsets and 3/3 loop start+stop. Actual football 1:0 cup loss, kick/wall/goal/referee start/end and pause/resume offset; crossword complete 6/6 530p, 1 hint, 5 wrong; hint/right/wrong/finish and result stops. Race 680m/760m, 26s 3 impacts, boost/brake/split/crash/loss, pause/resume & stop. No real player A/B retention or physical phone audition. 21 Node suites.
+
+
+### V1.46 teknik ses A/B
+A: eski Foley, bu dört oyunda müzik yok. B: 4 distinct original track loops + 15 cue assets, generic taps silent, 40/40 mobile/desktop layouts incl Okey puzzle and Tavla tactics. Real WebAudio 15/15 offsets/length and 4/4 loop start/stop. Actual Okey classic discard + puzzle 1★ hint/wrong/right; Tavla real dice/move plus tactics 2★ completion; Mangala full real set, 23 turns after cadence improvement, stone/capture/sweep/win separated and music stops; Refleks real automated-input 5 valid trials and 1 invalid (135 ms, not human measurement), phase-tag audio log zero starts in arena except review, loop starts lobby/result only, canceled pending cue regression. 22 Node suites. Subjective preference, smartphone listening and real-player retention not measured.

@@ -102,7 +102,7 @@ function render(){
  const pos=game?.pos||T.fresh(),human=game&&!menu&&!isBot(),playing=human&&game.phase==='play';
  currentLegal=playing?T.legal(pos,game.turn,game.dice):[];
  const scene=menu?'menu':game.phase==='won'?'result':'play',hasSave=!!game&&game.phase!=='won';
- document.body.dataset.scene=scene;
+ window.KuzgunMusic?.setActive(scene==="play",scene!=="play");document.body.dataset.scene=scene;
  if(scene!==lastScene){window.scrollTo(0,0);lastScene=scene}
  $('menu').hidden=!menu;$('start').hidden=hasSave;$('continue').hidden=!hasSave;$('newMatch').hidden=!hasSave;
  $('menuNote').textContent=hasSave?'Kaldığın masa hazır · '+(game.mode==='duo'?'İki kişi':'Tek kişi')+'.':'Bir arkadaşınla aynı cihazda ya da bilgisayara karşı oyna.';

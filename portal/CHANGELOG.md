@@ -224,3 +224,6 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 
 
 ## V1.45 — 25 Aralık 2026. Mahalle Maçı, Kelime Rotası ve Şerit Kaçışı: üç özgün 29,42 sn müzik döngüsü, 16 ayrı ses (5/4/7); 10/14 oyun müzikli. Saha ayakkabı/top/kenar/net/düdük; bulmaca kağıt/kalem/silgi; yarış gaz/fren/temas/geçiş/finiş/uyarı. Menü ve gereksiz tıklamalar sessiz, müzik/efekt bağımsız, oyun durduğunda müzik durur. Kış teması ikinci ipucu daha belirgin (cevap/ızgara/kayıt değişmedi).
+
+
+## V1.46 — 25 Aralık 2026. Okey, Tavla, Mangala ve Yıldırım Refleks: dört ayrı özgün 29,42 sn müzik döngüsü ve 15 özel efekt (4/4/4/3). Artık 14/14 oyun, 14 farklı müzik ve 69 farklı olay efekti. Okey klasik+ıstaka, Tavla klasik+taktik, Mangala doğal taş ritmi. Refleks müziği yalnız lobi/sonuç; ölçülen bekle/sinyal anında sessiz, sonuç sesi yalnız değerlendirmede; geç kalan kaynak da yeni tur öncesi kesilir. Müzik ve efekt bağımsız, kullanıcı etkileşimiyle çalışır; eski oyun kayıtları ve motorları korunur.

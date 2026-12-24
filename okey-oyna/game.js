@@ -17,6 +17,7 @@ function tile(id,as=null,button=false){
  e.append(n,mark);return e;
 }
 function render(){
+ window.KuzgunMusic?.setActive(active&&!s.result,!active||!!s.result);
  document.body.dataset.scene=active?(s.result?'result':'game'):'menu';
  $('launch').firstChild.textContent=hasSaved&&!s.result?'Devam et ':hasSaved&&s.result?'Yeni el oyna ':'Oyna ';
  $('menuStatus').textContent=hasSaved&&!s.result?'El '+handNo+' · Masan ve taşların bu cihazda kayıtlı.':s.result?'Son el tamamlandı · Yeni bir masa hazır.':'Taşlarını diz, perlerini tamamla.';

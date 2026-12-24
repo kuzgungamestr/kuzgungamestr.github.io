@@ -30,7 +30,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){gesture=false;stopFx();stopMusic()}});
  window.addEventListener('pagehide',()=>{gesture=false;stopFx();stopMusic()});
  window.addEventListener('storage',e=>{if(e.key===FX){effects=e.newValue==='on';if(!effects)stopFx();refresh()}if(e.key===MUSIC){try{const p=JSON.parse(e.newValue||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5;if(musicGain)musicGain.gain.value=volume*.85;refresh();syncMusic()}catch{}}});
- window.KuzgunSound={play,ambience:()=>{}};
+ window.KuzgunSound={play,clear:stopFx,ambience:()=>{}};
  window.KuzgunMusic={setActive};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh()
 })();

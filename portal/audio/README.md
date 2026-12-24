@@ -9,3 +9,6 @@ Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: separate original ElevenLa
 
 ## V1.45
 Mahalle Maçı, Kelime Rotası, Şerit Kaçışı: three unique original ElevenLabs Music v2 instrumental 30s sources edited into 29.42s loops; sixteen Sound Effects v2 cue cuts designed for physical football/net/whistle, crossword pencil/paper, car pedals/impact/gauge/finish. No generic tap and no copied song, no shared music or cue. Embedded game use only; master files private.
+
+## V1.46
+Okey, Tavla, Mangala and Reflex: four independent original ElevenLabs Music v2 instrumental 30s sources edited to seamless 29.42s loops, fifteen Sound Effects v2 cues, physical ceramic/wood/dice/stones and short nonmusical reflex review cues; no shared music or exact cue. Reflex music is lobby/results only and reaction timing stays silent; cues cleared prior to arm. All fourteen game profiles now use distinct embedded tracks and cue packs. Source masters remain private; no standalone distribution.

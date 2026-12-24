@@ -21,12 +21,12 @@ function drawBoard(b){
  for(let i=0;i<14;i++){
   const {el,field,b:num,store}=nodes[i],count=b[i];num.textContent=count;el.classList.toggle('lit',lit===i);el.classList.toggle('from',source===i);el.classList.toggle('hinted',hintIndex===i);
   if(!store){el.disabled=!legal.includes(i);el.setAttribute('aria-label',names()[i<6?0:1]+' '+(i<6?i+1:i-6)+'. kuyu, '+count+' taş'+(hintIndex===i?', önerilen hamle':''))}else el.setAttribute('aria-label',names()[i===6?0:1]+' hazinesi, '+count+' taş');
-  const cap=store?9:9;if(field.dataset.count===String(count))continue;field.dataset.count=count;let c=Math.min(count,cap);field.replaceChildren();for(let j=0;j<c;j++){const x=document.createElement('i');x.className='seed';x.style.setProperty('--rot',((j*37+i*13)%90-45)+'deg');field.append(x)}if(count>cap){const x=document.createElement('span');x.className='overflow';x.textContent='+'+(count-cap);field.append(x)}
+  const cap=store?9:9;if(field.dataset.count===String(count))continue;field.dataset.count=count;let c=Math.min(count,cap);field.replaceChildren();for(let j=0,lastPlace=-Infinity,placedSound=false;j<c;j++){const x=document.createElement('i');x.className='seed';x.style.setProperty('--rot',((j*37+i*13)%90-45)+'deg');field.append(x)}if(count>cap){const x=document.createElement('span');x.className='overflow';x.textContent='+'+(count-cap);field.append(x)}
  }
 }
 function show(){
  const g=s(),n=names(),done=g.done,overall=match&&done&&match.round===match.total;
- document.body.dataset.screen=active?(done&&!animating?'result':'play'):'menu';
+ window.KuzgunMusic?.setActive(active&&(!done||animating),!active||(done&&!animating));document.body.dataset.screen=active?(done&&!animating?'result':'play'):'menu';
  $('menu').hidden=active;$('resume').hidden=!match||overall;
  $('solo').textContent=match&&!overall?'Yeni tek kişilik masa':'OYNA';
  $('solo').classList.toggle('primary',!match||overall);
@@ -61,9 +61,9 @@ function schedule(){clearTimeout(timer);if(!active||animating||!match||s().done|
 function play(i,bot=false){
  if(!active||animating||!match||s().done||(!human()&&!bot)||!M.legal(s()).includes(i))return;
  const old=s().b.slice(),r=M.move(s(),i,true);if(!r)return;cancel();const seq=serial;animating=true;source=i;display=old;match.board=r.state;finishSet();save();recent();msg='Taşlar dağıtılıyor…';show();
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=reduce?0:fast?24:Math.max(30,Math.min(125,Math.floor(1100/Math.max(1,r.events.length))));let j=0;
- function step(){if(seq!==serial)return;if(j<r.events.length){const e=r.events[j++];display=e.b;lit=e.index;drawBoard(display);if(e.kind==='place'&&j%2===0)sfx('card');if(e.kind==='capture')sfx('confirm');if(e.kind==='sweep')sfx('pickup');timer=setTimeout(step,reduce?0:delay);return}
-  animating=false;display=null;lit=r.last.to;source=null;msg=describe(r.last);if(s().done)sfx(s().winner===0?'win':'confirm');save();show();schedule()
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=reduce?0:fast?24:Math.max(30,Math.min(125,Math.floor(1100/Math.max(1,r.events.length))));let j=0,lastPlace=-Infinity,placedSound=false;
+ function step(){if(seq!==serial)return;if(j<r.events.length){const e=r.events[j++];display=e.b;lit=e.index;drawBoard(display);if(e.kind==='place'&&(!placedSound||(!fast&&!reduce&&performance.now()-lastPlace>=360))){sfx('card');placedSound=true;lastPlace=performance.now()}if(e.kind==='capture')sfx('confirm');if(e.kind==='sweep')sfx('pickup');timer=setTimeout(step,reduce?0:delay);return}
+  animating=false;display=null;lit=r.last.to;source=null;msg=describe(r.last);if(s().done){const finalBoard=s();setTimeout(()=>{if(active&&s()===finalBoard&&s().done)sfx('win')},650)}save();show();schedule()
  }step();
 }
 function start(mode){sfx('start');cancel();match={v:1,mode,level:$('level').value,total:Number($('length').value),round:1,first:0,points:[0,0],history:[],board:M.initial()};active=true;msg=mode==='solo'?'İlk hamle senin.':'İlk hamle Oyuncu 1’in.';recent();save();show();schedule()}

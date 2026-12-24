@@ -18,7 +18,7 @@ function tile(id,as=null,button=false){
 }
 function menuStatus(){const x=stored();$('dailyPuzzleStatus').textContent=P.ended(x)?(P.stars(x)+'/3 ★ · Sonucunu gör'):x.wrong.length||x.hint?'Kaldığın yerden devam et':'Her gün bir yeni 15 taşlık görev'}
 function show(){
- const done=P.ended(s),solved=s.solved!==null;
+ const done=P.ended(s),solved=s.solved!==null;window.KuzgunMusic?.setActive(active&&!done,!active||done);
  $('puzzleTitle').textContent=p.title;$('puzzleLabel').textContent=mode==='daily'?'GÜNÜN ISTAKASI':mode==='challenge'?'ARKADAŞ HEDEFİ':'ANTRENMAN';
  $('puzzleGoal').textContent=p.goal==='pairs'?'Bir taş seç; kalan 14 taşla yedi çift yap.':p.goal==='joker'?'Gerçek okeyi atarak, kalan 14 taşla bit.':'Bir taşı at; kalan 14 taş geçerli perlere ayrılsın.';
  $('puzzleIndicator').replaceChildren(tile(p.indicator));const j=O.joker(p.indicator);$('puzzleJoker').textContent='Okey: '+O.COLORS[O.color(j)]+' '+O.num(j);
@@ -38,7 +38,7 @@ function show(){
 function enter(next,i){id=i;p=P.bank[id];mode=next;selected=null;s=mode==='daily'?stored():P.sanitize(p,null);active=true;document.body.dataset.scene='puzzle';$('puzzleScreen').hidden=false;$('puzzleFeedback').textContent='';$('puzzleCopyStatus').textContent='';show();sound('start');window.scrollTo(0,0)}
 $('dailyPuzzle').onclick=()=>enter('daily',daily);
 $('puzzleChallengePlay').onclick=()=>{if(incoming)enter('challenge',incoming.id)};
-$('puzzleBack').onclick=()=>{active=false;$('puzzleScreen').hidden=true;document.body.dataset.scene='menu';menuStatus();window.scrollTo(0,0)};
+$('puzzleBack').onclick=()=>{active=false;window.KuzgunMusic?.setActive(false,true);$('puzzleScreen').hidden=true;document.body.dataset.scene='menu';menuStatus();window.scrollTo(0,0)};
 $('puzzleCheck').onclick=()=>{if(!active||selected===null||P.ended(s))return;const ok=P.solve(p,selected);if(ok){s.solved=selected;sound('win');$('puzzleFeedback').textContent='Doğru taş!'}else{const a=O.analysis(p.hand.filter(x=>x!==selected),p.indicator);s.wrong.push(selected);sound('wrong');$('puzzleFeedback').textContent=p.goal==='pairs'?'Bu taşla yedi çift tamamlanmıyor.':p.goal==='joker'?'Bu taş gerçek okey değil.':'Bu hamlede '+a.covered(a.full)+'/14 taş geçerli perlerde. Tekrar dene.';selected=null}persist();show();if(P.ended(s))$('puzzleResult').scrollIntoView({block:'nearest',behavior:'auto'})};
 $('puzzleHint').onclick=()=>{if(P.ended(s)||s.hint)return;s.hint=true;sound('pickup');persist();show()};
 $('puzzleReplay').onclick=()=>enter(mode==='challenge'?'challenge':'practice',id);
