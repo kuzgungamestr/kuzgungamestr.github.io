@@ -159,3 +159,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Özgün lacivert/altın stüdyo tasarımı, kutu kapağı açılma animasyonu, yedi mevcut CC0 gerçek kayıtlı Foley ve ses kapama, gerçek sonuç paylaşımı. Programın logo/müzik/görsel/markası kullanılmadı.
 - 13. oyun, ayrı canonical, sitemap, JSON-LD, katalog arama/favori/son oynanan ve Yarışma kategorisi; ana portal tasarımı ve eski oyunlar korunur.
 - 100 motor dağıtımı, 600 teklif, 13 Node seti; gerçek tarayıcı 390px teklif kabulü, 320px 18 kutu açıp 6 teklifi reddederek değişim, 740×390 teklif kontrolü, 1366px son kutu tutma, katalog 13/arama/link. 7/7 ses decode ve 11 gerçek WebAudio start, sessizde sayı sabit; fiziksel telefon dinlenmedi.
+
+## 2026-12-24 18:13 TRT — 1.32
+- Günün Nöbeti: yedi geçmiş gün arşivi, tarihli aynı-dosya skor kapışması ve gerçek rövanş paylaşımı.
+- İlk günlük skor/seri değişmez. 18 özgün vaka, 60 saniye ve eski yasal sayfalar korunur.
+- 8 gerçek CC0 Foley eşlemesi, son 5 saniye ve ayrı timeout, yatay sıkıştırılmış oyun ekranı.
+- 14 test suite, 390/320/740×390/1366 tarayıcı, 60s gerçek timeout, WebAudio 8/8 decode /9 oynatım/mute.

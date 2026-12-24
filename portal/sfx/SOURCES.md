@@ -40,3 +40,6 @@ Fener ve Poyraz sıçrama/inişleri mevcut üç Kenney ayak kaydından sırayla 
 
 ### Kutu Kapışması V1.31
 Yeni ses üretimi yok; mevcut CC0 kayıtların yeni olay eşlemeleri: click (menü), plate-start (başlangıç), card (kutu seçimi), gate-open (kapak açılması), plate-round (teklif), gate-latch (karar), thunk (sonuç). Yukarıdaki orijinal kayıt kaynakları ve lisansları geçerlidir. Her puana aynı açılma/sonuç sesi; bahis, gerçek ödül, müzik veya programın korunan sesi yok. Opt-in, azaltılmış hareket tercihi, mute; 7/7 WebAudio decode ve sessizken yeni oynatma yok.
+
+### Günün Nöbeti V1.32
+Aynı lisanslı, gerçek kayıtlar: click=menü, plate-start=vardiya, page=dosya, gate-latch=doğru karar, reject=yanlış, plate-round=rapor, plate-tick=son 5 saniye, plate-timeout=süre bitti. Ses açıkken, kullanıcı dokunması sonrası. Tüm sekiz kayıt yukarıdaki CC0 kaynaklardan, yeni ses/müzik üretilmedi; 8/8 decode, 9 WebAudio start, mute sonrası artış yok.

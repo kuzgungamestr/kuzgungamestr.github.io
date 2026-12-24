@@ -6,6 +6,7 @@ const baseFiles={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'re
 const baseLevels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
 // Each game's sounds carry its own physical character; no synthesized notes or music.
 const profiles={
+ nobet:{files:{click:'click',start:'plate-start',page:'page',confirm:'gate-latch',wrong:'reject',win:'plate-round',tick:'plate-tick',timeout:'plate-timeout'},levels:{click:.52,start:.61,page:.62,confirm:.65,wrong:.49,win:.7,tick:.42,timeout:.67}},
  kutu:{files:{click:'click',start:'plate-start',select:'card',reveal:'gate-open',offer:'plate-round',decision:'gate-latch',finish:'thunk'},levels:{click:.48,start:.67,select:.65,reveal:.63,offer:.65,decision:.68,finish:.65}},
  plaka:{files:{click:'plate-touch',start:'plate-start',confirm:['plate-lock','plate-lock-alt'],series:'plate-series',wrong:'plate-dull',round:'plate-round',win:'plate-finish',tick:'plate-tick',timeout:'plate-timeout'},
  levels:{click:.78,start:.78,confirm:.93,series:.9,wrong:.78,round:.75,win:.9,tick:.63,timeout:.87}},
