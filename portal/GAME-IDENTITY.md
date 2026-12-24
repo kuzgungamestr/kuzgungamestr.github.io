@@ -15,3 +15,6 @@ Batu'nun ekran görüntüsü: Plaka oyununda site başlığı, kart biçimli oyu
 4. Korunacak: kayıtlara/rekorlara ve eski adreslere zarar verme, iki kişilik kontrol, erişilebilirlik, tercihli CC0 ses; varsayılan sessiz. Kullanıcıya ait 12 aktif oyun dışında yeni oyun açma. Hareket azaltma, gerçek oyun verisi, görsel testler. Tema bağımsızlığı; telifli referansları kopyalama.
 
 Sıralama: Plaka bağımsız kitapçık ve oyun sahnesi ilk, Fener ayrı sarnıç dünyası, Mahalle ayrı saha dünyası; portal/KALITE-ONCELIK.md devam. Her geliştirme yayınlanmadan tüm oyun akışı/gerçek sonuç/kayıt ve mobilde viewport doğrulanır.
+
+## 24 Aralık 12:21 TRT — Batu'nun canlı Plaka V1.19 onayı
+Plaka'nın tasarım yaklaşımı tüm 12 aktif oyuna uygulanacak; aynı paleti kopyalamadan. Sade menüde tek OYNA; modlar, kayıtlar ve yardım ikincil; oyun sırasında oyun HUD, ses ve kontroller. Sonuç ve tekrar net, gerçek oyun dünyasıyla uyumlu. 2/12 tamam: Plaka, Çatı Kuryesi. Diğer oyunlar kalite sırasıyla; ana katalog değişmeyecek.
