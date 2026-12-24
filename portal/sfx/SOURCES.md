@@ -43,3 +43,19 @@ Yeni ses üretimi yok; mevcut CC0 kayıtların yeni olay eşlemeleri: click (men
 
 ### Günün Nöbeti V1.32
 Aynı lisanslı, gerçek kayıtlar: click=menü, plate-start=vardiya, page=dosya, gate-latch=doğru karar, reject=yanlış, plate-round=rapor, plate-tick=son 5 saniye, plate-timeout=süre bitti. Ses açıkken, kullanıcı dokunması sonrası. Tüm sekiz kayıt yukarıdaki CC0 kaynaklardan, yeni ses/müzik üretilmedi; 8/8 decode, 9 WebAudio start, mute sonrası artış yok.
+
+## V1.33 — 13 oyun için fiziksel ses profilleri
+Yeni kaynaklar: Joseph Sardin / BigSoundBank, her sesin kendi sayfasında CC0 (public domain) şartı ve orijinal kayıt tanımı doğrulandı. Her efekt gerçek kaydın aşağıdaki seçili kısa bölümünden, mono 44.1 kHz MP3, fade/peak ayarıyla düzenlendi; hiçbir sentez veya müzik yok. Oyun içindeki kullanım bir Foley yorumu, küçük tabak okey taşı veya büyük taş mangala tohumu diye sunulmuyor.
+| Dosya | Kaynak, kesit (sn) | Kullanım |
+|---|---|---|
+| ball-kick1/2/3 | [Ball Kicked](https://bigsoundbank.com/ball-kicked-s1044.html), .28–.49 / 2.39–2.61 / 7.92–8.14 | Futbol vuruşu, sıra değişen gerçek top kayıtları |
+| match-whistle, match-finish | [Plastic Whistle #1](https://bigsoundbank.com/plastic-whistle-s1017.html), 2.24–2.67 / 5.35–5.85 | Maç başlangıcı, gol ve maç sonu |
+| dice-roll1/2 | [Two dice on wooden table](https://bigsoundbank.com/2-des-sur-table-en-bois-s0581.html), 0–.61 / 4.08–5.10 | Tavla gerçek zar atışı |
+| wood-tap | [Gavel, 1 blow](https://bigsoundbank.com/gavel-1-blow-s1588.html), 0–.17 | Ahşap tok temas, pul/duvar |
+| stone-tap/2 | [Fall of Stone](https://bigsoundbank.com/fall-of-stone-s1022.html), .18–.45 / 1.69–2.15 | Mangala taş dağıtımı, fiziksel çarpışma Foley |
+| ceramic-tap/2 | [Small plate, set on Table](https://bigsoundbank.com/small-plate-set-on-table-s1190.html), .34–.61 / 1.31–1.55 | Seramik temas, okey taşı Foley |
+| traffic-horn | [Klaxons, inside car](https://bigsoundbank.com/klaxons-inside-car-s0558.html), 2.34–2.87 | Dolmuş trafik hatası; alçak ses |
+| pencil-mark | Ben Burnes, kullanıcının CC0 Ortak/08_Kalem_Yazi.wav, 1.1–1.48 | Kelime doğru yanıt/harf açma |
+| booth-vent | Ben Burnes, kullanıcının CC0 Kulube/01_AVM_Havalandirma.wav, 12–22, 0.5s dikiş | Nöbet aktif oyun çevre sesi |
+| road-interior | [Car interior, 50 km/h](https://bigsoundbank.com/car-interior-50-km-h-s3099.html), 110–120, 0.5s dikiş | Şerit Kaçışı aktif yarış çevre sesi |
+Kayıt kaynağının lisans sayfası: https://bigsoundbank.com/licenses.html ; CC0 https://creativecommons.org/publicdomain/zero/1.0/. Seslerin tamamı sessiz başlangıç, kullanıcı opt-in, dört kısa efekt sesi üst sınırı; iki ayrı düşük düzeyli ortam döngüsü yalnız aktif oyun, duraklama/sonuç/arka plan/mute durumunda durur. Bunlar müzik değildir. Refleks görsel sinyal öncesi ses verilmez. Gerçek WebAudio 13/13 profil ve 10/10 oyun giriş/olay smoke, sessize alındığında yeni kaynak çalışmadı. Fiziksel telefon dinlemesi ayrıca gerekir.

@@ -31,7 +31,7 @@ function setRoll(){
  if(!game||menu||!['opening','roll'].includes(game.phase))return;
  if(game.phase==='opening'){const opening=T.opening();game.turn=opening.turn;game.base=opening.dice.slice();status='Beyaz '+opening.dice[0]+' · Siyah '+opening.dice[1]+'! '+side(game.turn)+' başlıyor.'}
  else{let [a,b]=T.roll();game.base=T.expand(a,b);status=side(game.turn)+' '+a+' ve '+b+' attı.'+(a===b?' Çift: dört hamle.':'')}
- game.dice=game.base.slice();game.phase='play';game.undo=[];game.last=status;chosen=null;save();render();sound('click');scheduleBot()
+ game.dice=game.base.slice();game.phase='play';game.undo=[];game.last=status;chosen=null;save();render();sound('roll');scheduleBot()
 }
 function recordWinner(){
  if(game.recorded)return;
@@ -45,7 +45,7 @@ function perform(m,bot=false){
  const legal=T.legal(game.pos,game.turn,game.dice);const valid=legal.find(x=>x.from===m.from&&x.to===m.to&&x.die===m.die);if(!valid)return;
  game.undo.push({pos:T.copy(game.pos),dice:game.dice.slice(),last:game.last});game.pos=T.apply(game.pos,game.turn,valid);game.dice=T.remove(game.dice,valid.die);
  status=side(game.turn)+' '+label(valid.from)+' → '+label(valid.to)+' ('+valid.die+')'+(valid.hit?' · Pul kırıldı!':'');
- game.last=status;chosen=null;moveAnim=valid;sound(valid.hit?'confirm':'click');
+ game.last=status;chosen=null;moveAnim=valid;sound(valid.hit?'confirm':'move');
  if(game.pos.off[game.turn]===15){game.phase='won';game.dice=[];recordWinner();sound('win')}
  save();render();scheduleBot()
 }

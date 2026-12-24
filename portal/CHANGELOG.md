@@ -165,3 +165,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - İlk günlük skor/seri değişmez. 18 özgün vaka, 60 saniye ve eski yasal sayfalar korunur.
 - 8 gerçek CC0 Foley eşlemesi, son 5 saniye ve ayrı timeout, yatay sıkıştırılmış oyun ekranı.
 - 14 test suite, 390/320/740×390/1366 tarayıcı, 60s gerçek timeout, WebAudio 8/8 decode /9 oynatım/mute.
+
+## 2026-12-24 18:23 TRT — 1.33
+- 13 oyun için ayrı gerçek fiziksel ses profilleri. 16 yeni CC0 kayıt kesiti/atmosfer: futbol vuruş/düdük, gerçek zar, taş/ahşap/seramik, kalem, korna, araç içi ve havalandırma.
+- Nöbet ve Şerit Kaçışı aktif oyun düşük sesli ortam döngüsü, mute/pause/sonuçta durma. Müzik yok.
+- 13/13 gerçek WebAudio profil ve 10/10 giriş-oyun olayı testleri, 14 regresyon seti. Kaynak/lisans/hashes belgeli, fiziksel iPhone dinlenmedi.

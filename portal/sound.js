@@ -6,6 +6,16 @@ const baseFiles={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'re
 const baseLevels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
 // Each game's sounds carry its own physical character; no synthesized notes or music.
 const profiles={
+ courier:{files:{click:'click',start:'plate-start',jump:['step2','step1'],land:['step1','step3','step2'],step:['step1','step2','step3'],pickup:'card',crash:'stone-tap2',win:'gate-finish'},levels:{click:.44,start:.58,jump:.35,land:.5,step:.26,pickup:.72,crash:.63,win:.68}},
+ dolmus:{files:{click:'click',start:'plate-start',drive:'plate-touch',wait:'plate-tick',pickup:'gate-open',wrong:'traffic-horn',win:'gate-latch'},levels:{click:.37,start:.6,drive:.30,wait:.32,pickup:.7,wrong:.40,win:.72}},
+ football:{files:{click:'click',start:'match-whistle',confirm:['ball-kick1','ball-kick2','ball-kick3'],wall:'wood-tap',goal:'match-whistle',win:'match-finish',wrong:'match-finish'},levels:{click:.4,start:.42,confirm:.80,wall:.36,goal:.56,win:.55,wrong:.44}},
+ kelime:{files:{click:'card',start:'page',confirm:'pencil-mark',pickup:'pencil-mark',wrong:'plate-dull',win:'plate-round'},levels:{click:.38,start:.55,confirm:.67,pickup:.42,wrong:.42,win:.72}},
+ mangala:{files:{click:'click',start:'wood-tap',card:['stone-tap','stone-tap2'],confirm:'wood-tap',pickup:'stone-tap2',win:'gate-latch'},levels:{click:.4,start:.45,card:.38,confirm:.62,pickup:.55,win:.65}},
+ okey:{files:{click:'click',start:'ceramic-tap2',card:['ceramic-tap','ceramic-tap2'],pickup:'ceramic-tap2',win:'plate-finish',wrong:'plate-dull'},levels:{click:.4,start:.55,card:.56,pickup:.65,win:.66,wrong:.46}},
+ tavla:{files:{click:'click',roll:['dice-roll1','dice-roll2'],move:'wood-tap',confirm:'stone-tap',win:'gate-latch'},levels:{click:.36,roll:.68,move:.49,confirm:.64,win:.65}},
+ refleks:{files:{click:'plate-touch',confirm:'plate-lock',wrong:'plate-dull',win:'plate-finish'},levels:{click:.42,confirm:.58,wrong:.46,win:.64}},
+ serit:{files:{click:'plate-touch',start:'plate-start',confirm:'plate-lock-alt',crash:'stone-tap2',win:'gate-latch',wrong:'plate-dull'},levels:{click:.32,start:.57,confirm:.53,crash:.66,win:.72,wrong:.52}},
+
  nobet:{files:{click:'click',start:'plate-start',page:'page',confirm:'gate-latch',wrong:'reject',win:'plate-round',tick:'plate-tick',timeout:'plate-timeout'},levels:{click:.52,start:.61,page:.62,confirm:.65,wrong:.49,win:.7,tick:.42,timeout:.67}},
  kutu:{files:{click:'click',start:'plate-start',select:'card',reveal:'gate-open',offer:'plate-round',decision:'gate-latch',finish:'thunk'},levels:{click:.48,start:.67,select:.65,reveal:.63,offer:.65,decision:.68,finish:.65}},
  plaka:{files:{click:'plate-touch',start:'plate-start',confirm:['plate-lock','plate-lock-alt'],series:'plate-series',wrong:'plate-dull',round:'plate-round',win:'plate-finish',tick:'plate-tick',timeout:'plate-timeout'},
@@ -16,8 +26,11 @@ const profiles={
 const profile=document.documentElement.dataset.soundProfile;
 const selected=profiles[profile]||{files:baseFiles,levels:baseLevels};
 const files=selected.files,levels=selected.levels;
+const backgrounds={nobet:{file:"booth-vent",level:.12},serit:{file:"road-interior",level:.14}};
+const background=backgrounds[profile];
 const rotations=new Map();
 const Context=window.AudioContext||window.webkitAudioContext;
+let ambientWanted=false,ambientSource=null,ambientPending=false,ambientToken=0;
 let enabled=false,ctx=null,master=null,loaded=new Map(),loading=new Map(),sources=new Set(),generation=0,last=new Map();
 try{enabled=localStorage.getItem(KEY)==='on'}catch{}
 function refresh(){
@@ -28,13 +41,23 @@ function refresh(){
   b.disabled=!Context;
  }
 }
-function halt(){generation++;for(const src of sources){try{src.stop()}catch{}}sources.clear();last.clear()}
+function stopAmbient(){ambientToken++;ambientPending=false;if(ambientSource){try{ambientSource.stop()}catch{}ambientSource=null}}
+function halt(){stopAmbient();generation++;for(const src of sources){try{src.stop()}catch{}}sources.clear();last.clear()}
 function getBuffer(name){
  if(loaded.has(name))return Promise.resolve(loaded.get(name));
  if(loading.has(name))return loading.get(name);
  const job=fetch('/portal/sfx/'+name+'.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('sound unavailable');return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).then(b=>{loaded.set(name,b);return b}).catch(()=>null).finally(()=>loading.delete(name));
  loading.set(name,job);return job;
 }
+function startAmbient(){
+ if(!background||!ambientWanted||!enabled||!ctx||document.hidden||ambientSource||ambientPending)return;
+ const token=ambientToken;ambientPending=true;
+ getBuffer(background.file).then(buffer=>{if(token!==ambientToken)return;ambientPending=false;
+  if(!buffer||!ambientWanted||!enabled||document.hidden||ctx.state!=="running")return;
+  try{const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;src.loop=true;g.gain.value=background.level;src.connect(g);g.connect(master);ambientSource=src;src.onended=()=>{if(ambientSource===src)ambientSource=null;try{src.disconnect();g.disconnect()}catch{}};src.start()}catch{}
+ });
+}
+function ambience(active){ambientWanted=!!active;if(!ambientWanted)stopAmbient();else startAmbient()}
 function activate(){
  if(!enabled||!Context||document.hidden)return;
  try{
@@ -43,6 +66,7 @@ function activate(){
  }catch{return}
  // Begin loading only after sound is enabled and a deliberate input happened.
  for(const n of new Set(Object.values(files).flat()))getBuffer(n);
+ if(ambientWanted)startAmbient();
 }
 function play(event,preview=false){
  if(!enabled||!ctx||!files[event]||document.hidden)return;
@@ -69,6 +93,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-togg
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
 window.addEventListener('pagehide',halt);
 window.addEventListener('storage',e=>{if(e.key===KEY){enabled=e.newValue==='on';if(!enabled)halt();refresh()}});
-window.KuzgunSound={play};
+window.KuzgunSound={play,ambience};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
 })();

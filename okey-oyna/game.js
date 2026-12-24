@@ -43,8 +43,8 @@ function shift(d){const h=s.hands[0],i=h.indexOf(selected);if(i<0||i+d<0||i+d>=h
 $('moveLeft').onclick=()=>shift(-1);$('moveRight').onclick=()=>shift(1);
 function sort(mode){if(s.result)return;const h=s.hands[0],rank=id=>O.real(id,s.indicator)<0?100:O.real(id,s.indicator);if(mode==='meld'){const a=O.analysis(h,s.indicator),g=a.groups(a.full).flat().map(x=>x.id);s.hands[0]=[...g,...h.filter(x=>!g.includes(x)).sort((x,y)=>rank(x)-rank(y))];feedback=g.length?g.length+' taş geçerli perlerde, diğerleri sonda.':'Henüz üçlü per bulunmadı.'}else h.sort((x,y)=>mode==='num'?(rank(x)%13-rank(y)%13||rank(x)-rank(y)):rank(x)-rank(y));sound('click');save();render()}
 $('sortColor').onclick=()=>sort('color');$('sortNum').onclick=()=>sort('num');$('sortMeld').onclick=()=>sort('meld');
-function reset(){clearTimeout(timer);active=true;s=O.start(Math.random,handNo%4);handNo++;recorded=false;selected=lastDraw=null;feedback='';recent();sound('card');save();render();schedule();window.scrollTo(0,0)}
-function enter(){active=true;recent();settle();window.scrollTo(0,0)}
+function reset(){clearTimeout(timer);active=true;s=O.start(Math.random,handNo%4);handNo++;recorded=false;selected=lastDraw=null;feedback='';recent();sound('start');save();render();schedule();window.scrollTo(0,0)}
+function enter(){sound('start');active=true;recent();settle();window.scrollTo(0,0)}
 function menu(){active=false;clearTimeout(timer);save();render();window.scrollTo(0,0)}
 $('launch').onclick=()=>{if(s.result)reset();else enter()};$('lastResult').onclick=enter;$('gameMenu').onclick=menu;$('resultMenu').onclick=menu;
 $('reset').onclick=()=>{if(s.result)reset();else $('resetDialog').showModal()};$('resetDialog').addEventListener('close',()=>{if($('resetDialog').returnValue==='reset')reset()});$('again').onclick=reset;

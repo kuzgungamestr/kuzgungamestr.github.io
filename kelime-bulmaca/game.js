@@ -59,9 +59,9 @@ $('answerForm').addEventListener('submit',e=>{
 $('hint').onclick=()=>{playMark();const pos=E.hint(puzzle,state,active);if(!pos)return;persist();sound('pickup');redraw();msg('Bir harf açıldı. −20 puan.')};
 $('next').onclick=()=>{select(nextOpen().id);sound('click')};
 for(const p of PUZZLES){const o=document.createElement('option');o.value=String(p.id);o.textContent=p.theme;$('archiveSelect').append(o)}$('archiveSelect').value=String((dailyId+1)%PUZZLES.length);
-$('archivePlay').onclick=()=>{const i=Number($('archiveSelect').value);if(!PUZZLES[i])return;enterMode('practice',i);showGame(true);playMark();sound('click')};
+$('archivePlay').onclick=()=>{const i=Number($('archiveSelect').value);if(!PUZZLES[i])return;enterMode('practice',i);showGame(true);playMark();sound('start')};
 $('practiceBtn').onclick=()=>{$('archiveSelect').value=String((puzzle.id+1)%PUZZLES.length);$('archivePlay').click()};
-$('daily').onclick=()=>{enterMode('daily',dailyId);showGame(true);sound('click')};$('start').onclick=()=>{enterMode('daily',dailyId);showGame(true);playMark();sound('click')};$('backMenu').onclick=$('resultMenu').onclick=()=>showGame(false);
+$('daily').onclick=()=>{enterMode('daily',dailyId);showGame(true);sound('start')};$('start').onclick=()=>{enterMode('daily',dailyId);showGame(true);playMark();sound('start')};$('backMenu').onclick=$('resultMenu').onclick=()=>showGame(false);
 $('share').onclick=async()=>{const txt='Kelime Rotası · '+(mode==='daily'?today:'Antrenman')+'\n'+puzzle.entries.map(e=>state.solved.includes(e.id)?'🟩':'⬜').join('')+' '+E.score(state)+' puan\n'+state.hints.length+' ipucu · '+state.errors+' yanlış\n'+location.origin+'/kelime-bulmaca/';try{if(navigator.share){await navigator.share({title:'Kelime Rotası',text:txt});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);$('shareStatus').textContent='Sonucun kopyalandı.'}catch{prompt('Sonucu kopyala:',txt)}};
 window.addEventListener('storage',e=>{if(e.key!==key)return;days=get(key,{});if(mode!=='daily'){renderSummary();return}state=E.sanitize(puzzle,days[today]);if(state.finished||state.solved.includes(active))active=puzzle.entries.find(x=>!state.solved.includes(x.id))?.id||puzzle.entries[0].id;redraw()});
 favorite();enterMode('daily',dailyId);showGame(false);

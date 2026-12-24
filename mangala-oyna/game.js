@@ -66,7 +66,7 @@ function play(i,bot=false){
   animating=false;display=null;lit=r.last.to;source=null;msg=describe(r.last);if(s().done)sfx(s().winner===0?'win':'confirm');save();show();schedule()
  }step();
 }
-function start(mode){cancel();match={v:1,mode,level:$('level').value,total:Number($('length').value),round:1,first:0,points:[0,0],history:[],board:M.initial()};active=true;msg=mode==='solo'?'İlk hamle senin.':'İlk hamle Oyuncu 1’in.';recent();save();show();schedule()}
+function start(mode){sfx('start');cancel();match={v:1,mode,level:$('level').value,total:Number($('length').value),round:1,first:0,points:[0,0],history:[],board:M.initial()};active=true;msg=mode==='solo'?'İlk hamle senin.':'İlk hamle Oyuncu 1’in.';recent();save();show();schedule()}
 function request(mode){if(match&&!(match.board.done&&match.round===match.total)){pending=mode;$('replace').showModal()}else start(mode)}
 $('solo').onclick=()=>request('solo');$('duo').onclick=()=>request('duo');$('replace').addEventListener('close',()=>{if($('replace').returnValue==='yes'&&pending)start(pending);pending=null});
 $('menuBtn').onclick=()=>{cancel();active=false;msg='';save();show()};$('resume').onclick=()=>{active=true;msg='Kaldığın yerden devam.';recent();show();schedule()};
