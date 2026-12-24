@@ -175,3 +175,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 13 oyuna ayrı ses dünyası; 104 benzersiz fiziksel CC0 kesiti, farklı oyunlar arasında aynı birebir PCM yok. Ortak menü/başlangıç/sonuç sesleri de ayrıştırıldı.
 - Oyun başına tek kısa ses paketi, gerçek WebAudio offset/süre ve mute; Nöbet/Şerit ayrı gerçek ortam sesi. Müzik henüz yok.
 - 13/13 gerçek ses profili ve 13/13 390px oyun giriş/etkileşim smoke, 14 Node regresyon; kaynaklar ve hash belgeli.
+
+## 2026-12-24 18:48 TRT — 1.35
+- 14. özgün oyun Bilgi Merdiveni: 48 özgün soru, 12 basamak, 1 milyon sanal puan, üç joker ve aynı tur hedef paylaşımı.
+- 10 yeni, oyuna özel gerçek CC0 ses kesiti; 14 özel paket, 114 benzersiz PCM. Müzik yok.
+- 390/320/740×390/1366 gerçek browser senaryo testleri, 100 tam motor turu ve 15 Node seti. Katalog 14, Yarışma filtresi, sitemap.

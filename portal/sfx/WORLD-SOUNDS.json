@@ -2205,5 +2205,225 @@
     "bytes": 33585,
     "sha256": "9449bb5178df890ef10b4174ed31a8af9e95bba1745bfefb70ed5a98a411cfbd",
     "duration": 2.732063
+  },
+  "merdiven": {
+    "file": "world-merdiven",
+    "events": {
+      "click": [
+        [
+          0.0,
+          0.206009
+        ]
+      ],
+      "start": [
+        [
+          0.206009,
+          0.396009
+        ]
+      ],
+      "select": [
+        [
+          0.602018,
+          0.206009
+        ]
+      ],
+      "lock": [
+        [
+          0.808027,
+          0.356009
+        ]
+      ],
+      "confirm": [
+        [
+          1.164036,
+          0.806009
+        ]
+      ],
+      "wrong": [
+        [
+          1.970045,
+          0.366009
+        ]
+      ],
+      "joker": [
+        [
+          2.336054,
+          0.386009
+        ]
+      ],
+      "round": [
+        [
+          2.722063,
+          0.326009
+        ]
+      ],
+      "win": [
+        [
+          3.048073,
+          0.816009
+        ]
+      ],
+      "finish": [
+        [
+          3.864082,
+          0.426009
+        ]
+      ]
+    },
+    "sources": {
+      "click": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 0.35,
+          "source_duration": 0.17,
+          "pcm_sha256": "eaf23bf789df3cf38d9455aaf21d8154f94b3b9b8d4bb4e541a8d47e869fa0ad",
+          "peak": 0.19736,
+          "rms": 0.01052,
+          "gain_db": 7.35,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "start": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 2.63,
+          "source_duration": 0.36,
+          "pcm_sha256": "4a43175cbbe32f16b13dd25420d98413acae30f643de17b2b282e51c0fd8f706",
+          "peak": 0.2137,
+          "rms": 0.00994,
+          "gain_db": 6.66,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "select": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 5.15,
+          "source_duration": 0.17,
+          "pcm_sha256": "2dfc7bede3965d0f20b50ca18fd68ded328db06f2be77fc6f6eba143e75cd1b4",
+          "peak": 0.20124,
+          "rms": 0.0119,
+          "gain_db": 7.18,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "lock": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 7.89,
+          "source_duration": 0.32,
+          "pcm_sha256": "f81a151291f7e379ced0b2dc9add4b0bf32f7365447b1e8cf4954270b2cd3c7a",
+          "peak": 0.21761,
+          "rms": 0.00858,
+          "gain_db": 6.5,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "confirm": [
+        {
+          "source": "bell.mp3",
+          "source_sha256": "ae4c5779ef214d3d2cb3cfdd35bbc99cdb24fe19326bf32d2761998c59062382",
+          "source_start": 0.15,
+          "source_duration": 0.77,
+          "pcm_sha256": "407b5f8dca1fd1157480c0434fe357efa24de9d70c42844ce251ea3831e6d477",
+          "peak": 0.82183,
+          "rms": 0.05333,
+          "gain_db": -5.04,
+          "source_url": "https://bigsoundbank.com/counter-bell-4-s2532.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "wrong": [
+        {
+          "source": "buzzer.mp3",
+          "source_sha256": "c60e42ca82133eb2c12374a1f739a41c94aa45d7d2a7c1ac22172cf588e5655b",
+          "source_start": 0.3,
+          "source_duration": 0.33,
+          "pcm_sha256": "24609a111a8a554519a09053db02ebdfd3aa80644a9f97f8675f2dd804c99238",
+          "peak": 1.2296,
+          "rms": 0.39122,
+          "gain_db": -8.54,
+          "source_url": "https://bigsoundbank.com/buzzer-5-s1587.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "joker": [
+        {
+          "source": "bell2.mp3",
+          "source_sha256": "9aa26a2978df2b6b6deb9596302b6a5e63bb1cc1eb80f541dd89e83f9dc2416d",
+          "source_start": 1.55,
+          "source_duration": 0.35,
+          "pcm_sha256": "6418251858198d32ae7d25f594d37f81d048db50b0024613e471cfe0c1ce4fba",
+          "peak": 0.02003,
+          "rms": 0.00274,
+          "gain_db": 18.0,
+          "source_url": "https://bigsoundbank.com/small-bell-s0010.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "round": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 10.7,
+          "source_duration": 0.29,
+          "pcm_sha256": "59104781f175dab16435f28fb58de6c07267951af9ecb766cb547b08499ce06b",
+          "peak": 0.18114,
+          "rms": 0.00846,
+          "gain_db": 8.09,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "win": [
+        {
+          "source": "bell2.mp3",
+          "source_sha256": "9aa26a2978df2b6b6deb9596302b6a5e63bb1cc1eb80f541dd89e83f9dc2416d",
+          "source_start": 4.82,
+          "source_duration": 0.78,
+          "pcm_sha256": "e5dc96cb2b9a33933bf45de60e2019776048648cf6122666cc566e99a64a6619",
+          "peak": 0.3983,
+          "rms": 0.02386,
+          "gain_db": 1.25,
+          "source_url": "https://bigsoundbank.com/small-bell-s0010.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ],
+      "finish": [
+        {
+          "source": "clapper.mp3",
+          "source_sha256": "0d769aabe093e7a43b12991bd8a98c70333f0f3f6665b2afab3e920a7847619e",
+          "source_start": 13.49,
+          "source_duration": 0.39,
+          "pcm_sha256": "4cd576bc4bb59e9ca6caf4480aae09b8380fa999d5bc5c6b2d7cb6ae09f45125",
+          "peak": 0.1856,
+          "rms": 0.00781,
+          "gain_db": 7.88,
+          "source_url": "https://bigsoundbank.com/clapperboard-s1011.html",
+          "creator": "Joseph Sardin",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "bytes": 52393,
+    "sha256": "7bb1155818c56b8cc990f672c2f5e5a224f8c5145c6c694a71e9a4460d2d95b0",
+    "duration": 4.290091
   }
 }
