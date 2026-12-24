@@ -30,3 +30,12 @@ dialog{width:min(450px,calc(100% - 24px));max-height:88dvh;overflow:auto;backgro
 body[data-screen="paused"] .stage,body[data-screen="result"] .stage{grid-column:1;max-width:none;align-self:center}.state-panel{grid-column:2;padding:3px 0;align-self:center}.state-panel h2{font-size:25px;margin:3px 0}.state-panel p{font-size:11px;margin:5px 0 10px}.stars{font-size:23px;margin:3px 0 6px}.menu-buttons button{min-height:44px;font-size:12px}.state-options{margin-top:5px;padding-top:2px;gap:1px}.state-options button{font-size:11px;min-height:34px}.focus .stage{max-width:min(100%,calc((100svh - 185px)*2))}
 }
 @media(prefers-reduced-motion:reduce){button,.campaign-bar span{transition:none}}
+
+.friend-target{display:grid;text-align:left;gap:3px;border-left:3px solid var(--gold);background:#302934;border-radius:0 6px 6px 0;padding:8px 10px;margin:0 0 10px;color:var(--ivory)}
+.friend-target[hidden]{display:none}
+.friend-target span{color:var(--gold);font:750 10px var(--num);letter-spacing:.06em}
+.friend-target b{font:800 clamp(15px,4vw,20px) var(--num);line-height:1.25;letter-spacing:0}
+.friend-target small{font:11px/1.35 system-ui,sans-serif;color:#cfc2d0}
+.friend-result{margin:6px 0 10px}
+.friend-result b{color:var(--gold)}
+@media(max-height:520px) and (orientation:landscape){.friend-target{padding:5px 8px;gap:2px;margin-bottom:6px}.friend-target small{font-size:10px}.friend-target b{font-size:15px}.friend-result{margin:4px 0 6px}}

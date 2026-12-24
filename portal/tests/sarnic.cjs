@@ -20,3 +20,14 @@ let h=create(6);to(h,0,151);to(h,1,183);jumpTo(h,1,350);expect(h,h.falls===0&&h.
 // Jump buffer when input occurs just before first ground contact.
 let buf=E.begin(E.make(0));E.tick(buf,E.STEP,[{jump:true},{}]);E.tick(buf,E.STEP,[{},{}]);assert(buf.players[0].vy<0);
 console.log('7/7 solved; timed expiry and persistent latch, independent bridges, initial jump buffering');
+// Challenge targets are strictly validated, and stars rank before time.
+const C=require('../../fener-ve-poyraz/engine.js');
+const ca=require('node:assert/strict');
+ca.deepEqual(C.challengeTarget('#meydan=solo-3-855'),{mode:'solo',stars:3,time:8.55});
+ca.deepEqual(C.challengeTarget('#meydan=duo-2-8640000'),{mode:'duo',stars:2,time:86400});
+for(const h of ['#meydan=solo-0-10','#meydan=solo-4-10','#meydan=duo-2-8640001','#meydan=duo-3-0000','#meydan=duo-3-0','#meydan=solo-3-100x','#meydan=unknown-1-2','#meydan=duo-3-12&x=1','<script>','']) ca.equal(C.challengeTarget(h),null);
+ca.equal(C.challengeFragment({stars:3,time:8.55},'solo'),'#meydan=solo-3-855');
+ca(C.compareTarget({stars:3,time:99}, {stars:2,time:1})>0);
+ca(C.compareTarget({stars:3,time:8.54}, {stars:3,time:8.55})>0);
+ca.equal(C.compareTarget({stars:3,time:8.55}, {stars:3,time:8.55}),0);
+console.log('Friend challenge mode, bounds, malformed inputs, stars/time tie: PASS');

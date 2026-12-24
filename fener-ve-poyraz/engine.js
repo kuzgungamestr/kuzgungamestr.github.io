@@ -42,5 +42,9 @@ function tick(s,dt,inputs=[{},{}]){
  return s
 }
 function score(s){if(s.phase!=='won')return {stars:0,time:0,points:0};const l=levels[s.level];return {stars:s.falls===0&&s.time<=l.par?3:s.falls<=1?2:1,time:Math.round(s.time*100)/100,points:Math.max(100,1000-Math.round(s.time*8)-s.falls*150)}}
-return {W,H,STEP,levels,roles,make,begin,tick,active,solids,overlap,score}
+// Shared challenges encode self-reported targets, never authoritative scores.
+function challengeTarget(hash){const m=/^#meydan=(solo|duo)-([123])-([1-9][0-9]{0,7})$/.exec(hash||'');if(!m)return null;const cs=Number(m[3]);if(cs>8640000)return null;return {mode:m[1],stars:Number(m[2]),time:cs/100}}
+function challengeFragment(r,mode){const hash='#meydan='+mode+'-'+r.stars+'-'+Math.round(r.time*100);return challengeTarget(hash)?hash:''}
+function compareTarget(r,target){return r.stars-target.stars||Math.round(target.time*100)-Math.round(r.time*100)}
+return {W,H,STEP,levels,roles,make,begin,tick,active,solids,overlap,score,challengeTarget,challengeFragment,compareTarget}
 });
