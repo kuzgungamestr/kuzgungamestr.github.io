@@ -32,3 +32,8 @@ Aşağıdaki 14 yeni efekt **aynı CC0 kaynak paketinden gerçek kayıtlar**; ye
 | gate-finish.mp3 | gate-open + gate-latch, +650 ms | Oda bitişi |
 
 Fener ve Poyraz sıçrama/inişleri mevcut üç Kenney ayak kaydından sırayla gelir. Dosyalar toplam ~88 KiB. Bütün sesler isteğe bağlı, kullanıcı dokunmadan hiç yüklenmez; dördü geçerse en eski ses kesilir, aynı olay 65 ms’den kısa aralıkla tekrarlanmaz. Doğru ve yanlış düello sesi tamamen aynıdır; sonuç gizli kalır. Kullanıcı sesi kapatırsa çalışan sesler de kesilir. Görsel geri bildirim ses olmadan aynı biçimde çalışır. Sonuçları yeniden incelemek kutlama sesini tekrar tetiklemez. Rastlantıya dayalı ödül, sahte kazanma ya da kumarhane sesi yok.
+
+### Plaka V1.19 sayaç / menü
+- plate-tick.mp3: Ben Burnes Flashlight Clicky 1, 0–0.075 s, kısa fiziksel düğme dokunuşu, son 5 saniye. Yeni sentez veya müzik yok.
+- plate-timeout.mp3: Ben Burnes Metal Hinge 1, 2.40–2.80 s, yumuşatılmış tok fiziksel mandal sesi, yalnız sürenin bittiği gerçek olayda. Hatalı yanıt sesinden farklı. Süre bitince ayrı tur kutlaması katmanlanmaz.
+- Oyun modları/garaj/kurallar/favori açıkça tıklanınca mevcut mekanik click. Sayaç yalnız 5, 4, 3, 2, 1'de her saniyede en fazla bir defa; yeniden yüklenen/devam edilen turda bu saniyenin sesi tekrar verilmez. Ses kapalıysa veya sayfa arka plandaysa çalmaz, sonradan kuyruğa alınmaz. İki oyuncunun sayaç/timeout ses düzeni aynıdır, doğru yanıtı belli etmez.

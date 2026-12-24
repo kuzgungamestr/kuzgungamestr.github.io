@@ -6,8 +6,8 @@ const baseFiles={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'re
 const baseLevels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
 // Each game's sounds carry its own physical character; no synthesized notes or music.
 const profiles={
- plaka:{files:{click:'plate-touch',start:'plate-start',confirm:['plate-lock','plate-lock-alt'],series:'plate-series',wrong:'plate-dull',round:'plate-round',win:'plate-finish'},
- levels:{click:.78,start:.78,confirm:.93,series:.9,wrong:.78,round:.75,win:.9}},
+ plaka:{files:{click:'plate-touch',start:'plate-start',confirm:['plate-lock','plate-lock-alt'],series:'plate-series',wrong:'plate-dull',round:'plate-round',win:'plate-finish',tick:'plate-tick',timeout:'plate-timeout'},
+ levels:{click:.78,start:.78,confirm:.93,series:.9,wrong:.78,round:.75,win:.9,tick:.63,timeout:.87}},
  fener:{files:{click:'plate-touch',start:'stone-plate',confirm:'gate-latch',gate:'gate-open',plate:'stone-plate',wrong:'stone-fall',land:['step1','step2','step3'],jump:['step2','step3','step1'],pickup:'seal-pickup',win:'gate-finish'},
  levels:{click:.65,start:.78,confirm:.9,gate:.8,plate:.73,wrong:.86,land:.5,jump:.34,pickup:.88,win:.82}}
 };

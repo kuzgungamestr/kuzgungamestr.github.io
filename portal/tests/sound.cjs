@@ -23,9 +23,9 @@ async function make(profile='',stored='off'){
 }
 (async()=>{
  const p=await make('plaka');assert.equal(p.reads.length,0);assert.equal(p.button['aria-pressed'],'false');await p.play('confirm');assert.equal(p.plays.length,0);
- await p.toggle(false);assert.equal(p.reads.length,0);await p.toggle();assert.equal(p.reads.length,8);assert.equal(p.plays.length,1);assert(p.plays[0].includes('plate-touch'));
- await p.play('start');await p.play('confirm');await p.play('confirm');await p.play('series');await p.play('wrong');await p.play('round');await p.play('win');
- assert.deepEqual(p.plays.map(n=>path.basename(n)),['plate-touch.mp3','plate-start.mp3','plate-lock.mp3','plate-lock-alt.mp3','plate-series.mp3','plate-dull.mp3','plate-round.mp3','plate-finish.mp3']);
+ await p.toggle(false);assert.equal(p.reads.length,0);await p.toggle();assert.equal(p.reads.length,10);assert.equal(p.plays.length,1);assert(p.plays[0].includes('plate-touch'));
+ await p.play('start');await p.play('confirm');await p.play('confirm');await p.play('series');await p.play('wrong');await p.play('round');await p.play('win');await p.play('tick');await p.play('timeout');
+ assert.deepEqual(p.plays.map(n=>path.basename(n)),['plate-touch.mp3','plate-start.mp3','plate-lock.mp3','plate-lock-alt.mp3','plate-series.mp3','plate-dull.mp3','plate-round.mp3','plate-finish.mp3','plate-tick.mp3','plate-timeout.mp3']);
  assert(p.stops.length>=4,'polyphony cap');
  await p.toggle();const count=p.plays.length;await p.play('win');assert.equal(p.plays.length,count);assert.equal(p.state.enabled,'off');assert.equal(p.button['aria-pressed'],'false');
  const f=await make('fener','on');assert.equal(f.reads.length,0);await f.play('start');assert.equal(f.plays.length,0);await f.input();assert.equal(f.reads.length,10);for(const n of ['start','jump','land','land','land','pickup','gate','confirm','plate','wrong','win'])await f.play(n);

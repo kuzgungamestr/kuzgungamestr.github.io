@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 420"><rect width="768" height="420" fill="#353c36"/><path d="M0 210l120-87 90 44 140-88 130 60 130-84 158 105v260H0z" fill="#465047"/><path d="M0 248l125-51 84 38 147-62 144 49 134-58 134 58v198H0z" fill="#303b32"/><path d="M326 156h116l326 264H0z" fill="#232a29"/><path d="M329 156L59 420M439 156l270 264" stroke="#ae9970" stroke-width="3" fill="none"/><path d="M384 157v27m0 15v29m0 24v35m0 34v43m0 28v28" stroke="#ead9ae" stroke-width="3" opacity=".7"/><g stroke="#d9c58e" stroke-width="3" fill="#343b35"><path d="M118 211v54m47-77v34m486-1v54m-43-80v32"/><path d="M106 210h24v13h-24zM151 187h22v10h-22zM640 220h25v13h-25zM598 194h22v11h-22z"/></g><path d="M0 0h768v420H0z" fill="url(#shade)"/><defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1d2724" stop-opacity=".06"/><stop offset="1" stop-color="#1b2522" stop-opacity=".2"/></linearGradient></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 420">
+<rect width="768" height="420" fill="#302d2a"/>
+<path d="M0 211L103 146l89 33 137-88 99 38 94-67 246 145v213H0z" fill="#3c3631"/>
+<path d="M0 243l111-49 93 45 140-60 119 44 110-55 195 51v201H0z" fill="#2a2725"/>
+<path d="M330 176h108l330 244H0z" fill="#201e1d"/>
+<path d="M331 176L39 420M437 176l292 244" stroke="#c7a783" stroke-width="3" opacity=".73" fill="none"/>
+<path d="M384 176v24m0 14v28m0 23v38m0 33v52" stroke="#e7cf99" stroke-width="3" opacity=".75"/>
+<!-- Reflective roadside markers; the orange is a wayfinding accent, not a decoration. -->
+<g fill="#272421" stroke="#b9aa95" stroke-width="2"><path d="M121 228v52M166 208v33M647 228v52M602 208v33"/><rect x="109" y="225" width="24" height="14" rx="1"/><rect x="156" y="205" width="20" height="11" rx="1"/><rect x="635" y="225" width="24" height="14" rx="1"/><rect x="592" y="205" width="20" height="11" rx="1"/></g>
+<g fill="#f16a46"><rect x="111" y="227" width="8" height="10"/><rect x="158" y="207" width="7" height="7"/><rect x="649" y="227" width="8" height="10"/><rect x="603" y="207" width="7" height="7"/></g>
+</svg>
