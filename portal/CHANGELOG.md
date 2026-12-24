@@ -51,3 +51,7 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## V1.9 — Kahve Masası: Okey
 - Gerçek 106 taşlı düz okey, üç bilgisayar rakibi, gösterge, joker, sahte okey, per ve çift bitişleri, yerel kayıt ve ses. Bahis/para yok.
 - Mobil 390/320 ve masaüstü, 36 tam motor maçı ve geçerli/yanlış UI bitiş testleri; 10 oyun katalog, ayrı SEO sayfası ve sitemap.
+
+## V1.10 — Mangala
+- Klasik Türk Mangalası (48 taş, dört temel kural), üç bilgisayar seviyesi, aynı cihazda iki kişi, tek/5 set, ipucu, animasyon, ses, devam ve yerel kayıt.
+- 42 tam motor maçı, 320/390 gerçek tarayıcı, zor botla 29 hamlelik tam maç, 5. set masaüstü ve rövanş. Portal 11 oyun, ayrı SEO sayfası ve sitemap.

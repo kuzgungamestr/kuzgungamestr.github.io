@@ -13,6 +13,7 @@ const games=[
 {id:'nobet',title:'Günün Nöbeti',cat:'Simülasyon',type:'Günlük',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-duty.svg"><img src="/portal/cover-duty.svg" alt=""></picture>',desc:'Üç dosya. Altmış saniye. Doğru kararı ver.',href:'/gunun-nobeti/'},
 {id:'okey',title:'Kahve Masası: Okey',cat:'Masa',type:'Okey',art:'<img src="/okey-oyna/kapak.svg" alt="">',desc:'Üç rakip, gerçek taşlar ve klasik okey.',href:'/okey-oyna/'},
 {id:'tavla',title:'Klasik Tavla',cat:'Masa',type:'İki kişilik',art:'<img src="/tavla-oyna/kapak.svg" alt="">',desc:'Gerçek tavla kuralları. Arkadaşına veya bilgisayara karşı.',href:'/tavla-oyna/'},
+{id:'mangala',title:'Mangala',cat:'Masa',type:'İki kişilik',art:'<img src="/mangala-oyna/kapak.svg" alt="">',desc:'48 taş, iki hazine. Tek kişi veya iki kişi.',href:'/mangala-oyna/'},
 {id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak.svg" alt="">',desc:'Aynı cihazda arkadaşına karşı veya tek kişilik futbol.',href:'/iki-kisilik-futbol/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kelime-bulmaca/kapak.svg" alt="">',desc:'Her gün altı çapraz kelime. 14 özgün tema.',href:'/kelime-bulmaca/'},
 {id:'eslestir',title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},

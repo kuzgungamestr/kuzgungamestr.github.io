@@ -36,3 +36,6 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 
 ## V1.9: Kahve Masası
 Yeşil keçe, ahşap çerçeve ve krem gerçek taş yüzleri. Görselde gerçeğe uygun per ve gösterge; eğlencelik bahissiz klasik masa. 8 sütun × 2 satır ıstaka, renk harfi ve sayı, seçim vurgu, tuşla sıralama, 320/390 boyutlarında taşlar ve ana hamle düğmeleri ilk oyun alanında; masaüstünde sağda kısa kılavuz. Yerel kayıt ve ses.
+
+## V1.10: Mangala
+Ahşap tahta, gerçek görünümlü küçük taşlar, sayılar ve tur sırası. Mobilde hazineler üst/alta taşınır, 6 kuyu yatay dizilir, kullanıcı kuyuları belirgin; taş animasyonu, açık/koyu tema ve hareket azaltma. Masaüstünde geleneksel 8 sütunlu çevrim, kılavuz paneli. Özgün kapak sahnesi gerçek oyun düzenini gösterir.
