@@ -60,3 +60,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Mahalle Dolmuşu: dört özgün hamle tabanlı mahalle hattı, sıralı duraklar, gerçek yolcu al/indir, trafik ışıkları ve araçlar, yol kapanmaları, puan/yıldız, açılan seferler, yerel devam ve rekor, mobil/klavye, özgün SVG sahneler ve mevcut sesler.
 - Dört rotanın tamamı gerçek 390px tarayıcıda 3 yıldızla bitirildi, 320px koyu ve masaüstü klavye, kaybet/tekrar, kayıt, filtre ve favori doğrulandı. Altı Node test paketi geçti.
 - 12 oyun; kalıcı URL, canonical, açıklama, schema ve sitemap. Mevcut yasal metinler aynen korundu.
+
+## 1.12 — 2026-12-24
+- Şerit Kaçışı tamamen yenilendi: Anadolu Etapları, dört ayrı özgün 2.5D pist, gaz/fren ve 120Hz şerit fiziği, hasar, yıldız, açılan etaplar, yerel tur defteri. Eski URL, favori/geçmiş ve rekor korundu.
+- Dört etap Node simülasyonu 3 yıldız, gerçek 390px ilk etap 29.05 sn 1266 puan hasarsız, 320px gaz/fren, masaüstü kaybet/tekrar, pause, klavye, kayıt, katalog ve gerçek sahneden mobil/yatay WebP kapak.
+- 12 oyun, canonical/ItemList; yedi Node test paketi geçti, gizlilik/şartlar değişmedi.

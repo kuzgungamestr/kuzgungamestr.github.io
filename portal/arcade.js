@@ -20,7 +20,7 @@ const games=[
 {id:'eslestir',title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
 {id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Rekor',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-reaction.svg"><img src="/portal/cover-reaction.svg" alt=""></picture>',desc:'Yeşili bekle ve tepkini ölç. 5 deneme.'},
 {id:'isiklar',title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
-{id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Arcade',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-race.svg"><img src="/portal/cover-race.svg" alt=""></picture>',desc:'Şerit değiştir, engellerden kaç, rekorunu kır.'}
+{id:'serit',title:'Şerit Kaçışı: Anadolu Etapları',cat:'Yarış',type:'Arcade',art:'<picture><source media="(max-width:580px)" srcset="/serit-kacisi/kapak.webp"><img src="/serit-kacisi/afis.webp" alt=""></picture>',desc:'Dört kapalı yarış pisti, gaz, fren ve üç yıldız.',href:'/serit-kacisi/'}
 ];
 if($('heroArt'))$('heroArt').innerHTML='<picture><source media="(min-width:581px)" srcset="/cati-kuryesi/afis.svg"><img src="/cati-kuryesi/kapak.svg" alt="Çatı Kuryesi oyunundan bir sahne"></picture><span class="game-caption">6 BÖLÜM • PLATFORM</span>';
 let filter='Tümü';
