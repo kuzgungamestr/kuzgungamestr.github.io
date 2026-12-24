@@ -24,3 +24,6 @@ Plaka'nın tasarım yaklaşımı tüm 12 aktif oyuna uygulanacak; aynı paleti k
 6/12 tamam: Plaka, Fener ve Poyraz, Mahalle Maçı, Günün Nöbeti, Mahalle Dolmuşu, Çatı Kuryesi. Kalan Refleks, Kelime, Şerit, Okey, Tavla, Mangala. Ana katalog yalnız Batu'nun 12:31'de açıkça istediği küçük editör seçimi vitrini eklenerek güncellendi; sahte oyuncu/indirme yok.
 
 9/12 tamam: Plaka, Fener, Mahalle Maçı, Nöbeti, Dolmuş, Çatı, Refleks, Kelime, Şerit. Üç masa oyunu Okey, Tavla, Mangala son doğrulamada.
+
+## 24 Aralık 12:47 TRT — 12/12
+Tüm aktif oyunlar Plaka'nın yalın deneyim standardına geçti: Plaka, Fener ve Poyraz, Mahalle Maçı, Günün Nöbeti, Mahalle Dolmuşu, Çatı Kuryesi, Yıldırım Refleks, Kelime Rotası, Şerit Kaçışı, Okey, Tavla, Mangala. Her oyunun ayrı dünya renkleri ve menüsü; özgün ana başlatma, ayrı detaylar, oyun içi HUD/tahta ve sonuç/tekrar. Gerçek tarayıcı tur/sonuç ve mobil testleri her oyun için kayda geçti; fiziksel telefon testi yok. Ana katalog yalnız kullanıcı istediği 4 editör seçimi bölümüyle genişletildi.

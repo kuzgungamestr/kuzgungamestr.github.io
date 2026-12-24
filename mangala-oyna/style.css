@@ -3,3 +3,86 @@
 @media(max-width:350px){.page{padding:0 8px}.wood{padding:5px 4px 6px}.board{gap:4px}.well{min-height:48px}.well .num{font-size:15px}.well .seedfield{gap:1px;padding:2px}.well .seed{max-width:9px}.brand{font-size:9px!important}.back{font-size:11px}.token{width:12px;height:12px}.player{gap:4px}.treasury .seed{width:8px}.treasury{gap:5px}.treasury .label{font-size:9px}}
 @media(prefers-color-scheme:dark){body{background:#101b2b;color:#ede6d7}.side,.menu,.about,.result,dialog{background:#17283c;border-color:#37485b;color:#ede6d7}.settings select,.fav,.message{background:#27384a;border-color:#46586b;color:#eee5d8}.quiet,header,footer{border-color:#46586b}.menu p,.intro p,.side p,.about p,.result p,.player small,.set,.round-num{color:#a8b8c4}.eyebrow,.result-score{color:#e1a36f}.rule,.record dl>div{border-color:#37485b}.player.active{background:#274339;border-color:#dbad6c}.message{border-left-color:#df8051}}
 @media(min-width:771px){.well{grid-column:calc(var(--col) + 1);grid-row:var(--row)}}@media(max-width:770px){.well{grid-column:var(--col)}}
+
+/* Individual carved wooden board UI */
+html{color-scheme:dark}
+body{background:#201710;color:#f8e9c9;font-family:'Kuzgun Text',system-ui,sans-serif}
+.page{max-width:900px}
+header{border-color:#765034;color:#f8e9c9}
+header .brand{color:#dbaa68;font-weight:800;letter-spacing:.12em}
+header [data-sound-toggle]{color:#f8e9c9}
+header [data-sound-toggle][aria-pressed=true]{background:#75502f;color:#fff2d4;border-color:#c9975e}
+.intro{max-width:540px;margin:22px auto 12px}
+.intro h1{font-family:Georgia,serif;color:#f8e9c9;font-weight:700;letter-spacing:-.055em}
+.intro h1 span,.eyebrow{color:#dbaa68}
+.intro p{color:#d4bfa5}
+.fav,.quiet,.secondary{background:#38291e;color:#f8e9c9;border-color:#775b42}
+.menu{display:block;max-width:540px;margin:0 auto 14px;background:none;border:0;box-shadow:none;padding:0}
+.table-cover{aspect-ratio:16/8;overflow:hidden;border-radius:8px;position:relative;background:#34271c;border-bottom:4px solid #b17b45}
+.table-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.table-cover span{position:absolute;bottom:10px;right:10px;background:#23190ee8;color:#f3dba8;font:700 10px ui-monospace,monospace;letter-spacing:1px;padding:6px 9px}
+.menu-controls{display:block;margin-top:14px}
+.menu-controls .buttons{display:grid;grid-template-columns:1fr;gap:7px}
+.menu-controls button{width:100%;min-height:49px}
+.primary{background:#dba66a;color:#2a1d10;font-weight:900;border-color:#dba66a}
+.primary:hover{background:#f3bb7b}
+.menu-details{border-top:1px solid #755637;padding:12px 2px;color:#e8d3b7;margin-top:8px}
+.menu-details summary{cursor:pointer;min-height:30px;font-weight:700}
+.menu-details p{color:#d1bca1;line-height:1.4}
+.settings{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.settings select{background:#38291e;color:#ffeac9;border-color:#775b42}
+body[data-screen=menu] .layout{display:none}
+body[data-screen=menu] .about,body[data-screen=menu] footer{max-width:540px;margin:12px auto;background:transparent;border-color:#765034;color:#d7c6ac}
+body[data-screen=play] .intro,body[data-screen=play] .about,body[data-screen=play] aside,body[data-screen=play] footer{display:none}
+body[data-screen=play] .layout{display:block;max-width:900px;margin:15px auto 0}
+body[data-screen=play] .play{background:none;border:0;box-shadow:none;padding:0}
+.scoreline{color:#f8e9c9}
+.player small,.set,.round-num{color:#cdb698}
+.message,.result,dialog{background:#33241b;color:#f8e9c9;border-color:#765034}
+.result-score{color:#e1b275}
+@media(max-width:770px){.intro{margin:12px auto}.table-cover{aspect-ratio:16/8}.menu-controls{margin-top:10px}body[data-screen=play] .layout{margin:9px auto 0}.menu-details{padding:8px 2px}.intro h1{font-size:57px}.intro p{font-size:13px}}
+@media(max-width:350px){.intro h1{font-size:48px}.menu-controls button{min-height:45px}.table-cover span{font-size:9px}.settings label{font-size:12px}}
+.menu-details .record{margin-top:9px;background:#32251a;border-color:#775b42;color:#f8e9c9}
+
+.player.active{background:#4e3826;color:#fff2d4;border-color:#d6a067}
+.player.active b,.player.active small{color:#fff2d4}
+body[data-screen=result] .intro,body[data-screen=result] .about,body[data-screen=result] footer,body[data-screen=result] aside,body[data-screen=result] .scoreline,body[data-screen=result] .wood,body[data-screen=result] .status-line,body[data-screen=result] .message,body[data-screen=result] #hint,body[data-screen=result] #speed{display:none}
+body[data-screen=result] .layout{display:block;max-width:540px;margin:22px auto}
+body[data-screen=result] .play{display:flex;flex-direction:column;padding:0;background:none;border:0;box-shadow:none}
+body[data-screen=result] .result{order:0;margin:0;padding:24px;min-height:0}
+body[data-screen=result] .controls{order:1;justify-content:center;margin:10px 0}
+body[data-screen=result] #menuBtn{width:100%;min-height:44px}
+@media(max-height:500px) and (orientation:landscape){
+ header{height:47px}
+ body[data-screen=play] .layout{margin-top:5px}
+ body[data-screen=play] .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,30%);gap:6px;align-items:start}
+ body[data-screen=play] .scoreline{grid-column:1/-1;margin:0}
+ body[data-screen=play] .wood{grid-column:1;grid-row:2/5;padding:5px;border-width:3px}
+ body[data-screen=play] .well{min-height:40px}
+ body[data-screen=play] .treasury{min-height:34px}
+ body[data-screen=play] .status-line{grid-column:2;grid-row:2;margin:0;display:block}
+ body[data-screen=play] .status-line h2{font-size:20px}
+ body[data-screen=play] .message{grid-column:2;grid-row:3;font-size:11px;padding:7px;margin:0}
+ body[data-screen=play] .controls{grid-column:2;grid-row:4;flex-wrap:wrap;margin:0;gap:5px}
+ body[data-screen=play] .controls button{min-height:44px;flex:1 1 40%;font-size:11px;padding:3px}
+ body[data-screen=result] .layout{margin-top:5px}
+ body[data-screen=result] .result{padding:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body[data-screen=menu] .intro{max-width:720px;margin:6px auto}
+ body[data-screen=menu] .intro h1{font-size:36px}
+ body[data-screen=menu] .intro p{margin:2px 0;font-size:11px}
+ body[data-screen=menu] .menu{max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ body[data-screen=menu] .table-cover{aspect-ratio:16/9}
+ body[data-screen=menu] .menu-controls{margin-top:0}
+ body[data-screen=menu] .menu-controls button{min-height:44px}
+ body[data-screen=menu] .menu-details{padding:5px 2px;margin-top:4px}
+ body[data-screen=play] .board{grid-template-rows:30px 66px 66px 30px;gap:4px}
+ body[data-screen=play] .well{height:66px;min-height:66px;aspect-ratio:auto}
+ body[data-screen=play] .well .seedfield{min-height:13px}
+ body[data-screen=play] .treasury{min-height:30px}
+ body[data-screen=play] .board-head,body[data-screen=play] .board-foot{padding:2px}
+}
+body[data-screen=result] .result p{color:#e2cbaa}
+body[data-screen=result] #rematch{background:#dba66a;color:#281c11;border:1px solid #e4b57b;font-weight:900;min-height:48px;box-shadow:0 3px 0 #87562d}
+body[data-screen=result] #rematch:hover{background:#f3bb7b}

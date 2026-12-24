@@ -14,6 +14,8 @@ function safeSession(s){
  return {...s,undo,last:typeof s.last==='string'?s.last.slice(0,140):'',recorded:!!s.recorded}
 }
 let game=safeSession(old.game),menu=game?.phase!=='won',chosen=null,timer=null,status=game?.last||'',currentLegal=[],moveAnim=null;
+let modePick=game?.mode||'solo',lastScene='menu';
+if(game)$('difficulty').value=game.difficulty;
 const color=p=>p===0?'white':'black',side=p=>p===0?'Beyaz':game?.mode==='solo'?'Bilgisayar':'Siyah',label=p=>p==='bar'?'Kırık':p==='off'?'Topla':String(p);
 function save(){write(key,{game,stats})}
 function prefs(){let p=read(prefKey,{});return {favorites:Array.isArray(p.favorites)?p.favorites:[],recent:Array.isArray(p.recent)?p.recent:[]}}
@@ -92,14 +94,21 @@ function renderDice(base,dice){
  const pending=dice.slice();for(const d of base){const el=document.createElement('span');let index=pending.indexOf(d);el.className='die'+(index<0?' used':'');if(index>=0)pending.splice(index,1);el.setAttribute('aria-label','Zar '+d+(index<0?' kullanıldı':''));for(let j=0;j<9;j++){const i=document.createElement('i');if(pipMap[d].includes(j))i.className='pip';el.append(i)}container.append(el)}
 }
 function showMoves(){
- const c=$('moves');c.replaceChildren();const available=chosen!==null?currentLegal.filter(m=>m.from===chosen):currentLegal;$('movesWrap').hidden=!available.length;
+ const c=$('moves');c.replaceChildren();const available=chosen!==null?currentLegal.filter(m=>m.from===chosen):currentLegal;$('movesWrap').hidden=!available.length;$('moveCount').textContent=available.length?String(available.length):'';
  for(const m of available){const b=document.createElement('button');b.type='button';b.textContent=label(m.from)+' → '+label(m.to)+' · '+m.die+(m.hit?' ×':'');b.setAttribute('aria-label',label(m.from)+' hanesinden '+label(m.to)+' hedefine, zar '+m.die+(m.hit?', pul kır':''));
   if(m.hit)b.className='hits';b.onclick=()=>perform(m);c.append(b)}
 }
 function render(){
  const pos=game?.pos||T.fresh(),human=game&&!menu&&!isBot(),playing=human&&game.phase==='play';
  currentLegal=playing?T.legal(pos,game.turn,game.dice):[];
- $('menu').hidden=!menu;$('menuBtn').textContent=menu?'Masa seç':'Masa seç';$('continue').hidden=!(menu&&game&&game.phase!=='won');$('menuNote').textContent=menu&&game&&game.phase!=='won'?'Yarım kalan masan var. Devam et veya yeni maç başlat.':'Bir arkadaşınla aynı cihazda ya da bilgisayara karşı oyna.';$('solo').textContent=menu&&game&&game.phase!=='won'?'Yeni tek kişi':'Tek kişi';$('duo').textContent=menu&&game&&game.phase!=='won'?'Yeni iki kişi':'İki kişi';
+ const scene=menu?'menu':game.phase==='won'?'result':'play',hasSave=!!game&&game.phase!=='won';
+ document.body.dataset.scene=scene;
+ if(scene!==lastScene){window.scrollTo(0,0);lastScene=scene}
+ $('menu').hidden=!menu;$('start').hidden=hasSave;$('continue').hidden=!hasSave;$('newMatch').hidden=!hasSave;
+ $('menuNote').textContent=hasSave?'Kaldığın masa hazır · '+(game.mode==='duo'?'İki kişi':'Tek kişi')+'.':'Bir arkadaşınla aynı cihazda ya da bilgisayara karşı oyna.';
+ $('solo').setAttribute('aria-pressed',String(modePick==='solo'));$('duo').setAttribute('aria-pressed',String(modePick==='duo'));
+ $('difficulty').disabled=modePick==='duo';$('difficultyLabel').hidden=modePick==='duo';$('difficulty').hidden=modePick==='duo';
+ $('modeSummary').textContent=modePick==='duo'?'İki kişi':'Tek kişi · '+$('difficulty').selectedOptions[0].textContent;
  $('whiteName').textContent=game?.mode==='solo'?'Sen (Beyaz)':'Beyaz';$('blackName').textContent=game?.mode==='solo'?'Bilgisayar':'Siyah';$('whiteBar').textContent=pos.bar[0];$('blackBar').textContent=pos.bar[1];$('whiteOff').textContent=$('woff').textContent=pos.off[0];$('blackOff').textContent=$('boff').textContent=pos.off[1];$('whitePip').textContent=T.pip(pos,0);$('blackPip').textContent=T.pip(pos,1);
  $('whitePanel').classList.toggle('current',!menu&&game?.turn===0&&game.phase!=='won');$('blackPanel').classList.toggle('current',!menu&&game?.turn===1&&game.phase!=='won');renderBoard(pos);moveAnim=null;renderDice(game?.base||[],game?.dice||[]);
  $('turnLabel').textContent=menu?'MASA HAZIR':game.phase==='opening'?'BAŞLANGIÇ':game.phase==='won'?'MAÇ BİTTİ':isBot()?'RAKİP OYNUYOR':'SIRADAKİ OYUNCU';$('turnText').textContent=menu?'Rakibini seç':game.phase==='opening'?'Birer zar':game.phase==='won'?'Tamamlandı':side(game.turn);
@@ -108,7 +117,12 @@ function render(){
  $('result').hidden=menu||game?.phase!=='won';if(!menu&&game?.phase==='won'){const r=T.result(pos,pos.off[0]===15?0:1);$('resultLabel').textContent=r.mars?'MARS · 2 EĞLENCE PUANI':'NORMAL GALİBİYET · 1 PUAN';$('resultTitle').textContent=game.mode==='solo'?(r.winner===0?'Tavlayı kazandın!':'Bilgisayar kazandı.'):(side(r.winner)+' kazandı!');$('resultText').textContent='Beyaz '+pos.off[0]+' · Siyah '+pos.off[1]+' pul topladı.';$('again').textContent='Rövanş'}
  $('games').textContent=stats.games;$('wins').textContent=stats.wins;$('localGames').textContent=stats.local
 }
-$('continue').onclick=resume;$('solo').onclick=()=>newGame('solo');$('duo').onclick=()=>newGame('duo');$('roll').onclick=()=>{if(!isBot())setRoll()};$('undo').onclick=undo;$('next').onclick=()=>endTurn();$('menuBtn').onclick=toMenu;$('different').onclick=toMenu;$('again').onclick=()=>{const mode=game.mode;$('difficulty').value=game.difficulty;newGame(mode)};
+$('continue').onclick=resume;
+$('solo').onclick=()=>{modePick='solo';render();sound('click')};$('duo').onclick=()=>{modePick='duo';render();sound('click')};
+$('difficulty').onchange=render;$('start').onclick=()=>newGame(modePick);
+$('newMatch').onclick=()=>{$('replace').returnValue='cancel';$('replace').showModal()};
+$('replace').addEventListener('close',()=>{if($('replace').returnValue==='yes')newGame(modePick)});
+$('roll').onclick=()=>{if(!isBot())setRoll()};$('undo').onclick=undo;$('next').onclick=()=>endTurn();$('menuBtn').onclick=toMenu;$('different').onclick=toMenu;$('again').onclick=()=>{const mode=game.mode;$('difficulty').value=game.difficulty;newGame(mode)};
 $('blackOffButton').onclick=()=>{if(game?.turn===1)pick('off')};$('whiteOffButton').onclick=()=>{if(game?.turn===0)pick('off')};
 window.addEventListener('storage',e=>{if(e.key!==key)return;cancelBot();const v=read(key,{});game=safeSession(v.game);stats={games:n(v.stats?.games),wins:n(v.stats?.wins),local:n(v.stats?.local),points:n(v.stats?.points)};menu=true;chosen=null;status='Bu masa başka sekmede güncellendi. Devam edebilirsin.';render()});
 window.addEventListener('pagehide',cancelBot);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBot();else scheduleBot()});

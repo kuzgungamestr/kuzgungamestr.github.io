@@ -1,13 +1,13 @@
 (()=>{
 'use strict';const O=window.Okey,$=id=>document.getElementById(id),names=['Sen','Cem','Ayşe','Murat'],cl=['red','black','blue','yellow'],key='kuzgun-okey-v1',statsKey='kuzgun-okey-stats-v1',prefKey='kuzgun-portal-preferences-v1';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let saved=read(key,null),stats=read(statsKey,{played:0,wins:0,pairs:0,jokers:0}),s=O.valid(saved?.s)?saved.s:O.start(),handNo=Number.isInteger(saved?.handNo)&&O.valid(saved?.s)?saved.handNo:1,recorded=!!(O.valid(saved?.s)&&saved.recorded),selected=null,lastDraw=null,timer=null,feedback='',started=false;
+let saved=read(key,null),stats=read(statsKey,{played:0,wins:0,pairs:0,jokers:0}),s=O.valid(saved?.s)?saved.s:O.start(),handNo=Number.isInteger(saved?.handNo)&&O.valid(saved?.s)?saved.handNo:1,recorded=!!(O.valid(saved?.s)&&saved.recorded),selected=null,lastDraw=null,timer=null,feedback='',started=false,active=false,hasSaved=O.valid(saved?.s);
 if(!stats||!['played','wins','pairs','jokers'].every(k=>Number.isInteger(stats[k])&&stats[k]>=0))stats={played:0,wins:0,pairs:0,jokers:0};
 const sound=x=>window.KuzgunSound?.play(x);function preferences(){const x=read(prefKey,{});return {favorites:Array.isArray(x?.favorites)?x.favorites:[],recent:Array.isArray(x?.recent)?x.recent:[]}}
 function recent(){if(started)return;started=true;const p=preferences();p.recent=['okey',...p.recent.filter(x=>x!=='okey')].slice(0,8);write(prefKey,p)}
 function favorite(){const p=preferences(),v=p.favorites.includes('okey');$('fav').textContent=v?'♥':'♡';$('fav').setAttribute('aria-pressed',String(v));$('fav').setAttribute('aria-label',v?'Favorilerden çıkar':'Favorilere ekle')}
 $('fav').onclick=()=>{const p=preferences();p.favorites=p.favorites.includes('okey')?p.favorites.filter(x=>x!=='okey'):[...p.favorites,'okey'];write(prefKey,p);favorite();sound('click')};
-function save(){write(key,{s,handNo,recorded})}
+function save(){hasSaved=true;write(key,{s,handNo,recorded})}
 function tile(id,as=null,button=false){
  const e=document.createElement(button?'button':'span'),k=id>=104?O.joker(s.indicator):O.key(id),wild=O.real(id,s.indicator)===-1,fake=id>=104,actual=as??k;
  e.className='tile '+cl[O.color(k)]+(wild?' real':'')+(fake?' fake':'');
@@ -17,6 +17,10 @@ function tile(id,as=null,button=false){
  e.append(n,mark);return e;
 }
 function render(){
+ document.body.dataset.scene=active?(s.result?'result':'game'):'menu';
+ $('launch').firstChild.textContent=hasSaved&&!s.result?'Devam et ':hasSaved&&s.result?'Yeni el oyna ':'Oyna ';
+ $('menuStatus').textContent=hasSaved&&!s.result?'El '+handNo+' · Masan ve taşların bu cihazda kayıtlı.':s.result?'Son el tamamlandı · Yeni bir masa hazır.':'Taşlarını diz, perlerini tamamla.';
+ $('reset').hidden=!hasSaved||!!s.result;$('lastResult').hidden=!hasSaved||!s.result;$('menuPlayed').textContent=stats.played+' el';
  $('handNo').textContent='EL '+String(handNo).padStart(2,'0');$('count').textContent=s.hands[0].length+' taş';$('left').textContent=s.stock.length;$('turns').textContent=s.ply+' taş atıldı';
  $('indicator').replaceChildren(tile(s.indicator));const j=O.joker(s.indicator);$('joker').textContent='Okey: '+O.COLORS[O.color(j)]+' '+O.num(j);
  const rv=$('rivals');rv.replaceChildren();
@@ -29,17 +33,20 @@ function render(){
  for(const k of ['played','wins','pairs','jokers'])$(k).textContent=stats[k];$('result').hidden=!s.result;
  if(s.result){const r=s.result,won=r.winner===0;$('resultType').textContent=r.kind==='draw'?'BERABERE':r.kind==='pairs'?'ÇİFTE BİTİŞ':r.okey?'OKEY ATARAK BİTİŞ':'NORMAL BİTİŞ';$('resultTitle').textContent=won?'Eli kazandın!':r.winner===-1?'Taşlar bitti.':names[r.winner]+' eli aldı.';$('resultText').textContent=r.winner===-1?'Ortada taş kalmadı. Yeni bir el açabilirsin.':(won?'14 taşını tamamladın.':'Kazananın 14 taşı aşağıda.')+' '+(r.kind==='pairs'?'Yedi çift.':'Geçerli perler.');$('winningGroups').replaceChildren();for(const g of r.groups||[]){const e=document.createElement('div');e.className='meld';for(const x of g)e.append(tile(x.id,x.as));$('winningGroups').append(e)}}
 }
-function settle(){if(s.result&&!recorded){stats.played++;if(s.result.winner===0){stats.wins++;if(s.result.kind==='pairs')stats.pairs++;if(s.result.okey)stats.jokers++;sound('win')}else sound('wrong');recorded=true;write(statsKey,stats)}save();render();schedule()}
-function schedule(){clearTimeout(timer);if(!s.result&&s.turn!==0){timer=setTimeout(()=>{if(s.turn===0||s.result)return;if(!O.botTurn(s)){feedback='El sürdürülemedi. Yeni el açabilirsin.';render();return}sound('card');settle()},480)}}
-function draw(from){if(s.turn!==0||!O.draw(s,from))return;selected=s.hands[0].at(-1);lastDraw=selected;recent();feedback=from==='discard'?'Soldaki taşı aldın. Başka bir taş at.':'Ortadan taş aldın.';sound('pickup');settle()}
+function settle(){if(s.result&&!recorded){stats.played++;if(s.result.winner===0){stats.wins++;if(s.result.kind==='pairs')stats.pairs++;if(s.result.okey)stats.jokers++;if(active)sound('win')}else if(active)sound('wrong');recorded=true;write(statsKey,stats)}save();render();schedule()}
+function schedule(){clearTimeout(timer);if(active&&!s.result&&s.turn!==0){timer=setTimeout(()=>{if(!active||s.turn===0||s.result)return;if(!O.botTurn(s)){feedback='El sürdürülemedi. Yeni el açabilirsin.';render();return}sound('card');settle()},480)}}
+function draw(from){if(!active||s.turn!==0||!O.draw(s,from))return;selected=s.hands[0].at(-1);lastDraw=selected;recent();feedback=from==='discard'?'Soldaki taşı aldın. Başka bir taş at.':'Ortadan taş aldın.';sound('pickup');settle()}
 $('stock').onclick=()=>draw('stock');$('incoming').onclick=()=>draw('discard');
-function throwTile(declare){if(s.turn!==0||selected===null)return;const id=selected;if(!O.discard(s,id,declare)){feedback=declare?'Seçili taş dışında kalan 14 taş henüz tam per veya yedi çift değil.':'Bu taşı şimdi atamazsın.';sound('wrong');render();return}recent();selected=lastDraw=null;feedback='';sound('card');settle()}
+function throwTile(declare){if(!active||s.turn!==0||selected===null)return;const id=selected;if(!O.discard(s,id,declare)){feedback=declare?'Seçili taş dışında kalan 14 taş henüz tam per veya yedi çift değil.':'Bu taşı şimdi atamazsın.';sound('wrong');render();return}recent();selected=lastDraw=null;feedback='';sound('card');settle()}
 $('discard').onclick=()=>throwTile(false);$('finish').onclick=()=>throwTile(true);
 function shift(d){const h=s.hands[0],i=h.indexOf(selected);if(i<0||i+d<0||i+d>=h.length||s.result)return;[h[i],h[i+d]]=[h[i+d],h[i]];sound('click');save();render()}
 $('moveLeft').onclick=()=>shift(-1);$('moveRight').onclick=()=>shift(1);
 function sort(mode){if(s.result)return;const h=s.hands[0],rank=id=>O.real(id,s.indicator)<0?100:O.real(id,s.indicator);if(mode==='meld'){const a=O.analysis(h,s.indicator),g=a.groups(a.full).flat().map(x=>x.id);s.hands[0]=[...g,...h.filter(x=>!g.includes(x)).sort((x,y)=>rank(x)-rank(y))];feedback=g.length?g.length+' taş geçerli perlerde, diğerleri sonda.':'Henüz üçlü per bulunmadı.'}else h.sort((x,y)=>mode==='num'?(rank(x)%13-rank(y)%13||rank(x)-rank(y)):rank(x)-rank(y));sound('click');save();render()}
 $('sortColor').onclick=()=>sort('color');$('sortNum').onclick=()=>sort('num');$('sortMeld').onclick=()=>sort('meld');
-function reset(){clearTimeout(timer);s=O.start(Math.random,handNo%4);handNo++;recorded=false;selected=lastDraw=null;feedback='';recent();sound('card');save();render();schedule()}
+function reset(){clearTimeout(timer);active=true;s=O.start(Math.random,handNo%4);handNo++;recorded=false;selected=lastDraw=null;feedback='';recent();sound('card');save();render();schedule();window.scrollTo(0,0)}
+function enter(){active=true;recent();settle();window.scrollTo(0,0)}
+function menu(){active=false;clearTimeout(timer);save();render();window.scrollTo(0,0)}
+$('launch').onclick=()=>{if(s.result)reset();else enter()};$('lastResult').onclick=enter;$('gameMenu').onclick=menu;$('resultMenu').onclick=menu;
 $('reset').onclick=()=>{if(s.result)reset();else $('resetDialog').showModal()};$('resetDialog').addEventListener('close',()=>{if($('resetDialog').returnValue==='reset')reset()});$('again').onclick=reset;
-favorite();settle();
+favorite();if(hasSaved&&s.result&&!recorded)settle();else render();
 })();

@@ -26,7 +26,13 @@ function drawBoard(b){
 }
 function show(){
  const g=s(),n=names(),done=g.done,overall=match&&done&&match.round===match.total;
+ document.body.dataset.screen=active?(done&&!animating?'result':'play'):'menu';
  $('menu').hidden=active;$('resume').hidden=!match||overall;
+ $('solo').textContent=match&&!overall?'Yeni tek kişilik masa':'OYNA';
+ $('solo').classList.toggle('primary',!match||overall);
+ $('solo').classList.toggle('secondary',!!match&&!overall);
+ $('menuBtn').textContent='Menü';
+ 
  $('name0').textContent=n[0];$('name1').textContent=n[1];$('p0').classList.toggle('active',active&&!done&&g.turn===0);$('p1').classList.toggle('active',active&&!done&&g.turn===1);$('topLabel').textContent=n[1].toLocaleUpperCase('tr-TR')+' TARAFI';$('bottomLabel').textContent=(match?.mode==='solo'?'SENİN':n[0].toLocaleUpperCase('tr-TR'))+' TARAFI';
  $('series0').textContent=format(match?.points[0]||0)+' puan';$('series1').textContent=format(match?.points[1]||0)+' puan';
  $('set').textContent='SET '+String(match?.round||1).padStart(2,'0')+' / '+String(match?.total||1).padStart(2,'0');
