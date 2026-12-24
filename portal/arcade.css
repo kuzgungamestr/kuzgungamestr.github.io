@@ -13,4 +13,77 @@ body{background:#f7f4ec;color:#12243b}.wrap{width:min(1260px,calc(100% - 36px))}
 @media(min-width:581px){.hero{height:250px;min-height:250px}.hero-art{height:250px;min-height:0}.hero-art img{object-position:center 78%}.hero .copy{padding:19px 24px}.hero h2{font-size:59px}.hero p{margin:8px 0 12px}.home-heading h1{font-size:60px}.home-heading{margin:14px 0 12px}.recent-area{margin:9px 0 10px}}
 @media(max-width:580px){.hero{height:211px;min-height:211px}.hero-art{height:211px;min-height:0}.hero-art img{object-position:62% bottom}.home-heading h1{font-size:44px}.home-heading{margin:12px 0 9px}.recent-list{scrollbar-width:none}.recent-list::-webkit-scrollbar{display:none}.recent-link{min-width:138px}.grid{padding-bottom:15px}.tile-wrap{animation-duration:.18s}}
 .hero-art picture{width:100%;height:100%;display:block}.hero-art picture img{object-position:center center}
-.seo-info{max-width:840px;margin:9px 0 25px;border-top:1px solid var(--line);padding-top:16px;color:#415467}.seo-info h2{font:700 30px/.95 "Kuzgun Display",sans-serif;color:#12243b;text-transform:uppercase;margin:12px 0 10px}.seo-info h3{font-size:16px;color:#12243b;margin:17px 0 6px}.seo-info p{font-size:14px;line-height:1.6}.seo-info a{color:#b94428;text-decoration:underline}.seo-info ul{padding-left:20px;line-height:1.7}.focus-mode .seo-info{display:none}.static-art{background:#17283f}.static-art img{width:100%;height:100%;object-fit:cover}.tile-wrap .tile{min-width:0}@media(max-width:580px){.seo-info h2{font-size:27px}.seo-info p{font-size:13px}}
+.seo-info{max-width:840px;margin:9px 0 25px;border-top:1px solid var(--line);padding-top:16px;color:#415467}.seo-info h2{font:700 30px/.95 "Kuzgun Display",sans-serif;color:#12243b;text-transform:uppercase;margin:12px 0 10px}.seo-info h3{font-size:16px;color:#12243b;margin:17px 0 6px}.seo-info p{font-size:14px;line-height:1.6}.seo-info a{color:#b94428;text-decoration:underline}.seo-info ul{padding-left:20px;line-height:1.7}.focus-mode .seo-info{display:none}.static-art{background:#17283f}.static-art img{width:100%;height:100%;object-fit:cover}.tile-wrap .tile{min-width:0}@media(max-width:580px){.seo-info h2{font-size:27px}.seo-info p{font-size:13px}}/* V1.4 mobile-first arcade shelf. Only the entrance catalogue changes. */
+.portal-home .feature-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffc66d;margin-right:4px}
+.portal-home .hero h2{line-height:.92}
+.portal-home.is-filtered .hero,.portal-home.is-filtered .home-heading{display:none}
+.portal-home .tile:active{transform:scale(.98)}
+@media(max-width:580px){
+.portal-home .wrap{width:calc(100% - 24px)}
+.portal-home .nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:9px 0 10px;align-items:center}
+.portal-home .brand{font-size:22px;gap:7px;white-space:nowrap}
+.portal-home .logo{width:29px;height:29px;border-radius:7px;transform:rotate(-4deg)}
+.portal-home .logo svg{width:24px;height:24px}
+.portal-home .nav .search{min-height:42px;font-size:16px;padding:8px 11px;order:0;width:100%;background:var(--panel)}
+.portal-home .home-heading{margin:14px 0 10px;align-items:center}
+.portal-home .home-heading h1{font-size:30px;line-height:1;letter-spacing:.2px}
+.portal-home .home-heading p{font-size:11px;line-height:1.2;margin:4px 0 0}
+.portal-home .hero{display:block;height:155px;min-height:155px;border-radius:11px;margin:0 0 13px;box-shadow:0 3px 0 #b6ad97}
+.portal-home .hero-art{position:absolute;inset:0 0 0 0;height:100%;min-height:0;z-index:0}
+.portal-home .hero-art picture img{object-fit:cover;object-position:66% 64%;transform:none}
+.portal-home .hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#112641 0%,#112641ee 20%,#112641c9 39%,#11264100 82%)}
+.portal-home .hero .copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding:11px 13px;width:66%}
+.portal-home .hero .copy .kicker{font-size:10px;letter-spacing:.45px;color:#ffd38c;margin-bottom:4px}
+.portal-home .hero .copy h2{font-size:34px;line-height:.92;margin:2px 0 4px;letter-spacing:.1px}
+.portal-home .hero .copy p{font-size:11px;line-height:1.22;margin:3px 0 8px;color:#f3e9d9;max-width:155px}
+.portal-home .hero .play{font-size:12px;padding:8px 12px;min-height:37px;gap:13px}
+.portal-home .hero .game-caption{display:none}
+.portal-home .controls{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px -12px 14px;padding:1px 12px 3px;scrollbar-width:none;scroll-snap-type:x proximity}
+.portal-home .controls::-webkit-scrollbar{display:none}
+.portal-home .chip{flex:none;scroll-snap-align:start;white-space:nowrap;padding:7px 13px;min-height:38px;font-size:12px;border-radius:20px}
+.portal-home .section-head{margin:0 0 9px}
+.portal-home .section-head h2{font-size:25px;line-height:1}
+.portal-home .section-head span{font-size:11px}
+.portal-home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px;padding-bottom:14px}
+.portal-home .tile-wrap{min-width:0;display:block}
+.portal-home .tile{height:100%;display:flex;flex-direction:column;border-radius:9px;box-shadow:0 2px 0 #d7d3c5}
+.portal-home .tile .art{aspect-ratio:1.10;height:auto;min-height:0;padding:0}
+.portal-home .tile .art svg,.portal-home .tile .art img{height:100%;width:100%;object-fit:cover}
+.portal-home .tile .art svg{transform:scale(1.19);transform-origin:center}
+.portal-home .tile:hover .art svg{transform:scale(1.19)}
+.portal-home .tile .art .tag{font-size:8px;padding:4px 5px;top:5px;left:5px;letter-spacing:0;border-radius:3px}
+.portal-home .tile .info{min-height:52px;display:flex;align-items:center;padding:7px 8px}
+.portal-home .tile h3{line-height:1.12;font-size:13px;margin:0;letter-spacing:-.2px}
+.portal-home .tile .info p,.portal-home .tile .info b{display:none}
+.portal-home .fav-btn{top:auto;bottom:57px;right:3px;width:44px;height:44px;border:0;background:transparent;box-shadow:none;font-size:20px;color:#fff;text-shadow:0 1px 4px #101622;padding:0;display:grid;place-items:center}
+.portal-home .fav-btn:before{content:"";width:27px;height:27px;position:absolute;z-index:-1;background:#19263de6;border-radius:50%}
+.portal-home .fav-btn[aria-pressed=true]{color:#ffd3b8;background:transparent}
+.portal-home .recent-area{margin:8px 0 12px}
+.portal-home .recent-link{min-width:125px;padding:5px 8px;font-size:11px}
+.portal-home .recent-link .mini-art{width:40px;height:32px}
+.portal-home .recent-area .section-head h2{font-size:20px}
+.portal-home .seo-info{margin-top:8px}
+}
+@media(max-width:350px){.portal-home .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-home .brand{font-size:18px}.portal-home .hero .copy h2{font-size:30px}}
+@media(prefers-color-scheme:dark){
+.portal-home{color-scheme:dark;--bg:#101b2b;--panel:#1b2a40;--line:#3d4c60;--ink:#f8f1df;--muted:#b8c6d6;background:#101b2b;color:#f8f1df}
+.portal-home .nav,.portal-home .footer{border-color:#3d4c60}
+.portal-home .brand,.portal-home .brand span:last-child,.portal-home .home-heading h1,.portal-home .section-head h2,.portal-home .tile h3,.portal-home .seo-info h2,.portal-home .seo-info h3{color:#f8f1df}
+.portal-home .brand span:last-child span,.portal-home .home-heading h1 span{color:#ff7e58}
+.portal-home .nav small,.portal-home .home-heading p,.portal-home .section-head span,.portal-home .tile p,.portal-home .issue,.portal-home .footer,.portal-home .seo-info{color:#bac9db}
+.portal-home .search,.portal-home .chip,.portal-home .recent-link,.portal-home .tile,.portal-home .empty,.portal-home .legacy-policy{background:#1b2a40;color:#f8f1df;border-color:#3d4c60}
+.portal-home .tile{box-shadow:0 2px 0 #080f1a}
+.portal-home .chip.active{color:#101b2b;background:#ffd18a;border-color:#ffd18a}
+.portal-home .chip:hover:not(.active),.portal-home .tile b,.portal-home .seo-info a{color:#ff9877}
+.portal-home .hero{box-shadow:0 3px 0 #080f1a}
+.portal-home .recent-link{color:#f8f1df}
+}
+.art picture,.mini-art picture{display:block;width:100%;height:100%}
+@media(max-width:580px){
+.portal-home .tile .art picture{height:100%;width:100%;display:block}
+.portal-home .tile .art picture img{object-position:center;object-fit:cover}
+.portal-home .tile .art img{aspect-ratio:1.10;object-fit:cover}
+.portal-home .chip{min-height:44px}
+.portal-home .hero .play{min-height:44px;align-items:center}
+.portal-home .hero .copy p{max-width:180px}
+}

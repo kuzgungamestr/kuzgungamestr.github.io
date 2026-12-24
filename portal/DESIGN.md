@@ -13,3 +13,7 @@ V1.1: 24 Aralık 02:09 TRT, renk ve geometrik kuş işareti ile daha keskin kata
 
 ## V1.2 — Yeni tasarım, önceki V1.1 taslağının yerine geçer
 Kullanıcı görsel kaliteyi beğenmedi. Artık sıcak kırık beyaz ##f7f4ec, koyu lacivert #12243b, mercan #e65835 editoryal oyun salonu; Space Grotesk gövde, Barlow Condensed başlıklar. Oyun sayfası atmosferine uygun ayrı palet. Öncelik: gerçek oynanış/özgün sahne kapakları, kısa kompakt hero, az dekor, animasyon yalnızca işlevsel, hareket azaltma. Yeni kaliteli oyunlar ve özgün sanat, sayıdan önemli. V1.1 koyu olive görünümünü geri getirme.
+
+
+## V1.4 — 24 Aralık 03:14 TRT, mobil vitrin
+Kullanıcının iPhone ekran görüntüsündeki sorun: ilk ekran büyük başlık, hero, iki satır filtre ile doluyor ve oyunlar eksik görünüyor. Mobilde tek satır logo/arama, kısa başlık, 155px tam genişlikte görsel hero ve kaydırılabilir kategori, 390px'de üç sütun kare kapak, 350px altı iki sütun; beş özgün mobil kapak (oyun mekaniklerine dayalı illüstrasyon) ve belirgin lacivert koyu mod. Favoriler 44px dokunma alanını korur; arama/filtre seçildiğinde hero gizlenir. Masaüstü korunur. 390×844 ve 320×740 gerçek tarayıcı gömülü görünüm, masaüstü katalog, favoriler, refleks araması, 6 oyun dönüşü, hafıza sayfası 16 kart/önceki 15 rekor doğrulandı. Fiziksel iPhone test edilmedi. Yeni oyun üretimi (günlük Türkçe kelime bulmaca) 04:10 turunda devam; mevcut SEO, oyun kodları, yasal metin ve /test/ korunuyor.
