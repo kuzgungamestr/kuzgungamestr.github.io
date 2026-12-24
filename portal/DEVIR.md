@@ -176,3 +176,6 @@ Yayıncı modu /plaka-oyunu/yayin.html; 10 gerçek aynı soru ve seçenek, 15/20
 
 ## V1.43 — 25 Aralık 01:15 TRT
 Ses yenilemede 4/14 hedefi: Plaka + Fener/Poyraz + Çatı + Nöbet. Bu üçünde eski sound.js yerine ayrı profil, 3 benzersiz yaklaşık 29.42 s ElevenLabs Music v2 döngüsü ve 18 gerekli yeni Sound Effects v2 kesiti. 4 oyun toplam 24 özgün cue; kalan 10 oyun eski paketle devam eder. Ses isteği tüm oyunlara; sonraki Kutu Kapışması, Bilgi Merdiveni ve Dolmuş/Mahalle Maçı. Kredi/topup yok, mevcut dahil plan. Her oyunun ve modun gerçek ses davranışı doğrulanmadan tamam sayma. Kullanıcıya 4/14 ancak Pages canlı dosyaları gerçekten doğrulanınca bildirilir. 24/24 ses kontrolleri 320/390/740/1366; 19 regresyon paketi ve gerçek tarayıcıda üç oyun akışı. Kaynak dosyalar ve üretim ID'leri özel, kullanıcıya ait; yayımlanan yalnızca sıkıştırılmış oyuna gömülü audio. Hrafel, Play, DNS, /test/ ve eski kayıtlar değişmedi.
+
+
+## V1.44 — 25 Aralık 2026. Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: üç özgün 29,42 sn müzik döngüsü, 14 ayrı anlamlı efekt (5/4/5); 7/14 oyun müzikli. Eski gereksiz start/click/lock/drive/wait tekrarları çıkarıldı. Oyun içi menü/diyalog/sonuç müzik akışı ve bağımsız efekt/müzik anahtarları; eski kayıt ve oyun motorları değişmedi. 

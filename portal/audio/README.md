@@ -3,3 +3,6 @@ Plaka Kapışması / V1.42: background score and essential six cue effects creat
 
 ## V1.43
 Fener ve Poyraz, Çatı Kuryesi and Günün Nöbeti: 3 original, distinct 30-second instrumental ElevenLabs Music v2 generations are loop-trimmed to approximately 29.42 s; 18 game-specific Sound Effects v2 cue cuts. Fener uses jump/land/plate/gate/seal/fall/room finish; Courier uses jump/land/parcel/fall/delivery (repetitive running clicks omitted); Nöbet uses paper/approval/rejection/clock/time-up/report. No shared clip, no click fallback; old source assets retained for old builds only. Independent switches, gesture-gated playback, pause/menu/result stop, quiet controlled levels; project source masters stay private.
+
+## V1.44
+Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: separate original ElevenLabs Music v2 30-second instrumental source edits (29.42 s loops) and original Sound Effects v2 cue packs: box lid/card/decision, quiz joker/answer/result, dolmus doors/indicator/parking. Unique audio per game, no copied TV themes, no casino cues and no generic repetitive drive/wait clicks. The assets are embedded in the game, not offered as standalone downloads. Source masters remain private.

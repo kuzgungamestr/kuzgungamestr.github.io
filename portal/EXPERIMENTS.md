@@ -22,3 +22,7 @@ Kullanıcı eski efektleri beğenmedi; ElevenLabs'i açıkça istedi ve ücretli
 
 ### V1.43 — audio replacement comparison (25 Dec 01:15 TRT)
 A: V1.42 existing Fener, Courier, Nöbet Foley controller, no dedicated background score. B: per-game generated original loops and meaningful cues; hypothesis: distinguish movement/decisions without continuous click clutter, reduce interruptions while retaining essential feedback. Internal QA, not a human preference experiment. 3/3 B real music fetch/decode/start/stop; 3 different loop hashes, 18 essential clips vs prior generic events; no fallback click. Fener pause/continue preserves offset and menu stops; Courier fall & pause, Nöbet 3 actual decisions, 2/3 and report stop. 24/24 control boxes fit mobile 320/390, landscape 740, desktop 1366. Subjective listening and retention not proven. No analytics added. 19 Node suites including range/distinct file checks. Old physics and persistence code preserved (only lifecycle calls changed).
+
+
+### V1.44 ses A/B (teknik, gerçek oyuncu testi değil)
+A: eski Foley, 3 yeni oyunda müzik yok. B: ayrı 3 özgün loop, 14 ayrı efekt, sessiz gereksiz hamleler; 24/24 320/390/740/1366 menü/oyun ölçümünde kontrol boyu >=40px, taşma yok. 14/14 WebAudio gerçek kaynak/offset, 3/3 decay/loop ve stop. Kutu gerçek 2. teklif 5785 puan; Bilgi 1/12 doğru ardından yanlış, joker/diyalog duraklatma ve sonuç; Dolmuş 15 hamle/655 puan/3 yıldız ve biniş/aktarma, menü ve ses anahtarı. Öznel dinleme, fiziksel iPhone ve gerçek kullanıcı retention ölçülmedi. 20 Node test paketi.

@@ -6,8 +6,8 @@ function recent(){const p=read();p.recent=['kutu',...p.recent.filter(x=>x!=='kut
 function fav(){const yes=read().favorites.includes('kutu');$('fav').textContent=yes?'♥':'♡';$('fav').setAttribute('aria-pressed',yes);$('fav').setAttribute('aria-label',yes?'Favorilerden çıkar':'Favorilere ekle')}
 $('fav').onclick=()=>{const p=read();p.favorites=p.favorites.includes('kutu')?p.favorites.filter(x=>x!=='kutu'):[...p.favorites,'kutu'];write(p);fav()};fav();
 function sound(n){window.KuzgunSound?.play(n)}
-function view(v){const changed=document.body.dataset.view!==v;document.body.dataset.view=v;$('menuView').hidden=v!=='menu';$('gameView').hidden=!['choose','open','offer','final'].includes(v);$('resultView').hidden=v!=='done';$('menu').hidden=v==='menu';if(changed)window.scrollTo(0,0)}
-function newGame(){state=K.fresh();last=null;recent();sound('start');render()}
+function view(v){const playing=['choose','open','offer','final'].includes(v);window.KuzgunMusic?.setActive(playing,!playing);const changed=document.body.dataset.view!==v;document.body.dataset.view=v;$('menuView').hidden=v!=='menu';$('gameView').hidden=!['choose','open','offer','final'].includes(v);$('resultView').hidden=v!=='done';$('menu').hidden=v==='menu';if(changed)window.scrollTo(0,0)}
+function newGame(){state=K.fresh();last=null;recent();render()}
 function home(){state=null;last=null;view('menu')}
 function label(i){return String(i+1).padStart(2,'0')}
 function render(){const s=state;view(s.phase);if(s.phase==='done'){finish();return}
@@ -28,9 +28,9 @@ function render(){const s=state;view(s.phase);if(s.phase==='done'){finish();retu
  // Focus the next decision rather than pulling the page to the top for every box.
  if(s.phase==='offer')$('accept').focus({preventScroll:true});else if(s.phase==='final')$('keep').focus({preventScroll:true})
 }
-function select(i){if(!state)return;const before=state;if(state.phase==='choose'){state=K.choose(state,i);if(state===before)return;sound('select')}else if(state.phase==='open'){state=K.open(state,i);if(state===before)return;last=i;sound('reveal');if(state.phase==='offer')setTimeout(()=>{if(state?.phase==='offer')sound('offer')},180)}render()}
-function decide(yes){const before=state;state=K.decide(state,yes);if(state!==before){last=null;sound(yes?'decision':'select');render()}}
-function final(swap){const before=state;state=K.final(state,swap);if(state!==before){sound('decision');render()}}
+function select(i){if(!state)return;const before=state;if(state.phase==='choose'){state=K.choose(state,i);if(state===before)return;sound('select')}else if(state.phase==='open'){state=K.open(state,i);if(state===before)return;last=i;sound('reveal');if(state.phase==='offer'){const offered=state;setTimeout(()=>{if(state===offered&&state.phase==='offer')sound('offer')},491)}}render()}
+function decide(yes){const before=state;state=K.decide(state,yes);if(state!==before){last=null;if(!yes)sound('decision');render()}}
+function final(swap){const before=state;state=K.final(state,swap);if(state!==before){render()}}
 function finish(){const r=state.result;$('resultTitle').textContent=r.kind==='offer'?'TEKLİF KABUL EDİLDİ.':'KUTUN AÇILDI.';$('resultPoints').textContent=fmt(r.points);$('resultDetail').textContent=r.kind==='offer'?' '+r.round+'. tur teklifini kabul ettin.':r.kind==='swap'?'Son kararda '+label(r.chosen)+' numaralı kutuya geçtin.':label(r.chosen)+' numaralı kutunu tuttun.';$('resultComparison').textContent=r.kind==='offer'?'Başlangıçtaki '+label(r.original)+' numaralı kutunun puanı: '+fmt(r.ownValue)+'.':'İlk kutu: '+fmt(r.ownValue)+' puan · Diğer kutu: '+fmt(r.otherValue)+' puan';shareText='Kutu Kapışması — '+fmt(r.points)+' oyun puanı · '+(r.kind==='offer'?r.round+'. tur teklifi':'son kutu')+'. Sen de dene: https://kuzgungames.com.tr/kutu-yarismasi/';$('shareStatus').hidden=true;sound('finish')}
 $('start').onclick=$('replay').onclick=newGame;$('menu').onclick=$('back').onclick=home;$('accept').onclick=()=>decide(true);$('decline').onclick=()=>decide(false);$('keep').onclick=()=>final(false);$('swap').onclick=()=>final(true);
 $('share').onclick=async()=>{if(!shareText)return;try{if(navigator.share){await navigator.share({text:shareText});return}await navigator.clipboard.writeText(shareText);$('shareStatus').textContent='Sonucun kopyalandı.'}catch(e){if(e.name==='AbortError')return;$('shareStatus').textContent=shareText}$('shareStatus').hidden=false};

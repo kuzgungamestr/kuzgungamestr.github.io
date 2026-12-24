@@ -218,3 +218,6 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## 2026-12-25 01:15 TRT — V1.43
 - Üç ayrı özgün arka plan müziği ve 18 tematik efekt: Fener ve Poyraz (7), Çatı Kuryesi (5), Günün Nöbeti (6). Müzik/efekt ayrı; gereksiz tıkırtılar ve tekrarlanan adımlar kaldırıldı. Eski fizik/kurallar/kayıt anahtarları aynen.
 - 19 Node paketi, dört ekran boyutunda 24/24 menü/oyun ses kontrolü; Fener gerçek zıplama/iniş, duraklatma/devam ve müzik kapatma; Çatı gerçek zıplama/iniş/düşme ve mola; Nöbet gerçek üç karar, 2/3 doğru, 313 puan, evrak ve onay/red/rapor sesleri; gerçek WebAudio decode ve loop start/stop. Fiziksel telefon dinlemesi yapılmadı.
+
+
+## V1.44 — 25 Aralık 2026. Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: üç özgün 29,42 sn müzik döngüsü, 14 ayrı anlamlı efekt (5/4/5); 7/14 oyun müzikli. Eski gereksiz start/click/lock/drive/wait tekrarları çıkarıldı. Oyun içi menü/diyalog/sonuç müzik akışı ve bağımsız efekt/müzik anahtarları; eski kayıt ve oyun motorları değişmedi. 

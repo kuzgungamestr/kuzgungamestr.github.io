@@ -1,12 +1,17 @@
-<!doctype html><html lang="tr" data-sound-profile="merdiven"><head>
+<!doctype html><html lang="tr" data-sound-profile="bilgi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f1627">
 <title>Bilgi Yarışması Oyna – Bilgi Merdiveni | Kuzgun Oyun</title>
 <meta name="description" content="Bilgi Merdiveni ücretsiz Türkçe bilgi yarışması: 12 soru, 3 joker, güvenli puan basamakları. Genel kültürünü dene, aynı sorularla arkadaşına meydan oku.">
 <link rel="canonical" href="https://kuzgungames.com.tr/bilgi-yarismasi/"><meta property="og:title" content="Bilgi Merdiveni • 12 soru, 3 joker"><meta property="og:description" content="12 basamağı aş, bir milyon oyun puanına ulaş. Arkadaşına aynı soruları gönder."><meta property="og:url" content="https://kuzgungames.com.tr/bilgi-yarismasi/"><meta property="og:image" content="https://kuzgungames.com.tr/bilgi-yarismasi/kapak.svg"><link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="/bilgi-yarismasi/style.css?v=135">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bilgi Merdiveni","url":"https://kuzgungames.com.tr/bilgi-yarismasi/","description":"Türkçe özgün 12 soruluk genel kültür bilgi yarışması, 3 joker ve puan basamakları.","applicationCategory":"GameApplication","isAccessibleForFree":true,"operatingSystem":"Web browser","inLanguage":"tr","genre":"Bilgi yarışması","creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
-</head><body data-view="menu"><div class="shell">
-<header><a href="/" class="back">← Salon</a><span class="station">KUZGUN / BİLGİ SAHNESİ</span><button type="button" data-sound-toggle aria-pressed="false">♪ Ses kapalı</button></header>
+<style>
+[data-sound-toggle],[data-music-toggle]{min-height:44px!important;font:700 11px system-ui,sans-serif!important;padding:5px 6px!important;min-width:70px!important;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;touch-action:manipulation;cursor:pointer}
+[data-music-toggle][aria-pressed=true]{background:rgba(255,255,255,.13)}
+[data-music-toggle]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:390px){[data-sound-toggle],[data-music-toggle]{min-width:60px!important;font-size:10px!important;padding:4px!important}header{gap:4px!important}header .brand{white-space:nowrap}}
+</style></head><body data-view="menu"><div class="shell">
+<header><a href="/" class="back">← Salon</a><span class="station">KUZGUN / BİLGİ SAHNESİ</span><button type="button" data-sound-toggle aria-pressed="false">♪ Ses kapalı</button><button type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></header>
 <main>
 <section id="menuView" class="intro">
 <div class="poster"><img src="/bilgi-yarismasi/kapak.svg" alt="Mor ve bakır renkli bilgi sahnesinde yükselen on iki basamak"></div>
@@ -42,5 +47,5 @@
 </div>
 <dialog id="rulesDialog"><article><h2>Yarışma kuralları</h2><p>12 soru, 4 seçenek. Süre baskısı yok; kararını kilitlemeden önce şıkkını değiştirebilirsin.</p><ul><li>3. ve 7. doğru soru güvenli puan basamağıdır.</li><li>İki şık ele: iki yanlış seçenek kalkar.</li><li>İpucu: o soruya özel kısa bir ipucu.</li><li>İkinci hak: o soruda ilk yanlış seçimi eler, bir kez daha cevaplayabilirsin.</li><li>Yarışmadan ayrılmak o anki kazanılan puanı korur.</li></ul><button id="closeRules" class="primary">Anladım</button></article></dialog>
 <dialog id="quitDialog"><article><h2>Yarışmadan ayrıl?</h2><p id="quitText"></p><button id="confirmQuit" class="primary">Puanımı al</button><button id="cancelQuit" class="quiet">Devam et</button></article></dialog>
-<script src="/portal/sound.js?v=139"></script><script src="/bilgi-yarismasi/questions.js"></script><script src="/bilgi-yarismasi/engine.js"></script><script src="/bilgi-yarismasi/game.js?v=135"></script>
+<script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=144"></script><script src="/bilgi-yarismasi/questions.js"></script><script src="/bilgi-yarismasi/engine.js"></script><script src="/bilgi-yarismasi/game.js?v=144"></script>
 </body></html>
