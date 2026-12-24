@@ -22,3 +22,17 @@ dialog{width:min(440px,calc(100% - 22px));max-height:86dvh;overflow:auto;border:
 
 .result-score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px 0 11px}.result-score b{display:grid;place-items:center;border-radius:5px;padding:6px 4px;font:950 42px/.9 var(--number);letter-spacing:-.11em;color:var(--cream);min-height:64px;line-height:1}.result-score b:first-child{background:#512c34;border:1px solid #a96360}.result-score b:nth-of-type(2){background:#194863;border:1px solid #6395b2}.result-score i{font:900 22px var(--number);font-style:normal;color:#c2dabf}.result-score small{font:850 10px var(--number);letter-spacing:.02em;margin-top:3px;grid-row:2;color:var(--muted)}.result-score small:last-child{grid-column:3}
 @media(orientation:landscape) and (max-height:520px){.result-score{padding:1px 0 5px;gap:4px 6px}.result-score b{min-height:48px;font-size:34px}.result-score small{margin-top:1px}}
+
+/* Short street cup: one extra format choice, compact series scoreboard. */
+.format-choice{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.format-choice button{min-height:46px;text-align:left;font-size:13px;line-height:1.1;background:#183743;border-color:#567983;padding:8px 9px}
+.format-choice button small{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-top:4px}
+.format-choice button[aria-pressed=true]{background:#2d615c;border-color:#b0cd9b;box-shadow:inset 3px 0 var(--lime)}
+.cup-series{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 8px;background:#0e2e39;border:1px solid #77968e;border-radius:5px;color:var(--lime);font:800 13px var(--number)}
+.cup-series span{font-size:11px;color:var(--cream)}
+#sharePanel{margin-top:10px;text-align:left}
+#sharePanel label,#shareStatus{display:block;font-size:11px;color:var(--muted);margin:3px 0}
+#shareText{width:100%;font:12px/1.35 system-ui,sans-serif;padding:8px;border-radius:4px;background:#0d2935;color:var(--cream);border:1px solid var(--line);resize:none}
+.overlay{overflow:auto;align-items:safe center;justify-items:center}
+.sheet{max-height:100%;overflow:auto;overscroll-behavior:contain}
+@media(orientation:landscape) and (max-height:520px){.sheet{padding:9px 15px}.sheet h2{font-size:26px;margin:5px 0}.sheet p{margin:4px 0 6px;font-size:12px}.sheet button{margin-top:4px}.cup-series{padding:5px 7px}.result-score{padding:1px 0 2px}.format-choice button{min-height:44px;padding:5px 7px}}

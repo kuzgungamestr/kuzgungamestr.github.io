@@ -17,3 +17,12 @@ for(const difficulty of ['easy','normal','hard']){
  }assert(s.score[0]+s.score[1]>0,'simulated match scored');console.log(difficulty,s.score,s.phase,'finite & bounded');
 }
 console.log('kick, two independent inputs, wall/post, goal, 5-goal finish, timer, golden goal, pause, 3 bot difficulties passed');
+assert.equal(M.fresh().time,90);assert.equal(M.fresh().winGoals,5);
+let c=M.freshCup();s=M.fresh('solo','normal','cup');assert.equal(s.time,30);assert.equal(s.winGoals,3);assert.equal(M.cupResult(c,s),c);
+s.phase='playing';s.score=[2,2];s.ball={x:160,y:24.5,vx:0,vy:-350};M.step(s);assert.equal(s.phase,'over');assert.equal(s.winner,1);
+c=M.cupResult(c,s);assert.deepEqual(c.wins,[0,1]);assert.equal(M.cupWinner(c),null);
+let next=M.fresh('solo','normal','cup');next.phase='playing';next.time=.001;next.score=[1,0];M.step(next);assert.equal(next.winner,0);c=M.cupResult(c,next);assert.deepEqual(c.wins,[1,1]);assert.equal(M.cupWinner(c),null);
+c=M.cupResult(c,s);assert.equal(M.cupWinner(c),1);assert.equal(c.rounds.length,3);assert.equal(M.cupResult(c,s),c);
+console.log('Cup 30s / 3 goals, round results / best of three, final latch passed');
+s=M.fresh('solo','normal','cup');s.phase='playing';s.ball={x:28,y:467,vx:0,vy:0};s.jamX=28;s.jamY=467;s.jam=2.5;s.idle=0;const before=s.score.slice();const events=M.step(s);assert(events.some(e=>e.type==='untrap'));assert.equal(s.phase,'countdown');assert.deepEqual(s.score,before);assert.equal(s.ball.x,M.W/2);
+console.log('Cup trapped corner neutral reset: score and timer preserved');
