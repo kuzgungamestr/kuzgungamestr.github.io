@@ -148,3 +148,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Mahalle Dolmuşu: dört mevcut hattı tamamlayınca Pazar dönüşü açılır. Beşinci hatta kısa ama ışıklı ana cadde ile daha uzun, sakin arka sokak haritada ayrı izlerle gösterilir; rota serbest, gerçek hamle ve ışık kuralları geçerli.
 - Gerçek binen/inen yolcularla durak düğmesi ve canlı geri bildirim, araç doluluğu yerine mevcut yolcu sayısı, sefer puanı makbuzu (teslim edilen yolcu + kalan hamle − hata) ve gerçek sonuç paylaşımı. Önceki dört rota, puan formülü, kayıt anahtarı ve ses korunur.
 - 390px gerçek DOM 17 hamle 930pt 3★, 320px 20 hamle 885pt 3★; önceki 655pt sefer, kayıt/yeniden yükleme, rekor korunması, 740×390 harita/kontrol taşması düzeltildi, 1366px devam, paylaşım kopyalandı. Beş motor rota ve iki farklı güzergâh, 11 regresyon seti. Fiziksel telefon testi yapılmadı.
+
+## V1.30 — 24 Aralık 17:16 TRT
+- Çatı Kuryesi: ayrı Gece Vardiyası modu, altı adresi sırayla tamamla. Düşüşler ve başarısız denemenin aktif süresi dahil, mola/ara ekran süreleri hariç; daha az düşüş, eşitlikte daha hızlı tur. Kişisel vardiya rekoru yalnız tamamlanınca kaydolur, terk edilen tur yazılmaz; normal bölüm rekorları değişmez.
+- Paket alındığında kısa görsel onay ve var olan lisanslı ses, ayrı gece seçeneği ve gerçek skor paylaşımı; fizik motoru ve altı bölüm aynı.
+- 6/6 motor gerçek fizik simülasyonu, 390px tarayıcı klavye girişleriyle 6/6 teslimat 18,6 sn / 1 düşüş, mola, yeniden deneme ve ayrı rekor; 320px gerçek ilk bölüm/reload ve yarım vardiya korunumu, 740×390 kontrol/sahne, 1366px normal bölüm devamı. Eski kayıt byte-eşit. 12 Node regresyon seti; paylaşım başarı bildirimi görüldü. Fiziksel telefon oynanmadı.
