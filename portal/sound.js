@@ -1,0 +1,59 @@
+/* Kuzgun Oyun: licensed CC0 recorded Foley, opt-in on a real user gesture. */
+'use strict';
+(()=>{
+const KEY='kuzgun-portal-sound-v1';
+const files={click:'click',card:'card',page:'page',confirm:'thunk',wrong:'reject',land:'step1',jump:'step2',step:'step3',pickup:'click',crash:'thunk',win:'thunk'};
+const levels={click:.42,card:.55,page:.58,confirm:.55,wrong:.43,land:.43,jump:.34,step:.24,pickup:.57,crash:.67,win:.63};
+const Context=window.AudioContext||window.webkitAudioContext;
+let enabled=false,ctx=null,master=null,loaded=new Map(),loading=new Map(),sources=new Set(),generation=0,last=new Map();
+try{enabled=localStorage.getItem(KEY)==='on'}catch{}
+function refresh(){
+ for(const b of document.querySelectorAll('[data-sound-toggle]')){
+  b.setAttribute('aria-pressed',String(enabled&&!!Context));
+  b.textContent=!Context?'Ses yok':enabled?'♪ Ses açık':'♪ Ses kapalı';
+  b.setAttribute('aria-label',!Context?'Tarayıcı ses desteği yok':enabled?'Oyun sesini kapat':'Oyun sesini aç');
+  b.disabled=!Context;
+ }
+}
+function halt(){generation++;for(const src of sources){try{src.stop()}catch{}}sources.clear();last.clear()}
+function getBuffer(name){
+ if(loaded.has(name))return Promise.resolve(loaded.get(name));
+ if(loading.has(name))return loading.get(name);
+ const job=fetch('/portal/sfx/'+name+'.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('sound unavailable');return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).then(b=>{loaded.set(name,b);return b}).catch(()=>null).finally(()=>loading.delete(name));
+ loading.set(name,job);return job;
+}
+function activate(){
+ if(!enabled||!Context||document.hidden)return;
+ try{
+  if(!ctx){ctx=new Context();master=ctx.createGain();master.gain.value=.74;master.connect(ctx.destination)}
+  if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
+ }catch{return}
+ // Begin loading only after sound is enabled and a deliberate input happened.
+ for(const n of new Set(Object.values(files)))getBuffer(n);
+}
+function play(event,preview=false){
+ if(!enabled||!ctx||!files[event]||document.hidden)return;
+ const now=performance.now(), prior=last.get(event)??-Infinity;if(now-prior<65)return;last.set(event,now);
+ const token=generation;getBuffer(files[event]).then(buffer=>{
+  if(!buffer||!enabled||token!==generation||document.hidden||ctx.state!=='running'||(!preview&&performance.now()-now>380))return;
+  try{
+   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;g.gain.value=levels[event]||.45;src.connect(g);g.connect(master);sources.add(src);
+   src.onended=()=>{sources.delete(src);try{src.disconnect();g.disconnect()}catch{}};
+   src.start();
+  }catch{}
+ });
+}
+function toggle(){
+ enabled=!enabled;if(!enabled)halt();
+ try{localStorage.setItem(KEY,enabled?'on':'off')}catch{}
+ refresh();if(enabled){activate();play('click',true)}
+}
+function onInput(e){if(e.isTrusted&&enabled)activate()}
+document.addEventListener('pointerdown',onInput,{capture:true,passive:true});document.addEventListener('keydown',onInput,{capture:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-toggle]');if(b){toggle();return}if(e.isTrusted&&enabled&&e.target.closest('[data-fav],.chip,#gameFavorite,#focus')){activate();play('click')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+window.addEventListener('pagehide',halt);
+window.addEventListener('storage',e=>{if(e.key===KEY){enabled=e.newValue==='on';if(!enabled)halt();refresh()}});
+window.KuzgunSound={play};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
+})();

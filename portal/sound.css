@@ -1,0 +1,8 @@
+[data-sound-toggle]{min-height:44px;min-width:84px;padding:7px 10px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:700 12px system-ui,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+[data-sound-toggle][aria-pressed=true]{background:#e65835;border-color:#e65835;color:white}
+[data-sound-toggle]:focus-visible{outline:3px solid #e65835;outline-offset:2px}
+.portal-home .sound-meta{display:flex;gap:7px;align-items:center}
+.portal-home .sound-meta #count{white-space:nowrap}
+.portal-home .sound-meta [data-sound-toggle]{min-height:44px}
+@media(max-width:580px){.portal-home .sound-meta [data-sound-toggle]{padding:5px 7px;min-width:75px;font-size:11px}.portal-home .sound-meta{gap:6px}.game-tools [data-sound-toggle]{flex:1 0 95px}.actions{flex-wrap:wrap}}
+@media(max-width:580px){.game-tools button,.game-tools [data-sound-toggle]{flex:1 1 0;min-width:0;min-height:44px;padding:7px 5px;font-size:11px;white-space:normal}}
