@@ -179,3 +179,6 @@ Ses yenilemede 4/14 hedefi: Plaka + Fener/Poyraz + Çatı + Nöbet. Bu üçünde
 
 
 ## V1.44 — 25 Aralık 2026. Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: üç özgün 29,42 sn müzik döngüsü, 14 ayrı anlamlı efekt (5/4/5); 7/14 oyun müzikli. Eski gereksiz start/click/lock/drive/wait tekrarları çıkarıldı. Oyun içi menü/diyalog/sonuç müzik akışı ve bağımsız efekt/müzik anahtarları; eski kayıt ve oyun motorları değişmedi. 
+
+
+## V1.45 — 25 Aralık 2026. Mahalle Maçı, Kelime Rotası ve Şerit Kaçışı: üç özgün 29,42 sn müzik döngüsü, 16 ayrı ses (5/4/7); 10/14 oyun müzikli. Saha ayakkabı/top/kenar/net/düdük; bulmaca kağıt/kalem/silgi; yarış gaz/fren/temas/geçiş/finiş/uyarı. Menü ve gereksiz tıklamalar sessiz, müzik/efekt bağımsız, oyun durduğunda müzik durur. Kış teması ikinci ipucu daha belirgin (cevap/ızgara/kayıt değişmedi).

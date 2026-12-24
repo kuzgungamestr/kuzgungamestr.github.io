@@ -26,3 +26,7 @@ A: V1.42 existing Fener, Courier, Nöbet Foley controller, no dedicated backgrou
 
 ### V1.44 ses A/B (teknik, gerçek oyuncu testi değil)
 A: eski Foley, 3 yeni oyunda müzik yok. B: ayrı 3 özgün loop, 14 ayrı efekt, sessiz gereksiz hamleler; 24/24 320/390/740/1366 menü/oyun ölçümünde kontrol boyu >=40px, taşma yok. 14/14 WebAudio gerçek kaynak/offset, 3/3 decay/loop ve stop. Kutu gerçek 2. teklif 5785 puan; Bilgi 1/12 doğru ardından yanlış, joker/diyalog duraklatma ve sonuç; Dolmuş 15 hamle/655 puan/3 yıldız ve biniş/aktarma, menü ve ses anahtarı. Öznel dinleme, fiziksel iPhone ve gerçek kullanıcı retention ölçülmedi. 20 Node test paketi.
+
+
+### V1.45 teknik ses A/B
+A: eski Foley ve müzik yok. B: 3 distinct original track loops and 16 cue assets, click fallback removed. 24/24 menu/play mobile/desktop layout at 320/390/740/1366, 16/16 actual decoded audio offsets and 3/3 loop start+stop. Actual football 1:0 cup loss, kick/wall/goal/referee start/end and pause/resume offset; crossword complete 6/6 530p, 1 hint, 5 wrong; hint/right/wrong/finish and result stops. Race 680m/760m, 26s 3 impacts, boost/brake/split/crash/loss, pause/resume & stop. No real player A/B retention or physical phone audition. 21 Node suites.

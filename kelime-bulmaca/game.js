@@ -13,7 +13,7 @@ if(incoming){$('challengeCard').hidden=false;$('challengeTheme').textContent=PUZ
 else if(link.searchParams.has('bulmaca')||link.hash.startsWith('#meydan='))$('invalidChallenge').hidden=false;
 const board=$('board'),clues=$('clues'),answer=$('answer');let inGame=false;
 function menuRender(){const d=E.sanitize(PUZZLES[dailyId],get(key,{})[today]);$('menuTheme').textContent=PUZZLES[dailyId].theme;$('menuStreak').textContent=E.streak(get(key,{}),today)+' gün';$('start').firstChild.textContent=d.finished?'Bugünkü sonucu gör ': d.solved.length||d.hints.length||Object.values(d.drafts).some(Boolean)?'Kaldığın yerden devam et ':'Bulmacayı çöz ';}
-function showGame(on){inGame=on;$('menu').hidden=on;$('gamePanel').hidden=!on;$('about').hidden=on;document.body.classList.toggle('playing-view',on);menuRender();if(!on)answer.blur();window.scrollTo({top:0,behavior:'auto'})}
+function showGame(on){inGame=on;window.KuzgunMusic?.setActive(inGame&&!!state&&!state.finished,!inGame||!!state?.finished);$('menu').hidden=on;$('gamePanel').hidden=!on;$('about').hidden=on;document.body.classList.toggle('playing-view',on);menuRender();if(!on)answer.blur();window.scrollTo({top:0,behavior:'auto'})}
 function persist(){if(mode!=='daily')return;const latest=get(key,{}),stored=E.sanitize(puzzle,latest[today]);if(stored.finished){state=stored}days={...latest,[today]:state};const sorted=Object.keys(days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-60);days=Object.fromEntries(sorted.map(k=>[k,days[k]]));put(key,days)}
 function playMark(){if(recentMarked)return;recentMarked=true;const p=get(prefsKey,{});p.favorites=Array.isArray(p.favorites)?p.favorites:[];p.recent=['kelime',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='kelime')].slice(0,8);put(prefsKey,p)}
 function favorite(){const p=get(prefsKey,{}),on=Array.isArray(p.favorites)&&p.favorites.includes('kelime');$('favorite').setAttribute('aria-pressed',String(on));$('favorite').setAttribute('aria-label',on?'Favorilerden çıkar':'Favorilere ekle');$('favorite').textContent=on?'♥':'♡'}
@@ -41,7 +41,7 @@ function renderClue(){
  $('pattern').replaceChildren();for(const pos of E.positions(e)){const s=document.createElement('span');s.textContent=known.get(pos.key)||'·';if(known.has(pos.key))s.className='letter';$('pattern').append(s)}
  answer.maxLength=e.answer.length;answer.disabled=done||state.finished;answer.value=done?e.answer:(state.drafts[e.id]||'');$('check').disabled=done||state.finished;$('hint').disabled=done||state.finished||state.hints.length>=3||E.positions(e).every(pos=>known.has(pos.key));$('hints').textContent=(3-state.hints.length)+'/3';$('next').disabled=state.finished;
 }
-function renderSummary(){
+function renderSummary(){window.KuzgunMusic?.setActive(inGame&&!state.finished,!inGame||state.finished);
  $('count').textContent=state.solved.length+'/'+puzzle.entries.length;$('meter').style.width=(state.solved.length/puzzle.entries.length*100)+'%';$('score').textContent=E.score(state)+' puan';$('streak').textContent='Günlük seri: '+E.streak(days,today);
  $('result').hidden=!state.finished;$('playArea').hidden=state.finished;$('clueList').hidden=state.finished;menuRender();
  $('resultTitle').textContent=mode==='daily'?'Bugünün rotası tamam!':mode==='challenge'?'Meydan okuma tamam!':'Antrenman tamam!';

@@ -6,3 +6,6 @@ Fener ve Poyraz, Çatı Kuryesi and Günün Nöbeti: 3 original, distinct 30-sec
 
 ## V1.44
 Kutu Kapışması, Bilgi Merdiveni, Mahalle Dolmuşu: separate original ElevenLabs Music v2 30-second instrumental source edits (29.42 s loops) and original Sound Effects v2 cue packs: box lid/card/decision, quiz joker/answer/result, dolmus doors/indicator/parking. Unique audio per game, no copied TV themes, no casino cues and no generic repetitive drive/wait clicks. The assets are embedded in the game, not offered as standalone downloads. Source masters remain private.
+
+## V1.45
+Mahalle Maçı, Kelime Rotası, Şerit Kaçışı: three unique original ElevenLabs Music v2 instrumental 30s sources edited into 29.42s loops; sixteen Sound Effects v2 cue cuts designed for physical football/net/whistle, crossword pencil/paper, car pedals/impact/gauge/finish. No generic tap and no copied song, no shared music or cue. Embedded game use only; master files private.
