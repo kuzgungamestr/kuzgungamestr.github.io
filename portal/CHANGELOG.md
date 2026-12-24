@@ -214,3 +214,7 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 10 aynı soru, gerçek 15/20/30 saniye, elle işaretli sohbet seçimi, duraklat/aç/ilerle/yeniden oyna, büyük 16:9 sahne, aynı soruları paylaş; 14 oyun korunur.
 - Plaka için ayrı ElevenLabs orijinal müzik ve altı kısa anlamlı ses; gereksiz tıkırtı kaldırıldı, bağımsız müzik/efekt ve seviye kontrolü. Diğer oyunlar bu sürümde değişmedi.
 - Gerçek A/B browser 4 boyut (1366 seçenek fontu 18 → 36.2px); normal A 10/10, B 4/3/3 kontrollü sonuç; 15sn timeout, ses decode/loop, pause, son 5 saniye tick; kayıt korunur. 18 motor/mock test seti. Gerçek oyuncu trafiği ölçülmedi.
+
+## 2026-12-25 01:15 TRT — V1.43
+- Üç ayrı özgün arka plan müziği ve 18 tematik efekt: Fener ve Poyraz (7), Çatı Kuryesi (5), Günün Nöbeti (6). Müzik/efekt ayrı; gereksiz tıkırtılar ve tekrarlanan adımlar kaldırıldı. Eski fizik/kurallar/kayıt anahtarları aynen.
+- 19 Node paketi, dört ekran boyutunda 24/24 menü/oyun ses kontrolü; Fener gerçek zıplama/iniş, duraklatma/devam ve müzik kapatma; Çatı gerçek zıplama/iniş/düşme ve mola; Nöbet gerçek üç karar, 2/3 doğru, 313 puan, evrak ve onay/red/rapor sesleri; gerçek WebAudio decode ve loop start/stop. Fiziksel telefon dinlemesi yapılmadı.
