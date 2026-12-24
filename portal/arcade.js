@@ -11,6 +11,7 @@ const art={
 const games=[
 {id:'kurye',title:'Çatı Kuryesi',cat:'Platform',type:'Yeni',art:'<img src="/cati-kuryesi/kapak.svg" alt="">',desc:'6 bölümde paketi teslim et. Çatılardan atla.',href:'/cati-kuryesi/'},
 {id:'nobet',title:'Günün Nöbeti',cat:'Simülasyon',type:'Günlük',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-duty.svg"><img src="/portal/cover-duty.svg" alt=""></picture>',desc:'Üç dosya. Altmış saniye. Doğru kararı ver.',href:'/gunun-nobeti/'},
+{id:'okey',title:'Kahve Masası: Okey',cat:'Masa',type:'Okey',art:'<img src="/okey-oyna/kapak.svg" alt="">',desc:'Üç rakip, gerçek taşlar ve klasik okey.',href:'/okey-oyna/'},
 {id:'tavla',title:'Klasik Tavla',cat:'Masa',type:'İki kişilik',art:'<img src="/tavla-oyna/kapak.svg" alt="">',desc:'Gerçek tavla kuralları. Arkadaşına veya bilgisayara karşı.',href:'/tavla-oyna/'},
 {id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak.svg" alt="">',desc:'Aynı cihazda arkadaşına karşı veya tek kişilik futbol.',href:'/iki-kisilik-futbol/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kelime-bulmaca/kapak.svg" alt="">',desc:'Her gün altı çapraz kelime. 14 özgün tema.',href:'/kelime-bulmaca/'},
