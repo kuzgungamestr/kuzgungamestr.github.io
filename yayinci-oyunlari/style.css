@@ -32,3 +32,6 @@
 @media(max-width:620px){.format{min-height:128px}.format-copy{padding:7px}.format h3{font-size:21px}.format>img{min-height:50px}}
 
 @media(max-width:620px){.format{min-height:111px;grid-template-columns:29% minmax(0,1fr)}.format-copy{padding:5px 7px}.format-copy .meta{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}.format h3{font-size:21px;margin-bottom:3px}.format-copy>p:not(.meta){font-size:11px;margin-bottom:5px;line-height:1.2}.intro{padding:11px 0 9px}.section-head{margin-bottom:5px}.formats{gap:7px}.format>img{min-height:48px}}
+
+@media(min-width:1000px){.formats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:621px) and (max-width:999px){.formats{grid-template-columns:repeat(3,minmax(0,1fr))}}

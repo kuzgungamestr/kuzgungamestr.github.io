@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..');
 const h=fs.readFileSync(path.join(root,'yayinci-oyunlari/index.html'),'utf8'),home=fs.readFileSync(path.join(root,'index.html'),'utf8'),sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert(h.includes('<html lang="tr">'));assert(h.includes('<link rel="canonical" href="https://kuzgungames.com.tr/yayinci-oyunlari/">'));
-assert.equal((h.match(/<h1>/g)||[]).length,1);assert.equal((h.match(/class="launch"/g)||[]).length,4);assert.equal((h.match(/class="solo"/g)||[]).length,4);assert(!/<script\b/i.test(h));
-const expected=['/plaka-oyunu/yayin.html','/sehir-dedektifi/?yayin=1','/sehir-dedektifi/?tema=lezzet&yayin=1','/bilgi-yarismasi/?yayin=1'];
+assert.equal((h.match(/<h1>/g)||[]).length,1);assert.equal((h.match(/class="launch"/g)||[]).length,5);assert.equal((h.match(/class="solo"/g)||[]).length,5);assert(!/<script\b/i.test(h));
+const expected=['/plaka-oyunu/yayin.html','/sehir-dedektifi/?yayin=1','/sehir-dedektifi/?tema=lezzet&yayin=1','/bilgi-yarismasi/?yayin=1','/kutu-yarismasi/?yayin=1'];
 const launch=[...h.matchAll(/class="launch" href="([^"]+)"/g)].map(x=>x[1].replace(/&amp;/g,'&'));assert.deepEqual(launch,expected);
 for(const x of [...h.matchAll(/(?:href|src)="(\/[^"]+)"/g)]){let u=new URL(x[1].replace(/&amp;/g,'&'),'https://kuzgungames.com.tr');let p=path.join(root,u.pathname);if(u.pathname.endsWith('/'))p=path.join(p,'index.html');assert(fs.existsSync(p),u.pathname)}
 assert(home.includes('class="stream-hub-link" href="/yayinci-oyunlari/"'));assert.equal((sitemap.match(/https:\/\/kuzgungames.com.tr\/yayinci-oyunlari\//g)||[]).length,1);

@@ -267,3 +267,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Ayrı 16:9 sahnede 12 basamak, dört büyük yanıt, kumanda (1–4, Enter, Boşluk), üç gerçek joker, duraklat/sürdür, tam ekran, güvenli puan ve ayrılma. Sohbet elle, otomatik oy/izleyici ölçümü yok.
 - Aynı V1/V2 desteleri ve sürümlü bireysel meydan okuma bağlantısı; yayın sonucu solo rekoruna yazılmaz. 15 oyun, özgün müzik/efektler korunur.
 - Yayıncı Odası'nda gerçek dördüncü format / üçüncü oyun; mobilde dört CTA tek görünümde.
+
+## V1.55 – Kutu Kapışması yayıncı ekranı
+- 20 kutu ve kalan oyun puanları için ayrı 16:9 sahne, önce seç sonra onayla; 6 gerçek matematiksel teklif, kutunu tut/değiştir, bekle/sürdür ve tam ekran.
+- Sohbet manueldir; sonuç paylaşımı yeni karılmış bireysel turun bağlantısını içerir. Gerçek para/ödül/bahis yok. Solo motor, favoriler ve 15 oyun ses/müzikleri aynı.
+- Yayıncı Odası 5 gerçek format, 4 oyun.
