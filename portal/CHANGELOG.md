@@ -257,3 +257,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Ana sayfadan tek dokunuşla /yayinci-oyunlari/; gerçek Plaka, Şehir Miras ve Lezzet yayın ekranları ile bireysel bağlantılar.
 - OBS pencere yakalama kurulumu, 1–4/Boşluk/Enter kontrolleri, paylaşılabilir rövanş; otomatik sohbet veya izleyici oy sayısı iddiası yok.
 - Statik erişilebilir bağlantılar, canonical ve sitemap. 15 mevcut oyun, ses/müzik ve kayıtlar değişmedi.
+
+## V1.53 – Bilgi Merdiveni: soru çeşitliliği
+- 48'den 72 özgün soruya, her basamakta 4 yerine 6 seçenek havuzu. Anadolu kültürü, mimari, bilim, tarih ve özgün hesap soruları; yeni 24 sorunun 15'i kurum kaynağı ile, diğer 9'u çözüm açıklaması ile.
+- Yeni tur v2, aynı tur ve arkadaş hedefi sürümlü; v1 bağlantıları ve cihaz rekorları korunur. V2'de Greenwich sorusunun birden fazla doğruya açık ifadesi netleştirildi ve kaynak eklendi.
+- Yatay menü daha kompakt, kaynak yalnız cevap sonrası, 44px dokunma hedefi. Önceki 15 oyun ve ses/müzik dosyaları değişmedi.
