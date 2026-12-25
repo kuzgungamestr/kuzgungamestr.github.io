@@ -69,3 +69,7 @@ A: solo doğrudan açılan kutular; B: yayıncı sahnesi, seç/onayla ayrı, 20 
 ## E-057 · Dolmuş — aynı hat yarışı
 - A: tek kişilik beş rota ve genel paylaşım. B: aynı rota hedef bağlantısı, bağımsız sefer ve rövanş. Hipotez: arkadaşına doğrudan aynı rotayı göndermek tekrar oynamayı kolaylaştırır; gerçek kullanıcı verisi henüz yok.
 - Test: 390 Pazar dönüşü 930/930 beraberlik; 930/885 galibiyet; 885/930 daha düşük skor; 39 bekleme kayıp. 320 ve 1366 tam rota; 740 yatay sonuç paylaşma düğmesi 363/390. Normal sefer/rekor byte-eşit, normal dönüş 29 hamle ve 3 yolcuyla devam.
+
+## E-058 · Günün Nöbeti — özgün dosya çeşitliliği
+- A: 18 dosya, yalnızca günlük/arşiv turu. B: 36 dosya, bağımsız 18 dosyalık antrenman ve tarih sürümlü takvim. Hipotez: günlük skora dokunmadan tekrar oynama nedeni yaratır. Gerçek ziyaretçi verisi yok; kullanıcı A/B testi yapılmadı.
+- Kabul: eski 62 tarih, 366 yeni tarih, 50 farklı antrenman destesindeki tekrar kontrolü; gerçek tarayıcıda dört ekran ve doğru karar/sonuç, eski günlük skor korunur.

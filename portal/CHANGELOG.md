@@ -283,3 +283,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Mahalle Dolmuşu: aynı hatta arkadaş hedefi. Normal ya da meydan okuma sonucu paylaşılınca hat, yıldız ve puan bağlantıya yazılır (kendiliğinden eşleştirme veya doğrulanmış çevrimiçi skor değildir). Bağlantıdan kilitli hat dahil doğrudan hedefe gir, yıldız/puanla karşılaştır ve rövanş yap.
 - Meydan okuma aynı sekmede yenilemeye dayanıklı, normal sefer/rekor kaydından ayrı. Normal sefere dönüş, geçersiz bağlantı ve kayıp test edildi; beş özgün rota ve mevcut ses/müzik aynı.
 - 320/390/740/1366 gerçek tarayıcı; Pazar dönüşü 17 hamle/930 puan beraberlik ve 885 hedefini geçme, alternatif 20 hamle/885 puanla 930 hedefi kayıp, 39 bekleme süre kaybı. Normal Sabah pazarı 15 hamle/655 puan ve yeni paylaşım doğrulandı; eski kayıt meydan okumalar boyunca birebir korundu.
+
+## 2026-12-25 — 1.58
+- Günün Nöbeti: 18 yeni özgün kurgu dosyası; toplam 36. Yeni dosyalar, bağımsız antrenmanda üçlü turlarla (altı turda 18 farklı dosya) hemen oynanabilir.
+- 25 Aralık ve önceki tüm tarihler eski takvimle aynı; 26–31 Aralık yeni dosyalar, 1 Ocak'tan sonra her 12 günlük blokta 36 dosya. Günlük seri ve ilk skor antrenmandan etkilenmez; rastgele antrenman için günlük meydan okuma bağlantısı üretilmez.
+- Yatay kısa ekran menüsü kompakt; mevcut özgün müzik ve sesler korunur.
