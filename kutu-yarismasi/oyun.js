@@ -100,7 +100,7 @@ async function telefon(bu){
  $('telefon').classList.add('calar');konus('Telefon çalıyor…');ses('telefon');await bekle(azHareket?300:1150);if(bu!==oyunNo)return;
  $('telefon').classList.remove('calar');ses('ahize');teklifGoster(false,bu);
 }
-const say2=(el,a,b,ms,bu)=>new Promise(r=>{const t0=performance.now();let son=0;(function adim(t){if(bu!==oyunNo)return r();const p=Math.min(1,(t-t0)/ms),e=1-(1-p)**3;el.textContent=say(Math.round(a+(b-a)*e));if(t-son>60&&p<1){son=t;ses('say')}p<1?requestAnimationFrame(adim):r()})(t0)});
+const say2=(el,a,b,ms,bu)=>new Promise(r=>{const t0=performance.now();let son=0;(function adim(t){if(bu!==oyunNo)return r();const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-p)**3;el.textContent=say(Math.round(a+(b-a)*e));if(t-son>60&&p<1){son=t;ses('say')}p<1?requestAnimationFrame(adim):r()})(t0)});
 async function teklifGoster(hemen,bu=oyunNo){
  const z=s.sozler.at(-1),t=s.teklifler.at(-1),v=K.SEVIYELER[s.seviye],k=$('teklif');mesgul=true;
  konus('“'+sozYazi(z)+'”');ciz();

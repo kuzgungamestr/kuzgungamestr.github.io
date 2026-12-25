@@ -79,3 +79,4 @@ body{background:var(--gece);color:#fff}
  .orta,.alt{grid-column:2}
  .degerler{display:block;position:absolute;inset:0;pointer-events:none}.degerler li{position:absolute;width:150px;height:38px;font-size:19px;left:0;top:calc(14px + var(--s)*46px)}.degerler li:nth-child(n+11){left:auto;right:0}
 }
+[data-gorunum=bitis] .oyun{background:linear-gradient(var(--gece),var(--gece2) 46%,#2a2560)}
