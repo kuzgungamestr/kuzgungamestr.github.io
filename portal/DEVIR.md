@@ -324,4 +324,5 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 
 ## Sekme simgesi (26 Aralık 2026, kullanıcı isteği)
 - Kuzgun sayfalarının simgesi Kuzgo'dur: `/favicon.ico?v=kuzgo`, `portal/brand/simge-32.png`, `simge-192.png`, `simge-180.png`. Yeni sayfa ve yeniden kurulan oyun aynı dört bağlantıyı kullanır.
+- Sayfa başındaki işaret de Kuzgo yüzüdür (`portal/brand/kuzgo-yuz.svg`); eski beyaz kuş işareti Hrafel logosuna benzediği için kalktı.
 - Hrafel Studio logosu yalnız `/test/`, `/kuzgo-not/` ve `/istatistik/` içindir (`img/hrafel-simge.*`). İki sitenin logosu karışmaz.
