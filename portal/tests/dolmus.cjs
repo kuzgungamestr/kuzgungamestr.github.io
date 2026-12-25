@@ -15,3 +15,22 @@ const routes5={
 };
 for(const [name,path] of Object.entries(routes5)){let s=D.init(4);for(const a of path){const before=s;s=D.step(s,a);assert.equal(s.t,before.t+1);assert.equal(s.incidents,0);assert(D.restore(s));}
  assert.equal(s.state,'won');assert.equal(s.delivered,6);assert.equal(s.onboard,0);assert.deepEqual(D.score(s),{points:name==='main'?930:885,stars:3});assert.deepEqual(D.receipt(s),{passengers:600,remaining:name==='main'?330:285,penalty:0});console.log('PASS '+name+' '+s.t+' moves '+D.score(s).points+' points');}
+
+// All five routes can be challenged even when the normal campaign is locked.
+for(let i=0;i<D.routes.length;i++){
+ const {s,path}=solve(i),q=D.score(s),hash=D.challengeFragment(s),target=D.challengeTarget(hash);
+ assert.deepEqual(target,{level:i,stars:q.stars,points:q.points});assert.equal(D.compareTarget(s,target),0);
+ assert.equal(D.compareTarget(s,{...target,points:q.points-5}),1);
+ assert.equal(D.compareTarget(s,{...target,points:q.points+5}),-1);
+ assert.equal(D.compareTarget(s,{...target,stars:2,points:q.points+20}),1);
+ const draft=D.step(D.init(i),path[0]),saved={hash,state:draft};
+ assert.deepEqual(D.challengeRestore(hash,null).state,D.init(i));
+ assert.equal(D.challengeRestore(hash,saved).state.t,draft.t);
+ assert.deepEqual(D.challengeRestore(hash,{...saved,hash:'#wrong'}).state,D.init(i));
+ assert.deepEqual(D.challengeRestore(hash,{hash,state:{...draft,onboard:999}}).state,D.init(i));
+ assert.equal(D.challengeRestore(hash,{hash,state:D.init((i+1)%5)}).state.level,i);
+ assert.equal(D.compareTarget(D.init(i),target),null);assert.equal(D.challengeFragment(D.init(i)),'');
+}
+for(const invalid of ['','#meydan=2-1-3-655','#meydan=1-0-3-655','#meydan=1-6-3-655','#meydan=1-01-3-655','#meydan=1-1-0-655','#meydan=1-1-4-655','#meydan=1-1-3-9999','#meydan=1-1-3-656','#meydan=1-1-3-0000','#meydan=1-1-3-5','#meydan=1-1-3-655&x=1','#meydan=1-1-3-655\n','#meydan=1-1-3-Infinity'])assert.equal(D.challengeTarget(invalid),null,invalid);
+let lost=D.init(4);for(let i=0;i<D.routes[4].limit;i++)lost=D.step(lost,'wait');assert.equal(lost.state,'lost');assert.equal(D.compareTarget(lost,D.challengeTarget('#meydan=1-5-3-930')),null);
+console.log('Five versioned route targets, score precedence, ties, loss and valid/invalid independent resume: PASS');

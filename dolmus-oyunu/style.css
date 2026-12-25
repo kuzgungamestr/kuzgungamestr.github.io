@@ -16,3 +16,24 @@ dialog{border:1px solid #95a89e;border-radius:12px;background:var(--card);color:
 .receipt{background:#f4eedb;border:1px dashed #ac9a70;padding:12px;margin:12px 0;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}.receipt div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.receipt dd{margin:0;font-weight:800}.receipt-total{border-top:1px dashed #ac9a70;font-weight:900;color:#164c45;margin-top:5px}.receipt-total dd{font-size:21px;line-height:1}
 @media(orientation:landscape) and (max-height:500px){.route-choice{margin-top:4px;font-size:10px}.receipt{margin:6px 0;padding:6px 10px}.receipt div{padding:2px 0}.result{max-width:640px}}
 @media(orientation:landscape) and (max-height:500px){body.playing-view header{padding:3px 0}body.playing-view .page{padding-bottom:0}.map-wrap{max-width:min(310px,max(145px,calc(100svh - 176px)))}.drive-side .dispatch{padding:7px}.drive-side .foot-controls{margin:0}.drive-side .status{margin-bottom:2px}}
+
+/* Friend target has its own trip, never replaces the saved campaign. */
+.challenge-view .menu .bus-art,.challenge-view .menu .menu-tag{display:none}
+.challenge-card{display:grid;gap:5px;text-align:left;margin:2px 0 14px;padding:13px;background:#102f2f;border-left:4px solid #e8b454;border-radius:5px;color:#fff3ce}
+.challenge-card small{font-size:10px;letter-spacing:.09em;color:#f4cc82;font-weight:800}
+.challenge-card strong{font-size:17px}
+.challenge-card b{font-size:23px;color:#ffe0a4;font-variant-numeric:tabular-nums}
+.challenge-card span{font-size:12px;color:#d7e6d8}
+.challenge-card a{display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;color:#e4e4d5}
+.challenge-result{display:grid;gap:4px;padding:10px;background:#f5e6c4;border-left:4px solid #b0782c;border-radius:4px;text-align:left}
+.challenge-result b{font-size:18px;color:#174c48}
+.challenge-result span{font-size:12px;color:#4f5e51}
+.challenge-view .route-name span{overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:500px){.challenge-view .menu{display:block;max-width:640px;padding:8px 14px}.challenge-view .menu h1{font-size:34px;text-align:center;line-height:1;margin:2px 0 8px}.challenge-view .menu h1 br{display:none}.challenge-view .menu h1 br::after{content:' '}.challenge-card{margin:0 0 7px;padding:7px 10px;gap:2px}.challenge-card b{font-size:19px}.challenge-card a{min-height:44px}.challenge-view .menu-extra{margin-top:5px}.challenge-view .start{min-height:44px}.challenge-result{padding:6px 9px}}
+@media(orientation:landscape) and (max-height:500px){
+ .challenge-view .result{padding:6px 12px}
+ .challenge-view .result .stars{font-size:25px}
+ .challenge-view .result h2{font-size:24px}
+ .challenge-view .result .receipt{margin:4px 0;padding:4px 9px}
+ .challenge-view .result button{margin:3px 0;min-height:44px}
+}

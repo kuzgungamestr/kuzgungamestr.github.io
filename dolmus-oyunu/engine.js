@@ -38,5 +38,16 @@ function receipt(s){const r=routes[s.level];return {passengers:s.delivered*100,r
 function score(s){if(s.state!=='won')return {points:0,stars:0};const r=routes[s.level],b=receipt(s),points=Math.max(10,b.passengers+b.remaining-b.penalty);return {points,stars:s.incidents===0&&s.t<=r.par?3:s.incidents<=1&&s.t<=r.par+9?2:1}}
 function possible(s,a){if(a==='stop')return eq([s.x,s.y],routes[s.level].stops[s.stop]?.p||[-1,-1]);if(a==='wait')return true;const d=dirs[a];return !!d&&road(routes[s.level],s.x+d[0],s.y+d[1])}
 function restore(v){if(!v||!Number.isInteger(v.level)||!routes[v.level]||!road(routes[v.level],v.x,v.y)||!Number.isInteger(v.t)||v.t<0||v.t>routes[v.level].limit||!Number.isInteger(v.stop)||v.stop<0||v.stop>routes[v.level].stops.length||!['playing','won','lost'].includes(v.state)||!dirs[v.face]||!Number.isInteger(v.incidents)||v.incidents<0||v.incidents>v.t)return null;if(!Array.isArray(v.cars)||v.cars.length!==routes[v.level].traffic.length||v.cars.some((x,i)=>!Number.isInteger(x)||x<0||x>=routes[v.level].traffic[i].path.length||eq(car(routes[v.level],v,i),[v.x,v.y])))return null;const stops=routes[v.level].stops.slice(0,v.stop),onboard=stops.reduce((sum,x)=>sum+x.in-x.out,0),delivered=stops.reduce((sum,x)=>sum+x.out,0);if(v.onboard!==onboard||v.delivered!==delivered||(v.state==='won')!==(v.stop===routes[v.level].stops.length)||v.state==='playing'&&v.t>=routes[v.level].limit||v.state==='lost'&&v.t<routes[v.level].limit)return null;return {...v,event:'Kaldığın yerden devam.'}}
-return {routes,dirs,actions,eq,road,car,green,init,step,score,receipt,possible,restore}
+// Version 1 challenges are self-reported targets, with the original route rules.
+function challengeTarget(hash){
+ const m=/^#meydan=1-([1-9][0-9]?)-([123])-([1-9][0-9]{0,3})$/.exec(hash||'');if(!m)return null;
+ const level=Number(m[1])-1,stars=Number(m[2]),points=Number(m[3]),r=routes[level];if(!r)return null;
+ let p=r.start,min=0,passengers=0;for(const stop of r.stops){min+=Math.abs(stop.p[0]-p[0])+Math.abs(stop.p[1]-p[1])+1;p=stop.p;passengers+=stop.out}
+ if(points<10||points%5||points>passengers*100+(r.limit-min)*15)return null;
+ return {level,stars,points}
+}
+function challengeFragment(s){if(s.state!=='won'||!routes[s.level])return '';const r=score(s),hash='#meydan=1-'+(s.level+1)+'-'+r.stars+'-'+r.points;return challengeTarget(hash)?hash:''}
+function compareTarget(s,target){const r=score(s);if(s.state!=='won'||s.level!==target.level)return null;return Math.sign(r.stars-target.stars||r.points-target.points)}
+function challengeRestore(hash,saved){const target=challengeTarget(hash);if(!target)return null;const state=saved?.hash===hash?restore(saved.state):null;return {target,state:state?.level===target.level?state:init(target.level)}}
+return {routes,dirs,actions,eq,road,car,green,init,step,score,receipt,possible,restore,challengeTarget,challengeFragment,compareTarget,challengeRestore}
 });

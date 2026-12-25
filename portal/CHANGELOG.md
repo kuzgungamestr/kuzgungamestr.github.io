@@ -278,3 +278,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Oda sırası/rekorlar, ilk 7 harita, ses profili ve mevcut müzik aynen korunur. Sekizinci oda paylaşım bağlantısı ve hedef karşılaştırması çalışır; katalog ve arama açıklamaları güncellendi.
 - Kısa yatay ekranlarda kontrol bankaları ve durum satırı ekrana sığar.
 - 30 test paketi, 8 gerçek fizik çözümü; sekizinci oda motor testi 12,25 sn / 3 yıldız, tarayıcıda klavyeyle iki mühür ve hasarsız 41,56 sn / 668 puan. 320/390/740/1366 yerleşimleri ve mobil kontrol/karakter değişimi denendi.
+
+## 2026-12-25 — 1.57
+- Mahalle Dolmuşu: aynı hatta arkadaş hedefi. Normal ya da meydan okuma sonucu paylaşılınca hat, yıldız ve puan bağlantıya yazılır (kendiliğinden eşleştirme veya doğrulanmış çevrimiçi skor değildir). Bağlantıdan kilitli hat dahil doğrudan hedefe gir, yıldız/puanla karşılaştır ve rövanş yap.
+- Meydan okuma aynı sekmede yenilemeye dayanıklı, normal sefer/rekor kaydından ayrı. Normal sefere dönüş, geçersiz bağlantı ve kayıp test edildi; beş özgün rota ve mevcut ses/müzik aynı.
+- 320/390/740/1366 gerçek tarayıcı; Pazar dönüşü 17 hamle/930 puan beraberlik ve 885 hedefini geçme, alternatif 20 hamle/885 puanla 930 hedefi kayıp, 39 bekleme süre kaybı. Normal Sabah pazarı 15 hamle/655 puan ve yeni paylaşım doğrulandı; eski kayıt meydan okumalar boyunca birebir korundu.

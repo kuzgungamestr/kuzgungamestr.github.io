@@ -65,3 +65,7 @@ A: solo doğrudan açılan kutular; B: yayıncı sahnesi, seç/onayla ayrı, 20 
 ## E-056 · Fener ve Poyraz — karşılıklı yardım
 - A: yedi oda; B: sekizinci oda, iki farklı rolün sırayla birbirine kapı açması, yüksek teras ve gerçek yarık. Ölçüt: iki mühür, iki kalıcı kapı, düşüşte temiz sıfırlama, eski yedi haritanın değişmemesi. Tarayıcıda hasarsız tamamlandı; motor testi 3 yıldız. 740×390 yatay durumda alt bilgi 384/390'a sığdı.
 - Oyuncu tutma/tekrar oynama artışı varsayımdır; gerçek ziyaretçi deneyi verisi yok.
+
+## E-057 · Dolmuş — aynı hat yarışı
+- A: tek kişilik beş rota ve genel paylaşım. B: aynı rota hedef bağlantısı, bağımsız sefer ve rövanş. Hipotez: arkadaşına doğrudan aynı rotayı göndermek tekrar oynamayı kolaylaştırır; gerçek kullanıcı verisi henüz yok.
+- Test: 390 Pazar dönüşü 930/930 beraberlik; 930/885 galibiyet; 885/930 daha düşük skor; 39 bekleme kayıp. 320 ve 1366 tam rota; 740 yatay sonuç paylaşma düğmesi 363/390. Normal sefer/rekor byte-eşit, normal dönüş 29 hamle ve 3 yolcuyla devam.
