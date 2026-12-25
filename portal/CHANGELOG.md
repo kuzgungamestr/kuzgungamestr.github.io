@@ -382,3 +382,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kuzgo rakip ve hilebaz: sahte "Bas!" der, arada kendi eli kayar; günlük kapışmada kaptığı turun yarı puanını alır. Sekiz rakip, 24 yıldız.
 - Refleks testi (5 deneme, ortalama ms, unvan), günün kapışması herkese aynı 12 tur, aynı ekranda iki kişi (telefonda karşılıklı, bilgisayarda A ve L).
 - Sesler gerçek kayıt (`portal/oyun/ses/refleks-v1.mp3`). Eski ms rekoru korunur. Eski engine.js, game.js, style.css, reflex-arena testi kaldırıldı. Yeni test: portal/tests/refleks-tur.cjs.
+
+## V1.79 — Bilgi Merdiveni baştan kuruldu (kullanıcının sözüyle doğrudan yayında)
+- Oyuncu her basamakta iki konudan birini seçiyor, bilirse gerçekten tırmanıyor, yanılırsa son sahanlığa düşüyor. Bakkalın rafından aya altı merdiven, 8 konuda 285 soru, 3 can, 3 joker, sahanlıkta iki hediyeden biri, konu rütbeleri.
+- Kuzgo yanda uçuyor: cevizini koyduğu konu daha zor ama iki basamak; akıl veriyor ve ne kadar emin olduğunu söylüyor.
+- Günün merdiveni herkese aynı kartlarla, madalya ve paylaşım satırıyla. Sesler gerçek kayıt (`portal/oyun/ses/bilgi-v1.mp3`).
+- Yayıncı modu ve paylaşılmış 12 soruluk turlar aynen çalışır (`yayin.html`, `tur.html`).

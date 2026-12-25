@@ -349,3 +349,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 ## Yıldırım Refleks yeniden kuruldu (Batuhan'ın sözüyle, 26 Aralık 2026)
 - Oyun motor.js + cizim.js + oyun.js + stil.css. Yeşil gelmeden dokunmayana puan verilmez; eski 12 sinyal düzeni geri getirilmez. Kayıt anahtarı `kuzgun-refleks-v2`; `kuzgun-portal-records-v1.refleks` en iyi ms olarak okunur ve yazılır.
 - Sınama: `portal/tests/refleks-tur.cjs`. `portal/oyun/ses.js?v=5` altı oyunda birden kullanılır.
+
+## Bilgi Merdiveni yeniden kuruldu (Batuhan'ın sözüyle, 26 Aralık 2026)
+- Yeni oyun sorular.js + motor.js + cizim.js + oyun.js + stil.css. Kayıt anahtarı `kuzgun-bilgi-v3`.
+- Eski dosyalar (game.js, engine.js, feel.js, questions*.js, style.css, host*) silinmez: yayıncı modu `yayin.html` ve paylaşılan turlar `tur.html` onları kullanır. `?yayin=1` ve `?tur=` adresleri index.html'den oraya geçer.
+- Sınama: `portal/tests/bilgi-tirmanis.cjs`. `portal/oyun/ses.js?v=6` yedi oyunda birden kullanılır.

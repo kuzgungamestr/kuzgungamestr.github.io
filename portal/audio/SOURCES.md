@@ -808,3 +808,68 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_02
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_03
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_04
+
+## Bilgi Merdiveni yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Bell clay pot (SnazzySFX), https://freesound.org/s/380669/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Cowbell (starvingpony), https://freesound.org/s/411786/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Kenney, Casino Audio: cardFan1
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace3
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Impact Sounds: footstep_wood_000
+- Kenney, Impact Sounds: footstep_wood_001
+- Kenney, Impact Sounds: footstep_wood_002
+- Kenney, Impact Sounds: footstep_wood_003
+- Kenney, Impact Sounds: footstep_wood_004
+- Kenney, Impact Sounds: impactPlank_medium_000
+- Kenney, Impact Sounds: impactPlank_medium_001
+- Kenney, Impact Sounds: impactPlank_medium_002
+- Kenney, Impact Sounds: impactPlank_medium_003
+- Kenney, Impact Sounds: impactPlank_medium_004
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: cloth3
+- Kenney, RPG Audio: handleSmallLeather
+- Ship Bell Single Ring (Sojan), https://freesound.org/s/353233/
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Clap_rr3
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: KSHarp_B5_mf1
+- Versilian Community Sample Library: KSHarp_E5_mf1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- rubberduck (100-CC0-wood-metal-SFX): wood_falling_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_falling_02
+- rubberduck (100-CC0-wood-metal-SFX): wood_slam_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_slam_02
+- rubberduck (100-CC0-wood-metal-SFX): wood_squeak_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_squeak_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_03
