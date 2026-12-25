@@ -1,6 +1,6 @@
 # 26 Aralık 2026 — Batuhan Yenipınar'ın yeni çalışma düzeni (öncelikli)
 
-**Bu bölüm, önceki devir notlarıyla çelişirse geçerlidir.** Kaynak: Batuhan'ın 25 Aralık gecesi verdiği `dot-kuzgun-gorevi.md` ve son açıklaması. Yalnız kuzgungames.com.tr, test edilmiş önemli geliştirmeleri yayınlama yetkisi 27 Aralık 19:10 TRT'ye kadar. Kullanıcı uzatmadıkça dur. Küçük saatlik sürüm değil, bir oyunun büyük oynanış adımı tamamlanana dek aynı oyunda kal. İlk oyun Kelime Rotası. Önce oyna/ölç/araştır, sonra kod.
+**Bu bölüm, önceki devir notlarıyla çelişirse geçerlidir.** Kaynak: Batuhan'ın 25 Aralık gecesi verdiği `dot-kuzgun-gorevi.md` ve son açıklaması. Yalnız kuzgungames.com.tr; 26 Aralık 00:04 TRT'deki son kullanıcı talimatı: **görev süresiz, 27 Aralık sınırı kaldırıldı.** Dokuz oyun tamamlanınca en başa dönüp yine oyna, ölç, araştır ve daha iyi bir büyük adım geliştir. Kullanıcı durdurursa dur. Küçük saatlik sürüm değil, bir oyunun büyük oynanış adımı tamamlanana dek aynı oyunda kal. İlk oyun Kelime Rotası. Önce oyna/ölç/araştır, sonra kod.
 
 ## İş bölümü — dosya sınırları
 
@@ -24,7 +24,7 @@
 ## Tasarım ve yöntem
 
 - Her oyun kendi dünyası, fontu, renkleri; sahne ekranı dolu, oyun sırasında dikey kaydırma yok, en az 16px yazı/44px dokunma, tek ana düğme, kayıpta "Tekrar oyna", en çok 2 dokunuş, gerçek sahne kapağı, azaltılmış hareket desteği; emoji, hazır ikon yığını, parlak AI görünümü yok.
-- **Kuzgo her oyunda gerçek etkili:** yalnız mevcut `img/kuzgo.webp` ve `portal/brand/kuzgo-gamer.webp`, en az 20 kısa doğal/esprili cümle (≤60 karakter, art arda aynı değil, kırıcı değil), süre/alanı kapatmaz, bekletmez, yarışmalı/günlükte eşit. Claude'un ortak Kuzgo bileşeni gelince kullan; öncesinde yalnız oyun içinde küçük tut.
+- **Kuzgo her oyunda gerçek etkili:** yalnız mevcut `img/kuzgo.webp` ve `portal/brand/kuzgo-gamer.webp`, en az 20 kısa doğal/esprili cümle (≤60 karakter, art arda aynı değil, kırıcı değil), süre/alanı kapatmaz, bekletmez, yarışmalı/günlükte eşit. Claude'un ortak Kuzgo parçası V1.72 main'de geldi (portal/oyun/KUZGO.md, kuzgo.js/css). Kullan; ortak dosyaları değiştirme.
 - Büyük adım sırası: tam mobil tur + sıkılma anını saniyesiyle yaz; Node yüzlerce simülasyon (tek kazanma yolu, zorluk, tekrar, cevap sızıntısı, boş puan); üç gerçek oyunu Firecrawl ve GameGene ile incele, kopyalama; tek cümle seçim/risk/ödül; çekirdek gri prototip; anlamlı bekleme/vuruş/sonuç; yenileme, geri dönüş, sekme, hızlı dokunma, döndürme, sessiz test; yan yana eski/yeni oyna, bariz daha iyi değilse yayınlama.
 - **Ses:** yeni ses/müzik üretme, ElevenLabs kullanma. Claude gerçek kayıtları hazırlıyor; mevcut olayları doğru anda çağır. Gereken yeni olay için oyun `SESLER.md`: olay adı/zamanı/ses tanımı. Efekt başlangıçta açık, müzik kapalı; kullanıcı tercihi korunur.
 - Araçlar: GitHub, tarayıcı, Firecrawl zorunlu ve kurulu; GameGene resmi dizinde bulunamadı (kullanıcıya bildirildi, izinsiz alternatif eklenti yok); Figma, Canva, Adobe kurulu. Subframe/Mint/Icons8 dizinde bulunamadı; Meshy var ancak kurulu değil, yalnız 3D zorunlu olduğunda ve kredi satın almadan. Hesap açma, parola, ücretli plan/deneme/kredi/kontrat yok. Depodaki araştırmayı tekrar etme. Beceri olarak tasarım, browser oyun, animasyon, performans/erişilebilirlik ve kod denetimine bak; yoksa buradaki kapıyı uygula.
