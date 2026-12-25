@@ -185,3 +185,6 @@ Ses yenilemede 4/14 hedefi: Plaka + Fener/Poyraz + Çatı + Nöbet. Bu üçünde
 
 
 ## V1.46 — 25 Aralık 2026. Okey, Tavla, Mangala ve Yıldırım Refleks: dört ayrı özgün 29,42 sn müzik döngüsü ve 15 özel efekt (4/4/4/3). Artık 14/14 oyun, 14 farklı müzik ve 69 farklı olay efekti. Okey klasik+ıstaka, Tavla klasik+taktik, Mangala doğal taş ritmi. Refleks müziği yalnız lobi/sonuç; ölçülen bekle/sinyal anında sessiz, sonuç sesi yalnız değerlendirmede; geç kalan kaynak da yeni tur öncesi kesilir. Müzik ve efekt bağımsız, kullanıcı etkileşimiyle çalışır; eski oyun kayıtları ve motorları korunur.
+
+## V1.47 yeni oyun
+Şehir Dedektifi /sehir-dedektifi/, engine.js + data.js + ui.js + style.css + kapak.svg. Günlük Europe/Istanbul tarih, özel seed doğrulaması, 6 vaka ve 3 ipucu, 100/70/40 puan. Host manuel seçim, pause, 15/20/30 s, sofa/desktop. Gerçek chat bağlı değil. Kaynaklar data.js; kullanıcı linkindeki puan bildirilen hedeftir, sunucuda doğrulanmaz. Yerel key kuzgun-sehir-v1; diğer kayıtlar aynen. 15 ayrı audio profile/74 cue. Private QA not public.

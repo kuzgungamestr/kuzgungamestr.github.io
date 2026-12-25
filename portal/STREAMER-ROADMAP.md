@@ -7,3 +7,6 @@
 - A/B önce staging; canlı oyuncu deneyimi ancak gerçek anonim/izinli ölçümle. Retention, oyun başlatma/bitirme/tekrar, paylaşım. No payment, no fabricated metrics.
 
 **V1.42 aşama 1 tamamlandı:** Plaka yayıncı ekranı /plaka-oyunu/yayin.html. A/B browser testi EXPERIMENTS.md'de. Manuel chat seçimleri, 10 soru, 15/20/30 sn, pause, reveal, aynı set replay/paylaşım. Kullanıcı ses kalitesini öncelediğinden, kalan tüm mevcut oyunların her birine ayrı ElevenLabs müzik ve seçici efekt tasarımı, gerçek test, eski sesleri aktif kullanımda kaldırma artık birinci öncelik. Yeni tahmin oyunu sonraki.
+
+### V1.47 Şehir Dedektifi
+25 farklı il için 75 özgün kısa ipucu; UNESCO Dünya Mirası ve aday kayıtları, kaynağı her cevapta gösterilir (aday alanlar ''Dünya Mirası'' diye etiketlenmez). İlk ipucu 100, ikinci 70, üçüncü 40 puan; 6 vaka/600 puan, sabit günlük set, yeni set ve hedef paylaşımı. Yayıncı 15–30 saniye, manuel chat seçimi ve açıklama; gerçek chat bağlantısı yok. Bütün mevcut 14 oyun korunur. Kaynak rehber: https://whc.unesco.org/en/statesparties/tr/ ve oyun data.js içindeki ilgili 25 doğrudan kayıt.

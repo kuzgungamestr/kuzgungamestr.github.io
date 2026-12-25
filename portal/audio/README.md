@@ -12,3 +12,5 @@ Mahalle Maçı, Kelime Rotası, Şerit Kaçışı: three unique original ElevenL
 
 ## V1.46
 Okey, Tavla, Mangala and Reflex: four independent original ElevenLabs Music v2 instrumental 30s sources edited to seamless 29.42s loops, fifteen Sound Effects v2 cues, physical ceramic/wood/dice/stones and short nonmusical reflex review cues; no shared music or exact cue. Reflex music is lobby/results only and reaction timing stays silent; cues cleared prior to arm. All fourteen game profiles now use distinct embedded tracks and cue packs. Source masters remain private; no standalone distribution.
+
+V1.47 Şehir Dedektifi: özgün ElevenLabs Music v2 30 saniyelik instrumental kaynağı loop edit 29.42 saniye; ayrı beş Sound Effects v2 cue (clue, confirm, wrong, timeout, finish), 20 gerçek kaynak varyantından seçilip kesildi/dengede düzenlendi. 15 oyun, 74 olay sesi, 30 farklı asset SHA. No generic click. Kaynak ana dosyalar özel çalışma alanında saklanır.
