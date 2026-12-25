@@ -15,7 +15,7 @@ const games=[
 {id:'kutu',title:'Kutu Kapışması',cat:'Yarışma',type:'Yeni',art:'<img src="/kutu-yarismasi/kapak.svg?v=2" alt="">',desc:'Kuzgo teklif veriyor, bazen yalan söylüyor.',href:'/kutu-yarismasi/'},
 {id:'merdiven',title:'Bilgi Merdiveni',cat:'Yarışma',tags:['Bilgi'],type:'Yeni',art:'<img src="/bilgi-yarismasi/kapak.svg" alt="">',desc:'12 soru, 3 joker. Bir milyon oyun puanına yüksel.',href:'/bilgi-yarismasi/' },
 {id:'kurye',title:'Çatı Kuryesi',cat:'Platform',type:'Yeni',art:'<img src="/cati-kuryesi/kapak.svg?v=2" alt="">',desc:'Zıpla, şemsiyeyle süzül. Kuzgo paketini kapmadan yetiş.',href:'/cati-kuryesi/'},
-{id:'nobet',title:'Günün Nöbeti',cat:'Simülasyon',type:'Günlük',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-duty.svg"><img src="/portal/cover-duty.svg" alt=""></picture>',desc:'Üç dosya. Altmış saniye. Doğru kararı ver.',href:'/gunun-nobeti/'},
+{id:'nobet',title:'Günün Nöbeti',cat:'Simülasyon',type:'Günlük',art:'<img src="/gunun-nobeti/kapak.svg?v=1" alt="">',desc:'Kimliğe bak, yanlışı bul, kapıyı aç. Kuzgo telsizde.',href:'/gunun-nobeti/'},
 {id:'dolmus',title:'Mahalle Dolmuşu',cat:'Simülasyon',type:'Yeni',art:'<img src="/dolmus-oyunu/kapak.svg" alt="">',desc:'Beş mahalle hattında yolcuları taşı. Trafiğe dikkat et.',href:'/dolmus-oyunu/'},
 {id:'okey',title:'Kahve Masası: Okey',cat:'Masa',type:'Okey',art:'<img src="/okey-oyna/kapak.svg" alt="">',desc:'Üç rakip, gerçek taşlar ve klasik okey.',href:'/okey-oyna/'},
 {id:'tavla',title:'Klasik Tavla',cat:'Masa',type:'İki kişilik',art:'<img src="/tavla-oyna/kapak.svg" alt="">',desc:'Gerçek tavla kuralları. Arkadaşına veya bilgisayara karşı.',href:'/tavla-oyna/'},

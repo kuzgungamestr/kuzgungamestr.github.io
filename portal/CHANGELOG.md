@@ -1,5 +1,10 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## V1.75 · Günün Nöbeti baştan kuruldu (26 Aralık 2026)
+- Cevap artık yazmıyor: oyuncu kimlik, giriş fişi ve defteri karşılaştırıp yanlış yeri kendisi buluyor. Her gün herkese aynı 8 ziyaretçi, 12 gecelik meslek yolu, serbest nöbet.
+- Kuzgo telsizde: her ziyaretçi için fikir veriyor, gecede bir iki kez yanılıyor.
+- Sesler gerçek kayıt (`portal/oyun/ses/nobet-v1.mp3`). Eski günlük seri korunur.
+
 ## 2026-12-24 02:00 TRT — 1.0
 - Günün Nöbeti ayrı oyun adresine taşındı; eski skorlar aynı origin üzerinden korunur.
 - Ana sayfaya 5 oyun, kategori filtresi, Türkçe arama, mobil 2 sütunlu katalog, özgün SVG kartlar geldi.

@@ -526,3 +526,67 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_01
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_02
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_03
+
+## Günün Nöbeti yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Thunk 2
+- Ben Burnes (Micro Pack - Paper Cutter): Cut Paper 1
+- Ben Burnes (Micro Pack - Paper Cutter): Cut Paper 2
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Click 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Click 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Braking Car (BlackNeon1234), https://freesound.org/s/348318/
+- Car hand brake slow and fast (hintringer), https://freesound.org/s/250008/
+- City Cars Night (kmyers1316), https://freesound.org/s/344573/
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Driver window up in a suzuki (LOVEBURD), https://freesound.org/s/329611/
+- Footsteps on concrete (callumgrgbrrgbrvb), https://freesound.org/s/431902/
+- Kenney, Casino Audio: cardPlace2
+- Kenney, Casino Audio: cardPlace4
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: cardSlide5
+- Kenney, Impact Sounds: footstep_concrete_000
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, Impact Sounds: footstep_concrete_003
+- Kenney, Impact Sounds: footstep_concrete_004
+- Kenney, Impact Sounds: impactMetal_light_001
+- Kenney, Impact Sounds: impactMetal_light_002
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_003
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Player Action Phone Pick Up (trullilulli), https://freesound.org/s/422651/
+- Press radio knob (greatsoundstube), https://freesound.org/people/greatsoundstube/sounds/629301/
+- Radio Sign Off / Squelch (JovianSounds), https://freesound.org/people/JovianSounds/sounds/524205/
+- Sound of crickets at night (joanaseabra), https://freesound.org/s/424871/
+- Telephone pick up near (_stubb), https://freesound.org/s/406244/
+- Telephone ring mono near (_stubb), https://freesound.org/s/406235/
+- Typewriter BELL (mincedbeats), https://freesound.org/s/433596/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- Vintage Doorbell Buzz (jph298), https://freesound.org/s/407637/
+- Walkie Talkie famous beep (SEF7), https://freesound.org/people/SEF7/sounds/701326/
+- Walkie Talkie radio static (SEF7), https://freesound.org/people/SEF7/sounds/701330/

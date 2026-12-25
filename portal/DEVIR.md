@@ -326,3 +326,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Kuzgun sayfalarının simgesi Kuzgo'dur: `/favicon.ico?v=kuzgo`, `portal/brand/simge-32.png`, `simge-192.png`, `simge-180.png`. Yeni sayfa ve yeniden kurulan oyun aynı dört bağlantıyı kullanır.
 - Sayfa başındaki işaret de Kuzgo yüzüdür (`portal/brand/kuzgo-yuz.svg`); eski beyaz kuş işareti Hrafel logosuna benzediği için kalktı.
 - Hrafel Studio logosu yalnız `/test/`, `/kuzgo-not/` ve `/istatistik/` içindir (`img/hrafel-simge.*`). İki sitenin logosu karışmaz.
+
+## Günün Nöbeti yeniden kuruldu (Batuhan'ın onayı, 26 Aralık 2026)
+- Oyun artık motor.js + yuz.js + sozler.js + oyun.js + stil.css. Eski feel.js ve 36 hazır dosya geri getirilmez. Kayıt anahtarı `kuzgun-nobet-v2`, eski günlük kayıt yalnız seri için okunur.
+- Sınama: `portal/tests/nobet-kapi.cjs` (her ziyaretçide en çok bir yanlış var ve belgelerden bulunabiliyor).
+- `portal/oyun/ses.js?v=3` ve dört mp3 birlikte güncellenir.
