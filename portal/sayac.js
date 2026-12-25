@@ -1,0 +1,37 @@
+/* Ziyaret sayaci: GoatCounter (cerezsiz). Yalniz canli sitede calisir, oyunu bekletmez.
+   Ayni oyunun yayin ve tur sayfalari canonical adres uzerinden tek oyun sayilir. */
+'use strict';
+(() => {
+  if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
+  const ADLAR = {
+    '/': 'Ana sayfa',
+    '/bilgi-yarismasi/': 'Bilgi Merdiveni',
+    '/cati-kuryesi/': 'Çatı Kuryesi',
+    '/dolmus-oyunu/': 'Mahalle Dolmuşu',
+    '/fener-ve-poyraz/': 'Fener ve Poyraz',
+    '/gunun-nobeti/': 'Günün Nöbeti',
+    '/hafiza-oyunu/': 'Çiftini Bul',
+    '/iki-kisilik-futbol/': 'Mahalle Maçı',
+    '/isiklari-sondur/': 'Işıkları Söndür',
+    '/kelime-bulmaca/': 'Kelime Rotası',
+    '/kutu-yarismasi/': 'Kutu Kapışması',
+    '/mangala-oyna/': 'Mangala',
+    '/mangala-oyna/taktik.html': 'Mangala: Günün Hamlesi',
+    '/okey-oyna/': 'Okey',
+    '/plaka-oyunu/': 'Plaka Kapışması',
+    '/plaka-oyunu/yayin.html': 'Plaka Kapışması: yayın',
+    '/refleks-testi/': 'Yıldırım Refleks',
+    '/sehir-dedektifi/': 'Şehir Dedektifi',
+    '/serit-kacisi/': 'Şerit Kaçışı',
+    '/tavla-oyna/': 'Klasik Tavla',
+    '/tavla-oyna/taktik.html': 'Tavla: Günün Hamlesi'
+  };
+  const asil = document.querySelector('link[rel="canonical"][href]');
+  const yol = asil ? new URL(asil.href).pathname : location.pathname;
+  window.goatcounter = { path: yol, title: ADLAR[yol] || document.title };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://kuzgungames.goatcounter.com/count';
+  document.head.append(s);
+})();

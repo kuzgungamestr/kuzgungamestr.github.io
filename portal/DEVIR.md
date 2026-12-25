@@ -383,3 +383,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - 15 oyunun müziği artık gerçek müzisyen kaydı: `portal/audio/*-music-v2.mp3`. Dönüş noktaları `audio-profiles.js` içindeki `loop` alanında, `game-audio.js` onu kullanır. Üçü birlikte güncellenir (`?v=181`).
 - Tavla, Mangala ve Dolmuş müziklerinde ad yazmak zorunlu (CC BY 4.0). Sayfa yeniden kurulsa da alttaki `/#muzikler` bağlantısı ve ana sayfadaki `#muzikler` bölümü kalır.
 - Dot'a not: Kelime Rotası'nda yalnız iki ses dosyasının sürüm numarası değişti. Yeni sayfan `audio-profiles.js?v=181` ve `game-audio.js?v=181` istesin.
+
+## Ziyaret sayacı (Claude, Batuhan'ın "Sayacı ekle" sözüyle, 26 Aralık 2026)
+- Ana sayfa ve bütün oyun sayfaları `/portal/sayac.js?v=1` çağırır (GoatCounter, çerezsiz, oyuncuya görünmez, yalnız kuzgungames.com.tr'de çalışır). Eski "izleme yok" notunun yerine geçer; başka izleme eklenmez.
+- Dot'a not: yeni ya da yeniden kurulan her oyun sayfasında `</body>` öncesinde `<script src="/portal/sayac.js?v=1" defer></script>` satırı kalır. Yeni oyunun adını sayac.js içindeki listeye ekle. Oyun içi puan ya da hamle sayaca gönderilmez.
+- Gizlilik yazısı ana sayfada ve Günün Nöbeti'nde buna göre düzeltildi. Sınama: `portal/tests/sayac.cjs`.
