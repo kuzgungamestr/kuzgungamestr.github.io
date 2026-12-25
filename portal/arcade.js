@@ -25,7 +25,7 @@ const games=[
 {id:'eslestir',archived:true,title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
 {id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/refleks-testi/kapak.svg" alt="">',desc:'12 sinyal, günlük meydan okuma ve iki kişilik kapışma.'},
 {id:'isiklar',archived:true,title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
-{id:'serit',title:'Şerit Kaçışı: Anadolu Etapları',cat:'Yarış',type:'Arcade',art:'<picture><source media="(max-width:580px)" srcset="/serit-kacisi/kapak.webp"><img src="/serit-kacisi/afis.webp" alt=""></picture>',desc:'Dört kapalı yarış pisti, gaz, fren ve üç yıldız.',href:'/serit-kacisi/'}
+{id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/serit-kacisi/kapak.svg?v=1" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'}
 ];
 if($('heroArt'))$('heroArt').innerHTML='<picture><source media="(max-width:580px)" srcset="/plaka-oyunu/hero-mobile.svg"><img src="/plaka-oyunu/kapak.svg" alt="Plaka Kapışması, Türkiye plaka atölyesi"></picture><span class="game-caption">81 İL · GÜNLÜK YARIŞ</span>';
 let filter='Tümü';

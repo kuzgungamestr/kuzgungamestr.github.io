@@ -334,3 +334,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Oyun artık motor.js + yuz.js + sozler.js + oyun.js + stil.css. Eski feel.js ve 36 hazır dosya geri getirilmez. Kayıt anahtarı `kuzgun-nobet-v2`, eski günlük kayıt yalnız seri için okunur.
 - Sınama: `portal/tests/nobet-kapi.cjs` (her ziyaretçide en çok bir yanlış var ve belgelerden bulunabiliyor).
 - `portal/oyun/ses.js?v=3` ve dört mp3 birlikte güncellenir.
+
+## Şerit Kaçışı yeniden kuruldu (Batuhan'ın onayı, 26 Aralık 2026)
+- Oyun artık motor.js + cizim.js + oyun.js + stil.css. Eski dört pist, gaz-fren ve `?etap=` meydan bağlantıları kalktı; bağlantı açılırsa menü gelir. Kayıt anahtarı `kuzgun-serit-v2`.
+- Sınama: `portal/tests/serit-yol.cjs` (12 yol bitirilebiliyor, üç şerit birden kapanmıyor).
+- `portal/oyun/ses.js?v=4` dört oyunda birden kullanılır; ses dosyaları ve ses.js birlikte güncellenir.

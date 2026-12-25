@@ -364,3 +364,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Ana sayfa ve bütün oyunlardaki efektler gerçek CC0 kayıtlarla değişti: karga, telefon, alkış, zar, taş, düdük, korna, motor, trompet, darbuka. Kodla ya da yapay zekâyla üretilen efekt kalmadı. Kaynak listesi: portal/audio/SOURCES.md.
 - Aynı olay için birkaç kayıt dönüşümlü çalar, sesler birbirini kesmez, büyük anlar küçük sesleri geri çeker, dosya önceden iner ve ilk dokunuşta çalar.
 - Kuzgo'nun meraklı, sevinçli, kızgın, kısa gak ve kanat sesleri ortak: portal/oyun/KUZGO.md. Olay adları değişmedi. Yeni test: portal/tests/ses.cjs.
+
+## V1.76 — Şerit Kaçışı baştan kuruldu (kullanıcı onayladı)
+- Şehirler arası üç şeritli yol: kaydır, kıl payı geç, ceviz kır, turboyu doldur. Ankara'dan İstanbul'a 12 yol, her gün herkese aynı yol, beş araba, beş iklim.
+- Kuzgo tavandan yola ceviz atar; yeterince ceviz kırılırsa benzin bitince depoyu bir kez doldurur.
+- Sesler gerçek kayıt (`portal/oyun/ses/serit-v1.mp3`), motor sesi hızla değişir (`Ses.dongu`). Plaka için kayıtlar da hazır (`plaka-v1.mp3`), oyunu ayrıca gelecek.
+- Eski engine.js, feel.js, game.js, scene.js, kapaklar ve rally testleri kaldırıldı. Yeni test: portal/tests/serit-yol.cjs.
