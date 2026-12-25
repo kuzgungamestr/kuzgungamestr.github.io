@@ -1,0 +1,7 @@
+(function(root,factory){const x=factory(typeof module==="object"&&module.exports?require("./engine.js"):root.BILGI);if(typeof module==="object"&&module.exports)module.exports=x;else root.BILGI_HOST=x})(typeof globalThis!=="undefined"?globalThis:this,function(E){"use strict";
+function parse(search,hash){const p=new URLSearchParams(search),v=p.get("surum"),raw=p.get("tur"),invalid=v!==null&&v!=="1"&&v!=="2";const seed=!invalid&&E.validSeed(raw||"")?raw:null,m=String(hash||"").match(/^#hedef=(\d{1,7})$/);return{seed,version:seed?(v==="2"?2:1):2,target:seed&&m&&E.validTarget(m[1])?Number(m[1]):null,invalid:invalid||raw!==null&&!seed}}
+function create(seed,version=2,target=null){return{game:E.fresh(seed,version),paused:false,target:Number.isInteger(target)&&E.validTarget(String(target))?target:null}}
+function apply(s,action,value){const g=s.game;if(action==="pause"&&g.phase!=="result")return{...s,paused:!s.paused};if(s.paused||g.phase==="result")return s;let n=g;if(action==="select")n=E.select(g,value);else if(action==="joker")n=E.joker(g,value);else if(action==="lock")n=E.lock(g);else if(action==="next")n=E.next(g);else if(action==="quit")n=E.quit(g);return n===g?s:{...s,game:n}}
+function share(s){if(s.game.phase!=="result")return null;const g=s.game,r=g.result,ver=g.version===2?"&surum=2":"";return "Bilgi Merdiveni • "+r.correct+"/12 doğru · "+r.score.toLocaleString("tr-TR")+" puan. Aynı sorularda beni geç: https://kuzgungames.com.tr/bilgi-yarismasi/?tur="+g.seed+ver+"#hedef="+r.score}
+return{parse,create,apply,share};
+});

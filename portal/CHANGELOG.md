@@ -262,3 +262,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 48'den 72 özgün soruya, her basamakta 4 yerine 6 seçenek havuzu. Anadolu kültürü, mimari, bilim, tarih ve özgün hesap soruları; yeni 24 sorunun 15'i kurum kaynağı ile, diğer 9'u çözüm açıklaması ile.
 - Yeni tur v2, aynı tur ve arkadaş hedefi sürümlü; v1 bağlantıları ve cihaz rekorları korunur. V2'de Greenwich sorusunun birden fazla doğruya açık ifadesi netleştirildi ve kaynak eklendi.
 - Yatay menü daha kompakt, kaynak yalnız cevap sonrası, 44px dokunma hedefi. Önceki 15 oyun ve ses/müzik dosyaları değişmedi.
+
+## V1.54 – Bilgi Merdiveni yayıncı ekranı
+- Ayrı 16:9 sahnede 12 basamak, dört büyük yanıt, kumanda (1–4, Enter, Boşluk), üç gerçek joker, duraklat/sürdür, tam ekran, güvenli puan ve ayrılma. Sohbet elle, otomatik oy/izleyici ölçümü yok.
+- Aynı V1/V2 desteleri ve sürümlü bireysel meydan okuma bağlantısı; yayın sonucu solo rekoruna yazılmaz. 15 oyun, özgün müzik/efektler korunur.
+- Yayıncı Odası'nda gerçek dördüncü format / üçüncü oyun; mobilde dört CTA tek görünümde.

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="bilgi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#261b30">
+<title>Bilgi Merdiveni Yayın Modu | Kuzgun Oyun</title><meta name="description" content="12 soruluk yayıncı bilgi yarışması, 3 joker ve sohbetten elle cevap seçimi. Yayın ekranını 16:9 aç; tur sonunda izleyicilerinle aynı soruları paylaş.">
+<link rel="canonical" href="https://kuzgungames.com.tr/bilgi-yarismasi/"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="host.css?v=154"></head>
+<body data-view="menu"><main class="stage" id="stage">
+<header class="top"><a href="/yayinci-oyunlari/" class="exit">← Yayıncı Odası</a><div class="wordmark"><b>BİLGİ MERDİVENİ</b><span>YAYIN EKRANI / KUZGUN OYUN</span></div><div class="top-actions"><button data-sound-toggle aria-pressed="false">♪ Efekt</button><button data-music-toggle aria-pressed="false">♫ Müzik</button><button id="fullscreen" aria-label="Tam ekran" aria-pressed="false">⛶</button></div></header>
+<section id="menuView" class="menu"><div class="showcard" aria-hidden="true"><span>12</span><div class="steps-art"><i></i><i></i><i></i><i></i><i></i></div><b>BASAMAK</b></div><div class="menu-copy"><p class="eyebrow"><span class="onair-dot"></span> SOHBETLE OYNA</p><h1>Seyircinle<br><em>zirveye çık.</em></h1><p>Yeni turlarda 72 soruluk havuzdan 12 soru. Üç joker, iki güvenli basamak. İzleyiciler 1–4 yazar; seçimi sen yaparsın.</p><p id="linkNotice" class="note" hidden></p><button id="start" class="primary">YARIŞMAYI BAŞLAT <span>→</span></button><button id="fresh" class="minor" hidden>Yeni sorularla başla</button><a href="/bilgi-yarismasi/" class="solo">Bireysel oyna ↗</a></div></section>
+<section id="gameView" class="game" hidden aria-label="Yayıncı bilgi yarışması">
+<div class="play">
+<div class="hud"><div><span>SORU</span><b id="number">01 / 12</b></div><div><span>BU BASAMAK</span><b id="points">1.000</b></div><div><span>GARANTİ</span><b id="safe">0</b></div><div class="earned"><span>KAZANILAN</span><b id="earned">0</b></div></div>
+<div class="question"><p class="eyebrow" id="category"></p><h2 id="question"></h2></div>
+<div class="answers" id="answers" role="group" aria-label="Yanıt seçenekleri"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div id="jokerNote" class="joker-note" hidden></div>
+</div><aside class="ladder"><div class="ladder-head"><span>PUAN BASAMAKLARI</span><span>◆ GARANTİ</span></div><ol id="ladder" reversed></ol></aside>
+</section>
+<section id="resultView" class="result" hidden><div class="result-copy"><p class="eyebrow" id="resultTag">YAYIN RAPORU</p><h2 id="resultTitle"></h2><p id="score" class="score"></p><p id="resultInfo"></p><p id="resultCompare" hidden></p><div id="marks" class="marks" aria-label="Yanıt dizisi"></div></div><div class="result-actions"><p>İzleyiciler şimdi aynı soru setini kendi cihazında oynayabilir.</p><button id="share" class="primary">MEYDAN OKUMAYI PAYLAŞ <span>→</span></button><p id="shareStatus" role="status"></p><button id="same" class="minor">Aynı sorularla rövanş</button><button id="again" class="minor">Yeni sorularla başla</button><a class="solo" href="/yayinci-oyunlari/">Yayıncı Odası ↗</a></div></section>
+<footer class="control" id="control" hidden><div class="jokers" aria-label="Jokerler"><button data-joker="half"><b>½</b> İki şık ele</button><button data-joker="hint"><b>?</b> İpucu</button><button data-joker="second"><b>2×</b> İkinci hak</button></div><div class="commands"><button id="quit" class="minor">Ayrıl</button><button id="pause" class="minor" aria-pressed="false">Bekle</button><button id="action" class="primary" disabled>SON KARAR <span>↵</span></button></div></footer>
+<div class="footnote" id="footnote">Gerçek para veya ödül yok · Sohbet otomatik bağlanmaz · 1–4 / Enter / Boşluk</div><p id="fullStatus" class="note fullscreen-note" role="status" hidden></p>
+</main>
+<dialog id="quitDialog"><h2>Puanını alıp ayrıl?</h2><p id="quitText"></p><button id="confirmQuit" class="primary">Puanı al</button><button id="cancelQuit" class="minor">Devam et</button></dialog>
+<script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=144"></script><script src="questions.js?v=153"></script><script src="questions-v2.js?v=153"></script><script src="engine.js?v=153"></script><script src="host-engine.js?v=154"></script><script src="host.js?v=154"></script></body></html>
