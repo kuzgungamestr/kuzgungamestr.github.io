@@ -288,3 +288,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Günün Nöbeti: 18 yeni özgün kurgu dosyası; toplam 36. Yeni dosyalar, bağımsız antrenmanda üçlü turlarla (altı turda 18 farklı dosya) hemen oynanabilir.
 - 25 Aralık ve önceki tüm tarihler eski takvimle aynı; 26–31 Aralık yeni dosyalar, 1 Ocak'tan sonra her 12 günlük blokta 36 dosya. Günlük seri ve ilk skor antrenmandan etkilenmez; rastgele antrenman için günlük meydan okuma bağlantısı üretilmez.
 - Yatay kısa ekran menüsü kompakt; mevcut özgün müzik ve sesler korunur.
+
+## 2026-12-25 — 1.59
+- 15 oyunun ortak ses yükleyicisi düzeltildi: bağlantı, HTTP, çözümleme hatası veya 20 saniyelik yükleme zaman aşımında ilgili açık kanal "Tekrar" gösterir; dokunarak yeniden yüklenir. Diğer kanal bağımsız çalışır, tercih değişmez. Yükleme sırasında "Bekle" görünür.
+- Geciken ses isteği, oyuncu duraklatmış/gizlemiş/kapamışsa kendiliğinden çalmaz. Müzik devam ettiği yerde sürer; yeni turda başa döner. Refleks ölçümündeki sessizlik korunur.
+- 20 aktif oyun/yayın/antrenman sayfası yeni ses yükleyici sürümüne işaret eder. 15 ayrı müzik ve 74 efekt dosya olarak birebir korunur.

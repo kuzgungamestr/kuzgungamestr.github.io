@@ -73,3 +73,7 @@ A: solo doğrudan açılan kutular; B: yayıncı sahnesi, seç/onayla ayrı, 20 
 ## E-058 · Günün Nöbeti — özgün dosya çeşitliliği
 - A: 18 dosya, yalnızca günlük/arşiv turu. B: 36 dosya, bağımsız 18 dosyalık antrenman ve tarih sürümlü takvim. Hipotez: günlük skora dokunmadan tekrar oynama nedeni yaratır. Gerçek ziyaretçi verisi yok; kullanıcı A/B testi yapılmadı.
 - Kabul: eski 62 tarih, 366 yeni tarih, 50 farklı antrenman destesindeki tekrar kontrolü; gerçek tarayıcıda dört ekran ve doğru karar/sonuç, eski günlük skor korunur.
+
+## E-059 · Ses yükleme güvenilirliği
+- A: ilk ağ/çözümleme hatasında düğme kilitleniyor. B: kanal bazlı yükleme/yeniden deneme, 20 sn sınır, tek istek, eski tamamlanmanın yeni sesi değiştirmemesi. Gerçek oyuncu verisi/A-B trafiği yok.
+- VM: ağ/decode/zaman aşımı, geç istek dönüşü, gizlilik, hızlı kapat/aç, sekmeler arası tercihler, duraklatma, 15 profil/74 ayrı efekt. Gerçek Chromium 320 Plaka'da test fikstürü iki ilk 503 hatası → bağımsız yeniden deneme, 29,41 sn müzik ve doğru cevap; sustur/devam 5,02 sn ofset. 390 Nöbet gerçek sayfa/cevap, 740 Fener duraklat/oynat, 1366 Kutu kutu/oynat/duraklat, 390 Refleks lobby müziği sinyal öncesi durdu. Plaka/Bilgi/Şehir/Kutu yayın modları gerçek müzik başlangıcı ve uygun duraklatma kontrolü. Fiziksel iPhone/doğrudan dinleme değil.

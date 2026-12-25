@@ -1,15 +1,15 @@
 const vm=require('vm'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const cfgCode=fs.readFileSync(path.join(__dirname,'../audio-profiles.js'),'utf8'),code=fs.readFileSync(path.join(__dirname,'../game-audio.js'),'utf8');
-async function make(fx='on',preference=null){
- const events={},winEvents={},starts=[],stops=[],fetched=[],gains=[];let t=1000;const states=new Map([['kuzgun-portal-sound-v1',fx]]);if(preference)states.set('kuzgun-portal-music-v1',JSON.stringify(preference));
+async function make(fx='on',preference=null,options={}){
+ const events={},winEvents={},starts=[],stops=[],fetched=[],gains=[];let t=1000,ac;const states=new Map([['kuzgun-portal-sound-v1',fx]]);if(preference)states.set('kuzgun-portal-music-v1',JSON.stringify(preference));
  const b=()=>({textContent:'',disabled:false,setAttribute(k,v){this[k]=v}}),effect=b(),music=b(),volume=b();
- const document={documentElement:{dataset:{soundProfile:'plaka'}},hidden:false,readyState:'complete',querySelectorAll:s=>s==='[data-sound-toggle]'?[effect]:s==='[data-music-toggle]'?[music]:[volume],addEventListener(n,f){(events[n]??=[]).push(f)}};
- class AC{constructor(){this.state='suspended';this.destination={};this.currentTime=5}resume(){this.state='running';return Promise.resolve()}createGain(){let g={gain:{value:0},connect(){},disconnect(){}};gains.push(g);return g}decodeAudioData(b){return Promise.resolve(b)}createBufferSource(){return {buffer:null,loop:false,connect(){},disconnect(){},start(...args){starts.push({file:this.buffer.file,loop:this.loop,args})},stop(){stops.push(this.buffer.file);this.onended?.()}}}}
- const ctx={document,localStorage:{getItem:k=>states.get(k)??null,setItem:(k,v)=>states.set(k,v)},fetch:async file=>{fetched.push(file);assert(fs.existsSync(path.join(__dirname,'../..',file)));return{ok:true,arrayBuffer:async()=>({file,duration:file.includes('music')?29.412:2.309})}},performance:{now:()=>t},window:{AudioContext:AC,addEventListener(n,f){(winEvents[n]??=[]).push(f)}},Map,Set};
+ const document={documentElement:{dataset:{soundProfile:options.profile||'plaka'}},hidden:false,readyState:'complete',querySelectorAll:s=>s==='[data-sound-toggle]'?[effect]:s==='[data-music-toggle]'?[music]:[volume],addEventListener(n,f){(events[n]??=[]).push(f)}};
+ class AC{constructor(){this.state='suspended';this.destination={};this.currentTime=5;ac=this}resume(){this.state='running';return Promise.resolve()}createGain(){let g={gain:{value:0},connect(){},disconnect(){}};gains.push(g);return g}decodeAudioData(b){return options.decode?options.decode(b):Promise.resolve(b)}createBufferSource(){return {buffer:null,loop:false,connect(){},disconnect(){},start(...args){starts.push({file:this.buffer.file,loop:this.loop,args})},stop(){stops.push(this.buffer.file);this.onended?.()}}}}
+ const ctx={document,setTimeout:options.setTimeout||setTimeout,clearTimeout:options.clearTimeout||clearTimeout,AbortController,localStorage:{getItem:k=>states.get(k)??null,setItem:(k,v)=>states.set(k,v)},fetch:async (file,init)=>{fetched.push(file);assert(fs.existsSync(path.join(__dirname,'../..',file)));if(options.fetch)return options.fetch(file,init);return{ok:true,arrayBuffer:async()=>({file,duration:file.includes('music')?29.412:options.fxDuration||2.309})}},performance:{now:()=>t},window:{AudioContext:AC,addEventListener(n,f){(winEvents[n]??=[]).push(f)}},Map,Set};
  vm.runInNewContext(cfgCode,ctx);vm.runInNewContext(code,ctx);
  const flush=()=>new Promise(r=>setImmediate(r)),fire=async(n,sel='',trusted=true)=>{t+=500;for(const f of events[n]||[])f({isTrusted:trusted,target:{closest:x=>x===sel?{}:null}});await flush()};
  const play=async e=>{t+=500;ctx.window.KuzgunSound.play(e);await flush()};
- return {ctx,document,effect,music,starts,stops,fetched,gains,states,fire,play,flush,setActive:async(on,reset)=>{ctx.window.KuzgunMusic.setActive(on,reset);await flush()}}
+ return {ctx,document,effect,music,starts,stops,fetched,gains,states,fire,play,flush,advance:dt=>{t+=dt;if(ac)ac.currentTime+=dt/1000},storage:async(k,v)=>{states.set(k,v);for(const f of winEvents.storage||[])f({key:k,newValue:v});await flush()},setActive:async(on,reset)=>{ctx.window.KuzgunMusic.setActive(on,reset);await flush()}}
 }
 (async()=>{
  let a=await make();assert.equal(a.music['aria-pressed'],'true');await a.setActive(true);assert.equal(a.starts.length,0);await a.fire('pointerdown','',false);assert.equal(a.fetched.length,0);await a.fire('pointerdown');assert.equal(a.starts.filter(x=>x.loop).length,1);assert.equal(a.fetched.length,2);
@@ -21,5 +21,41 @@ async function make(fx='on',preference=null){
  await a.setActive(true);assert.equal(a.starts.filter(x=>x.loop).length,3);a.document.hidden=true;await a.fire('visibilitychange');n=a.starts.length;a.document.hidden=false;await a.setActive(true);assert.equal(a.starts.length,n);await a.fire('pointerdown');assert.equal(a.starts.filter(x=>x.loop).length,4);
  let b=await make('off');assert.equal(b.music['aria-pressed'],'false');await b.setActive(true);await b.fire('pointerdown');assert.equal(b.starts.length,0);await b.fire('click','[data-music-toggle]');assert.equal(b.starts.filter(x=>x.loop).length,1);await b.play('correct');assert.equal(b.starts.length,1);
  let c=await make();await c.fire('pointerdown');const before=c.starts.length;c.ctx.window.KuzgunSound.play('confirm');c.ctx.window.KuzgunSound.clear();await c.flush();assert.equal(c.starts.length,before,'pending cue cannot enter a new trial');await c.play('confirm');assert.equal(c.starts.length,before+1);const stopBefore=c.stops.length;c.ctx.window.KuzgunSound.clear();assert.equal(c.stops.length,stopBefore+1,'active cue cleared');
+
+ const F='kuzgun-portal-sound-v1',U='kuzgun-portal-music-v1',fxFile='/portal/audio/plaka-fx-v1.mp3',musicFile='/portal/audio/plaka-music-v1.mp3';
+ const response=file=>({ok:true,arrayBuffer:async()=>({file,duration:file.includes('music')?29.412:4})});
+ const count=(a,file)=>a.fetched.filter(f=>f===file).length;
+ const loops=a=>a.starts.filter(x=>x.loop),cues=a=>a.starts.filter(x=>!x.loop);
+ let failures=new Map([[fxFile,1],[musicFile,1]]);
+ const failThenPass=file=>{if(failures.get(file)>0){failures.set(file,failures.get(file)-1);return Promise.reject(Error('offline'))}return Promise.resolve(response(file))};
+ let d=await make('on',{enabled:true,volume:.4},{fetch:failThenPass});
+ await d.setActive(true);await d.fire('pointerdown');assert.equal(d.starts.length,0);assert.equal(d.effect.disabled,false);assert.equal(d.music.disabled,false);assert.match(d.effect['aria-label'],/Yeniden dene/);assert.match(d.music['aria-label'],/Yeniden dene/);
+ for(let i=0;i<4;i++){await d.fire('pointerdown');await d.setActive(true);await d.play('confirm')}
+ assert.equal(count(d,fxFile),1);assert.equal(count(d,musicFile),1,'no automatic retry loop');
+ await d.fire('click','[data-sound-toggle]');assert.equal(count(d,fxFile),2);assert.equal(count(d,musicFile),1);assert.equal(d.states.get(F),'on');await d.play('confirm');assert.equal(cues(d).length,1);
+ await d.setActive(false);await d.fire('click','[data-music-toggle]');assert.equal(count(d,musicFile),2);assert.equal(loops(d).length,0,'retry may preload paused but never play');assert.deepEqual(JSON.parse(d.states.get(U)),{enabled:true,volume:.4});
+ await d.setActive(true);assert.equal(loops(d).length,1);d.advance(4200);await d.setActive(false);await d.setActive(true);assert(loops(d)[1].args[1]>=4.19,'pause offset');await d.setActive(false,true);await d.setActive(true);assert.equal(loops(d).at(-1).args[1],0);
+ // Decode failure is reported with the same retry UI; turning off the other channel works.
+ let decodeOnce=true;let e=await make('on',{enabled:true,volume:.5},{fetch:async f=>response(f),decode:b=>{if(b.file===musicFile&&decodeOnce){decodeOnce=false;throw Error('decode')};return Promise.resolve(b)}});
+ await e.setActive(true);await e.fire('pointerdown');assert.match(e.music['aria-label'],/Yeniden dene/);await e.play('confirm');assert.equal(cues(e).length,1);await e.fire('click','[data-music-toggle]');assert.equal(loops(e).length,1);assert.equal(count(e,musicFile),2);
+ // Delayed fetch across rapid on/off, pause, hide; only the latest intended playback is allowed.
+ let releaseMusic,releaseFx;
+ let z=await make('on',{enabled:true,volume:.5},{fetch:f=>new Promise(resolve=>{if(f===musicFile)releaseMusic=()=>resolve(response(f));else releaseFx=()=>resolve(response(f))})});
+ await z.setActive(true);await z.fire('pointerdown');assert.match(z.music['aria-label'],/yükleniyor/);await z.play('confirm');await z.fire('click','[data-music-toggle]');await z.fire('click','[data-music-toggle]');await z.setActive(false);z.document.hidden=true;await z.fire('visibilitychange');releaseMusic();releaseFx();await z.flush();assert.equal(z.starts.length,0);assert.equal(count(z,musicFile),1);assert.equal(count(z,fxFile),1);z.document.hidden=false;await z.setActive(true);assert.equal(z.starts.length,0);await z.fire('pointerdown');assert.equal(loops(z).length,1);await z.play('confirm');assert.equal(cues(z).length,1);
+ // An error that arrives after the channel is switched off must not report enabled.
+ let rejectLate;let w=await make('off',{enabled:true,volume:.5},{fetch:f=>new Promise((_,reject)=>{rejectLate=reject})});await w.setActive(true);await w.fire('pointerdown');await w.fire('click','[data-music-toggle]');rejectLate(Error('late failure'));await w.flush();assert.equal(w.music.textContent,'♫ Müzik kapalı');assert.equal(w.music['aria-pressed'],'false');
+ // A stuck request becomes a retryable error. Late completion cannot replace the retry's buffer.
+ let timerId=0,callbacks=new Map(),firstResolve,aborted=false,attempts=0;
+ let slow=await make('off',{enabled:true,volume:.5},{setTimeout:f=>{callbacks.set(++timerId,f);return timerId},clearTimeout:id=>callbacks.delete(id),fetch:(file,init)=>{if(++attempts===1){init.signal.addEventListener('abort',()=>{aborted=true});return new Promise(resolve=>{firstResolve=resolve})}return Promise.resolve(response(file))}});
+ await slow.setActive(true);await slow.fire('pointerdown');assert.equal(loops(slow).length,0);assert.equal(callbacks.size,1);for(const f of callbacks.values())f();await slow.flush();assert.equal(aborted,true);assert.match(slow.music['aria-label'],/Yeniden dene/);await slow.fire('click','[data-music-toggle]');assert.equal(loops(slow).length,1);firstResolve(response(musicFile));await slow.flush();assert.equal(loops(slow).length,1);assert.equal(slow.music['aria-label'],'♫ Müzik açık');assert.equal(callbacks.size,0);
+ // Cross-tab preferences respect the current active/hidden state and volume.
+ await d.storage(U,JSON.stringify({enabled:false,volume:.17}));assert.equal(d.music.textContent,'♫ Müzik kapalı');assert.equal(d.gains[1].gain.value,.17*.85);await d.storage(F,'off');assert.equal(d.effect['aria-pressed'],'false');
+ // Every game profile loads only its own loop and plays every configured effect region.
+ const profiles=d.ctx.window.KuzgunAudioProfiles;let total=0;
+ for(const [profile,cfg] of Object.entries(profiles)){
+  const q=await make('on',{enabled:true,volume:.5},{profile,fxDuration:10});await q.setActive(true);await q.fire('pointerdown');assert.deepEqual(q.fetched.slice().sort(),[cfg.music,cfg.effects].sort());assert.equal(loops(q).length,1);for(const name of Object.keys(cfg.events)){await q.play(name);total++}assert.equal(cues(q).length,Object.keys(cfg.events).length);assert(cues(q).every(x=>x.file===cfg.effects));await q.setActive(false);assert.equal(q.stops.filter(x=>x===cfg.music).length,1)
+ }
+ assert.equal(total,74);
+ console.log('PASS two independent manual retries, offline/decode errors, no polling, pause/preload, late fetch, hide/rapid toggles, storage, all 15 profiles/74 cues');
  console.log('PASS separate toggles, actual configured cue ranges, gesture gate, no click, 6 cues, alias routing, one FX at a time, pause/resume, mute and hidden tab, legacy silence preserved (mock)');
 })().catch(e=>{console.error(e);process.exitCode=1});
