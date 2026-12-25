@@ -283,14 +283,14 @@ function seviyeYaz(){$('seviyeAd').textContent=M.SEVIYE[K.seviye].ad;$('seviye')
 function selam(y){
  const n=K.il.length,sira=M.komsu(K.konum).find(x=>!K.il.includes(x));
  if(y)return sec(['Nerede kaldın? Motor sıcak.','Yolun ortasında bıraktın beni!','Hadi, '+M.ad(y.yol.at(-1))+' bekliyor.']);if(cagriGun)return'Arkadaşın meydan okuyor!';if(!n)return sec(['Atla, Türkiye turuna çıkıyoruz!','Plakaları bil, ben yolu bilirim.']);if(n===81)return'81 il bitti. Maratona ne dersin?';
- return sec([n+' il cepte, '+(81-n)+' il kaldı.','Cam kenarı benim, haberin olsun.',...(sira?['Sıradaki durak '+M.ad(sira)+' mı?']:[])]);
+ return sec([n+' il cepte, '+(81-n)+' il kaldı.','Cam kenarı benim, haberin olsun.',...(gunSeri()>1?[gunSeri()+' gün üst üste, helal!']:[]),...(sira?['Sıradaki durak '+M.ad(sira)+' mı?']:[])]);
 }
 function menu(){
  kosu++;s=null;S.q=null;S.evre='bos';S.t=0;S.hiz=S.hedefHiz=2.6;S.gun=S.gunHedef=menuSaat();S.bolge=M.bolge(K.konum);S.eski=null;S.gecis=1;menuKarga();gorun('menu');$('menu').scrollTop=$('torpido').scrollTop=0;
  S.menuNo=-1;S.menuIsik=0;S.menuIl=[K.konum,...karis(M.HEP.filter(n=>n!==K.konum&&!K.il.includes(n))),...karis(K.il.filter(n=>n!==K.konum))].slice(0,24);
  const y=yarim(),g=K.gun[gunu()],sr=gunSeri(),n=K.il.length;menuKz.hal();menuSoz(selam(y));
  $('baslaYazi').textContent=y?'Yola devam et':'Yola çık';$('baslaAlt').textContent=y?e_(M.ad(y.yol.at(-1)))+' '+(y.yol.length-1-y.adim)+' il kaldı':den(M.ad(K.konum))+' başla';$('seviye').hidden=!!y;$('yeniYol').hidden=!y;seviyeYaz();
- $('gunAlt').textContent=g?(g.p!==undefined?say(g.p)+' puan':g.eski+'/10 bildin'):'Herkese aynı';$('gunSeri').hidden=sr<2;$('gunSeri').textContent=sr+' gün';$('marAlt').textContent=K.maraton?'Rekor '+K.maraton+'/81':'81 il, 5 dakika';
+ $('gunAlt').textContent=g?(g.p!==undefined?'Bugün '+say(g.p):'Bugün '+g.eski+'/10'):sr>1?sr+' gün üst üste':'Herkese aynı';$('marAlt').textContent=K.maraton?'Rekor '+K.maraton+'/81':'81 il, 5 dakika';
  $('hedefNot').hidden=!cagriGun;if(cagriGun)$('hedefNot').textContent=hedef?'Arkadaşın günün yolunda '+say(hedef)+' puan yaptı. Geçebilir misin?':'Arkadaşın seni '+cagriGun.split('-').reverse().join('.')+' yoluna çağırdı.';
  const son=RUTBE.find(r=>r[0]>n);$('ilSayi').textContent=n+' / 81 il';$('rutbe').textContent=rutbe(n);$('ilCizgi').style.setProperty('--o',n/81*100+'%');$('sonraki').textContent=son?son[1]+' için '+(son[0]-n)+'\u00a0il':'Türkiye senden sorulur';$('haritaAc').setAttribute('aria-label','Haritanı aç. '+n+' / 81 il, '+rutbe(n));
  $('menuHarita').innerHTML=harita({renk:x=>K.il.includes(x)?RENK[M.bolge(x)]:'#f6ecd2',pim:K.konum});
