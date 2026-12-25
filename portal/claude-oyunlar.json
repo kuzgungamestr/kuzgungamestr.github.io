@@ -10,7 +10,6 @@
 },
 "adimlar": [
 {"yol": "sehir-dedektifi", "kim": "Dot", "zaman": "2026-12-25T23:30:44Z", "adim": "Harita ve dedektif masası sahnesini hazırlıyor."},
-{"yol": "kelime-bulmaca", "kim": "Dot", "zaman": "2026-12-25T23:28:50Z", "adim": "Yeni oyunu siteye koydu."},
 {"yol": "plaka-oyunu", "kim": "Claude", "zaman": "2026-12-25T23:23:00Z", "adim": "Yeni açılış ekranı yayında."},
 {"yol": "kelime-bulmaca", "kim": "Dot", "zaman": "2026-12-25T22:30:59Z", "adim": "Yeni bulmaca defterini siteye koydu. Şimdi isteğin üzerine durduruldu, boşta."},
 {"yol": "bilgi-yarismasi", "kim": "Claude", "zaman": "2026-12-25T22:20:47Z", "adim": "Yeni Bilgi Merdiveni sitede, ilk merdiven bitirildi"},
