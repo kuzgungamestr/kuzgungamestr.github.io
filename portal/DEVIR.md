@@ -345,3 +345,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Kayıt anahtarı `kuzgun-plaka-v2`, yarım yolculuk `kuzgun-plaka-surer`. Eski `kuzgun-plaka-v1` yalnız okunur, değiştirilmez. Eski `?gun=` bağlantısı o günün yolunu açar.
 - iller.js haritadan üretilir, elle değiştirilmez. Harita: Natural Earth (kamu malı).
 - Sınama: `portal/tests/plaka-yol.cjs` (komşuluk, 81 yol, defter, yardım, günün yolu).
+
+## Yıldırım Refleks yeniden kuruldu (Batuhan'ın sözüyle, 26 Aralık 2026)
+- Oyun motor.js + cizim.js + oyun.js + stil.css. Yeşil gelmeden dokunmayana puan verilmez; eski 12 sinyal düzeni geri getirilmez. Kayıt anahtarı `kuzgun-refleks-v2`; `kuzgun-portal-records-v1.refleks` en iyi ms olarak okunur ve yazılır.
+- Sınama: `portal/tests/refleks-tur.cjs`. `portal/oyun/ses.js?v=5` altı oyunda birden kullanılır.

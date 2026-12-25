@@ -376,3 +376,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kuzgo yanında: bir yanlış seçeneği kapatır, bilmediğin ili defterine yazıp yeniden sorar, bilirsen yakıtın döner. Molada çay, simit ya da kestirme.
 - Sesler gerçek kayıt (`portal/oyun/ses/plaka-v1.mp3`). Eski il koleksiyonu, maraton rekoru ve günlük seri yeni oyuna taşınır.
 - Eski game.js, style.css, road.svg, hero-mobile.svg ve paylaşım resimleri kaldırıldı. engine.js, stream-* ve stream.css yayıncı modu içindir. Yeni test: portal/tests/plaka-yol.cjs.
+
+## V1.78 — Yıldırım Refleks baştan kuruldu (kullanıcının sözüyle doğrudan yayında)
+- Kuzgo'ya karşı 7 çeşit kısa tur: yeşil ışık, düşen bardak, penceredeki ceviz, baklavadaki sinek, eş resimler, ibre ve "Dokunma!". Bütün ekran dokunma alanı, tempo her turda artar, puan hızdan gelir.
+- Kuzgo rakip ve hilebaz: sahte "Bas!" der, arada kendi eli kayar; günlük kapışmada kaptığı turun yarı puanını alır. Sekiz rakip, 24 yıldız.
+- Refleks testi (5 deneme, ortalama ms, unvan), günün kapışması herkese aynı 12 tur, aynı ekranda iki kişi (telefonda karşılıklı, bilgisayarda A ve L).
+- Sesler gerçek kayıt (`portal/oyun/ses/refleks-v1.mp3`). Eski ms rekoru korunur. Eski engine.js, game.js, style.css, reflex-arena testi kaldırıldı. Yeni test: portal/tests/refleks-tur.cjs.

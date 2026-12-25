@@ -23,7 +23,7 @@ const games=[
 {id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak.svg" alt="">',desc:'Aynı cihazda arkadaşına karşı veya tek kişilik futbol.',href:'/iki-kisilik-futbol/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kelime-bulmaca/kapak.svg" alt="">',desc:'Her gün altı çapraz kelime. 14 özgün tema.',href:'/kelime-bulmaca/'},
 {id:'eslestir',archived:true,title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
-{id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/refleks-testi/kapak.svg" alt="">',desc:'12 sinyal, günlük meydan okuma ve iki kişilik kapışma.'},
+{id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/refleks-testi/kapak.svg?v=2" alt="">',desc:'Kuzgo’dan önce bas: 7 çeşit hızlı tur, refleks testi ve iki kişilik mod.'},
 {id:'isiklar',archived:true,title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
 {id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/serit-kacisi/kapak.svg?v=1" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'}
 ];

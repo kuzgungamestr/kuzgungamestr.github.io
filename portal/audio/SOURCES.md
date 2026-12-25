@@ -731,3 +731,80 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
 - rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
 - rubberduck (100-CC0-wood-metal-SFX): metal_sheet_01
+
+## Yıldırım Refleks yeni sürüm
+- A squeaking goose (antique98), https://freesound.org/s/160686/
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 2
+- Breaking glass (GN2013), https://freesound.org/s/199906/
+- Breaking glass (reg7783), https://freesound.org/s/204185/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Clap (Kyanite_), https://freesound.org/s/432910/
+- Crackle #2 (Agaxly), https://freesound.org/s/348941/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Flex Horn Shave Haircut (FiddlingAround121), https://freesound.org/s/424603/
+- Glass Bell (Joedozer), https://freesound.org/s/396423/
+- Hand slaps wall clap (morganveilleux), https://freesound.org/s/389990/
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace3
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Impact Sounds: footstep_snow_000
+- Kenney, Impact Sounds: footstep_snow_001
+- Kenney, Impact Sounds: footstep_snow_002
+- Kenney, Impact Sounds: footstep_snow_003
+- Kenney, Impact Sounds: impactGlass_light_000
+- Kenney, Impact Sounds: impactGlass_light_001
+- Kenney, Impact Sounds: impactGlass_light_002
+- Kenney, Impact Sounds: impactGlass_light_003
+- Kenney, Impact Sounds: impactGlass_light_004
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, Impact Sounds: impactWood_medium_003
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: metalLatch
+- Metal spoon stirring (Caitlin_100), https://freesound.org/s/365505/
+- Record Fly (KnightRider1), https://freesound.org/s/71011/
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Thunder at close range (stondi), https://freesound.org/s/354023/
+- Thunder crack (cognito perceptu), https://freesound.org/s/347853/
+- Trapped fly (cognito perceptu), https://freesound.org/s/278985/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Claves1_Hit_v1_rr1_Mid
+- Versilian Community Sample Library: Claves1_Hit_v2_rr1_Mid
+- Versilian Community Sample Library: Claves2_Hit_v1_rr1_Mid
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_breaking_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_breaking_04
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_04
