@@ -339,3 +339,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Yan yana belgelerin satırları birlikte hizalanır; cevap önceden işaretlenmez. Dosya aşamaları ve son beş saniye ayrı okunur, üç kararın dokunma alanları geniştir.
 - Karar sonrası seçilen ve doğru karar, +puan, gerekçe ve dosya işareti anında görünür. Klavyede odak Devam'a, ardından yeni dosya başlığına gider. Raporda her dosyanın doğru kararı ve gerekçesi okunur.
 - Son karar sesi tamamlanır; kusursuz nöbet, kısmi rapor ve süre dolumu ayrı ses olaylarıdır. Müzik isteğe bağlı; ses dosyaları, 36 dosya ve günlük sıraları, ilk günlük skor, meydan okuma ve antrenman korunur.
+
+## V1.69 — Kutu Kapışması baştan kuruldu (kullanıcı onayladı)
+- Kuzgo kutunun içini bilir; her turda bir teklif ve bir söz söyler. Rakibe göre oyunda 1, 2 ya da 3 söz yalandır. Hedef puan, oyunda bir pazarlık, üç rakip, günün kutuları, rekor ve yarım kalan oyun eklendi.
+- Kutular bekletip açılır, teklif telefonla gelir, son iki kutuda değiştirme kararı Kuzgo'nun sözlerine göre verilir. Telefonda kaydırmadan tek ekranda oynanır.
+- Yeni dosyalar: kutu-yarismasi/motor.js, oyun.js, stil.css; ortak portal/oyun/ses.js ve ortak.css. Yayıncı modu eski engine.js, feel.js, host*.js ile aynen çalışır.

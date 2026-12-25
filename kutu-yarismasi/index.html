@@ -1,39 +1,47 @@
 <!doctype html><html lang="tr" data-sound-profile="kutu"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171c2a"><title>Kutu Kapışması – Ücretsiz Kutu Yarışması Oyunu | Kuzgun Oyun</title><meta name="description" content="Kutu seç, diğer kutuları aç, kalan puanlara göre teklifi değerlendir. Gerçek para içermeyen ücretsiz kutu yarışması; telefonda ve bilgisayarda oyna."><link rel="canonical" href="https://kuzgungames.com.tr/kutu-yarismasi/"><meta property="og:title" content="Kutu Kapışması | 20 kutu, 6 teklif"><meta property="og:description" content="Bir kutu tut, teklifleri değerlendir. Son karar senin. Sadece oyun puanı."><meta property="og:image" content="https://kuzgungames.com.tr/kutu-yarismasi/kapak.svg"><meta property="og:url" content="https://kuzgungames.com.tr/kutu-yarismasi/"><link rel="icon" href="/favicon.ico"><script>if(new URLSearchParams(location.search).get("yayin")==="1")location.replace("/kutu-yarismasi/yayin.html"+location.search+location.hash)</script><link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="/kutu-yarismasi/style.css?v=167">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kutu Kapışması","url":"https://kuzgungames.com.tr/kutu-yarismasi/","description":"20 kutu seçimi ve matematiksel tekliflerden oluşan ücretsiz, sadece sanal puanlı karar oyunu.","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Karar oyunu","inLanguage":"tr","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script><style>
-[data-sound-toggle],[data-music-toggle]{min-height:44px!important;font:700 11px system-ui,sans-serif!important;padding:5px 6px!important;min-width:70px!important;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;touch-action:manipulation;cursor:pointer}
-[data-music-toggle][aria-pressed=true]{background:rgba(255,255,255,.13)}
-[data-music-toggle]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media(max-width:390px){[data-sound-toggle],[data-music-toggle]{min-width:60px!important;font-size:10px!important;padding:4px!important}header{gap:4px!important}header .brand{white-space:nowrap}}
-</style></head>
-<body data-view="menu"><div class="shell"><header><a href="/">← Salon</a><span class="station">KUZGUN / STÜDYO 01</span><div class="toolbar"><button id="menu" class="small" hidden>Menü</button><button data-sound-toggle class="small" aria-label="Oyun sesini aç" aria-pressed="false">♪ Ses kapalı</button><button type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></div></header>
-<main>
-<section id="menuView" class="intro">
-<div class="eyebrow">KUZGUN OYUN SUNAR <button id="fav" class="favorite" aria-label="Favorilere ekle" aria-pressed="false">♡</button></div>
-<h1>KUTU<br><em>KAPIŞMASI.</em></h1>
-<div class="intro-art"><img src="/kutu-yarismasi/kapak.svg" alt="Altın mühürlü lacivert kutulardan oluşan yarışma stüdyosu"></div>
-<div class="intro-copy"><b>20 KUTU · 6 TEKLİF · SON KARAR SENİN.</b><p>Kendi kutunu seç. Diğerlerini aç. Teklifi kabul et veya son iki kutuya kadar devam et.</p></div>
-<button id="start" class="primary">YARIŞMAYA BAŞLA <span>→</span></button>
-<button id="soundStart" class="sound-start" data-play-with-sound hidden>♫ Müzik ve efektle başla</button><a class="host-link" href="/kutu-yarismasi/?yayin=1">⛶ Yayın modu</a><p class="disclaimer">Ücretsiz karar oyunu. Sadece kurgusal puan; para, ödül veya bahis yok.</p>
-<details><summary>Kurallar</summary><p>Her puan tam bir kez, rastgele ve oyun başında kutulara yerleştirilir. Teklifler kalan kutuların ortalamasının önceden belirlenmiş yüzdesidir; son iki kutuda istersen kutunu değiştirebilirsin. Süre sınırı yok.</p></details>
-</section>
-<section id="gameView" hidden>
-<div class="game-head"><div><span class="eyebrow" id="roundLabel">KUTU SEÇİMİ</span><h2 id="headline">KUTUNU SEÇ.</h2></div><div id="ownBadge" class="own" hidden><span>KUTUN</span><b id="ownNo">—</b></div></div>
-<div class="studio">
-<div class="decision-stage" id="decisionStage">
-<div class="stage-label" id="stageLabel">KUTU SAHASI</div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2360">
+<title>Kutu Kapışması – Ücretsiz Kutu Yarışması Oyunu | Kuzgun Oyun</title>
+<meta name="description" content="20 kutudan birini tut, ötekileri aç. Kuzgo kutunun içini biliyor, teklif veriyor ve bazen yalan söylüyor. Yalanı bul, hedef puanı geç. Ücretsiz, telefonda ve bilgisayarda.">
+<link rel="canonical" href="https://kuzgungames.com.tr/kutu-yarismasi/">
+<meta property="og:title" content="Kutu Kapışması | Kuzgo'nun yalanını bul"><meta property="og:description" content="Kuzgo kutunun içini biliyor, bazen de yalan söylüyor. Teklifi alır mısın? Sadece oyun puanı.">
+<meta property="og:image" content="https://kuzgungames.com.tr/kutu-yarismasi/paylasim.jpg"><meta property="og:url" content="https://kuzgungames.com.tr/kutu-yarismasi/"><link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("yayin")==="1")location.replace("/kutu-yarismasi/yayin.html"+location.search+location.hash)</script>
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/ortak.css?v=1"><link rel="stylesheet" href="/kutu-yarismasi/stil.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kutu Kapışması","url":"https://kuzgungames.com.tr/kutu-yarismasi/","description":"20 kutu, altı teklif ve bazen yalan söyleyen Kuzgo. Yalnızca oyun puanı içeren ücretsiz karar oyunu.","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Karar oyunu","inLanguage":"tr","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ses" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></symbol>
+</defs></svg>
+<div class="oyun" id="oyun">
+<header class="ust"><a class="yuvar" id="geri" href="/" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="durum" id="durum" hidden><b id="hedefYazi"></b><span class="noktalar" id="noktalar" aria-hidden="true"></span></div>
+<button class="yuvar" data-ses type="button" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></svg></button></header>
 
-<div id="prompt" class="prompt" role="status" aria-live="polite">Yirmi kutudan birini seç.</div>
-<div id="offerPanel" class="offer" hidden><span class="eyebrow">STÜDYO TEKLİFİ</span><b id="offerValue" tabindex="-1">—</b><span class="offer-meta" id="offerMeta"></span><div class="decision-buttons"><button id="accept" class="decision-option">TURU BİTİR</button><button id="decline" class="decision-option">TEKLİFİ GEÇ</button></div></div>
-<div id="finalPanel" class="offer" hidden><span class="eyebrow">SON İKİ KUTU</span><b id="finalLabel" tabindex="-1"></b><p>İki kutudan birini seç. Sonuç puanın olacak.</p><div class="decision-buttons"><button id="keep" class="decision-option">KUTUM KALSIN</button><button id="swap" class="decision-option">DEĞİŞTİR</button></div></div>
+<main id="menu" class="menu">
+ <div class="afis"><h1>Kutu Kapışması</h1><div class="afis-resim" aria-hidden="true"><img src="/img/kuzgo.webp" width="432" height="700" alt=""><i class="koli k1"><b>7</b></i><i class="koli k2"><b>20</b></i><i class="koli k3"><b>?</b></i></div></div>
+ <p class="tanit">Kuzgo kutunun içini biliyor. Bazen de yalan söylüyor.</p>
+ <div class="seviyeler" id="seviyeler" role="group" aria-label="Rakip seç"></div>
+ <button class="dugme sari iri" id="basla" type="button">Oyna</button>
+ <button class="dugme koyu" id="surdur" type="button" hidden>Yarım kalan oyun</button>
+ <button class="dugme koyu gunluk" id="gunluk" type="button"><span>Günün kutuları</span><small id="gunlukAlt"></small></button>
+ <dl class="karne" id="karne"></dl>
+ <div class="alt-dugmeler"><button class="duz" id="nasil" type="button">Nasıl oynanır?</button><button class="duz" id="fav" type="button" aria-pressed="false">Favorilere ekle</button><button class="duz" type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button><a class="duz" href="/kutu-yarismasi/?yayin=1">Yayın modu</a></div>
+ <section class="hakkinda"><h2>Kutu yarışması nasıl oynanır?</h2><p>20 kutudan birini tut, ötekileri sırayla aç. Altı kez Kuzgo arar: kalan puanlara göre bir teklif verir ve kutun hakkında bir söz söyler. Sözlerinden kaçının yalan olduğunu bilirsin, hangileri olduğunu sen bulursun. Teklifi al, bir kez pazarlık et ya da son iki kutuya kadar devam et.</p><p>Puanlar oyun başında karışık dağıtılır ve sonradan değişmez. Teklifler kalan kutuların ortalamasına göre hesaplanır. Üç rakip, her gün herkese aynı gelen kutular ve kişisel rekor var. Rekorun ve yarım kalan oyunun yalnızca bu cihazda durur.</p><p>Ücretsiz tarayıcı oyunu. Üyelik, ödeme, bahis veya gerçek ödül yok; puanların para karşılığı yoktur.</p><p><a href="/plaka-oyunu/">Plaka Kapışması</a> · <a href="/bilgi-yarismasi/">Bilgi Merdiveni</a> · <a href="/">Tüm oyunlar</a></p><p><a href="/#gizlilik">Gizlilik</a> · <a href="/#sartlar">Şartlar</a></p></section>
+</main>
+
+<main id="saha" class="saha" hidden>
+ <section class="sahne"><div class="kuzgo" id="kuzgo"><img id="kuzgoResim" src="/img/kuzgo.webp" width="432" height="700" alt="Kuzgo"><img class="goz" src="/img/kuzgo-blink.webp" width="432" height="700" alt="" aria-hidden="true"></div>
+ <svg class="telefon" id="telefon" viewBox="0 0 70 54" aria-hidden="true"><path class="ahize" d="M6 16C6 4 64 4 64 16v6H50v-7H20v7H6z"/><path d="M14 26h42l7 22a4 4 0 0 1-4 5H11a4 4 0 0 1-4-5z" fill="#c8322f"/><circle cx="35" cy="38" r="9" fill="#fff"/><circle cx="35" cy="38" r="3.6" fill="#231c3d"/></svg>
+ <p class="balon" id="balon" role="status" aria-live="polite"></p></section>
+ <ul class="degerler" id="degerler" aria-label="Kalan puanlar"></ul>
+ <section class="orta" id="orta"><div class="kutular" id="kutular" role="group" aria-label="Kutular"></div>
+  <div class="acilis" id="acilis" hidden><div class="isik"></div><strong class="acilan" id="acilan"></strong><div class="buyuk-kutu" id="buyukKutu"><i class="kapak"></i><i class="govde"><b id="buyukNo"></b></i></div></div>
+  <section class="teklif" id="teklif" hidden aria-label="Kuzgo'nun teklifi"></section>
+ </section>
+ <footer class="alt"><div class="benim" id="benim"></div><button class="sozler-ac" id="sozlerAc" type="button">Kuzgo'nun sözleri <b id="sozSayi">0</b></button></footer>
+</main>
+
+<main id="bitis" class="bitis" hidden></main>
 </div>
-<div class="board-wrap"><div class="board-top"><b>KUTULAR</b><span id="remainingLabel">20 kapalı</span></div><div class="boxes" id="boxes" aria-label="Numaralı kutular"></div></div>
-<details class="values-panel" id="valuePanel" open><summary><b>KALAN PUANLAR</b><span id="poolCount"></span></summary><div class="value-list" id="values"></div></details>
-</div>
-</section>
-<section id="resultView" hidden class="result">
-<div class="eyebrow">YARIŞMA TAMAMLANDI</div><h2 id="resultTitle" tabindex="-1">SON KARAR.</h2><div class="result-medal"><span>OYUN PUANIN</span><b id="resultPoints">0</b></div><p id="resultDetail"></p><div id="resultComparison" class="comparison"></div><button id="replay" class="primary">YENİ KUTULAR <span>→</span></button><button id="share" class="secondary">Sonucu paylaş</button><p id="shareStatus" role="status" hidden></p><button id="back" class="link-button">Menüye dön</button><p class="disclaimer">Puanların parasal değeri yoktur.</p>
-</section>
-<section class="about" id="about"><h2>Kutu yarışması nasıl oynanır?</h2><p>20 kutudan birini tut ve diğer kutuları sırayla aç. Her turun sonunda kalan puanlar üzerinden hesaplanan teklifi kabul edebilir veya devam edebilirsin. Altı teklif sonunda iki kutu kalır; kutunu tut veya değiştir. Kutuların puanı oyun başında sabittir. Ücretsiz tarayıcı oyunu; indirme, üyelik, ödeme, bahis veya gerçek ödül yoktur.</p><p><a href="/plaka-oyunu/">Plaka Kapışması</a> · <a href="/gunun-nobeti/">Günün Nöbeti</a> · <a href="/">Tüm oyunlar</a></p></section>
-</main><footer><a href="/">Kuzgun Oyun</a><a href="/#gizlilik">Gizlilik</a><a href="/#sartlar">Şartlar</a></footer></div>
-<dialog id="leaveDialog"><h2>Bu turdan ayrıl?</h2><p>Menüye dönerken mevcut tur kapanır.</p><div class="leave-actions"><button id="confirmLeave" class="decision-option">Menüye dön</button><button id="cancelLeave" class="decision-option" autofocus>Oyuna dön</button></div></dialog><script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=170"></script><script src="/kutu-yarismasi/engine.js?v=131"></script><script src="/kutu-yarismasi/feel.js?v=167"></script><script src="/kutu-yarismasi/game.js?v=167"></script></body></html>
+<div class="perde" id="perde" hidden><div class="pencere" id="pencere" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=170"></script><script src="/portal/oyun/ses.js?v=1"></script><script src="/kutu-yarismasi/motor.js?v=1"></script><script src="/kutu-yarismasi/oyun.js?v=1"></script></body></html>
