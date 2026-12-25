@@ -12,3 +12,8 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(orientation:landscape) and (max-height:500px) and (min-width:690px){.play{grid-template-rows:auto minmax(91px,1fr) auto}.board{grid-template-columns:repeat(10,minmax(44px,1fr));grid-template-rows:repeat(2,minmax(44px,1fr))}.box.opened{font-size:14px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:689px){body{display:block}.stage{width:100%;height:auto;min-height:100dvh}.game{min-height:275px}}
+
+/* V1.67: consistent, neutral options and explicit selection. */
+.box-number{max-width:100%;overflow-wrap:anywhere}.box .box-note{font-size:clamp(9px,.8vw,14px)}.box.last{border-color:#aabed4;background:#2b3c50;animation:none}.box.selected .box-note{color:var(--ink)}.decision-option{border:1px solid #abb5c4;color:var(--ink);background:#35465f;box-shadow:none;font-weight:800}.decision-option:hover:not(:disabled){background:#455772}
+.sound-start{width:100%;display:block;margin-top:7px;background:transparent;border-color:var(--line);font-size:clamp(11px,1vw,17px);min-height:44px}
+@media(orientation:landscape) and (max-height:500px){.box .box-note{font-size:8px;letter-spacing:0}.box.opened{font-size:13px}.decision-option{padding:4px}.menu .sound-start{margin-top:4px}}

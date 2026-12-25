@@ -329,3 +329,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Şıklar ve puan basamakları seçimde yeniden oluşturulmaz; klavye odağı korunur, bireysel joker açıklaması şıkları kaydırmaz. Seçim, elenen şık, doğru/yanlış ayrı işaret ve erişilebilir etiket taşır.
 - İkinci hak net görünür; 3 ve 7 garantisi anında vurgulanır, yanlışta doğru cevap ve kalan garanti puanı birlikte açıklanır. Yayıncı modu doğru cevabı ancak karar kilitlenince gösterir.
 - Müzik ve efektle isteğe bağlı başlangıç, son ses doğal sırada tamamlanır. Süresiz oyun kuralı, eski soru bankası, joker matematiği, puan, bağlantılar ve önceki kayıtlar korunur.
+
+## V1.67 — Kutu Kapışması: okunabilir kutu ve karar akışı
+- Kutu hücreleri seçim/açılmada yeniden oluşturulmaz; mobilde sabit boyut, açılmış kutunun hem numarası hem puanı görünür, klavye odağı kaybolmaz. Yayın klavyesinde odaktaki kutu ve önceki seçim farklıysa önce seçer; ancak ikinci onay açar.
+- Kurgusal puan seçenekleri eşit görsel ağırlıkta, süre baskısı yok, bireysel menüye dönüşte yanlışlıkla tur kaybını önleyen iptal edilebilir diyalog. Sonuç ve teklif açıklaması net.
+- Gereksiz gecikmeli teklif ve yalnızca devam kararına özel ses kaldırıldı; hızlı kutu sesleri kesilmeyecek şekilde seyrekleşir, sonuç son cue'yu bitirir. Mevcut müzik ve tüm varlıklar, oyun motorları ve kural/matematik korunur.
