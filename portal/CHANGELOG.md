@@ -242,3 +242,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Tek kişilik menüden görünen yayıncı modu bağlantısı; doğrudan ?yayin=1.
 - Ayrı 16:9 okunaklı arayüz, büyük süre ve seçenekler; 1–4 / Space / Enter / F, seçili cevap ve duraklama durumu. Tam ekran isteği yalnız kullanıcı etkileşiminde.
 - Sohbetten gelen seçimi yayıncı elle işaretler; otomatik Kick/Twitch bağlantısı ve oy sayımı yok. Aynı soru seti, sesler ve normal kayıtlar korunur.
+
+## V1.50 – Mangala Günün Hamlesi
+- 12 özgün, gerçek kurallı maç geçmişinden ulaşılmış konum, 6 hedef: tekrar sıra, çift, karşı, hazineyi büyütme, seti bitirme ve rakibin ilk yakalamasını önleme.
+- Günlük konum (İstanbul tarihi), 3 hak, ipucu, 0–3 yıldız; ayrı kayıt, antrenman, aynı pozisyon/arkadaş hedefi, gerçek motor hamlesini izle.
+- Klasik maç motoru, oyun JS, görsel CSS ve kayıt anahtarları değişmedi; ayrı giriş bağlantısı ve sitemap. Mangala'nın mevcut özgün müziği ve olay sesleri kullanılır.
