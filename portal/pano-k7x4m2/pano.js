@@ -5,7 +5,6 @@
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const G=[['yapim','Yapımda'],['yeni','Yenilendi'],['sira','Sırada']],AY='Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'.split(' ');
-const AYLAR='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
 /* Sabit bilgiler ve hicbir dosya okunamazsa gorunecek ilk hal (26 Aralik 2026) */
 const TEMEL={
   'gunun-nobeti':{ad:'Günün Nöbeti',sira:10,kim:'Claude',puan:'4,5',odak:'15%',durum:'yeni'},
@@ -64,7 +63,7 @@ const kur=()=>{
     const t=TEMEL[y];if(t?t.kim!==kim:hepsi[y]||!k[y].ad)continue;
     hepsi[y]={sira:999,...t,...k[y],kim,yol:y}}
   oyunlar=Object.values(hepsi);
-  const gun=t=>{const x=new Date(t);return x.getDate()+' '+AYLAR[x.getMonth()]};
+  const gun=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'});
   for(const o of oyunlar)if(zam(o.zaman))o.tarih=gun(zam(o.zaman));
   adimlar=[...bilgi.adimlar];
   for(const y in bilgi.dot){const o=bilgi.dot[y];if(o.durum==='yeni'&&zam(o.zaman))adimlar.push({yol:y,kim:'Dot',adim:'Yeni hali siteye kondu.',zaman:o.zaman})}
