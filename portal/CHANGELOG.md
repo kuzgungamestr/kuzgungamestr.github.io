@@ -272,3 +272,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 20 kutu ve kalan oyun puanları için ayrı 16:9 sahne, önce seç sonra onayla; 6 gerçek matematiksel teklif, kutunu tut/değiştir, bekle/sürdür ve tam ekran.
 - Sohbet manueldir; sonuç paylaşımı yeni karılmış bireysel turun bağlantısını içerir. Gerçek para/ödül/bahis yok. Solo motor, favoriler ve 15 oyun ses/müzikleri aynı.
 - Yayıncı Odası 5 gerçek format, 4 oyun.
+
+## 2026-12-25 — 1.56
+- Fener ve Poyraz'a sekizinci özgün oda, **Nöbet değişimi**, eklendi. Fener ile Poyraz sırayla farklı kapıları tutar, karşıdaki kalıcı kilitleri çalıştırır; bir yüksek teras, yarık ve iki mühürden geçerek buluşur.
+- Oda sırası/rekorlar, ilk 7 harita, ses profili ve mevcut müzik aynen korunur. Sekizinci oda paylaşım bağlantısı ve hedef karşılaştırması çalışır; katalog ve arama açıklamaları güncellendi.
+- Kısa yatay ekranlarda kontrol bankaları ve durum satırı ekrana sığar.
+- 30 test paketi, 8 gerçek fizik çözümü; sekizinci oda motor testi 12,25 sn / 3 yıldız, tarayıcıda klavyeyle iki mühür ve hasarsız 41,56 sn / 668 puan. 320/390/740/1366 yerleşimleri ve mobil kontrol/karakter değişimi denendi.

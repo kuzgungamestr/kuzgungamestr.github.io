@@ -207,3 +207,8 @@ Bilgi Merdiveni 72 soru (24 yeni, 6/tier), questions-v2.js ayrı, engine.deck(se
 
 ### V1.55 — Kutu Kapışması yayıncı sahnesi
 /kutu-yarismasi/?yayin=1 → yayin.html, ayrı host-engine/host.js/host.css, solo motor aynı. 20 kutu seç/onay, 6 gerçek teklif, son iki kutu, bekle, tam ekran, Enter/Boşluk; manuel chat, gerçek para yok. 740/1366 gerçek iki tam tur swap/keep, 1920 gerçek accept, 320 accept, 390 restart cancel/confirm. Gerçek mevcut 29.42s Kutu BGM ve beş cue, pause/resume/finish. 30 suite; hub 5 format/4 oyun. Solo paylaşım yeni shuffle (aynı kutular iddiası yok). Yeni jenerasyon, ödeme, sahte trafik yok. 
+
+## V1.56 — Fener ve Poyraz sekizinci oda
+- /fener-ve-poyraz/?bolum=8 Nöbet değişimi. İlk yedi level nesnesi birebir aynı; yeni oda iki role özel sırayla açılan iki kapı, teras ve yarık, ayrı mühürler. Oda bazlı görev başlıkları; önceki kayıt şeması ve ortak ses/müzik değişmedi.
+- 30 Node paketi, sekizinci oda fizik testi 12,25 sn / 3 yıldız, tarayıcıda gerçek klavye girdisiyle 41,56 sn / 668 puan / 2 yıldız / hasarsız. İki oyunculu 740 yatay görünüm durum 384/390; 390 mobil tuş basılı tutma ilk levhayı açtı, karakter değiştirme çalıştı. 320 ve 1366 geometrisi doğrulandı.
+- Sonraki iş: Günün Nöbeti ya da Mahalle Dolmuşu'nda tekrar oynama için özgün senaryolar/rotalar; önce mevcut sayıyı tespit et. 15 oyun; kullanıcı 27 Aralık akşamına kadar geliştirmeyi onayladı. Gerçek cihaz sesi veya canlı Kick bağlantısı doğrulanmadı.

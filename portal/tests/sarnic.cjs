@@ -31,3 +31,23 @@ ca(C.compareTarget({stars:3,time:99}, {stars:2,time:1})>0);
 ca(C.compareTarget({stars:3,time:8.54}, {stars:3,time:8.55})>0);
 ca.equal(C.compareTarget({stars:3,time:8.55}, {stars:3,time:8.55}),0);
 console.log('Friend challenge mode, bounds, malformed inputs, stars/time tie: PASS');
+
+// Alternating roles: two independently held gates, permanent latches and a real gap.
+let v=create(7);
+to(v,1,250,1.6);expect(v,v.players[1].x<=202.01&&!E.active(v,'first'),'first gate initially blocks Poyraz');
+to(v,0,132);expect(v,E.active(v,'first')&&!v.latch.first,'Fener holds first gate');
+to(v,1,278);expect(v,v.latch.first,'Poyraz latches first gate');
+to(v,0,380);expect(v,E.active(v,'first')&&!v.pressed.goldHold,'first stays open');
+to(v,1,250);jumpTo(v,1,329);expect(v,v.collected[1]&&v.players[1].ground,'Poyraz upper seal');
+to(v,1,366);expect(v,E.active(v,'second')&&!v.latch.second,'Poyraz holds second gate');
+// Step off the blue plate before Fener commits: it closes until Poyraz returns.
+to(v,1,311);expect(v,!E.active(v,'second'),'second closes when released');
+to(v,1,366);expect(v,E.active(v,'second'),'second reopens');
+jumpTo(v,0,503);expect(v,v.falls===0,'Fener crosses chasm');
+to(v,0,568);expect(v,v.latch.second,'Fener latches second gate');
+to(v,0,600);expect(v,v.collected.every(Boolean),'both seals');
+jumpTo(v,1,521);expect(v,v.falls===0&&E.active(v,'second'),'Poyraz follows; second stays open');
+exit(v);expect(v,E.score(v).stars===3,'room 8 three stars');log(v);
+// Failure resets both gates/seals. No stale held mechanism survives a fall.
+let reset=create(7);to(reset,0,132);to(reset,1,278);to(reset,0,450);advance(reset,0,1.0,{});expect(reset,reset.falls===1&&!reset.latch.first&&!E.active(reset,'second')&&!reset.collected.some(Boolean),'room 8 resets');
+console.log('8/8 solved; alternating role gates, closure/reopen, gap, both seals, reset: PASS');

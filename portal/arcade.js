@@ -11,7 +11,7 @@ const art={
 const games=[
 {id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/plaka-oyunu/kapak.svg" alt="">',desc:'10 soru, 60 saniye. 81 ili koleksiyonuna kat.',href:'/plaka-oyunu/'},
 {id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Yeni',tags:['Yarışma'],art:'<img src="/sehir-dedektifi/kapak.svg" alt="">',desc:'Miras ve yöresel lezzetler. Üç ipucu, günlük yarış ve yayıncı modu.',href:'/sehir-dedektifi/'},
-{id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<picture><source media="(max-width:580px)" srcset="/fener-ve-poyraz/mobile.svg"><img src="/fener-ve-poyraz/kapak.svg" alt=""></picture>',desc:'İki arkadaş, yedi oda. Zaman kilidini ve köprüleri aç.',href:'/fener-ve-poyraz/'},
+{id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<picture><source media="(max-width:580px)" srcset="/fener-ve-poyraz/mobile.svg"><img src="/fener-ve-poyraz/kapak.svg" alt=""></picture>',desc:'İki arkadaş, sekiz oda. Kapıları ve köprüleri birlikte aç.',href:'/fener-ve-poyraz/'},
 {id:'kutu',title:'Kutu Kapışması',cat:'Yarışma',type:'Yeni',art:'<img src="/kutu-yarismasi/kapak.svg" alt="">',desc:'20 kutu, 6 teklif. Sadece oyun puanı.',href:'/kutu-yarismasi/'},
 {id:'merdiven',title:'Bilgi Merdiveni',cat:'Yarışma',tags:['Bilgi'],type:'Yeni',art:'<img src="/bilgi-yarismasi/kapak.svg" alt="">',desc:'12 soru, 3 joker. Bir milyon oyun puanına yüksel.',href:'/bilgi-yarismasi/' },
 {id:'kurye',title:'Çatı Kuryesi',cat:'Platform',type:'Yeni',art:'<img src="/cati-kuryesi/kapak.svg" alt="">',desc:'6 bölümde paketi teslim et. Çatılardan atla.',href:'/cati-kuryesi/'},

@@ -39,3 +39,9 @@ body[data-screen="paused"] .stage,body[data-screen="result"] .stage{grid-column:
 .friend-result{margin:6px 0 10px}
 .friend-result b{color:var(--gold)}
 @media(max-height:520px) and (orientation:landscape){.friend-target{padding:5px 8px;gap:2px;margin-bottom:6px}.friend-target small{font-size:10px}.friend-target b{font-size:15px}.friend-result{margin:4px 0 6px}}
+
+/* Keep the status and both control banks inside a short landscape viewport. */
+@media(max-height:520px) and (orientation:landscape){
+ body[data-screen="play"] .stage{max-width:min(100%,calc((100svh - 211px)*2))}
+}
+@media(max-width:340px){.game-room #roomNum{white-space:nowrap;font-size:8px;letter-spacing:-.035em}}
