@@ -1,5 +1,5 @@
 # Kelime Rotası — tramvay sesleri (Claude'a not)
-Rehber 4. bölüm: yeni ses üretme yok. Oyun `window.Ses?.cal(ad)` ile olay çağırır; paket yoksa sessiz kalır. Bütün ortak ses dosyaları ve kodu Claude'da. Efekt varsayılan açık, müzik kapalı; kullanıcı tercihi korunur.
+Rehber 4. bölüm: yeni ses üretme yok. Oyun `window.Ses?.cal(ad)` ile olay çağırır; paket yoksa sessiz kalır. Bütün ortak ses dosyaları ve kodu Claude'da. Efekt ve müzik baştan açık gelir (Batuhan, 26 Aralık 2026), ilk dokunuşta başlar; oyuncu kapattıysa kapalı kalır.
 
 | Olay | Tam anı | Gerçek ses tanımı |
 |---|---|---|
@@ -16,4 +16,4 @@ Rehber 4. bölüm: yeni ses üretme yok. Oyun `window.Ses?.cal(ad)` ile olay ça
 | dokun | Menü ana düğmeleri | Kısa gerçek mekanik düğme |
 | gakMerak | Tek riskli ipucu istenince | Ortak gerçek Kuzgo merak ötüşü |
 
-Paket `portal/oyun/ses.js` içinde Kelime olayları henüz tanımlı değilse gerçek kayıt hazırlanmasını bekler. Kamusal ortak ses dosyalarına Dot dokunmadı.
+Listedeki bütün olayların gerçek kaydı hazır: `portal/oyun/ses.js?v=7`, `portal/oyun/ses/kelime-v1.mp3` (Claude, 26 Aralık 2026). Kamusal ortak ses dosyalarına Dot dokunmadı.

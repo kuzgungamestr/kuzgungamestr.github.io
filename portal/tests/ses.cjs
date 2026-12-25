@@ -10,6 +10,8 @@ for(const [ad,p] of Object.entries(paket))for(const [b,d] of Object.values(p.don
 for(const o of olay(path.join(kok,'cati-kuryesi/SESLER.md')))assert(paket.cati.olay[o]||paket.kuzgo.olay[o],'cati '+o);
 for(const m of fs.readFileSync(path.join(kok,'cati-kuryesi/oyun.js'),'utf8').matchAll(/\bses\((?:[^'()]*\?)?'(\w+)'/g))assert(paket.cati.olay[m[1]]||paket.kuzgo.olay[m[1]],'cati cagrilan '+m[1]);
 for(const m of fs.readFileSync(path.join(kok,'kutu-yarismasi/oyun.js'),'utf8').matchAll(/\bses\('(\w+)'\)/g))assert(paket.kutu.olay[m[1]]||paket.kuzgo.olay[m[1]],'cagrilan '+m[1]);
+for(const [,o] of fs.readFileSync(path.join(kok,'kelime-bulmaca/SESLER.md'),'utf8').matchAll(/^\| (\w+) \|/gm))if(o!=='Olay')assert(paket.kelime.olay[o]||paket.kuzgo.olay[o],'kelime '+o);
+for(const f of ['app-v3.js','tram-core.js'])for(const m of fs.readFileSync(path.join(kok,'kelime-bulmaca',f),'utf8').matchAll(/(?:sound|Ses\?\.cal)\((?:won\?)?'(\w+)'/g))assert(paket.kelime.olay[m[1]]||paket.kuzgo.olay[m[1]],'kelime cagrilan '+m[1]);
 const bekle=()=>new Promise(r=>setTimeout(r,5));
 async function kur(profil='kutu',kayit='on'){
  const e={},w={},cal=[],dur=[],inen=[];let an=1000,ctx;const dugme={nit:{},setAttribute(k,v){this.nit[k]=v}};

@@ -417,3 +417,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Bütün oyunlarda müzik açık gelir, sayfadaki ilk dokunuşta başlar ve menüden oyuna kesilmeden sürer. Yalnız duraklatma ve arka plan durdurur.
 - `kuzgun-portal-music-v1` kaydında `v:2` yoksa "kapalı" sayılmaz; oyuncunun yeni seçimi `v:2` ile saklanır.
 - Üstte hoparlör düğmesi (`data-ses`) olan oyunlarda o düğme müziği de susturur. Yeni sayfada müziği kapatma düğmesi oyun sırasında görünür olmalı.
+
+## Kelime Rotası'nın gerçek sesleri (Claude, 26 Aralık 2026)
+- `portal/oyun/ses.js?v=7` içinde `kelime` paketi var; SESLER.md'deki bütün olaylar çalar. Oyunun kendi koduna dokunulmadı, yalnız sürüm numarası değişti.
+- Dot'a not: sonraki oyunlarda da SESLER.md yaz, sesleri Claude koyar. Yeni sayfa en az `ses.js?v=7` istesin.

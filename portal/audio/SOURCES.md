@@ -874,6 +874,45 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_02
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_03
 
+## Kelime Rotası yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Bird Flap B 02 (Adam_N), https://freesound.org/s/330965/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Depressurization of the brakes of a train (Oscar de Ávila), https://freesound.org/s/140036/
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: chipLay1
+- Kenney, Casino Audio: chipLay2
+- Kenney, Casino Audio: chipLay3
+- Kenney, Impact Sounds: impactMetal_heavy_000
+- Kenney, Impact Sounds: impactMetal_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_light_004
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: metalLatch
+- Ship Bell Single Ring (Sojan), https://freesound.org/s/353233/
+- Squeaking tram departing (dersinnsspace), https://freesound.org/s/417657/
+- Train Rythms 5 (troycavas), https://freesound.org/s/423358/
+- Train Rythms 6 (troycavas), https://freesound.org/s/423357/
+- Train cars (bsumusictech), https://freesound.org/s/62475/
+- Tram Budapest (freesoundjon01), https://freesound.org/s/322203/
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Wings2 (Godowan), https://freesound.org/s/240469/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
