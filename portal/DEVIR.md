@@ -313,3 +313,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Oyun artık motor.js + cizim.js + oyun.js + stil.css. Eski game.js, night.js, feel.js geri getirilmez. Kayıt anahtarı `kuzgun-kurye-v2`.
 - Ortak Kuzgo hazır: `/portal/oyun/kuzgo.js`, `/portal/oyun/kuzgo.css`. Bütün oyunlar bunu kullanır, anlatımı `portal/oyun/KUZGO.md` içinde.
 
+## Paylaşım resimleri (26 Aralık 2026, kullanıcı isteği)
+- WhatsApp SVG ve WebP göstermez: og:image her zaman 1200×630 JPG olur (300 KB altı), type, width, height, alt ve twitter etiketleriyle birlikte. Ana sayfa `portal/brand/paylasim-mahalle.jpg`, oyunlar kendi klasöründe `paylasim-2.jpg`.
+- Resim değişirse dosyaya yeni ad ver (`paylasim-3.jpg` gibi) ve etiketleri güncelle; WhatsApp aynı adresteki eski resmi hatırlar.
+- Aile görünümü: üstte oyunun kendi sahnesi, altta sarı tabelada oyunun adı; önemli olan her şey ortadaki 630×630 karede kalır, çünkü WhatsApp çoğu zaman o kareyi gösterir.
