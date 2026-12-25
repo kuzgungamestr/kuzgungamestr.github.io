@@ -123,15 +123,15 @@ function adim(dt){
  t+=dt;sarsinti=Math.max(0,sarsinti-dt);
  if(evre==='soru'){kalan-=dt;const b=$('sureBar');if(b){b.style.transform='scaleX('+Math.max(0,kalan/o.sure).toFixed(3)+')';b.classList.toggle('az',kalan<5)}const n=Math.ceil(kalan);if(n<sonTik&&n<=5&&n>0){sonTik=n;ses('tik',1+n%2)}if(kalan<=0)cevap(null)}
  if(hareket){const h=hareket;h.t+=dt/h.s;const p=Math.min(1,h.t);if(h.tip==='cik'){cocuk.b=h.e+(h.y-h.e)*p;cocuk.p=(h.y-h.e)*p;const a=Math.floor(p*(h.y-h.e)*2);if(a!==h.adim&&p<1){h.adim=a;ses('basamak',1+a%4)}}else{const q=p*p;cocuk.b=h.e+(h.y-h.e)*q;cocuk.dus=p<1?p+.01:0;if(p>=1&&!az){sarsinti=.25}}if(p>=1)h.bit()}
- const hc=evre==='menu'?1.6:Math.max(0,cocuk.b-.4);cam+=(hc-cam)*Math.min(1,dt*(hareket?7:4));
+ const ust=o?Math.max(0,o.yer.n+1.5-(tabanY-70)/sonR):0,hc=evre==='menu'?1.6:Math.max(0,Math.min(cocuk.b-.4,ust));cam+=(hc-cam)*Math.min(1,dt*(hareket?7:4));
  const u=(evre==='menu'?2:cocuk.b)+1.15+Math.sin(t*2.1)*.12;kz.b+=(u-kz.b)*Math.min(1,dt*2.6);kz.x=112+Math.sin(t*1.3)*7;kz.hiz=Math.abs(u-kz.b)>.4?11:6;
  for(const p of parca){p.t+=dt;p.vy+=560*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parca=parca.filter(p=>p.t<p.s);
 }
-let tabanSon=0;
+let tabanSon=0;var sonR=60;
 function ciz(){
  if(!W)return;c.setTransform(ob,0,0,ob,0,0);const m=evre==='menu',en=genis&&!m?W*.54:W;
  let alt=H;if(m){const r=$('manzara').getBoundingClientRect();alt=(r.bottom||H*.45)+20}else if(!genis){const r=P.getBoundingClientRect();alt=P.classList.contains('inik')||$('saha').hidden?H*.78:Math.max(H*.26,r.top||H*.5)}
- const R=Math.max(44,Math.min(72,(alt-60)/4.4)),hedef=m?alt-R*.9:genis?H*.68:alt-R*.55;tabanSon=tabanSon&&!m?tabanSon+(hedef-tabanSon)*.16:hedef;tabanY=tabanSon;
+ const R=Math.max(44,Math.min(72,(alt-60)/4.4)),hedef=(sonR=R,m)?alt-R*.9:genis?H*.68:alt-R*.55;tabanSon=tabanSon&&!m?tabanSon+(hedef-tabanSon)*.16:hedef;tabanY=tabanSon;
  c.save();if(sarsinti>0)c.translate(Math.sin(sarsinti*70)*sarsinti*22,0);
  C.sahne(c,{W,H,en,R,x:sahneX(),taban:tabanY,cam,n:o?o.yer.n:M.YER[yerNo].n,yer:yerNo,t,yazisiz:m,enY:o?o.enY:2,cocuk:{...cocuk,ip:o?.ip},ceviz:evre==='soru'&&o.soru?.ceviz&&o.b+2<=o.yer.n,kuzgo:kz,parca},window.Kuzgo?.ciz||(()=>{}));c.restore();
  const b=$('kzSoz');if(!b.hidden){b.style.left=Math.round(Math.min(W-12,sahneX()+kz.x+58))+'px';b.style.top=Math.round(Math.max((alcak()?8:66)+(b.offsetHeight||60),tabanY-(kz.b-cam)*R-44))+'px'}
