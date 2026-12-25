@@ -53,9 +53,9 @@ const S={t:0,yol:0,hiz:2,hedefHiz:2,gun:.12,gunHedef:.12,bolge:'M',eski:null,gec
 let gorunum='menu',s=null,kosu=0,kalanSure=0,duraklat=false,sinyalSon=0,yolSesi=0,maratonSure=0,sonAn=0;
 // Acilis olculeri. Telefonda ustte yol, altta torpido; genis ekranda solda yol, sagda dugmeler.
 function menuOlc(W,H){
- const yan=W>=900||W>=560&&H<=520,mw=yan?(W>=900?W-464:W*.46):W,pan=H<=520?70:150,sahne=yan?H-pan:Math.round(Math.max(H*.43,Math.min(H-340,H*.6,W*1.3))),us=yan&&H>520?34:56;
- const th=Math.min(sahne*.24,mw*.235,150),tw=Math.min(mw*(yan?.8:.88),th*3.75),kb=Math.min((sahne-us-th)*(yan?.86:.98),mw*.62,340),hy=Math.round(sahne*.7);
- DM={W,H,hy,taban:sahne+6,cx:mw*.63,s:Math.min(mw*.44,H*.3),mw,yan,th,tw,ty:us+8+th/2,kb,kx:yan?Math.max(kb*.36,mw*.2):0,aw:Math.min(mw*.44,(sahne-us-th)*.8,300)};
+ const yan=W>=900||W>=560&&H<=520,mw=yan?(W>=900?W-464:W*.46):W,pan=H<=520?70:150,sahne=yan?H-pan:Math.round(Math.max(H*.43,Math.min(H-352,H*.6,W*1.3))),kisa=!yan&&H<640,us=kisa?4:yan&&H>520?34:56;
+ const th=Math.min(sahne*(kisa?.29:.24),kisa?(mw-116)/3.5:mw*.235,150),tw=Math.min(kisa?mw-116:mw*(yan?.8:.88),th*3.75),kb=Math.min((sahne-us-th)*(yan?.86:.98),mw*.62,340),hy=Math.round(sahne*.7);
+ DM={W,H,hy,kisa,taban:sahne+6,cx:mw*.63,s:Math.min(mw*.44,H*.3),mw,yan,th,tw,ty:us+8+th/2,kb,kx:yan?Math.max(kb*.36,mw*.2):0,aw:Math.min(mw*.44,(sahne-us-th)*.8,300)};
  const m=$('menu').style;m.setProperty('--sahne',sahne+'px');m.setProperty('--boy',kb+'px');m.setProperty('--kx',(yan?DM.kx-kb*.31:10)+'px');m.setProperty('--pan',pan+'px');menuKz?.kok.style.setProperty('--kz-boy',kb+'px');
 }
 function boyutla(){
@@ -93,7 +93,7 @@ function menuAkis(){
 }
 function menuCiz(d){
  const {n,no,u}=menuAkis(),g=S.gun;c.save();c.beginPath();c.rect(0,0,d.W,d.yan?d.H:d.taban+2);c.clip();
- const v=C.manzara(c,d,{t:S.t,yol:S.yol,gun:g,bolge:S.bolge,eski:null,gecis:1,gok:d.yan&&d.H>520?{x:d.mw*.97,y:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.3,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}:{x:d.mw*.68,y:29,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}});
+ const v=C.manzara(c,d,{t:S.t,yol:S.yol,gun:g,bolge:S.bolge,eski:null,gecis:1,gok:d.yan&&d.H>520?{x:d.mw*.97,y:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.3,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}:{x:d.mw*(d.kisa?.93:.68),y:d.kisa?d.ty+d.th/2+18:29,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}});
  // tabela ve demir ayaklar
  const x1=d.mw/2-Math.min(d.mw*.465,d.tw*.62),x2=d.mw-x1,ust=d.ty-d.th*.38,ka=Math.max(6,d.th*.085);c.strokeStyle=v.koyu>.3?'#6d7488':'#8c939f';c.lineWidth=ka;c.beginPath();c.moveTo(x1,d.taban+4);c.lineTo(x1,ust);c.lineTo(x2,ust);c.lineTo(x2,d.taban+4);c.moveTo(x1,ust+d.th*.3);c.lineTo(x2,ust+d.th*.3);c.stroke();
  c.lineWidth=ka*.45;c.beginPath();for(let i=0;i<14;i++){const a=x1+(x2-x1)*i/14;c.moveTo(a,ust+(i%2?d.th*.3:0));c.lineTo(a+(x2-x1)/14,ust+(i%2?0:d.th*.3))}c.stroke();
@@ -289,7 +289,7 @@ function menu(){
  kosu++;s=null;S.q=null;S.evre='bos';S.t=0;S.hiz=S.hedefHiz=2.6;S.gun=S.gunHedef=menuSaat();S.bolge=M.bolge(K.konum);S.eski=null;S.gecis=1;menuKarga();gorun('menu');$('menu').scrollTop=$('torpido').scrollTop=0;
  S.menuNo=-1;S.menuIsik=0;S.menuIl=[K.konum,...karis(M.HEP.filter(n=>n!==K.konum&&!K.il.includes(n))),...karis(K.il.filter(n=>n!==K.konum))].slice(0,24);
  const y=yarim(),g=K.gun[gunu()],sr=gunSeri(),n=K.il.length;menuKz.hal();menuSoz(selam(y));
- $('baslaYazi').textContent=y?'Yola devam et':'Yola çık';$('baslaAlt').textContent=y?(y.mod==='gun'?'Günün yolu, ':'')+e_(M.ad(y.yol.at(-1)))+' '+(y.yol.length-1-y.adim)+' il kaldı':den(M.ad(K.konum))+' başla';$('seviye').hidden=!!y;$('yeniYol').hidden=!y;seviyeYaz();
+ $('baslaYazi').textContent=y?'Yola devam et':'Yola çık';$('baslaAlt').textContent=y?e_(M.ad(y.yol.at(-1)))+' '+(y.yol.length-1-y.adim)+' il kaldı':den(M.ad(K.konum))+' başla';$('seviye').hidden=!!y;$('yeniYol').hidden=!y;seviyeYaz();
  $('gunAlt').textContent=g?(g.p!==undefined?say(g.p)+' puan':g.eski+'/10 bildin'):'Herkese aynı';$('gunSeri').hidden=sr<2;$('gunSeri').textContent=sr+' gün';$('marAlt').textContent=K.maraton?'Rekor '+K.maraton+'/81':'81 il, 5 dakika';
  $('hedefNot').hidden=!cagriGun;if(cagriGun)$('hedefNot').textContent=hedef?'Arkadaşın günün yolunda '+say(hedef)+' puan yaptı. Geçebilir misin?':'Arkadaşın seni '+cagriGun.split('-').reverse().join('.')+' yoluna çağırdı.';
  const son=RUTBE.find(r=>r[0]>n);$('ilSayi').textContent=n+' / 81 il';$('rutbe').textContent=rutbe(n);$('ilCizgi').style.setProperty('--o',n/81*100+'%');$('sonraki').textContent=son?son[1]+' için '+(son[0]-n)+' il':'Türkiye senden sorulur';$('haritaAc').setAttribute('aria-label','Haritanı aç. '+n+' / 81 il, '+rutbe(n));
