@@ -292,7 +292,7 @@ function menu(){
  $('baslaYazi').textContent=y?'Yola devam et':'Yola çık';$('baslaAlt').textContent=y?e_(M.ad(y.yol.at(-1)))+' '+(y.yol.length-1-y.adim)+' il kaldı':den(M.ad(K.konum))+' başla';$('seviye').hidden=!!y;$('yeniYol').hidden=!y;seviyeYaz();
  $('gunAlt').textContent=g?(g.p!==undefined?say(g.p)+' puan':g.eski+'/10 bildin'):'Herkese aynı';$('gunSeri').hidden=sr<2;$('gunSeri').textContent=sr+' gün';$('marAlt').textContent=K.maraton?'Rekor '+K.maraton+'/81':'81 il, 5 dakika';
  $('hedefNot').hidden=!cagriGun;if(cagriGun)$('hedefNot').textContent=hedef?'Arkadaşın günün yolunda '+say(hedef)+' puan yaptı. Geçebilir misin?':'Arkadaşın seni '+cagriGun.split('-').reverse().join('.')+' yoluna çağırdı.';
- const son=RUTBE.find(r=>r[0]>n);$('ilSayi').textContent=n+' / 81 il';$('rutbe').textContent=rutbe(n);$('ilCizgi').style.setProperty('--o',n/81*100+'%');$('sonraki').textContent=son?son[1]+' için '+(son[0]-n)+' il':'Türkiye senden sorulur';$('haritaAc').setAttribute('aria-label','Haritanı aç. '+n+' / 81 il, '+rutbe(n));
+ const son=RUTBE.find(r=>r[0]>n);$('ilSayi').textContent=n+' / 81 il';$('rutbe').textContent=rutbe(n);$('ilCizgi').style.setProperty('--o',n/81*100+'%');$('sonraki').textContent=son?son[1]+' için '+(son[0]-n)+'\u00a0il':'Türkiye senden sorulur';$('haritaAc').setAttribute('aria-label','Haritanı aç. '+n+' / 81 il, '+rutbe(n));
  $('menuHarita').innerHTML=harita({renk:x=>K.il.includes(x)?RENK[M.bolge(x)]:'#f6ecd2',pim:K.konum});
 }
 function surdur(){const y=oku(SURER,null);if(!M.gecerli(y))return menu();s=y;sonOynanan();yolaGir(true)}
