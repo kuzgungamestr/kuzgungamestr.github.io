@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyun panosu</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/simge.png"><link rel="apple-touch-icon" href="img/simge.png"><link rel="manifest" href="uygulama.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Oyun panosu"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7fd0f2" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b2360" media="(prefers-color-scheme:dark)">
+<link rel="stylesheet" href="/portal/home-fonts.css">
+<style>
+:root{color-scheme:light;--gok1:#7fd0f2;--gok2:#c9ecf7;--yazi:#231c3d;--soluk:#5b5475;--zemin:#fff;--kutu:#f3f0f9;--uzak:#b3dfee;--kaldirim:#d8d2df;--yol:#4a4760;--cam:#fff0b8;--bos:#b9b4c9;--bos2:#9a94ae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--gok1:#1b2360;--gok2:#46408f;--yazi:#fff;--soluk:#c3bfe3;--zemin:#17183f;--kutu:#262858;--uzak:#343a80;--kaldirim:#565288;--yol:#252347;--cam:#ffdf7e;--bos:#4c4a7c;--bos2:#3b3a69}}
+:root[data-theme=dark]{color-scheme:dark;--gok1:#1b2360;--gok2:#46408f;--yazi:#fff;--soluk:#c3bfe3;--zemin:#17183f;--kutu:#262858;--uzak:#343a80;--kaldirim:#565288;--yol:#252347;--cam:#ffdf7e;--bos:#4c4a7c;--bos2:#3b3a69}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}p,h1,h2,h3{margin:0}
+h1,h2,h3,.say b{font-family:'Paytone One',Rubik,system-ui,sans-serif;font-weight:400;line-height:1.1}
+:focus-visible{outline:3px solid #2c6fd6;outline-offset:3px;border-radius:8px}
+.ic{max-width:1160px;margin:0 auto;padding:0 20px}
+/* sokak */
+.gok{background:linear-gradient(var(--gok1),var(--gok2));position:relative;overflow:hidden}
+.gok .ic{padding-top:28px;position:relative}
+h1{font-size:clamp(34px,5vw,54px);max-width:11ch}
+.tarih{margin-top:8px;font-weight:500}.tarih i,.adim i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#837d9b;margin-right:8px}
+.uyari{margin-top:8px;max-width:46ch;font-weight:500}.canli i{background:#1d9a50;animation:at 2s infinite}@keyframes at{50%{box-shadow:0 0 0 6px #1d9a5040}}
+.adim{margin-top:8px;font-weight:600}.adim small{display:block;font-size:14px;font-weight:400;color:var(--soluk)}.taze{animation:gel 1.6s}@keyframes gel{from{background:#ffc93c}}
+.son{list-style:none;margin:14px 0 0;padding:0}.son li{padding:9px 0;border-top:1px solid var(--bos)}.son small{font-size:14px;color:var(--soluk);display:block}
+.say{display:flex;gap:10px;margin-top:20px;max-width:560px}
+.say a{flex:1;background:#fff;color:#231c3d;border-radius:14px;padding:10px 12px 11px;font-weight:600;font-size:15px;border-bottom:6px solid #837d9b}
+.say b{display:block;font-size:38px}.say .yeni{border-color:#2f9a55}.say .yapim{border-color:#ff8a1f}
+.sokak{display:flex;align-items:flex-end;gap:4px;margin-top:26px;height:112px;padding-right:0}
+.ev{flex:1;border-radius:4px 4px 0 0;position:relative;border-top:7px solid #0003}
+.ev i{position:absolute;left:18%;right:18%;height:13px;top:var(--t);background:linear-gradient(90deg,var(--w) 40%,transparent 40%,transparent 60%,var(--w) 60%)}
+.ev.sira{background:var(--bos)!important;--w:var(--bos2)}.ev.yeni{--w:var(--cam)}.ev.yapim{--w:#0003}
+.ev.yapim::after{content:"";position:absolute;left:-3px;right:-3px;top:-14px;bottom:0;border:solid #ff8a1f;border-width:4px 3px 0;background:repeating-linear-gradient(#ff8a1f 0 4px,transparent 4px 27px)}
+.zemin{height:12px;background:var(--kaldirim)}.yol{height:26px;background:var(--yol)}
+.kuzgo{position:absolute;right:20px;bottom:0;width:250px;height:auto;display:block}
+/* onay */
+.onay{background:#ffc93c;color:#231c3d;padding:22px 0}
+.onay .ic{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.onay div div{flex:1 1 300px}
+.onay h2{font-size:25px}.onay p{margin-top:4px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;background:#231c3d;color:#fff;font-weight:600}
+.dugme:hover{background:#3a2f63}
+/* gruplar */
+section{padding-top:34px}section h2{font-size:28px;display:flex;align-items:center;gap:10px}
+h2 span{font-size:18px;min-width:34px;height:34px;padding:0 9px;border-radius:17px;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.yeni h2 span{background:#1d7343}.yapim h2 span{background:#b34700}.sira h2 span{background:#5b5475}
+section h3{font-family:Rubik,system-ui,sans-serif;font-size:17px;font-weight:600;color:var(--soluk);margin:20px 0 0}
+.liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}.iki{grid-template-columns:repeat(2,minmax(0,1fr))}.iki .oyun img{aspect-ratio:16/9}
+.oyun{position:relative;background:var(--kutu);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.oyun img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
+.oyun div{padding:13px 16px 16px;flex:1 1 auto}
+.ad{font-family:'Paytone One',Rubik,system-ui,sans-serif;font-size:20px;line-height:1.15}
+.ad::after{content:"";position:absolute;inset:0}.oyun:hover .ad{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.not{margin-top:5px}.alt{margin-top:8px;font-size:14px;color:var(--soluk)}.alt b{color:var(--yazi);font-weight:600}
+.eski{position:relative;z-index:1;display:inline-block;padding:10px 0 2px;text-decoration:underline;text-underline-offset:3px;font-size:15px}.bekler{outline:4px solid #ffc93c}.et{display:table;background:#ffc93c;color:#231c3d;border-radius:12px;padding:2px 10px;font-size:14px;font-weight:600;margin-bottom:7px}
+.simdi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px;align-items:start}
+.kisi{border:3px solid #ff8a1f;border-radius:20px;padding:14px}.kisi h3{font-family:'Paytone One',Rubik,system-ui,sans-serif;font-weight:400;font-size:20px;color:var(--yazi);margin:0 0 10px}
+.kisi .oyun{flex-direction:row}.kisi .oyun+.oyun{margin-top:10px}.kisi .oyun img{width:112px;aspect-ratio:auto;flex:none}.kisi .oyun div{padding:11px 13px}.kisi .ad{font-size:18px}
+.kisi.bos{border-color:var(--bos);border-style:dashed}.haber{background:var(--kutu);border-radius:18px;padding:14px 16px}.haber+.haber{margin-top:10px}
+.sira .liste{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sira .oyun{flex-direction:row}.sira .oyun img{width:128px;aspect-ratio:auto;flex:none}
+.sira .oyun div{padding:12px 14px}.sira .ad{font-size:18px}
+footer{margin-top:40px;background:var(--kutu);padding:24px 0 calc(34px + env(safe-area-inset-bottom));font-size:15px;color:var(--soluk)}footer p{max-width:70ch}footer p+p{margin-top:8px}
+@media(max-width:760px){
+.ic{padding:0 16px}.gok .ic{padding-top:20px}h1{font-size:34px}.bas{position:relative}.kuzgo{width:92px;right:4px;bottom:-24px}
+.tarih,.uyari{max-width:200px}.say{margin-top:18px;position:relative;z-index:1;gap:8px}.say a{padding:8px 10px 9px;font-size:14px}.say b{font-size:32px}
+.sokak{height:84px;gap:2px;margin-top:24px}.ev i{height:9px}.yol{height:18px}
+.onay .dugme{width:100%}section{padding-top:28px}
+.kisi{padding:12px}.simdi{gap:12px}
+.simdi,.liste,.iki,.sira .liste{grid-template-columns:minmax(0,1fr);gap:10px}
+.oyun{flex-direction:row}.oyun img,.iki .oyun img,.sira .oyun img{width:112px;aspect-ratio:auto;flex:none}
+.oyun div,.sira .oyun div{padding:11px 13px}.ad{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style></head><body>
+<header class="gok"><div class="ic"><div class="bas"><h1>Oyunların durumu</h1><p class="tarih" id="tarih" role="status"><i></i><span>Bağlanıyor</span></p><p class="uyari" id="uyari" role="status" hidden></p><img class="kuzgo" src="img/kuzgo.webp" alt="" width="432" height="640"></div><nav class="say" id="say" aria-label="Gruplar"></nav><div class="sokak" id="sokak" aria-hidden="true"></div></div><div class="zemin"></div><div class="yol"></div></header>
+<div class="onay" id="onay" hidden></div>
+<main class="ic" id="ana"></main>
+<footer><div class="ic"><p>Bütün oyunlar 26 Aralık'ta gerçek kayıt seslere geçti. Yalnız sesi değişen oyun burada yenilenmiş sayılmaz.</p><p>Tarih, oyunun son değiştiği gün. Puanlar 25 Aralık'taki incelemeden, 10 üzerinden.</p><p>Durumları çalışan yazar: Claude kendi oyunlarını, Dot kendininkileri. Açık sayfa dakikada bir kendisi bakar.</p></div></footer>
+<script src="pano.js?v=1"></script></body></html>
