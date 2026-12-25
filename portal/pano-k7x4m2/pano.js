@@ -48,7 +48,7 @@ const oyunOku=t=>{
 const simdiOku=t=>{const j=coz(t);return j&&YOL.test(j.oyun)&&metin(j.is)&&zam(j.basladi)>0&&['yapimda','bitti','bosta'].includes(j.durum)?j:null};
 
 /* ---------- eldeki son saglam hal ---------- */
-let bilgi={claude:{},dot:{},adimlar:[],simdi:null},bozuk=[],hal='bekle',ilk=true,oyunlar=[],adimlar=[],dotAktif=false;
+let bilgi={claude:{},dot:{},adimlar:[],simdi:null},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
 const isle=m=>{
   bozuk=[];
   const c=oyunOku(m.claude),d=oyunOku(m.dot),s=simdiOku(m.simdi);
@@ -83,7 +83,7 @@ const yaz=(id,k)=>{const x=$(id);if(x._k!==k){x._k=k;x.innerHTML=k}};
 const al=d=>oyunlar.filter(o=>o.durum===d);
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
 const adimi=o=>{const a=adimlar.find(a=>a.yol===o.yol);return a?`<p class="adim${!ilk&&Date.now()-ms(a)<18e4?' taze':''}">${e(a.adim)}<small>${zaman(ms(a))} yazıldı</small></p>`:''};
-const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
+const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
 const kart=o=>{
   const site=`/${e(o.yol)}/`,b=bekler(o),alt=[`<b>${e(o.kim)}</b>`,o.puan&&o.durum!=='yeni'?e(o.puan)+' puan':'',e(o.tarih)].filter(Boolean).join(' · ');
   return `<article class="oyun${b?' bekler':''}"><img src="${e(resim(o))}" data-yedek="${TEMEL[o.yol]?`img/${e(o.yol)}.jpg`:'img/simge.png'}" alt="" style="object-position:${e(/^\d{1,3}%$/.test(o.odak)?o.odak:'50%')} 50%"><div>${b?'<span class="et">Onayını bekliyor</span>':''}<a class="ad" href="${b?e(o.taslak):site}">${e(o.ad)}</a><p class="not">${e(o.not)}</p>${o.durum==='yapim'&&!b?adimi(o):''}<p class="alt">${alt}</p>${b?`<a class="eski" href="${site}">Sitedeki eski hali</a>`:''}</div></article>`};
@@ -105,11 +105,11 @@ const ust=()=>{
   document.querySelectorAll('[data-z]').forEach(z=>{z.textContent=once(+z.dataset.z)})};
 const ciz=()=>{
   kur();
-  yaz('say',G.map(([d,t])=>`<a class="${d}" href="#${d}"><b>${al(d).length}</b>${t}</a>`).join(''));
+  yaz('say',G.map(([d,t])=>`<a class="${d}" href="#${d}"><b>${hal==='bekle'&&!elde?'–':al(d).length}</b>${t}</a>`).join(''));
   yaz('sokak',['yeni','yapim','sira'].flatMap(al).map((o,i)=>`<span class="ev ${o.durum}" style="height:${boy[i%15]}%;background:${renk[i%6]}"><i style="--t:14%"></i><i style="--t:44%"></i><i style="--t:74%"></i></span>`).join(''));
   const b=al('yapim').filter(bekler);$('onay').hidden=!b.length;
   yaz('onay',b.map(o=>`<div class="ic"><div><h2>${e(o.ad)} onayını bekliyor</h2><p>Taslağı oyna. Beğenirsen sohbette “${e(o.ad)}: siteye koy” yaz.</p></div><a class="dugme" href="${e(o.taslak)}">Taslağı oyna</a></div>`).join(''));
-  for(const [d,t] of G)yaz(d,`<h2>${t} <span>${al(d).length}</span></h2>${icerik[d]()}`);
+  if(hal!=='bekle'||elde)for(const [d,t] of G)yaz(d,`<h2>${t} <span>${al(d).length}</span></h2>${icerik[d]()}`);
   ust()};
 
 /* ---------- cekme ----------
@@ -132,7 +132,7 @@ const bak=async()=>{
   if(m){isle(m);try{localStorage.setItem('oyun-panosu',JSON.stringify(bilgi))}catch{}}
   hal=tamam?'canli':'yok';ciz();surer=false;if(tamam)setTimeout(()=>{ilk=false},3000)};
 
-try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null}}catch{}
+try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null};elde=!!(k&&k.simdi)}catch{}
 ciz();bak();
 setInterval(ust,20000);setInterval(()=>{if(!document.hidden)bak()},70000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',bak);addEventListener('online',bak);
