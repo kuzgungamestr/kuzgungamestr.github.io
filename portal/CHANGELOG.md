@@ -1,5 +1,11 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## V1.80 · Kelime Rotası — yeni bulmaca defteri (26 Aralık 2026)
+- 90 yeni özgün günlük sayı, 540 ipucu; eski 14 sayı ve bağlantıları korunur. Yeni günlük takvim 27 Aralık'ta başlar; gelecek günlükler arşivden açılamaz.
+- Doğrudan kutuya yazma, 29 harfli Türkçe klavye, fiziksel ASCII harf toleransı, ortak kesişimler; üç hatalı zor rota ve Kuzgo'nun ipucusuz ilk denemede +50 puanlık tuzağı.
+- Kâğıt/gazete kimliği, mobil ve yatay düzen, gerçek ızgaradan kapak; ilk günlük rekor değişmez, normal/zor/antrenman ayrı. Sadece mevcut gerçek kayıt olayları; yeni ses istekleri SESLER.md.
+- Yayın öncesi: 104 sayı, 880 model turu, 2518 ASCII aksan, 754 bonus; beş gerçek tarayıcı boyutunda tam tur, 430 zor kayıp/tekrar, 320 yarım taslak yenileme, 390 eski 590 puan→antrenman 600→ilk sonuç590, 740 meydan okuma, yön/sekme, ses kapama ve paylaşım. Fiziksel cihaz dinleme/native paylaşım penceresi denenmedi. Canlı doğrulama dağıtım sonrası yapılacak.
+
 ## V1.75 · Günün Nöbeti baştan kuruldu (26 Aralık 2026)
 - Cevap artık yazmıyor: oyuncu kimlik, giriş fişi ve defteri karşılaştırıp yanlış yeri kendisi buluyor. Her gün herkese aynı 8 ziyaretçi, 12 gecelik meslek yolu, serbest nöbet.
 - Kuzgo telsizde: her ziyaretçi için fikir veriyor, gecede bir iki kez yanılıyor.
