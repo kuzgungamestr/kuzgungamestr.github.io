@@ -44,7 +44,7 @@ function oner(){
  const a=oneri.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.right>b.right-8)kaydir.scrollLeft+=a.right-b.right+10;
 }
 function kapat(){if(!secili)return;const odak=oneri.contains(document.activeElement);oneri.setAttribute('display','none');oneri.parentNode.classList.remove('onerili');if(odak)kuzgo.focus()}
-for(const d of [kuzgo,baska]){d.addEventListener('click',oner);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)oner()}})}
+for(const d of [kuzgo,baska]){d.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('click',oner);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)oner()}})}
 ac.addEventListener('pointerdown',()=>secili&&hazirla(secili.adres));ac.addEventListener('click',e=>yeriAc(e,secili.id,secili.adres));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
 })();
