@@ -247,3 +247,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 12 özgün, gerçek kurallı maç geçmişinden ulaşılmış konum, 6 hedef: tekrar sıra, çift, karşı, hazineyi büyütme, seti bitirme ve rakibin ilk yakalamasını önleme.
 - Günlük konum (İstanbul tarihi), 3 hak, ipucu, 0–3 yıldız; ayrı kayıt, antrenman, aynı pozisyon/arkadaş hedefi, gerçek motor hamlesini izle.
 - Klasik maç motoru, oyun JS, görsel CSS ve kayıt anahtarları değişmedi; ayrı giriş bağlantısı ve sitemap. Mangala'nın mevcut özgün müziği ve olay sesleri kullanılır.
+
+## V1.51 – Şehir Dedektifi: Lezzet Dosyaları
+- 24 il, 72 özgün kademeli lezzet ipucu, 8 kolay/8 orta/8 zor, doğrulanabilir GoTürkiye bağlantıları. Miras dosyalarının 25 vakası ve eski soru sıralaması aynı.
+- Miras/Lezzet tema seçici, temaya özel rekor ve paylaşım kartı, yayıncı ekranı; lezzet için ayrı kapak ama aynı oyun kimliği ve sesleri.
+- 15 oyun ve 15 ayrı müzik/74 olay sesi korunur; yeni oyun sayısı eklenmedi.

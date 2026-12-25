@@ -39,3 +39,28 @@ body[data-host-mode="true"] #options button.long-name{font-size:clamp(1rem,2.1vw
 #arena:focus{outline:none}
 @media(max-height:460px) and (min-width:600px){body[data-host-mode="true"] #feedback{line-height:1.2;padding:2px 0}body[data-host-mode="true"] #source{font-size:.72rem;line-height:1}body[data-host-mode="true"] .host-banner{margin-bottom:2px;padding-bottom:1px}body[data-host-mode="true"] .choices{padding:5px}body[data-host-mode="true"] .controls{margin-top:1px}}
 @media(max-height:460px) and (min-width:600px){body[data-host-mode="true"][data-scene="arena"] header .tools button{min-height:29px;padding:3px 7px}body[data-host-mode="true"] .game-head>button{min-height:34px;padding:5px 9px}body[data-host-mode="true"] .time{margin:3px 0}body[data-host-mode="true"] .marks{margin-bottom:3px}}
+/* Two independent case files, same controls. */
+.theme-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px;background:#282631;border:1px solid #74665b;padding:4px;border-radius:9px}
+.theme-switch a{display:flex;align-items:center;gap:8px;justify-content:center;min-height:42px;padding:6px;font-weight:800;color:#e3d6cb;text-decoration:none;border-radius:5px;font-size:.95rem}
+.theme-switch a span{font:700 .7rem monospace;opacity:.8}
+.theme-switch a[aria-current=page]{color:#22212b;background:#f2c17a}
+.theme-switch a:focus-visible{outline:3px solid #ffdfaa;outline-offset:2px}
+body[data-theme=lezzet] .theme-switch a[aria-current=page]{background:#ffc58f}
+body[data-theme=lezzet] .paper h2{font-size:clamp(1.45rem,2.9vw,2.8rem);line-height:1.1}
+body[data-theme=lezzet] .intro .stamp{border-color:#d69865;color:#d69865}
+body[data-host-mode=true][data-theme=lezzet] .paper h2{font-size:clamp(1.45rem,3.15vw,3.9rem)}
+@media(max-height:460px) and (min-width:600px){body[data-theme=lezzet] .paper h2,body[data-host-mode=true][data-theme=lezzet] .paper h2{font-size:1.25rem}}
+@media(max-width:360px){
+ .theme-switch{margin-bottom:8px}
+ .theme-switch a{min-height:38px;padding:4px}
+ .menu .panel{padding:12px}
+ .menu .panel h2{margin:8px 0}
+ .menu .panel p{margin-bottom:8px}
+ body[data-theme=lezzet] .paper{padding:10px}
+ body[data-theme=lezzet] .paper h2{font-size:1.4rem;margin:6px 0}
+ body[data-theme=lezzet] .clues li{padding:5px 0;min-height:41px;font-size:.88rem}
+ body[data-theme=lezzet] #options button{min-height:54px;font-size:.95rem;padding:7px}
+ body[data-theme=lezzet] #feedback{padding:6px 0;font-size:.9rem}
+ body[data-theme=lezzet] .controls{margin-top:8px}
+}
+@media(max-width:360px){body[data-theme=lezzet] #feedback{padding:3px 0}body[data-theme=lezzet] .controls{margin-top:5px}}
