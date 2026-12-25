@@ -1,3 +1,44 @@
+# 26 Aralık 2026 — Batuhan Yenipınar'ın yeni çalışma düzeni (öncelikli)
+
+**Bu bölüm, önceki devir notlarıyla çelişirse geçerlidir.** Kaynak: Batuhan'ın 25 Aralık gecesi verdiği `dot-kuzgun-gorevi.md` ve son açıklaması. Yalnız kuzgungames.com.tr, test edilmiş önemli geliştirmeleri yayınlama yetkisi 27 Aralık 19:10 TRT'ye kadar. Kullanıcı uzatmadıkça dur. Küçük saatlik sürüm değil, bir oyunun büyük oynanış adımı tamamlanana dek aynı oyunda kal. İlk oyun Kelime Rotası. Önce oyna/ölç/araştır, sonra kod.
+
+## İş bölümü — dosya sınırları
+
+- **Claude:** Kutu Kapışması, Bilgi Merdiveni, Çatı Kuryesi, Günün Nöbeti, Şerit Kaçışı, Yıldırım Refleks; bütün ses dosyaları/kodu (`portal/sound.js`, `portal/game-audio.js`, `portal/audio-profiles.js`, `portal/sfx/`, `portal/audio/`); ana sayfa `index.html`, `portal/home.*`, ortak `portal/oyun/`. Bunlara dokunma; gerekeni burada **Claude'a not** olarak yaz.
+- **Dot:** Kelime Rotası, Şehir Dedektifi, Mahalle Maçı, Plaka Kapışması, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla (bu sırayla); ayrıca SEO, yayıncı modu ve şartlar karşılanınca yeni oyun. Yeni oyunun katalog kaydı yalnız `portal/arcade.js`; ana sayfanın çizimini değiştirme.
+- Başlangıçta ve her push'tan hemen önce güncel main'i çek, diğer değişiklikleri koru. Force push yok, commit son V1.xx numarasına göre. Bu devir güncellemesi bir oyun sürümü değildir.
+
+## Büyük adımlar (önce bildirilen bozuklukları yeniden doğrula)
+
+1. **Kelime Rotası 5,5:** Türkçe harfi olmayan klavyede cekic/çekiç cezası ve gelecekteki arşiv erişimi; doğrudan kutulara harf yazma, oyun içi Türkçe klavye, en az 90 günlük farklı bulmaca, özgün kelime oyunlu ipuçları, zor mod; Kuzgo yazar, günlük tuzak kelimesi bonusu.
+2. **Şehir Dedektifi 6:** günlük tekrar rekor açığını kapat; 81 il, il başına en az 6 doğrulanmış ipucu, yanlış tahminde harita ve mesafe; Kuzgo dedektif ortağı, üç tahminden biri şaka.
+3. **Mahalle Maçı 6,5:** şut gücü/falso, gol kutlaması, mahalle takımları, kupa/lig, kale önü beklemesi ve zor gol dengesini düzelt; Kuzgo hakem/spiker (etkisi kapatılabilir).
+4. **Plaka Kapışması 6,5:** çizginin metne taşması, 0,36 sn yanlış cevabı; açıklama + harita, bilinmeyeni tekrar soran çalışma, ana tekrar düğmesi; Kuzgo yol arkadaşı.
+5. **Mahalle Dolmuşu 6,5:** beşinci hat yıldız sınırını düzelt; bekleyen ve sabrı azalan yolcular, koltuk sınırı, farklı yol seçenekleri, günlük hat; Kuzgo muavin/tek trafik ipucu.
+6. **Mangala 6,5:** 200 oyunda Normal açılış çeşitliliği düşük; eşdeğer hamle seçimi, sınırlı ipucu (puandan düşer), ipuçsuz rozet, ana 5 set; Kuzgo kahve ustası.
+7. **Okey 6,5:** sürükle bırak ıstaka/boşluk, 20'den düşmeli maç, gösterge, 3 rakip seviyesi ve çift/okey bitişi; Kuzgo dördüncü rakip (oyunsal blöf). Para/bahis çağrışımı yok.
+8. **Fener ve Poyraz 7:** çözümü söyleyen metni istekli ipucuna çevir, mobil sahne doldursun, yatay uyarı, su/diken çeşitliliği, en az 20 oda; Kuzgo saklı tüy/rozet, isteğe bağlı ipucu.
+9. **Klasik Tavla 7,5:** Normal/Zor/Kolay gerçek ayrışma, 5 puana kadar maç/mars, dönen zar, sürüklenen pul/tek dokunuş (300 dokunuşu yarıya); Kuzgo rakip ve seviyeye göre huy.
+- En az üç mevcut oyun 8/10 olmadan yeni oyun yok. Yeni fikir 10 sn içinde anlaşılmalı, Türkiye'ye özgü, paylaşma ve ertesi gün dönme sebebi açık olmalı.
+
+## Tasarım ve yöntem
+
+- Her oyun kendi dünyası, fontu, renkleri; sahne ekranı dolu, oyun sırasında dikey kaydırma yok, en az 16px yazı/44px dokunma, tek ana düğme, kayıpta "Tekrar oyna", en çok 2 dokunuş, gerçek sahne kapağı, azaltılmış hareket desteği; emoji, hazır ikon yığını, parlak AI görünümü yok.
+- **Kuzgo her oyunda gerçek etkili:** yalnız mevcut `img/kuzgo.webp` ve `portal/brand/kuzgo-gamer.webp`, en az 20 kısa doğal/esprili cümle (≤60 karakter, art arda aynı değil, kırıcı değil), süre/alanı kapatmaz, bekletmez, yarışmalı/günlükte eşit. Claude'un ortak Kuzgo bileşeni gelince kullan; öncesinde yalnız oyun içinde küçük tut.
+- Büyük adım sırası: tam mobil tur + sıkılma anını saniyesiyle yaz; Node yüzlerce simülasyon (tek kazanma yolu, zorluk, tekrar, cevap sızıntısı, boş puan); üç gerçek oyunu Firecrawl ve GameGene ile incele, kopyalama; tek cümle seçim/risk/ödül; çekirdek gri prototip; anlamlı bekleme/vuruş/sonuç; yenileme, geri dönüş, sekme, hızlı dokunma, döndürme, sessiz test; yan yana eski/yeni oyna, bariz daha iyi değilse yayınlama.
+- **Ses:** yeni ses/müzik üretme, ElevenLabs kullanma. Claude gerçek kayıtları hazırlıyor; mevcut olayları doğru anda çağır. Gereken yeni olay için oyun `SESLER.md`: olay adı/zamanı/ses tanımı. Efekt başlangıçta açık, müzik kapalı; kullanıcı tercihi korunur.
+- Araçlar: GitHub, tarayıcı, Firecrawl zorunlu ve kurulu; GameGene resmi dizinde bulunamadı (kullanıcıya bildirildi, izinsiz alternatif eklenti yok); Figma, Canva, Adobe kurulu. Subframe/Mint/Icons8 dizinde bulunamadı; Meshy var ancak kurulu değil, yalnız 3D zorunlu olduğunda ve kredi satın almadan. Hesap açma, parola, ücretli plan/deneme/kredi/kontrat yok. Depodaki araştırmayı tekrar etme. Beceri olarak tasarım, browser oyun, animasyon, performans/erişilebilirlik ve kod denetimine bak; yoksa buradaki kapıyı uygula.
+
+## Yayın kapısı ve iletişim
+
+Hepsi geçmeden oyun yayınlama: güncel main ve Claude dosyalarının korunması; bütün `portal/tests/` + yeni kural testleri; **320/390/430, yatay telefon, geniş ekran** tam tur; kazanma/kaybetme/yarıda bırakma/yenileme/tekrar; eski rekorlar/seri/linkler; Türkçe ve 1.250 biçimi; bilgi içerikli tüm sorular güvenilir kaynakla doğrulanmış; hızlı yükleme/konsol temiz; etkili Kuzgo; eskiye göre bariz daha eğlenceli. Yayından sonra canlıda bir tam tur; bozulursa kendi değişikliğini geri al (diğerinin commit'ini ezme), düzelt. Fiziksel cihaz iddiası yok. Büyük adım sonunda eski/yeni dürüst puan (değerlendirme; gerçek trafik iddiası değil), en fazla 3 fark, deneyemediğin, link + geri dönüş commit'i. Küçük turda mesaj yok; gerekli engel varsa yaz.
+
+**Yasak:** oyun kaldırma/silme, eski rekor sıfırlama, reklam/ödeme/üyelik/izleme/çerez/ortak skor, gizlilik/şartlar/DNS/alan adı/`/test/`/hrafel.com/Kulübe, para/bahis çağrışımı, başka oyunun marka/karakter/müzik/çizim/soru/kodu. Kullanıcıdan izinsiz yapma.
+
+---
+
+# Geçmiş devir notları (yukarıdaki kurallara tabi)
+
 # Kuzgun Oyun portalı — devir
 
 **Kapsam:** Yalnızca kuzgungames.com.tr. Kullanıcı 24 Aralık 01:54'ten 25 Aralık 2026 akşamına kadar geliştirme ve test edilmiş önemli sürümleri yayımlama yetkisi verdi. Hrafel.com, Kulübe mobil oyun, Play Console, DNS, /test/ ve önceki gizlilik/şartlar korunur. Reklam, ücretli hizmet, izinsiz analitik yok.
