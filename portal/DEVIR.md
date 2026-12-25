@@ -1,3 +1,14 @@
+# 26 Aralık 02:29 TRT — Kelime V1.81 TAMAM, yedi oyun dosyası şimdi geçerli
+
+Kelime Rotası yayın commit a81d8d2ae55858bfa9093b48a8e046a78ad60a90, geri dönüş öncesi c0cdbe9546d5d541524cf2afa5ea978c41824879. 11 canlı dosya HTTPS200 birebir, gerçek canlı tarayıcı tam tur 900/900 altın bilet. 390×760 gerçek Kutu/Kelime menü/oyun/bitiş karşılaştırması Batuhan'a gönderildi 02:29 TRT ve dosya eki doğrulandı. Fiziksel iPhone/audio dinleme/native paylaşım yapılmadı. Yeni tramvay kayıt olayları oyun SESLER.md'de Claude'a not. Durum bitti commit 1f1a077f42ccb835041a107187bbcec8e0c38796.
+
+**Bu koşul sağlandığından yedi-oyun-fikirleri.md şimdi tam okundu.** Bir sonraki iş Şehir Dedektifi, sonra Mahalle Maçı, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla. Her biri tek başına, “Önce çiz” → oynanış → yazı/düğme. Aynı 3 görsel kapı, Kutu üç ekran karşılaştırması gönderilmeden sıradakine geçme. İş bölümü, güvenlik, eski kayıt/link, hiçbir yeni ses üretmeme, GameGene yok ve başka eklenti kurmama aynen. Bu yeni dosyada Şehir ilk yayını 37 il olarak tarif edildi, 81'e haftalık ekleme; daha eski 81 başlangıç talebi bununla güncellendi.
+
+- Şehir: gece tek lambalı dedektif masası, kâğıt Türkiye haritası, paket ve dört eşya; 3 vaka, 100 puan, yeni eşya -20, yanlış iğne -15 min10, süre yok, bir sahte (ilk asla), doğru ili bulunca sahteyi seç +30. Haritada iğne batır, doğru il pop-up, kırmızı ip, yanlışta gerçek mesafe/yön; doğru yerde bavullu Kuzgo. Zor Üç Bavul altı eşya üç il, beraber doğrulama. İlk günlük kayıt değişmez, harita koleksiyon, Miras/Lezzet kaynakları, yayıncı/?tema=lezzet/?set= ve iki eski kayıt. İlk sahne: iğne ve açılan il. `plaka-oyunu/iller.js` Natural Earth kamu malı sınır dosyasını yalnız oku ve kendi klasörüne kopyala, asla Plaka'ya yazma.
+- Diğer oyunların ayrıntılı sırası ve sahne anları için Batuhan'ın yedi-oyun-fikirleri.md dosyasını kullan; kopya/IP yok. Her oyunda 3 referans ve gerçek oyun, görsel/işlev/test kapısı. Eski sürümleri silme.
+
+---
+
 # 26 Aralık 2026 02:02 TRT — sonraki yedi oyun talimatı (öncelikli)
 
 Batuhan `yedi-oyun-fikirleri.md` dosyasını verdi. Kelime Rotası gerçek yayın kapısından geçip 390×760 Kutu yan yana resmini kendisine göndermeden dosyayı açma veya okuma. Şu ana kadar okunmadı. Ancak bu koşul tamamlandıktan sonra sırayla Şehir Dedektifi, Mahalle Maçı, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla. Her biri için dosyadaki “Önce çiz” anı → oynanış → en son yazı/düğme. Biri kapıdan geçmeden ötekine başlama. Her bitişte Kutu'nun menü/oyun/bitiş ekranlarıyla gerçek karşılaştırma resmini Batuhan'a gönder. Eski rekor ve bağlantıları koru. 01:51 son talimat: GameGene resmi dizinde arandı ve bulunamadı; başka eklenti kurma.
