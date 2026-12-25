@@ -54,14 +54,14 @@ function update(){
  const n=rounds.indexOf(round);$('caseNo').textContent=(n+1)+'. vaka';$('score').textContent=(rounds.slice(0,n).reduce((a,r)=>a+E.points(r),0)+(round.correct?E.points(round):round.base))+' puan';
  $('progress').replaceChildren(...rounds.map((r,i)=>{const e=document.createElement('i');e.className=r.fake!==null?'done':i===n?'current':'';return e}));$('progress').setAttribute('aria-label',(n+1)+' / 3 vaka');
  $('objectLabels').replaceChildren(...round.round.objects.map((o,i)=>{const b=document.createElement('button');b.type='button';b.dataset.item=i;const label=document.createElement('span');label.textContent=round.open[i]?objectNames[o.type]:('Aç · −20');b.append(label);b.setAttribute('aria-label',round.open[i]?objectNames[o.type]+': '+o.text:'Kapalı eşya '+(i+1)+', açmak 20 puan');if(i===selected)b.classList.add('selected');if(round.fake!==null&&o.fake)b.classList.add('fakeCorrect');if(round.fake===i&&!o.fake)b.classList.add('fakeWrong');b.onclick=()=>object(i);return b}));
- $('clue').textContent=round.correct&&round.fake!==null?round.round.fact:round.round.objects[selected].text;
+ $('clue').textContent=round.correct&&round.fake!==null?E.names[round.round.objects[selected].code-1]+': '+round.round.objects[selected].text:round.round.objects[selected].text;
  $('source').hidden=round.fake===null;if(round.fake!==null){const o=round.round.objects[selected];$('source').href=o.source;$('source').textContent='Kaynak: '+o.sourceLabel+' ↗'}
  $('search').hidden=round.correct;$('suspect').hidden=!round.correct||round.fake!==null;$('suspect').disabled=selected===0;$('next').hidden=round.fake===null;$('next').textContent=n===2?'Dosyayı kapat':'Sonraki paket';
  if(round.correct&&round.fake===null)$('feedback').textContent='Eşyaları oku. Başka ilden geleni işaretle: +30 puan.';
  saveDraft();dirty=true;if(layout)placeObjects()
 }
 function object(i){if(round.correct&&round.fake===null){selected=i;cue('dokun');update();return}
- selected=i;if(E.reveal(round,i)){cue('esya');$('feedback').textContent='Yeni eşya açıldı. −20 puan.'}else cue('dokun');update();if(round.fake!==null)$('clue').textContent=round.round.objects[i].text}
+ selected=i;if(E.reveal(round,i)){cue('esya');$('feedback').textContent='Yeni eşya açıldı. −20 puan.'}else cue('dokun');update();if(round.fake!==null)$('clue').textContent=E.names[round.round.objects[i].code-1]+': '+round.round.objects[i].text}
 $('suspect').onclick=()=>{if(selected===0)return;const res=E.suspect(round,selected);if(!res)return;cue(res.correct?'sahte':'yanlis');update();$('feedback').textContent=res.correct?'Sahteyi buldun! +30 puan.':'Sahte eşya: '+objectNames[round.round.objects[res.actual].type]+'. Başka ilden gelmiş.'};
 function commit(code){if(!code||scene!=='play'||round.correct)return;const q=E.guess(round,code);if(!q)return;animation={kind:q.correct?'correct':'wrong',start:performance.now()};cue('igne');setTimeout(()=>{if(scene==='play'&&animation)cue(q.correct?'sehir':'ipKop')},reduce?0:100);update();$('feedback').textContent=q.correct?E.names[code-1]+'! Kuzgo yakalandı. Eşyaları oku, sahteyi işaretle.':q.km+' km, '+q.direction+' ara. −15 puan.';dirty=true}
 function xy(e){const b=canvas.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
