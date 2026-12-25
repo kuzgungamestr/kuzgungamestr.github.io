@@ -283,7 +283,7 @@ function seviyeYaz(){$('seviyeAd').textContent=M.SEVIYE[K.seviye].ad;$('seviye')
 function selam(y){
  const n=K.il.length,sira=M.komsu(K.konum).find(x=>!K.il.includes(x));
  if(y)return sec(['Nerede kaldın? Motor sıcak.','Yolun ortasında bıraktın beni!','Hadi, '+M.ad(y.yol.at(-1))+' bekliyor.']);if(cagriGun)return'Arkadaşın meydan okuyor!';if(!n)return sec(['Atla, Türkiye turuna çıkıyoruz!','Plakaları bil, ben yolu bilirim.']);if(n===81)return'81 il bitti. Maratona ne dersin?';
- return sec([n+' il cepte, '+(81-n)+' il kaldı.','Cam kenarı benim, haberin olsun.',...(gunSeri()>1?[gunSeri()+' gün üst üste, helal!']:[]),...(sira?['Sıradaki durak '+M.ad(sira)+' mı?']:[])]);
+ return sec([n+' il cepte, '+(81-n)+' il kaldı.','Cam kenarı benim, haberin olsun.',...(gunSeri()>1?[gunSeri()+' gün üst üste, helal!']:[]),...(sira?['Sırada '+M.ad(sira)+' var.']:[])]);
 }
 function menu(){
  kosu++;s=null;S.q=null;S.evre='bos';S.t=0;S.hiz=S.hedefHiz=2.6;S.gun=S.gunHedef=menuSaat();S.bolge=M.bolge(K.konum);S.eski=null;S.gecis=1;menuKarga();gorun('menu');$('menu').scrollTop=$('torpido').scrollTop=0;
