@@ -10,7 +10,7 @@ const art={
 };
 const games=[
 {id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/plaka-oyunu/kapak.svg?v=2" alt="">',desc:'Plakayı oku, 81 ili dolaş. Kuzgo yol arkadaşın.',href:'/plaka-oyunu/'},
-{id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Yeni',tags:['Yarışma'],art:'<img src="/sehir-dedektifi/kapak.svg" alt="">',desc:'Miras ve yöresel lezzetler. Üç ipucu, günlük yarış ve yayıncı modu.',href:'/sehir-dedektifi/'},
+{id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Günlük',tags:['Yarışma'],art:'<img src="/sehir-dedektifi/kapak-v3.webp?v=1" alt="">',desc:'Günde üç gizli paket. Haritaya iğneyi batır, Kuzgo’yu yakala.',href:'/sehir-dedektifi/'},
 {id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<picture><source media="(max-width:580px)" srcset="/fener-ve-poyraz/mobile.svg"><img src="/fener-ve-poyraz/kapak.svg" alt=""></picture>',desc:'İki arkadaş, sekiz oda. Kapıları ve köprüleri birlikte aç.',href:'/fener-ve-poyraz/'},
 {id:'kutu',title:'Kutu Kapışması',cat:'Yarışma',type:'Yeni',art:'<img src="/kutu-yarismasi/kapak.svg?v=2" alt="">',desc:'Kuzgo teklif veriyor, bazen yalan söylüyor.',href:'/kutu-yarismasi/'},
 {id:'merdiven',title:'Bilgi Merdiveni',cat:'Yarışma',tags:['Bilgi'],type:'Yeni',art:'<img src="/bilgi-yarismasi/kapak.svg?v=2" alt="">',desc:'Konunu seç, bil ve tırman. 6 merdiven, 285 soru.',href:'/bilgi-yarismasi/' },

@@ -1,3 +1,9 @@
+# 26 Aralık 02:50 TRT — Şehir Dedektifi V1.82 yayın adayı
+
+Kelime V1.81 canlı ve görsel gönderildi; Şehir 37 il ile sahne-first yeniden kuruldu. Harita iğnesi, gerçek yaklaşık uzaklık/yön ve kırmızı ip, dört eşya (ilk gerçek, bir başka ilden), şehir açılır ve Kuzgo bavulla çıkar; süre yok, sahte +30, üç bavul toplu. Yeni kayıt yalnız ilk günlük, eski iki anahtar ve eski URL eski.html ile korunur. Yedi oyun sırası değişmez. Canlı test ve karşılaştırma tesliminden önce tamamlandı işareti yok. Claude'a not: SESLER.md yeni oyun ses anları; ortak ses ve Plaka'ya dokunulmadı.
+
+**Yeni pano kuralı (Batuhan 02:48):** portal/dot-simdi.json gerçek adımda dört alan; portal/dot-oyunlar.json yalnız canlıda doğrulanan oyunun tek satırı, durum yeni/yapim/sira, gerçek yayın saati ISO, kısa not, gerekiyorsa gerçek katalog kapağı resim (listede olmayan oyunda ad). Başka satır/virgül ve portal/claude-oyunlar.json değişmez. Her push öncesi son hali çek ve node portal/tests/durum.cjs. Kişisel bilgi/anahtar/bağlantı yok. Kelime satırındaki yeni kapak b92dd91e0371808ec0c116eb67ca8d83447afea3 ile doğrulandı.
+
 # 26 Aralık 02:29 TRT — Kelime V1.81 TAMAM, yedi oyun dosyası şimdi geçerli
 
 Kelime Rotası yayın commit a81d8d2ae55858bfa9093b48a8e046a78ad60a90, geri dönüş öncesi c0cdbe9546d5d541524cf2afa5ea978c41824879. 11 canlı dosya HTTPS200 birebir, gerçek canlı tarayıcı tam tur 900/900 altın bilet. 390×760 gerçek Kutu/Kelime menü/oyun/bitiş karşılaştırması Batuhan'a gönderildi 02:29 TRT ve dosya eki doğrulandı. Fiziksel iPhone/audio dinleme/native paylaşım yapılmadı. Yeni tramvay kayıt olayları oyun SESLER.md'de Claude'a not. Durum bitti commit 1f1a077f42ccb835041a107187bbcec8e0c38796.

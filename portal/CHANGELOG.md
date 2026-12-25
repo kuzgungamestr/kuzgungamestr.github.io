@@ -1,5 +1,12 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## V1.82 · Şehir Dedektifi — dedektif masası (26 Aralık 2026)
+- Tek lambalı gece masası, doğal il haritası, fiziksel paket ve dört eşya; il büyüteci, iğne, yanlışta gerçek yaklaşık kilometre/yön ve kopan ip, doğru il açılır kâğıt sahnesi ve bavullu Kuzgo.
+- 37 kaynaklı il, ilk hafta 21 farklı il, üç günlük vaka; eşya −20, yanlış iğne −15 (min10), sahte eşya +30, süre yok. Üç bavul toplu doğrulama, harita koleksiyonu, ilk günlük puan değişmez; yarım kalan günlük tur yenilemede devam eder, alıştırma onu silmez.
+- Eski Miras/Lezzet, yayıncı ve set URL'leri, iki eski kayıt ayrı; yeni ortak tohumlu meydan okuma. Gerçek sahne kapağı, mevcut ses çağrıları ve Claude'a SESLER.md.
+- Görsel kapı: 390 üç ekran Kutu ile kıyas, üç tasarım turu. 5 viewport gerçek tam tur, 366 günlük tohum, 6561 uzaklık, eski URL ve kayıt, yeni paylaşım, üç bavul, dokunma. Canlı test dağıtımdan sonra.
+
+
 ## V1.81 · Kelime Rotası — tramvay mahallesi (26 Aralık 2026)
 - Form yerine dünya: akşam sokağı, kırmızı tramvay, kuşbakışı mahalle, taş harfler, ray, hareket ve tema son durağı; aynı sahnede menü/oyun/biletli bitiş. Paytone One/Rubik, gerçek sahne kapakları, karanlık renk düzeni.
 - Kesişen 104 bulmacanın geometri/yanıtı korunarak 624 konuşma dili ipucu; otomatik 180ms kontrol, taşın 140ms kutuya uçuşu, doğru ray/tramvay, yanlış fren ve yanlış harflerin geri düşmesi. Kuzgo üç kesişmeyen harfi çalar; +50 iade, -20 geri al, tek riskli soru. Normal taşlar, zor sefer Türkçe Q ve üç can; yeni bilet puanı 900 üst sınır, eski puan ayrı.
