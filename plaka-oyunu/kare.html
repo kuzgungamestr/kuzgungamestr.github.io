@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Boy denemesi</title><style>body{margin:8px;background:#888;display:flex;gap:10px;align-items:flex-start}iframe{border:0;flex:none;background:#fff}</style><script>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Boy denemesi</title><style>body{margin:8px;background:#888;display:flex;gap:10px;align-items:flex-start}iframe{border:0;flex:none;background:#fff}</style><body><script>
 // kare.html?k=402x728:yeni.html,402x728:index.html  (deneme: telefon boylari yan yana)
-for(const p of (new URLSearchParams(location.search).get('k')||'402x728:yeni.html').split(',')){const [b,y]=p.split(':'),[w,h]=b.split('x'),f=document.createElement('iframe');f.width=w;f.height=h;f.src=y;document.currentScript.after(f)}
+for(const p of (new URLSearchParams(location.search).get('k')||'402x728:yeni.html').split(',')){const [b,y]=p.split(':'),[w,h]=b.split('x'),f=document.createElement('iframe');f.width=w;f.height=h;f.src=y;document.body.append(f)}
 </script>
