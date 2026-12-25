@@ -11,7 +11,40 @@ if(tarih)tarih.textContent=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:
 const ara=document.getElementById('search');
 ara.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ara.blur();document.getElementById('tum-oyunlar').scrollIntoView({block:'start'})}});
 // Klavye odagi sokakta gezerken yer gorunur kalsin.
-for(const y of document.querySelectorAll('.spot'))y.addEventListener('focus',()=>{const a=y.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.left<b.left||a.right>b.right)kaydir.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
+for(const y of document.querySelectorAll('.spot,.kuzgo,.oneri-dugme'))y.addEventListener('focus',()=>{const a=y.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.left<b.left||a.right>b.right)kaydir.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
 // Telefonda sokak kahvehanenin onunden acilir.
-if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*.42)-kaydir.clientWidth/2;
+if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*.444)-kaydir.clientWidth/2;
+// Sokak sesleri: ses acikken yere basinca kisa ses calar, oyun hemen ardindan acilir. Ses kapaliyken baglantilar oldugu gibi calisir.
+const sesAcik=()=>document.querySelector('[data-sound-toggle]')?.getAttribute('aria-pressed')==='true',cal=ad=>window.KuzgunSound?.play(ad);
+let gidiyor=0;
+function git(adres){location.href=adres}
+function yeriAc(e,ad,adres){
+ if(!sesAcik())return;
+ cal(ad);
+ if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(gidiyor)return;
+ gidiyor=setTimeout(()=>{gidiyor=0;git(adres)},280);
+}
+// Basildigi anda oyun sayfasi arkada istenir, boylece ses acilisi geciktirmez.
+const istenen=new Set();
+function hazirla(adres){if(!sesAcik()||istenen.has(adres))return;istenen.add(adres);const l=document.createElement('link');l.rel='prefetch';l.href=adres;document.head.append(l)}
+window.addEventListener('pageshow',()=>{clearTimeout(gidiyor);gidiyor=0});
+const yerler=[...document.querySelectorAll('.spot')].map(y=>({y,id:y.id.slice(4),adres:y.getAttribute('href'),ad:y.getAttribute('aria-label').replace(' oyununu aç','').replace(/^.*: /,'')}));
+for(const o of yerler){o.y.addEventListener('pointerdown',()=>hazirla(o.adres));o.y.addEventListener('click',e=>yeriAc(e,o.id,o.adres))}
+// Kuzgo: basinca oter ve rastgele bir oyun onerir. Hepsi cikmadan ayni oyun tekrar gelmez.
+const kuzgo=document.getElementById('kuzgo'),oneri=document.getElementById('oneri'),ac=document.getElementById('oneriAc'),baska=document.getElementById('oneriBaska');
+let torba=[],secili=null;
+function oner(){
+ if(!torba.length){torba=yerler.slice();for(let i=torba.length;i>1;){const j=Math.floor(Math.random()*i--);[torba[i],torba[j]]=[torba[j],torba[i]]}if(torba.at(-1)===secili)torba.reverse()}
+ secili=torba.pop();
+ document.getElementById('oneriAd').textContent=secili.ad;ac.setAttribute('href',secili.adres);ac.setAttribute('aria-label',secili.ad+' oyununu aç');
+ oneri.removeAttribute('display');oneri.parentNode.classList.add('onerili');
+ document.getElementById('kuzgoDuyuru').textContent='Kuzgo '+secili.ad+' oyununu öneriyor.';
+ kuzgo.classList.remove('gak');void kuzgo.getBoundingClientRect();kuzgo.classList.add('gak');cal('kuzgo');
+ const a=oneri.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.right>b.right-8)kaydir.scrollLeft+=a.right-b.right+10;
+}
+function kapat(){if(!secili)return;const odak=oneri.contains(document.activeElement);oneri.setAttribute('display','none');oneri.parentNode.classList.remove('onerili');if(odak)kuzgo.focus()}
+for(const d of [kuzgo,baska]){d.addEventListener('click',oner);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)oner()}})}
+ac.addEventListener('pointerdown',()=>secili&&hazirla(secili.adres));ac.addEventListener('click',e=>yeriAc(e,secili.id,secili.adres));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
 })();

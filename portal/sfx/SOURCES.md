@@ -71,3 +71,6 @@ Opt-in sonrasında oyun başına 1 kısa MP3 decode (Nöbet/Şerit ayrıca ortam
 
 ### V1.39 — recorded Foley refinement
 All audio is still edited real CC0 recorded material. Four updated packs have cache-safe file names; other packs byte-identical. Tavla three actual wooden-table dice cuts from Joseph Sardin 2 dés sur table en bois; Mahalle Maçı two actual crowd applause cuts; both use transient dynamics compression on recordings. Şerit actual switch/door/blinker clips for pedal controls and split checkpoints (stylized tactile feedback, not authentic pedal recording). Dolmuş separate recorded door/footstep/sliding-door cues for boarding/alighting/combined stop. Full source, clip interval, SHA-256 and license in WORLD-SOUNDS.json. MIX-LEVELS.json contains decoded per-variant measurement and gain; four concurrent voices individually peak-capped at 0.22. No generated music or effects. Existing CC0 ambience preserved.
+
+### Ana sayfa sokak sesleri (world-sokak.mp3)
+15 yerin kısa sesi, bu klasördeki mevcut CC0 kayıtlardan kesildi (plate-touch, thunk, step1-3, pencil-mark, ceramic-tap/2, dice-roll1, stone-tap/2, plate-lock/alt, ball-kick1, match-whistle, gate-open, world-kutu, world-merdiven, card, world-refleks, traffic-horn, road-interior). Kuzgo'nun üç gak sesi kayıt değildir, kodla üretildi. Yalnız ses açıkken iner.
