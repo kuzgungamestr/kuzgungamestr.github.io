@@ -394,3 +394,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kuzgo yanda uçuyor: cevizini koyduğu konu daha zor ama iki basamak; akıl veriyor ve ne kadar emin olduğunu söylüyor.
 - Günün merdiveni herkese aynı kartlarla, madalya ve paylaşım satırıyla. Sesler gerçek kayıt (`portal/oyun/ses/bilgi-v1.mp3`).
 - Yayıncı modu ve paylaşılmış 12 soruluk turlar aynen çalışır (`yayin.html`, `tur.html`).
+
+## V1.84 — Plaka Kapışması'nın açılış ekranı yenilendi (Batuhan'ın isteği)
+- Sahne önde: tabela, bütün araç ve plakası, torpidoda büyük Kuzgo. Kuzgo öndeki plakanın ilini sorar, sonra söyler. Gün saatine göre sabah, öğle, akşam ve gece.
+- Tek ana düğme: yarım kalan yolculuk varsa "Yola devam et", yoksa "Yola çık". Zorluk vites düğmesinde; Günün yolu, İki kişi ve Maraton alt sırada; harita ve sıradaki unvan tek kartta.
+- Kayıtlar değişmedi.

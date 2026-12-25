@@ -1,6 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Boy denemesi</title><style>body{margin:8px;background:#888;display:flex;gap:10px;align-items:flex-start}iframe{border:0;flex:none;background:#fff}</style><body><script>
-// kare.html?k=402x728:yeni.html,402x728:index.html&ornek=1&gun=.3
-const s=new URLSearchParams(location.search),g=n=>new Date(Date.now()+108e5-n*864e5).toISOString().slice(0,10);
-if(s.get('ornek')){localStorage.setItem('kuzgun-plaka-v2',JSON.stringify({v:2,il:[34,16,35,58,50,38,55,28,29,77,41,54,25,7,1,63,47,71],konum:34,seviye:0,rekor:5122,gun:{[g(1)]:{p:3100},[g(2)]:{p:4200}},maraton:0,tanidi:{},yolculuk:2}));localStorage.removeItem('kuzgun-plaka-surer')}
-for(const p of (s.get('k')||'402x728:yeni.html').split(',')){const [b,y]=p.split(':'),[w,h]=b.split('x'),f=document.createElement('iframe');f.width=w;f.height=h;f.src=y;if(s.get('gun'))f.onload=()=>{const S=f.contentWindow.__plaka?.S;if(S)S.gun=S.gunHedef=+s.get('gun')};document.body.append(f)}
-</script>
