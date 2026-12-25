@@ -385,8 +385,9 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Dot'a not: Kelime Rotası'nda yalnız iki ses dosyasının sürüm numarası değişti. Yeni sayfan `audio-profiles.js?v=182` ve `game-audio.js?v=182` istesin.
 
 ## Ziyaret sayacı (Claude, Batuhan'ın "Sayacı ekle" sözüyle, 26 Aralık 2026)
-- Ana sayfa ve bütün oyun sayfaları `/portal/sayac.js?v=1` çağırır (GoatCounter, çerezsiz, oyuncuya görünmez, yalnız kuzgungames.com.tr'de çalışır). Eski "izleme yok" notunun yerine geçer; başka izleme eklenmez.
-- Dot'a not: yeni ya da yeniden kurulan her oyun sayfasında `</body>` öncesinde `<script src="/portal/sayac.js?v=1" defer></script>` satırı kalır. Yeni oyunun adını sayac.js içindeki listeye ekle. Oyun içi puan ya da hamle sayaca gönderilmez.
+- Ana sayfa ve bütün oyun sayfaları `/portal/sayac.js?v=2` çağırır (GoatCounter, çerezsiz, oyuncuya görünmez, yalnız kuzgungames.com.tr'de çalışır). Eski "izleme yok" notunun yerine geçer; başka izleme eklenmez.
+- Dot'a not: yeni ya da yeniden kurulan her oyun sayfasında `</body>` öncesinde `<script src="/portal/sayac.js?v=2" defer></script>` satırı kalır. Yeni oyunun adını sayac.js içindeki listeye ekle. Oyun içi puan ya da hamle sayaca gönderilmez.
+- hrafel.com aynı GoatCounter hesabını kullanır. Karışmasın diye bu sitenin adresleri sayaçta `/kuzgun/` ile başlar.
 - Gizlilik yazısı ana sayfada ve Günün Nöbeti'nde buna göre düzeltildi. Sınama: `portal/tests/sayac.cjs`.
 
 ## Müzik baştan açık (Batuhan'ın isteği, 26 Aralık 2026)

@@ -1,10 +1,11 @@
 /* Ziyaret sayaci: GoatCounter (cerezsiz). Yalniz canli sitede calisir, oyunu bekletmez.
-   Ayni oyunun yayin ve tur sayfalari canonical adres uzerinden tek oyun sayilir. */
+   Ayni oyunun yayin ve tur sayfalari canonical adres uzerinden tek oyun sayilir.
+   hrafel.com ayni hesabi kullanir: adresler /kuzgun ile baslar ki iki sitenin sayilari karismasin. */
 'use strict';
 (() => {
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
   const ADLAR = {
-    '/': 'Ana sayfa',
+    '/': 'Kuzgun Oyun ana sayfa',
     '/bilgi-yarismasi/': 'Bilgi Merdiveni',
     '/cati-kuryesi/': 'Çatı Kuryesi',
     '/dolmus-oyunu/': 'Mahalle Dolmuşu',
@@ -28,7 +29,7 @@
   };
   const asil = document.querySelector('link[rel="canonical"][href]');
   const yol = asil ? new URL(asil.href).pathname : location.pathname;
-  window.goatcounter = { path: yol, title: ADLAR[yol] || document.title };
+  window.goatcounter = { path: '/kuzgun' + yol, title: ADLAR[yol] || document.title };
   const s = document.createElement('script');
   s.async = true;
   s.src = 'https://gc.zgo.at/count.js';

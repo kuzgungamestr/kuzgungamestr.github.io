@@ -11,6 +11,6 @@ for(const s of sayfa){const h=fs.readFileSync(path.join(K,s),'utf8');
  assert.strictEqual(h.split('/portal/sayac.js').length-1,1,s+': sayac satiri bir kez olmali');
  const c=(h.match(/<link rel="canonical"[^>]*href="([^"]+)"/)||[])[1];assert(c,s+': canonical yok');
  const r=calistir('kuzgungames.com.tr','/'+s,c);assert.strictEqual(r.ek.length,1);assert.strictEqual(r.ek[0].dataset.goatcounter,'https://kuzgungames.goatcounter.com/count');
- assert.notStrictEqual(r.g.title,'baslik',s+': sayac.js icinde oyunun adi yok');assert(!/[?#]/.test(r.g.path));adlar.add(r.g.path)}
+ assert.notStrictEqual(r.g.title,'baslik',s+': sayac.js icinde oyunun adi yok');assert(/^\/kuzgun\/[^?#]*$/.test(r.g.path),s+': adres /kuzgun/ ile baslamali');adlar.add(r.g.path)}
 for(const h of ['localhost','127.0.0.1','kuzgungamestr.github.io','baska.example'])assert.strictEqual(calistir(h,'/',null).ek.length,0,h);
 console.log(sayfa.length+' sayfa, '+adlar.size+' ayri adres sayiliyor');
