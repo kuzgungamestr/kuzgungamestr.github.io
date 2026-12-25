@@ -188,3 +188,5 @@ Ses yenilemede 4/14 hedefi: Plaka + Fener/Poyraz + Çatı + Nöbet. Bu üçünde
 
 ## V1.47 yeni oyun
 Şehir Dedektifi /sehir-dedektifi/, engine.js + data.js + ui.js + style.css + kapak.svg. Günlük Europe/Istanbul tarih, özel seed doğrulaması, 6 vaka ve 3 ipucu, 100/70/40 puan. Host manuel seçim, pause, 15/20/30 s, sofa/desktop. Gerçek chat bağlı değil. Kaynaklar data.js; kullanıcı linkindeki puan bildirilen hedeftir, sunucuda doğrulanmaz. Yerel key kuzgun-sehir-v1; diğer kayıtlar aynen. 15 ayrı audio profile/74 cue. Private QA not public.
+
+V1.48: Şehir Dedektifi share-card.js, finish sonucu gerçek modelden 1080×1920 canvas PNG; no spoilers, shared set/duration/target URL. Native browser share only after trusted click and navigator.canShare; otherwise download/copy. Aktif hedef normal günlükten ayrıldı; challenge kaydı normal best'i etkilemez. V1.47 15 oyun/74 cue, score/engine/data korunuyor. Private sehir-share-layout-qa fixture never publish.

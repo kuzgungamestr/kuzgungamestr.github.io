@@ -232,3 +232,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 25 il, 75 özgün kaynaklı ipucu, 6 dosya, 3 zorluk, günlük/yeniden seçim/arkadaş hedefi, manuel yayıncı modu.
 - Ayrı mor-kömür/kâğıt dosya görseli, kademeli ipucu/puan göstergesi, yeni panel, özgün müzik ve 5 ayrı efekt.
 - Katalog 15 aktif oyun, diğer 14 oyun ve kayıtları değişmez.
+
+## V1.48 – Şehir Dedektifi paylaşım
+- Gerçek tamamlanmış turun skoru ve altı işaretiyle spoiler içermeyen 1080 × 1920 PNG hikâye kartı; cihazda üretilir, sunucuya yüklenmez.
+- Aynı soru seti ve süreli puan hedefi bağlantısı; kopyalama, destekleniyorsa cihaz paylaşım menüsü, PNG indirme.
+- Meydan okuma sonrasında menüden normal günlük başlatıldığında önceki hedef artık karışmıyor; ayrı günlük cihaz rekoruna kayıt normal çalışıyor.
