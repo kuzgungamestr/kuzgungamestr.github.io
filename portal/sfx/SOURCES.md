@@ -10,7 +10,7 @@ Kaynak: Kullanıcının mevcut Kuzgun-Ses-v1.1-Ek-Paket ses kütüphanesindeki C
 - Soundza: https://github.com/soundza/soundkit/blob/main/LICENSE-AUDIO
 - Arşiv: https://github.com/Robj1925/free-sfx-library
 - Lisans: https://creativecommons.org/publicdomain/zero/1.0/
-Varsayılan sessiz; sadece kullanıcı etkinleştirince kayıtlı ayar ve tarayıcıda kısa efekt oynatma. Sonuç, rekor veya kişisel veri dışarı gönderilmez. Refleks oyunu yeşil sinyal için ses üretmez, böylece sesli oyuncuya ölçüm avantajı verilmez. Ana sayfada müzik yok.
+(25 Aralık 2026: efektler artık baştan açık, ilk dokunuştan sonra çalar.) Önceki kural: Varsayılan sessiz; sadece kullanıcı etkinleştirince kayıtlı ayar ve tarayıcıda kısa efekt oynatma. Sonuç, rekor veya kişisel veri dışarı gönderilmez. Refleks oyunu yeşil sinyal için ses üretmez, böylece sesli oyuncuya ölçüm avantajı verilmez. Ana sayfada müzik yok.
 
 ## V2 — Oyun başına fiziksel kimlik (Plaka / Sarnıç)
 Aşağıdaki 14 yeni efekt **aynı CC0 kaynak paketinden gerçek kayıtlar**; yeni ses üretimi yapılmadı. Gerçek sesler kesildi, kısa fade ve EQ uygulandı, mono 44,1 kHz 96 kbps MP3 çıktısı alındı; bazı olaylar iki gerçek kayıt birlikte düzenlenerek zenginleştirildi. İsimler oyundaki kullanımı anlatır; ör. metal menteşe kaydı gerçek plaka kaydı değil, plaka oturma hissi için Foley'dir.

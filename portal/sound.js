@@ -1,4 +1,4 @@
-/* Kuzgun Oyun: licensed CC0 recorded Foley, opt-in on a real user gesture. */
+/* Kuzgun Oyun: licensed CC0 recorded Foley, on by default, starts with the first user gesture; a saved 'off' stays off. */
 'use strict';
 (()=>{
 const KEY='kuzgun-portal-sound-v1';
@@ -36,8 +36,8 @@ const background=backgrounds[profile];
 const rotations=new Map();
 const Context=window.AudioContext||window.webkitAudioContext;
 let ambientWanted=false,ambientSource=null,ambientPending=false,ambientToken=0;
-let enabled=false,ctx=null,master=null,loaded=new Map(),loading=new Map(),sources=new Set(),generation=0,last=new Map();
-try{enabled=localStorage.getItem(KEY)==='on'}catch{}
+let enabled=true,ctx=null,master=null,loaded=new Map(),loading=new Map(),sources=new Set(),generation=0,last=new Map();
+try{enabled=localStorage.getItem(KEY)!=='off'}catch{}
 function refresh(){
  for(const b of document.querySelectorAll('[data-sound-toggle]')){
   b.setAttribute('aria-pressed',String(enabled&&!!Context));
@@ -51,7 +51,7 @@ function halt(){stopAmbient();generation++;for(const src of sources){try{src.sto
 function getBuffer(name){
  if(loaded.has(name))return Promise.resolve(loaded.get(name));
  if(loading.has(name))return loading.get(name);
- const job=fetch('/portal/sfx/'+name+'.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('sound unavailable');return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).then(b=>{loaded.set(name,b);return b}).catch(()=>null).finally(()=>loading.delete(name));
+ const job=fetch('/portal/sfx/'+name+'.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('sound unavailable');return r.arrayBuffer()}).then(a=>(ctx||new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)).decodeAudioData(a)).then(b=>{loaded.set(name,b);return b}).catch(()=>null).finally(()=>loading.delete(name));
  loading.set(name,job);return job;
 }
 function startAmbient(){
@@ -77,15 +77,17 @@ function play(event,preview=false){
  if(!enabled||!ctx||(!files[event]&&!world?.events[event])||document.hidden)return;
  const now=performance.now(), prior=last.get(event)??-Infinity;if(now-prior<65)return;last.set(event,now);
  const entry=files[event];let file=entry,clip=null,mixGain=null;const variants=world?.events[event];if(variants?.length){let i=rotations.get(event)||0;const variant=i%variants.length;clip=variants[variant];mixGain=mixLevels[profile]?.[event]?.[variant]??null;rotations.set(event,i+1);file=world.file}else if(Array.isArray(entry)){let i=rotations.get(event)||0;file=entry[i%entry.length];rotations.set(event,i+1)}
- const token=generation;getBuffer(file).then(buffer=>{
-  if(!buffer||!enabled||token!==generation||document.hidden||ctx.state!=='running'||(!preview&&performance.now()-now>380))return;
+ // On a phone the very first tap also has to wake the audio device, so wait for it.
+ const token=generation,limit=profile==='sokak'?480:380,awake=ctx.state==='running'?null:ctx.resume();return Promise.all([getBuffer(file),awake]).then(([buffer])=>{
+  if(!buffer||!enabled||token!==generation||document.hidden||ctx.state!=='running'||(!preview&&performance.now()-now>limit))return false;
   try{
    if(sources.size>=4){const oldest=sources.values().next().value;try{oldest.stop()}catch{};sources.delete(oldest)}
    const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;g.gain.value=mixGain??levels[event]??.45;src.connect(g);g.connect(master);sources.add(src);
    src.onended=()=>{sources.delete(src);try{src.disconnect();g.disconnect()}catch{}};
    if(clip){const duration=Math.min(clip[1],buffer.duration-clip[0]);if(duration>0)src.start(0,clip[0],duration)}else src.start();
-  }catch{}
- });
+   return true;
+  }catch{return false}
+ }).catch(()=>false);
 }
 function toggle(){
  enabled=!enabled;if(!enabled)halt();
@@ -94,10 +96,14 @@ function toggle(){
 }
 function onInput(e){if(e.isTrusted&&enabled)activate()}
 document.addEventListener('pointerdown',onInput,{capture:true,passive:true});document.addEventListener('keydown',onInput,{capture:true});
+// A touch only counts as a gesture when it ends, so the tap itself must activate too.
+document.addEventListener('click',onInput,{capture:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-toggle]');if(b){if(e.isTrusted)toggle();return}if(e.isTrusted&&enabled&&e.target.closest('[data-fav],.chip,#gameFavorite,#focus')){activate();play('click')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
 window.addEventListener('pagehide',halt);
-window.addEventListener('storage',e=>{if(e.key===KEY){enabled=e.newValue==='on';if(!enabled)halt();refresh()}});
+window.addEventListener('storage',e=>{if(e.key===KEY){enabled=e.newValue!=='off';if(!enabled)halt();refresh()}});
 window.KuzgunSound={play,ambience};
+// The street answers the very first tap: fetch its one small pack once the page has loaded.
+if(profile==='sokak'&&enabled&&Context&&!navigator.connection?.saveData)window.addEventListener('load',()=>setTimeout(()=>{if(enabled)getBuffer(world.file)},200),{once:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
 })();

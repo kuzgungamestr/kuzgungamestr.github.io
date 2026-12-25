@@ -256,3 +256,6 @@ Stable number/score cells and next eligible focus, neutral matched controls, acc
 
 ### Ana sayfa sokak sesleri (25 Aralık 2026)
 Kullanıcı onayladı: sokakta her yerin kısa sesi, üst menüde ses düğmesi, Kuzgo'ya basınca rastgele oyun önerisi. `<html data-sound-profile="sokak">`, sound.js içindeki `sokak` profili ve paketi ile sfx/world-sokak.mp3 birlikte çalışır; güncellemelerde korunsun.
+
+### Ses efektleri baştan açık (25 Aralık 2026, kullanıcı isteği)
+Ana sayfada ve oyunlarda efektler varsayılan açık, müzik varsayılan kapalı. Yalnız kayıtlı 'off' sesi kapatır (`!=='off'`). İlk dokunuştan önce ses çalmaz; ana sayfa sokak paketini sayfa açılınca indirir. Eski "varsayılan sessiz" notları artık geçerli değil.

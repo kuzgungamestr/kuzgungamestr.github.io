@@ -20,10 +20,12 @@ let gidiyor=0;
 function git(adres){location.href=adres}
 function yeriAc(e,ad,adres){
  if(!sesAcik())return;
- cal(ad);
+ const calan=cal(ad);
  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();if(gidiyor)return;
- gidiyor=setTimeout(()=>{gidiyor=0;git(adres)},280);
+ // Ses basladiktan 0,28 sn sonra acilir; ses gecikirse en cok 0,52 sn beklenir, ses calamiyorsa hic beklenmez.
+ const cik=()=>{if(gidiyor!==sira)return;gidiyor=0;git(adres)},sira=setTimeout(()=>cik(),520);gidiyor=sira;
+ Promise.resolve(calan).then(c=>c?setTimeout(cik,280):cik());
 }
 // Basildigi anda oyun sayfasi arkada istenir, boylece ses acilisi geciktirmez.
 const istenen=new Set();

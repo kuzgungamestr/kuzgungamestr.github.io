@@ -12,7 +12,8 @@ async function make(fx='on',preference=null,options={}){
  return {ctx,document,effect,music,soundStart,starts,stops,fetched,gains,states,fire,play,flush,advance:dt=>{t+=dt;if(ac)ac.currentTime+=dt/1000},storage:async(k,v)=>{states.set(k,v);for(const f of winEvents.storage||[])f({key:k,newValue:v});await flush()},setActive:async(on,reset)=>{ctx.window.KuzgunMusic.setActive(on,reset);await flush()}}
 }
 (async()=>{
- let a=await make();assert.equal(a.music['aria-pressed'],'true');await a.setActive(true);assert.equal(a.starts.length,0);await a.fire('pointerdown','',false);assert.equal(a.fetched.length,0);await a.fire('pointerdown');assert.equal(a.starts.filter(x=>x.loop).length,1);assert.equal(a.fetched.length,2);
+ const ilk=await make(null);assert.equal(ilk.effect['aria-pressed'],'true','effects on by default');assert.equal(ilk.music['aria-pressed'],'false','music stays opt-in');await ilk.setActive(true);assert.equal(ilk.fetched.length,0,'nothing before a gesture');await ilk.fire('pointerdown');assert(ilk.fetched.every(f=>f.includes('-fx-')));await ilk.play('confirm');assert.equal(ilk.starts.length,1);
+ let a=await make('on',{enabled:true,volume:.5});assert.equal(a.music['aria-pressed'],'true');await a.setActive(true);assert.equal(a.starts.length,0);await a.fire('pointerdown','',false);assert.equal(a.fetched.length,0);await a.fire('pointerdown');assert.equal(a.starts.filter(x=>x.loop).length,1);assert.equal(a.fetched.length,2);
  await a.play('click');assert.equal(a.starts.length,1,'unnecessary click stays silent');
  for(const k of ['start','confirm','wrong','tick','timeout','finish','series','round','win'])await a.play(k);
  assert.equal(a.starts.filter(x=>!x.loop).length,9);assert(a.starts.filter(x=>!x.loop).every(x=>x.file.includes('plaka-fx')));assert(a.starts.filter(x=>!x.loop).every(x=>x.args[1]+x.args[2]<=2.309));

@@ -1,4 +1,4 @@
-/* Kuzgun Oyun's opt-in, per-game audio. Playback of approved existing audio assets only. */
+/* Kuzgun Oyun's per-game audio: effects on by default, music opt-in, nothing before the first gesture. Playback of approved existing audio assets only. */
 'use strict';
 (()=>{
  const profile=document.documentElement.dataset.soundProfile;
@@ -6,8 +6,8 @@
  if(!cfg)return;
  const FX='kuzgun-portal-sound-v1',MUSIC='kuzgun-portal-music-v1',Context=window.AudioContext||window.webkitAudioContext;
  const clamp=x=>Math.max(0,Math.min(1,x));
- let effects=false,music=false,volume=.5;
- try{effects=localStorage.getItem(FX)==='on';const p=JSON.parse(localStorage.getItem(MUSIC)||'null');music=typeof p?.enabled==='boolean'?p.enabled:effects;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5}catch{}
+ let effects=true,music=false,volume=.5;
+ try{effects=localStorage.getItem(FX)!=='off';const p=JSON.parse(localStorage.getItem(MUSIC)||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5}catch{}
  let ctx=null,fxGain=null,musicGain=null,gesture=false,active=false,fxSource=null,musicSource=null,musicOffset=0,musicStarted=0,musicPending=false,fxToken=0,musicToken=0,fxEnd=0,fxQueue=null;
  const buffers=new Map(),pending=new Map(),status={effects:'idle',music:'idle'};
  function setButton(b,enabled,label,kind){
@@ -98,7 +98,7 @@
  document.addEventListener('input',e=>{const b=e.target.closest('[data-music-volume]');if(b&&e.isTrusted&&Number.isFinite(Number(b.value)))setVolume(Number(b.value)/100)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){gesture=false;stopFx();stopMusic()}});
  window.addEventListener('pagehide',()=>{gesture=false;stopFx();stopMusic()});
- window.addEventListener('storage',e=>{if(e.key===FX){effects=e.newValue==='on';if(!effects)stopFx();refresh()}if(e.key===MUSIC){try{const p=JSON.parse(e.newValue||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5;if(musicGain)musicGain.gain.value=volume*.85;refresh();syncMusic()}catch{}}});
+ window.addEventListener('storage',e=>{if(e.key===FX){effects=e.newValue!=='off';if(!effects)stopFx();refresh()}if(e.key===MUSIC){try{const p=JSON.parse(e.newValue||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5;if(musicGain)musicGain.gain.value=volume*.85;refresh();syncMusic()}catch{}}});
  window.KuzgunSound={play,clear:stopFx,ambience:()=>{}};
  window.KuzgunMusic={setActive};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh()
