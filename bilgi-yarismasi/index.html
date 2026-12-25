@@ -4,7 +4,7 @@
 <meta name="description" content="Bilgi Merdiveni ücretsiz Türkçe bilgi yarışması: 12 soru, 3 joker, güvenli puan basamakları. Genel kültürünü dene, aynı sorularla arkadaşına meydan oku.">
 <link rel="canonical" href="https://kuzgungames.com.tr/bilgi-yarismasi/"><meta property="og:title" content="Bilgi Merdiveni • 12 soru, 3 joker"><meta property="og:description" content="12 basamağı aş, bir milyon oyun puanına ulaş. Arkadaşına aynı soruları gönder."><meta property="og:url" content="https://kuzgungames.com.tr/bilgi-yarismasi/"><meta property="og:image" content="https://kuzgungames.com.tr/bilgi-yarismasi/kapak.svg"><link rel="icon" href="/favicon.ico">
 <script>if(new URLSearchParams(location.search).get("yayin")==="1")location.replace("/bilgi-yarismasi/yayin.html"+location.search+location.hash)</script>
-<link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="/bilgi-yarismasi/style.css?v=154">
+<link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="/bilgi-yarismasi/style.css?v=166">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bilgi Merdiveni","url":"https://kuzgungames.com.tr/bilgi-yarismasi/","description":"Türkçe özgün 12 soruluk genel kültür bilgi yarışması, 3 joker ve puan basamakları.","applicationCategory":"GameApplication","isAccessibleForFree":true,"operatingSystem":"Web browser","inLanguage":"tr","genre":"Bilgi yarışması","creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
 <style>
 [data-sound-toggle],[data-music-toggle]{min-height:44px!important;font:700 11px system-ui,sans-serif!important;padding:5px 6px!important;min-width:70px!important;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;touch-action:manipulation;cursor:pointer}
@@ -23,7 +23,7 @@
 <div class="mini"><div><b>12</b><small>SORU</small></div><div><b>3</b><small>JOKER</small></div><div><b>2</b><small>GÜVENLİ BASAMAK</small></div></div>
 <p id="challengeNote" class="challenge" hidden></p>
 <button id="start" class="primary">YARIŞMAYA BAŞLA <span>→</span></button>
-<div class="sub"><button id="fresh" class="quiet" hidden>Yeni sorularla oyna</button><button id="rules" class="quiet">Nasıl oynanır?</button><a class="quiet host-link" href="/bilgi-yarismasi/?yayin=1">⛶ Yayın modu</a><span id="best">Rekor: —</span></div>
+<button id="soundStart" class="sound-start" data-play-with-sound type="button" hidden>♫ Müzik ve efektle başla</button><div class="sub"><button id="fresh" class="quiet" hidden>Yeni sorularla oyna</button><button id="rules" class="quiet">Nasıl oynanır?</button><a class="quiet host-link" href="/bilgi-yarismasi/?yayin=1">⛶ Yayın modu</a><span id="best">Rekor: —</span></div>
 <p class="disclaimer">Yalnızca sanal oyun puanı. Gerçek para veya ödül yok.</p>
 </article></section>
 <section id="gameView" class="session" hidden aria-label="Bilgi yarışması">
@@ -31,10 +31,10 @@
  <div class="hud"><div><small>SORU</small><b id="questionNo">01 / 12</b></div><div><small>BU SORU</small><b id="questionPoints">1.000</b></div><div><small>GARANTİ</small><b id="safePoints">0</b></div></div>
  <div id="miniSteps" class="mini-steps" aria-label="Puan merdiveni"></div>
  <div class="jokers" aria-label="Jokerler"><button data-joker="half">½ <small>İki şık ele</small></button><button data-joker="hint">? <small>İpucu</small></button><button data-joker="second">2× <small>İkinci hak</small></button></div>
- <div id="jokerNote" class="joker-note" role="status" hidden></div>
+
  <div class="question-card"><div class="question-label" id="category">GENEL KÜLTÜR</div><h2 id="questionText"></h2></div>
  <div id="answers" class="answers" role="group" aria-label="Yanıt seçenekleri"></div>
- <p id="feedback" class="feedback" role="status">Bir şık seç, kararını kilitle.</p>
+ <p id="feedback" class="feedback" role="status">Bir şık seç, kararını kilitle.</p><div id="jokerNote" class="joker-note" role="status" hidden></div>
  <button id="lock" class="primary lock" disabled>SON KARARIM <span>→</span></button>
  <button id="next" class="primary lock" hidden>Sonraki soru <span>→</span></button>
  <div class="bottom"><button id="quit" class="quiet">Puanımı al, ayrıl</button><span id="earned">Kazanılan: 0 puan</span></div>
@@ -48,5 +48,5 @@
 </div>
 <dialog id="rulesDialog"><article><h2>Yarışma kuralları</h2><p>12 soru, 4 seçenek. Süre baskısı yok; kararını kilitlemeden önce şıkkını değiştirebilirsin.</p><ul><li>3. ve 7. doğru soru güvenli puan basamağıdır.</li><li>İki şık ele: iki yanlış seçenek kalkar.</li><li>İpucu: o soruya özel kısa bir ipucu.</li><li>İkinci hak: o soruda ilk yanlış seçimi eler, bir kez daha cevaplayabilirsin.</li><li>Yarışmadan ayrılmak o anki kazanılan puanı korur.</li></ul><button id="closeRules" class="primary">Anladım</button></article></dialog>
 <dialog id="quitDialog"><article><h2>Yarışmadan ayrıl?</h2><p id="quitText"></p><button id="confirmQuit" class="primary">Puanımı al</button><button id="cancelQuit" class="quiet">Devam et</button></article></dialog>
-<script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=159"></script><script src="/bilgi-yarismasi/questions.js?v=153"></script><script src="/bilgi-yarismasi/questions-v2.js?v=153"></script><script src="/bilgi-yarismasi/engine.js?v=153"></script><script src="/bilgi-yarismasi/game.js?v=153"></script>
+<script src="/portal/audio-profiles.js?v=144"></script><script src="/portal/game-audio.js?v=159"></script><script src="/bilgi-yarismasi/questions.js?v=153"></script><script src="/bilgi-yarismasi/questions-v2.js?v=153"></script><script src="/bilgi-yarismasi/engine.js?v=153"></script><script src="/bilgi-yarismasi/feel.js?v=166"></script><script src="/bilgi-yarismasi/game.js?v=166"></script>
 </body></html>

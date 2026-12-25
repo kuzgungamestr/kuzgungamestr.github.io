@@ -31,3 +31,8 @@ dialog{background:#3b2d45;color:var(--ink);border:1px solid var(--line);border-r
  .hud b{font-size:18px}
  .feedback,.joker-note{font-size:10px}
 }
+
+/* V1.66: readable lock/reveal and sustained selections. */
+.answer-text{min-width:0;flex:1}.answer-mark{flex:none;width:1em;text-align:center;color:var(--accent);font-weight:900}.answer.right .answer-mark{color:var(--mint)}.answer.wrong .answer-mark{color:var(--wrong)}.answer.eliminated{opacity:.48}.answer.eliminated .answer-mark{color:var(--ink)}.answer.selected .label{background:var(--accent);color:var(--dark)}.answer.right .label{background:var(--mint);color:var(--dark)}.answer.wrong .label{background:var(--wrong);color:var(--dark)}.feedback{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;min-height:26px}.feedback-title{font-weight:900}.feedback-detail{font-weight:500}.feedback.retry{color:var(--accent)}.feedback .source-link{margin:0}.ladder li.miss{border-color:var(--wrong);color:var(--wrong)}.hud .safe-earned{background:#394e43;border-radius:5px}.sound-start{display:block;width:100%;margin-top:8px;color:var(--mint);background:transparent;font-size:clamp(11px,1vw,17px)}
+@media(prefers-reduced-motion:no-preference){.answer{transition:background .12s,border-color .12s}.answer.selected .answer-mark,.hud .safe-earned{animation:stamp .2s ease-out}}
+@media(orientation:landscape) and (max-height:500px){.feedback{min-height:15px;gap:2px 5px}.feedback .source-link{display:inline}.joker-note{padding:2px 5px}.menu .sound-start{margin-top:4px;min-height:44px}.footnote{font-size:8px}}

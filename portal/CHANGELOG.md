@@ -324,3 +324,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Üç ipucu sabit konumda, yalnızca zamanı gelen ipucu açılır; geri sayım akıcı, seçenekler hareket etmez. Son beş saniye belirgin; süre dolunca gereksiz yeni ipucu sesi yok.
 - Doğru/yanlış geri bildirimi anlık ✓/×, doğru şehir, açıklama ve puan; yayıncının seçimi açıklamaya kadar tarafsız ve doğru cevap gizli. Son cevap ve sonuç sesi doğal sırada.
 - Küçük mobilde bütün ipuçları ve açıklama tek oyun ekranında, dokunma tepkisi ve hareket azaltma desteği. İsteğe bağlı sesli başlangıç; günlük, meydan okuma, puanlama, kayıtlar, veri ve ses dosyaları korunur.
+
+## V1.66 — Bilgi Merdiveni: karar ve joker hissi
+- Şıklar ve puan basamakları seçimde yeniden oluşturulmaz; klavye odağı korunur, bireysel joker açıklaması şıkları kaydırmaz. Seçim, elenen şık, doğru/yanlış ayrı işaret ve erişilebilir etiket taşır.
+- İkinci hak net görünür; 3 ve 7 garantisi anında vurgulanır, yanlışta doğru cevap ve kalan garanti puanı birlikte açıklanır. Yayıncı modu doğru cevabı ancak karar kilitlenince gösterir.
+- Müzik ve efektle isteğe bağlı başlangıç, son ses doğal sırada tamamlanır. Süresiz oyun kuralı, eski soru bankası, joker matematiği, puan, bağlantılar ve önceki kayıtlar korunur.
