@@ -245,3 +245,8 @@ Sabit ipucu slotları, zaman/kademe, pozitif/negatif metin ve işaret, şehir/a�
 
 ## V1.66 · Bilgi Merdiveni
 Shared feel.js, stable answer DOM/accessibility focus, mark ✓/×/−/●, joker note below answers in solo, safe milestone and result feedback, optional sound start, result afterCurrent; same untimed rules and 72 question bank. Real 390 12/12 1M all three jokers, 320 3/12 guarantee4k and opt-in/quit cancel, 740 host full 12/12 pause and hint, 1366 host keyboard wrong→0; 4 sizes, 36 suites, share/replay, 15 music/74 sound bytes unchanged. QA excluded. Next Kutu Kapışması existing arcade puzzle feel only (fictional points, no real money, no manipulative risk/reward). Actual box reveal, choice response and sound timing, restrained animations, clear offer/quit consequences, safe independent audio toggles, mobile and host. Engine/rules/scoring/seeds/saves unchanged; no new levels, no casino-like additions.
+
+## Ana sayfa: Mahalle tasarımı (Batuhan'ın seçimi, 25 Aralık 2026)
+- Ana sayfa artık /portal/home.css, /portal/home.js ve /portal/home-fonts.css kullanır; /portal/arcade.css yalnız diğer sayfalar içindir. Ana sayfayı eski düzene döndürme.
+- Oyun listesi, arama, kategori, favori ve son oynananlar yine /portal/arcade.js'ten gelir. games listesine eklenen oyun alttaki listede kendiliğinden çıkar; sokak çizimindeki yeri (index.html içindeki .sahne) ayrıca çizilir.
+- Kaldırılan "Öne çıkan oyunlar" bölümü geri eklenmez. Gizli #game bloğu eski ?oyun= adresleri için kalmalıdır.
