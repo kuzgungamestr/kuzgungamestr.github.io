@@ -354,3 +354,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Dört mahallede 20 bölüm, bölüm başına üç paket, paketle açılan altı şemsiye, ara nokta, isteğe bağlı yavaş mod. Günün rotası herkese aynı; Bronz, Gümüş, Altın damga.
 - Kuzgo bir paketi kapar, havada yakalayınca geri verir; günün rotasında can varsa düşen kuryeyi taşır. Ortak Kuzgo parçası: portal/oyun/kuzgo.js, kuzgo.css, KUZGO.md.
 - Yeni dosyalar motor.js, cizim.js, oyun.js, stil.css; eski game.js, night.js, feel.js kaldırıldı. Yeni test: portal/tests/cati.cjs.
+
+## V1.74 — Bütün efektler gerçek kayıt (kullanıcı onayladı)
+- Ana sayfa ve bütün oyunlardaki efektler gerçek CC0 kayıtlarla değişti: karga, telefon, alkış, zar, taş, düdük, korna, motor, trompet, darbuka. Kodla ya da yapay zekâyla üretilen efekt kalmadı. Kaynak listesi: portal/audio/SOURCES.md.
+- Aynı olay için birkaç kayıt dönüşümlü çalar, sesler birbirini kesmez, büyük anlar küçük sesleri geri çeker, dosya önceden iner ve ilk dokunuşta çalar.
+- Kuzgo'nun meraklı, sevinçli, kızgın, kısa gak ve kanat sesleri ortak: portal/oyun/KUZGO.md. Olay adları değişmedi. Yeni test: portal/tests/ses.cjs.

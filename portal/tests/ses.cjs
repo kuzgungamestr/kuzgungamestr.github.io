@@ -1,0 +1,34 @@
+// Yeni oyunlarin ortak ses motoru: gercek kayit paketi, ilk dokunus, kapatma, tekrar etmeyen kayitlar.
+const vm=require('vm'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),cp=require('child_process');
+const kok=path.join(__dirname,'../..'),kod=fs.readFileSync(path.join(kok,'portal/oyun/ses.js'),'utf8');
+assert(!/createOscillator|createBuffer\(/.test(kod),'kodla uretilen ses kalmadi');
+const paket=JSON.parse(kod.match(/\/\*PAKET\*\/(.*?)\/\*PAKET\*\//s)[1]);
+for(const [ad,p] of Object.entries(paket)){const sure=+cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',path.join(kok,p.dosya)]).toString();for(const [o,l] of Object.entries(p.olay))for(const [b,d] of l)assert(b>=.05&&d>0&&b+d<=sure,ad+' '+o)}
+const olay=f=>[...fs.readFileSync(f,'utf8').matchAll(/^- ([\w ,/]+):/gm)].flatMap(m=>m[1].split(/[,/]/).map(x=>x.trim()));
+for(const o of olay(path.join(kok,'kutu-yarismasi/SESLER.md')))assert(paket.kutu.olay[o]||paket.kuzgo.olay[o],'kutu '+o);
+for(const o of olay(path.join(kok,'cati-kuryesi/SESLER.md')))assert(paket.cati.olay[o]||paket.kuzgo.olay[o],'cati '+o);
+for(const m of fs.readFileSync(path.join(kok,'cati-kuryesi/oyun.js'),'utf8').matchAll(/\bses\((?:[^'()]*\?)?'(\w+)'/g))assert(paket.cati.olay[m[1]]||paket.kuzgo.olay[m[1]],'cati cagrilan '+m[1]);
+for(const m of fs.readFileSync(path.join(kok,'kutu-yarismasi/oyun.js'),'utf8').matchAll(/\bses\('(\w+)'\)/g))assert(paket.kutu.olay[m[1]]||paket.kuzgo.olay[m[1]],'cagrilan '+m[1]);
+const bekle=()=>new Promise(r=>setTimeout(r,5));
+async function kur(profil='kutu',kayit='on'){
+ const e={},w={},cal=[],dur=[],inen=[];let an=1000,ctx;const dugme={nit:{},setAttribute(k,v){this.nit[k]=v}};
+ const G=()=>({gain:{value:1,setValueAtTime(){},linearRampToValueAtTime(){},setTargetAtTime(){},cancelScheduledValues(){}},connect(){},disconnect(){}});
+ class AC{constructor(){this.state='suspended';this.currentTime=0;this.destination={};ctx=this}resume(){this.state='running';return Promise.resolve()}suspend(){this.state='suspended';return Promise.resolve()}createGain(){return G()}decodeAudioData(b){return Promise.resolve(b)}createBufferSource(){return{playbackRate:{value:1},connect(){},disconnect(){},start(...a){cal.push({f:this.buffer.f,b:a[1],hiz:this.playbackRate.value})},stop(t){dur.push(t);if(t===undefined)this.onended?.()}}}}
+ const document={documentElement:{dataset:{soundProfile:profil}},hidden:false,readyState:'complete',querySelectorAll:()=>[dugme],addEventListener(n,f){(e[n]??=[]).push(f)}};
+ const o={document,navigator:{},performance:{now:()=>an},setTimeout,localStorage:{getItem:()=>kayit,setItem(k,v){kayit=v}},fetch:async f=>{inen.push(f);return{ok:true,arrayBuffer:async()=>({f,slice(){return this},sampleRate:44100,getChannelData:()=>[]})}},window:{AudioContext:AC,addEventListener(n,f){(w[n]??=[]).push(f)}}};
+ vm.runInNewContext(kod,o);
+ const ates=async(n,dugmeMi=false)=>{for(const f of e[n]||[])f({target:{closest:()=>dugmeMi?dugme:null}});await bekle()};
+ return{o,cal,dur,inen,ates,dugme,ses:async(ad,n)=>{an+=200;o.window.Ses.cal(ad,n);await bekle()},ileri:x=>an+=x,kayit:()=>kayit,ctx:()=>ctx}
+}
+(async()=>{
+ const a=await kur();await a.ses('kapak');assert.equal(a.cal.length,0,'dokunmadan ses yok');
+ a.ates('pointerdown');a.o.window.Ses.cal('sec');await bekle();assert.equal(a.cal.length,1,'ilk dokunusta calar');
+ let once=-1;for(let i=0;i<25;i++){await a.ses('kapak');const b=a.cal.at(-1).b;assert.notEqual(b,once,'ayni kayit ust uste');once=b}
+ a.o.window.Ses.cal('kapak');const n=a.cal.length;a.ileri(200);a.o.window.Ses.cal('kapak');a.o.window.Ses.cal('kotu');await bekle();assert.equal(a.cal.length,n+2,'kapak ve sonuc birlikte');
+ await a.ses('gak');assert(a.cal.at(-1).f.includes('kuzgo'));for(const k of ['gakMerak','gakSevin','gakKiz','gakKisa','kanat'])await a.ses(k);assert.equal(a.cal.length,n+8);
+ await a.ates('click',true);assert.equal(a.kayit(),'off');assert.equal(a.dugme.nit['aria-pressed'],'false');assert(a.dur.at(-1)<=.03,'kapatinca hemen susar');const s=a.cal.length;await a.ses('kazan');assert.equal(a.cal.length,s);
+ await a.ates('click',true);assert.equal(a.kayit(),'on');await a.ses('kazan');assert(a.cal.length>s);
+ const k=await kur('kutu','off');await k.ates('pointerdown');await k.ses('sec');assert.equal(k.cal.length,0);assert.equal(k.inen.length,0,'kapaliyken indirmez');
+ const c=await kur('courier');await c.ates('pointerdown');await c.ses('mektup',5);assert(c.cal[0].f.includes('cati')&&c.cal[0].hiz>1.2,'mektup incelir');
+ console.log('PASS gercek kayit paketleri, ilk dokunus, ust uste ses, tekrar etmeyen kayit, kapatma, Kuzgo sesleri');
+})().catch(e=>{console.error(e);process.exitCode=1});

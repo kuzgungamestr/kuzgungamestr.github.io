@@ -103,11 +103,11 @@ function olaylar(l){for(const e of l){
  else if(e==='tente'){ses('tente');esne=-.24;halka(o.x,o.y,'#ffd23f');toz(6,o.x,o.y,'#ffd23f',90,6)}
  else if(e==='kus'){ses('kus');esne=-.2;dizi++;halka(o.x,o.y,'#fff');toz(12,o.x,o.y+8,'#dfe3f5',110,8);if(dizi>1)yazi(dizi+' üst üste!','#ffd23f')}
  else if(e==='paket'){ses('paket');halka(o.x+8,o.y-22,'#ffd23f',22);toz(14,o.x+8,o.y-22,'#ffd23f',150,8);if(gun){if(++seri%3===0){if(can<3)can++;yazi('Bir can!','#7ff0a8');ses('can')}else yazi(seri%3+' / 3','#ffd23f')}else yazi(PAKET_SOZ[Object.keys(o.alinan).length-1]||'Paket!','#ffd23f');hud()}
- else if(e==='kuzgoGeldi')ses('gak');
- else if(e==='kuzgoKapti'){kuzgoSoz('kapti');toz(8,o.kz.bx,o.kz.by,'#ffd23f',110,6);hud()}
+ else if(e==='kuzgoGeldi'){ses('kanat');ses('gakMerak')}
+ else if(e==='kuzgoKapti'){kuzgoSoz('kapti');ses('gakSevin');toz(8,o.kz.bx,o.kz.by,'#ffd23f',110,6);hud()}
  else if(e==='kuzgoKacti')kuzgoSoz('kacti');
- else if(e==='kuzgoGitti'){kuzgoSoz('gitti');ses('gak')}
- else if(e==='kuzgoYakala'){kuzgoSoz('yakala');giden={x:o.x+6,y:o.y-20,t};toz(8,o.x+8,o.y-50,'#2450d8',120,8)}
+ else if(e==='kuzgoGitti'){kuzgoSoz('gitti');ses('kanat');ses('gakSevin')}
+ else if(e==='kuzgoYakala'){kuzgoSoz('yakala');ses('gakKiz');giden={x:o.x+6,y:o.y-20,t};toz(8,o.x+8,o.y-50,'#2450d8',120,8)}
  else if(e==='mektup'){seriM++;clearTimeout(seriZ);seriZ=setTimeout(()=>seriM=0,700);ses('mektup',seriM);toz(3,o.x+6,o.y-22,'#fffaf0',60,4)}
  else if(e==='oldu')dustu();
  else if(e==='bitti'){evre='teslim';evreT=0;window.Kuzgo?.bildirSus();ses('teslim');ses('kazan');for(let i=0;i<3;i++)toz(14,o.x+30+i*20,o.y-60,['#ffd23f','#ff7ab8','#5be0d0'][i],190,9)}

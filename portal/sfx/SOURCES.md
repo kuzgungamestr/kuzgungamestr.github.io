@@ -74,3 +74,6 @@ All audio is still edited real CC0 recorded material. Four updated packs have ca
 
 ### Ana sayfa sokak sesleri (world-sokak.mp3)
 15 yerin kısa sesi, bu klasördeki mevcut CC0 kayıtlardan kesildi (plate-touch, thunk, step1-3, pencil-mark, ceramic-tap/2, dice-roll1, stone-tap/2, plate-lock/alt, ball-kick1, match-whistle, gate-open, world-kutu, world-merdiven, card, world-refleks, traffic-horn, road-interior). Kuzgo'nun üç gak sesi kayıt değildir, kodla üretildi. Yalnız ses açıkken iner.
+
+## V1.74 — Ana sayfa sokağı
+`world-sokak-v2.mp3` yeniden kesildi, Kuzgo'nun sesi artık gerçek karga kaydı. Kaynaklar: portal/audio/SOURCES.md, "Ana sayfa sokağı". `world-sokak.mp3` kullanılmıyor.

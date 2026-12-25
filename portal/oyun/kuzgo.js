@@ -5,7 +5,7 @@ const RESIM='/img/kuzgo.webp',GOZ='/img/kuzgo-blink.webp',BAS='/portal/oyun/kuzg
 const el=(ad,sinif)=>{const e=document.createElement(ad);if(sinif)e.className=sinif;return e};
 // Listeden bir soz secer, ust uste ayni sozu soylemez.
 function sec(liste){if(!Array.isArray(liste))return liste;const a=liste[0];let i;do i=Math.floor(Math.random()*liste.length);while(liste.length>1&&son[a]===i);son[a]=i;return liste[i]}
-const gak=()=>window.Ses?.cal('gak');
+const gak=(h='')=>window.Ses?.cal({guler:'gakSevin',uzgun:'gakKiz',dusunur:'gakMerak'}[h]||'gak');
 /* 1) Sahnede duran Kuzgo ve konusma balonu */
 function kur(kap,{boy=110,yan='sol'}={}){
  const kok=el('div','kz kz-'+yan),kus=el('div','kz-kus'),a=el('img'),b=el('img','kz-goz'),bal=el('p','kz-balon');kok.style.setProperty('--kz-boy',boy+'px');
@@ -13,7 +13,7 @@ function kur(kap,{boy=110,yan='sol'}={}){
  let z1=0,z2=0;
  const hal=(h='',ms=1500)=>{clearTimeout(z1);kus.className='kz-kus'+(h?' kz-'+h:'');if(h&&h!=='dusunur'&&ms)z1=setTimeout(()=>kus.className='kz-kus',ms)};
  const sus=()=>{clearTimeout(z2);bal.textContent=''};
- const soyle=(s,{hal:h='',sure=0,ses=false}={})=>{clearTimeout(z2);bal.textContent=sec(s);bal.classList.remove('kz-yeni');void bal.offsetWidth;bal.classList.add('kz-yeni');hal(h);if(ses)gak();if(sure)z2=setTimeout(sus,sure)};
+ const soyle=(s,{hal:h='',sure=0,ses=false}={})=>{clearTimeout(z2);bal.textContent=sec(s);bal.classList.remove('kz-yeni');void bal.offsetWidth;bal.classList.add('kz-yeni');hal(h);if(ses)gak(h);if(sure)z2=setTimeout(sus,sure)};
  return {kok,kus,balon:bal,soyle,hal,sus};
 }
 /* 2) Oyun surerken ustten gelen kucuk soz. Dokunmayi engellemez. */

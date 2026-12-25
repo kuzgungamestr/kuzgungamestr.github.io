@@ -1,4 +1,6 @@
 # Kuzgun Oyun audio
+**V1.74 (26 Aralık 2026):** bütün efektler (`*-fx-v2.mp3`) gerçek CC0 kayıtlardır, liste SOURCES.md içinde. Aşağıda anlatılan ElevenLabs efektleri (`*-fx-v1.mp3`) artık çalınmıyor; müzik dosyaları değişmedi.
+
 Plaka Kapışması / V1.42: background score and essential six cue effects created with ElevenLabs Music v2 and Sound Effects v2. Integrated into this game only, not as a download/sample offering. Playback is user-gesture gated; music and effects have separate opt-in controls. Old shared sound pack is retained solely for prior builds/cache compatibility; not fetched from the current Plaka pages. In-game use under ElevenLabs applicable paid-plan and independent game terms: https://elevenlabs.io/music-terms and https://elevenlabs.io/creative-terms. Music is an edit of a generated 30s track, no copied music; effects are edited original generations. Source masters and generation IDs retained privately by project owner.
 
 ## V1.43

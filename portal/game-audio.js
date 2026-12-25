@@ -1,4 +1,4 @@
-/* Kuzgun Oyun's per-game audio: effects on by default, music opt-in, nothing before the first gesture. Playback of approved existing audio assets only. */
+/* Kuzgun Oyun's per-game audio: effects on by default, music opt-in, nothing before the first gesture. Effects are cut from real CC0 recordings (portal/audio/SOURCES.md); one file per game, several takes per event. */
 'use strict';
 (()=>{
  const profile=document.documentElement.dataset.soundProfile;
@@ -8,7 +8,7 @@
  const clamp=x=>Math.max(0,Math.min(1,x));
  let effects=true,music=false,volume=.5;
  try{effects=localStorage.getItem(FX)!=='off';const p=JSON.parse(localStorage.getItem(MUSIC)||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5}catch{}
- let ctx=null,fxGain=null,musicGain=null,gesture=false,active=false,fxSource=null,musicSource=null,musicOffset=0,musicStarted=0,musicPending=false,fxToken=0,musicToken=0,fxEnd=0,fxQueue=null;
+ let ctx=null,fxGain=null,musicGain=null,gesture=false,active=false,musicSource=null,musicOffset=0,musicStarted=0,musicPending=false,fxToken=0,musicToken=0,fxEnd=0,fxQueue=null,raw=null;const voices=new Set(),takes=new Map(),QUIET=new Set(['tick','step']);
  const buffers=new Map(),pending=new Map(),status={effects:'idle',music:'idle'};
  function setButton(b,enabled,label,kind){
   const state=status[kind],failed=enabled&&state==='error',loading=enabled&&state==='loading';
@@ -27,13 +27,18 @@
   if(status[kind]==='error')return Promise.reject(Error('Retry audio manually'));
   setStatus(kind,'loading');
   const controller=typeof AbortController==='function'?new AbortController():null;let timer;
-  const request=Promise.resolve().then(()=>fetch(file,controller?{signal:controller.signal}:undefined)).then(r=>{if(!r.ok)throw Error('Audio source '+r.status);return r.arrayBuffer()}).then(x=>ctx.decodeAudioData(x));
+  const request=Promise.resolve().then(()=>{const early=kind==='effects'?raw:null;if(early)raw=null;return early||fetch(file,controller?{signal:controller.signal}:undefined)}).then(r=>{if(!r.ok)throw Error('Audio source '+r.status);return r.arrayBuffer()}).then(x=>ctx.decodeAudioData(x));
   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller?.abort();reject(Error('Audio load timed out'))},20000)});
   const p=Promise.race([request,timeout]).then(b=>{if(!(b?.duration>0))throw Error('Empty audio');buffers.set(file,b);pending.delete(file);setStatus(kind,'ready');return b}).catch(e=>{pending.delete(file);setStatus(kind,'error');throw e}).finally(()=>clearTimeout(timer));
   pending.set(file,p);return p
  }
  function cancelQueuedFx(){if(fxQueue!==null){clearTimeout(fxQueue);fxQueue=null}}
- function stopFx(){fxToken++;cancelQueuedFx();fxEnd=0;if(fxSource){try{fxSource.stop()}catch{}fxSource=null}}
+ function stopFx(){fxToken++;cancelQueuedFx();fxEnd=0;for(const v of [...voices])fade(v,.015);voices.clear()}
+ function fade(v,time){try{const t=ctx.currentTime;v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+time);v.stop(t+time+.01)}catch{}}
+ // Decoders may add a few ms before an mp3; measure the first sound and correct every offset.
+ const shifts=new Map();
+ function shift(b){if(!shifts.has(b)){let f=0;try{const d=b.getChannelData(0),n=Math.min(d.length,Math.round(b.sampleRate*.3));let i=0;while(i<n&&Math.abs(d[i])<.04)i++;const x=i/b.sampleRate-cfg.first;if(i<n&&Math.abs(x)>.004&&Math.abs(x)<.09)f=x}catch{}shifts.set(b,f)}return shifts.get(b)}
+ function pick(event,clip){if(!Array.isArray(clip[0]))return clip;let i=Math.floor(Math.random()*clip.length);if(clip.length>1&&i===takes.get(event))i=(i+1)%clip.length;takes.set(event,i);return clip[i]}
  function stopMusic(reset=false){musicToken++;musicPending=false;if(musicSource){const b=buffers.get(cfg.music);if(b&&!reset)musicOffset=(musicOffset+Math.max(0,ctx.currentTime-musicStarted))%b.duration;try{musicSource.stop()}catch{}musicSource=null}if(reset)musicOffset=0}
  function musicReady(){return active&&music&&gesture&&ctx?.state==='running'&&!document.hidden&&status.music!=='error'}
  function syncMusic(){
@@ -50,7 +55,7 @@
  function activate(){
   if(!Context||document.hidden)return;gesture=true;
   try{if(!ctx){ctx=new Context();fxGain=ctx.createGain();fxGain.gain.value=.96;fxGain.connect(ctx.destination);musicGain=ctx.createGain();musicGain.gain.value=volume*.85;musicGain.connect(ctx.destination)}
-   if(effects&&status.effects==='idle')getBuffer('effects').catch(()=>{});
+   if(effects&&!window.Ses&&status.effects==='idle')getBuffer('effects').catch(()=>{});
    if(ctx.state!=='running')ctx.resume().then(syncMusic).catch(()=>{});else syncMusic()
   }catch{}
  }
@@ -66,20 +71,24 @@
   const mapped=cfg.aliases?.[event]||event,clip=cfg.events[mapped];
   if(!clip||!effects||!gesture||!ctx||document.hidden||status.effects==='error')return;
   const clickTime=performance.now();if(mapped==='tick'&&lastEvent!=='tick'&&clickTime-lastAt<220)return;if(mapped===lastEvent&&clickTime-lastAt<75)return;lastAt=clickTime;lastEvent=mapped;
-  cancelQueuedFx();const token=++fxToken;
-  getBuffer('effects').then(b=>{
-   if(token!==fxToken||!effects||document.hidden||ctx.state!=='running'||performance.now()-clickTime>450)return;
-   const [offset,duration]=clip;if(offset+duration>b.duration+.02)return;
+  cancelQueuedFx();const token=fxToken,big=!!cfg.big?.includes(mapped),limit=big?900:450;
+  // The very first tap also has to wake the audio device, so wait for it.
+  const awake=ctx.state==='running'?null:ctx.resume();
+  Promise.all([getBuffer('effects'),awake]).then(([b])=>{
+   if(token!==fxToken||!effects||document.hidden||ctx.state!=='running'||performance.now()-clickTime>limit)return;
    const start=()=>{
     fxQueue=null;if(token!==fxToken||!effects||document.hidden||ctx.state!=='running')return;
-    if(fxSource&&(!afterCurrent||ctx.currentTime<fxEnd-.02))try{fxSource.stop()}catch{}
-    let source;
-    try{source=ctx.createBufferSource();source.buffer=b;source.connect(fxGain);fxSource=source;fxEnd=ctx.currentTime+duration;source.onended=()=>{if(fxSource===source){fxSource=null;fxEnd=0}try{source.disconnect()}catch{}};source.start(0,offset,duration)}
-    catch{if(fxSource===source)fxSource=null;try{source?.disconnect()}catch{}setStatus('effects','error')}
+    const [offset,duration]=pick(mapped,clip);if(offset+duration>b.duration+.02)return;
+    // The same event restarts softly, a big moment pushes the others back, different events overlap.
+    for(const v of [...voices])if(v.event===mapped)fade(v,.04);else if(big)fade(v,v.big?.15:.35);
+    if(voices.size>=6)fade(voices.values().next().value,.03);
+    let source,g;
+    try{source=ctx.createBufferSource();g=ctx.createGain();source.buffer=b;source.event=mapped;source.big=big;source.g=g;g.gain.value=!big&&[...voices].some(v=>v.big&&ctx.currentTime<v.until)?.5:1;source.until=ctx.currentTime+Math.min(1.2,duration);source.connect(g);g.connect(fxGain);voices.add(source);if(!QUIET.has(mapped))fxEnd=ctx.currentTime+Math.min(duration,.5);source.onended=()=>{voices.delete(source);try{source.disconnect();g.disconnect()}catch{}};source.start(0,Math.max(0,offset+shift(b)),duration)}
+    catch{voices.delete(source);try{source?.disconnect()}catch{}setStatus('effects','error')}
    };
-   // A result may appear immediately while the last answer sound finishes.
-   // Use audio time to preserve the tail; later actions/mute cancel this one-shot.
-   if(afterCurrent&&fxSource&&fxEnd>ctx.currentTime)fxQueue=setTimeout(start,Math.ceil((fxEnd-ctx.currentTime)*1000)+12);
+   // A result may appear immediately after the last answer sound. Let that sound's
+   // body be heard first; later actions/mute cancel this one-shot.
+   if(afterCurrent&&fxEnd>ctx.currentTime)fxQueue=setTimeout(start,Math.ceil((fxEnd-ctx.currentTime)*1000)+12);
    else start()
   }).catch(()=>{})
  }
@@ -99,6 +108,8 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){gesture=false;stopFx();stopMusic()}});
  window.addEventListener('pagehide',()=>{gesture=false;stopFx();stopMusic()});
  window.addEventListener('storage',e=>{if(e.key===FX){effects=e.newValue!=='off';if(!effects)stopFx();refresh()}if(e.key===MUSIC){try{const p=JSON.parse(e.newValue||'null');music=p?.enabled===true;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5;if(musicGain)musicGain.gain.value=volume*.85;refresh();syncMusic()}catch{}}});
+ // Quietly fetch the one small effects file after the page has loaded, so the first tap can sound at once.
+ window.addEventListener('load',()=>setTimeout(()=>{if(effects&&Context&&!ctx&&!window.Ses&&!navigator.connection?.saveData){raw=fetch(cfg.effects);raw.catch(()=>{raw=null})}},400),{once:true});
  window.KuzgunSound={play,clear:stopFx,ambience:()=>{}};
  window.KuzgunMusic={setActive};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh()

@@ -27,7 +27,7 @@ function sozYazi(z){
 // Turkce ayrilma eki: sayinin okunusuna gore.
 function ek(n){const h={1:'den',5:'ten',10:'dan',25:'ten',50:'den',100:'den',250:'den',500:'den',750:'den',40000:'den',60000:'den'};return h[n]||'den'}
 
-function konus(yazi,hal=''){const b=$('balon');b.textContent=yazi;b.classList.remove('yeni');void b.offsetWidth;b.classList.add('yeni');const k=$('kuzgo');k.className='kuzgo '+hal;if(hal&&hal!=='dusunur')setTimeout(()=>{if(k.classList.contains(hal))k.className='kuzgo'},1500)}
+function konus(yazi,hal=''){const b=$('balon');b.textContent=yazi;b.classList.remove('yeni');void b.offsetWidth;b.classList.add('yeni');const k=$('kuzgo');k.className='kuzgo '+hal;if(hal&&hal!=='dusunur')setTimeout(()=>{if(k.classList.contains(hal))k.className='kuzgo'},1500);if(hal&&Math.random()<.6)setTimeout(()=>k.classList.contains(hal)&&ses({guler:'gakSevin',uzgun:'gakKiz',dusunur:'gakMerak'}[hal]),hal==='dusunur'?150:750)}
 function gorun(ad){window.KuzgunMusic?.setActive(ad==='saha',ad!=='saha');for(const x of ['menu','saha','bitis'])$(x).hidden=x!==ad;$('durum').hidden=ad!=='saha';document.body.dataset.gorunum=ad;$('geri').setAttribute('aria-label',ad==='menu'?'Oyunlara dön':'Menüye dön')}
 function sakla(){yaz(SURER,s&&s.evre!=='bitti'?{s,mod,isaret}:null)}
 

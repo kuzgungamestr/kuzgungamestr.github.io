@@ -36,3 +36,6 @@ k.sus();
 - Masa oyunları: rakip olur, hamlesinden önce yüzünden bir şey sezilir.
 - Bulmacalar: parlak bir harfi ya da ipucunu kapar, doğru cevapla geri verir.
 Etki kurallı ve adil olsun: oyuncu Kuzgo'nun ne yaptığını anlasın, ona karşı bir hamlesi olsun.
+
+## Sesler (gerçek karga kayıtları, `ses.js` içinde)
+`Ses.cal('gak')` düz, `gakMerak` meraklı, `gakSevin` sevinçli, `gakKiz` kızgın, `gakKisa` kısa ve alçak, `kanat` kanat çırpma. Her oyunda hazırdır. `soyle(..., {hal, ses:true})` hâle uygun olanı kendi seçer.

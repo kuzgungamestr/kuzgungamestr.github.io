@@ -8,6 +8,10 @@
 - **Dot:** Kelime Rotası, Şehir Dedektifi, Mahalle Maçı, Plaka Kapışması, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla (bu sırayla); ayrıca SEO, yayıncı modu ve şartlar karşılanınca yeni oyun. Yeni oyunun katalog kaydı yalnız `portal/arcade.js`; ana sayfanın çizimini değiştirme.
 - Başlangıçta ve her push'tan hemen önce güncel main'i çek, diğer değişiklikleri koru. Force push yok, commit son V1.xx numarasına göre. Bu devir güncellemesi bir oyun sürümü değildir.
 
+## Ses kuralı (26 Aralık, V1.74)
+
+Kullanıcının kuralı: oyunlarda ve sitede kodla yapılan ses efekti yok (osilatör, üretilmiş gürültü, yapay zekâ sesi). `portal/oyun/ses.js` ve `portal/game-audio.js` yalnız gerçek kayıt çalar, dosyası olmayan olay sessiz kalır. `Ses.ton`, `Ses.hisir`, `Ses.ekle` kaldırıldı. `audio-profiles.js` içinde bir olay `[başlangıç, süre]` ya da birkaç kayıt için `[[başlangıç, süre], …]` olur. Yeni ses gerekiyorsa oyunun `SESLER.md` dosyasına yaz, Claude kaydı hazırlar.
+
 ## Büyük adımlar (önce bildirilen bozuklukları yeniden doğrula)
 
 1. **Kelime Rotası 5,5:** Türkçe harfi olmayan klavyede cekic/çekiç cezası ve gelecekteki arşiv erişimi; doğrudan kutulara harf yazma, oyun içi Türkçe klavye, en az 90 günlük farklı bulmaca, özgün kelime oyunlu ipuçları, zor mod; Kuzgo yazar, günlük tuzak kelimesi bonusu.
