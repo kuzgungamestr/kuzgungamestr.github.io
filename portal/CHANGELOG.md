@@ -309,3 +309,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Hızlı dokunuş/tuş bir 120 Hz simülasyon adımında örneklenir; iki takım bağımsız, sahadan çıkınca hedef kalkar, geri giriş mümkün, iptal/mola/menü temizler.
 - Gerçek hareket yönü, dokunma hedefi, top izi (tekrarlanan render noktası yok), anlamlı vuruş/duvar halkası, gol atan takımın tabelası ve ağ tepkisi. Tam ekran flaş yok, reduced-motion.
 - Köşede neredeyse hareketsiz sıkışmış topun tekrar eden fizik bildirimleri ses ve parçacık üretmez. Gol vuruştan, vuruş duvardan öncelikli; sonuçta mevcut son cue doğal bitişini koruyabilir. İsteğe bağlı sesli başlangıç. Motor, süre, gol/turnuva kuralları, kayıtlar, 15 müzik ve 74 cue dosyaları değişmedi.
+
+## V1.63 — Şerit Kaçışı: sürüş hissi
+- Gaz/fren fizik adımları arasında çok kısa dokunuşları örnekler, bağımsız pointer ve tuş kaynakları; iptal/mola/blur/menu temizliği. Şerit hareketi fiziksel basış anında, klavye/erişilebilir click parity.
+- Gerçek gaz ve fren durumu, hız göstergesi, fren lambaları, hafif şerit eğimi, gerçek temiz geçiş/darbe etiketi; reduced-motion. 1366×768 hedef ekranı taşması düzeltildi.
+- Darbe > ara geçiş > pedal önceliği, bitiş sesi son cue'yu kesmez. İsteğe bağlı sesli başlangıç. Motor, dört etap, önceki kayıt ve meydan okuma formatı ile mevcut ses/müzik dosyaları korunur.

@@ -13,3 +13,19 @@
 .challenge-card{border-left:4px solid var(--accent);background:#18201b;padding:10px;margin:6px 0 10px}.challenge-card h2{font:700 23px/1 'Kuzgun Display',Impact,sans-serif;margin:5px 0}.challenge-card p{font-size:13px;margin:4px 0 8px;color:var(--accent);font-weight:750}.challenge-card button{width:100%;min-height:50px}.challenge-card small{font-size:10px;color:var(--muted);display:block;margin-top:6px}.home:has(.challenge-card:not([hidden])) .art{max-height:210px}.home:has(.challenge-card:not([hidden])) .route-label{margin:8px 0 5px}.home:has(.challenge-card:not([hidden])) .home-play{background:transparent;color:var(--ink);box-shadow:none;font-size:13px;min-height:44px}.distance:has(#split:not([hidden])){flex-wrap:wrap;gap:2px 8px}#split{white-space:nowrap;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}#split[data-pace=ahead]{color:#a8df9c}#split[data-pace=behind]{color:#ffc1a1}.target-result{color:var(--ink)!important;font-weight:800;border:1px solid var(--line);padding:6px;margin:6px 0}.target-result[data-outcome=win]{color:#a8df9c!important}#shareDialog textarea{width:100%;font:13px/1.4 system-ui;color:var(--ink);background:var(--road);border:1px solid var(--line);padding:8px;resize:vertical}#copyStatus{font-size:12px;color:var(--muted)}.overlay-box{max-height:100%;overflow:auto}
 @media(max-width:620px){.home:has(.challenge-card:not([hidden])) .art{height:112px}.home:has(.challenge-card:not([hidden])) .intro h1{font-size:36px}.home:has(.challenge-card:not([hidden])) .intro p{display:none}.home:has(.challenge-card:not([hidden])) .route-label{display:none}.racing .view{max-width:min(100%,calc(100svh - 260px),420px)}}
 @media(orientation:landscape) and (max-height:530px){.home:has(.challenge-card:not([hidden])) .art{max-height:none;height:100%}.home:has(.challenge-card:not([hidden])) .intro h1{font-size:32px}.home:has(.challenge-card:not([hidden])) .route-label{display:none}.challenge-card{padding:7px;margin:4px 0}.challenge-card h2{font-size:18px}.challenge-card button{min-height:42px}.racing .view{max-width:100%}.distance #split{white-space:normal;font-size:10px}.overlay-box button{min-height:36px}}
+
+/* Race feedback follows the actual simulation; no additional game rules. */
+.view{position:relative}
+#driveMode{position:absolute;left:8px;bottom:8px;background:#1d2925;color:#f2e6bc;border:1px solid #c7ad73;border-radius:3px;font:800 10px/1 system-ui,sans-serif;padding:5px 6px;z-index:1;pointer-events:none}
+#driveMode[data-mode=brake]{background:#763a29;color:#ffe3c4}
+#driveMode[data-mode=boost]{background:#e9ba51;color:#27231a}
+.speed-fill{display:block;height:3px;width:70%;margin:2px auto 0;background:#465044;overflow:hidden;border-radius:2px}
+.speed-fill i{display:block;width:0;height:100%;background:var(--accent)}
+#status[data-feel=hit]{color:#ffc1a1;font-weight:800}
+#status[data-feel=clear]{color:#f5d986;font-weight:800}
+.steered{animation:steer-hit .17s ease-out}
+@keyframes steer-hit{0%{transform:translateY(3px);box-shadow:none}100%{transform:translateY(0)}}
+.sound-start{width:100%;margin-top:7px;background:transparent;color:var(--ink);font-size:12px}
+@media(prefers-reduced-motion:reduce){.steered{animation:none}.drive button:active,.drive button[aria-pressed=true]{transform:none;outline:2px solid #f6e7bd;outline-offset:-3px}.primary:active{transform:none}}
+/* Reserve space for the split row and full controls on shorter desktop windows. */
+@media(min-width:621px) and (min-height:531px){.racing .view{max-width:min(100%,420px,max(240px,calc(100svh - 385px)))}}
