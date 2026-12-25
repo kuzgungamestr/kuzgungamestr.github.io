@@ -348,3 +348,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 ## V1.70 — Bilgi Merdiveni: joker ve klavye düzeltmesi (kullanıcı onayladı)
 - "İki şık ele" jokeri kalan yanlış şıkkı rastgele bırakır; önceden kalan ikili çoğu turda doğru cevabı belli ediyordu. Aynı turda sonuç hep aynıdır, eski paylaşım bağlantıları aynı soruları açar.
 - Klavyede seçili şıktayken Enter artık cevabı kilitler, 1-4 tuşları odağı seçilen şıkka taşır. Yeni test: portal/tests/merdiven-joker.cjs.
+
+## V1.72 — Çatı Kuryesi baştan kuruldu (kullanıcı onayladı)
+- Tek parmakla çatı koşusu: dokun zıpla, basılı tut yükseğe çık, havada tut şemsiyeyle süzül. Tente, çamaşır ipi, güvercin, baca, kıvılcım, rüzgâr ve sallanan iskele var.
+- Dört mahallede 20 bölüm, bölüm başına üç paket, paketle açılan altı şemsiye, ara nokta, isteğe bağlı yavaş mod. Günün rotası herkese aynı; Bronz, Gümüş, Altın damga.
+- Kuzgo bir paketi kapar, havada yakalayınca geri verir; günün rotasında can varsa düşen kuryeyi taşır. Ortak Kuzgo parçası: portal/oyun/kuzgo.js, kuzgo.css, KUZGO.md.
+- Yeni dosyalar motor.js, cizim.js, oyun.js, stil.css; eski game.js, night.js, feel.js kaldırıldı. Yeni test: portal/tests/cati.cjs.

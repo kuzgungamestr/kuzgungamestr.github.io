@@ -308,3 +308,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Tek kişilik oyun artık motor.js + oyun.js + stil.css. Eski game.js ve style.css kaldırıldı; geri getirme. engine.js, feel.js, host* yalnız yayıncı modu içindir.
 - portal/oyun/ yeniden kurulan oyunların ortak dosyalarıdır (ses.js, ortak.css). Ses olaylarının adı oyun klasöründeki SESLER.md dosyasında.
 - Sıradaki oyunlar (Çatı Kuryesi, Günün Nöbeti ve ötekiler) tek tek yeniden kuruluyor; bunlara yapılacak küçük değişiklikler yeni kurulumda kaybolur.
+
+## Çatı Kuryesi yeniden kuruldu (Batuhan'ın onayı, 26 Aralık 2026)
+- Oyun artık motor.js + cizim.js + oyun.js + stil.css. Eski game.js, night.js, feel.js geri getirilmez. Kayıt anahtarı `kuzgun-kurye-v2`.
+- Ortak Kuzgo hazır: `/portal/oyun/kuzgo.js`, `/portal/oyun/kuzgo.css`. Bütün oyunlar bunu kullanır, anlatımı `portal/oyun/KUZGO.md` içinde.
+
