@@ -321,3 +321,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - WhatsApp SVG ve WebP göstermez: og:image her zaman 1200×630 JPG olur (300 KB altı), type, width, height, alt ve twitter etiketleriyle birlikte. Ana sayfa `portal/brand/paylasim-mahalle.jpg`, oyunlar kendi klasöründe `paylasim-2.jpg`.
 - Resim değişirse dosyaya yeni ad ver (`paylasim-3.jpg` gibi) ve etiketleri güncelle; WhatsApp aynı adresteki eski resmi hatırlar.
 - Aile görünümü: üstte oyunun kendi sahnesi, altta sarı tabelada oyunun adı; önemli olan her şey ortadaki 630×630 karede kalır, çünkü WhatsApp çoğu zaman o kareyi gösterir.
+
+## Sekme simgesi (26 Aralık 2026, kullanıcı isteği)
+- Kuzgun sayfalarının simgesi Kuzgo'dur: `/favicon.ico?v=kuzgo`, `portal/brand/simge-32.png`, `simge-192.png`, `simge-180.png`. Yeni sayfa ve yeniden kurulan oyun aynı dört bağlantıyı kullanır.
+- Hrafel Studio logosu yalnız `/test/`, `/kuzgo-not/` ve `/istatistik/` içindir (`img/hrafel-simge.*`). İki sitenin logosu karışmaz.
