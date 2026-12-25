@@ -252,3 +252,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 24 il, 72 özgün kademeli lezzet ipucu, 8 kolay/8 orta/8 zor, doğrulanabilir GoTürkiye bağlantıları. Miras dosyalarının 25 vakası ve eski soru sıralaması aynı.
 - Miras/Lezzet tema seçici, temaya özel rekor ve paylaşım kartı, yayıncı ekranı; lezzet için ayrı kapak ama aynı oyun kimliği ve sesleri.
 - 15 oyun ve 15 ayrı müzik/74 olay sesi korunur; yeni oyun sayısı eklenmedi.
+
+## V1.52 – Yayıncı Odası
+- Ana sayfadan tek dokunuşla /yayinci-oyunlari/; gerçek Plaka, Şehir Miras ve Lezzet yayın ekranları ile bireysel bağlantılar.
+- OBS pencere yakalama kurulumu, 1–4/Boşluk/Enter kontrolleri, paylaşılabilir rövanş; otomatik sohbet veya izleyici oy sayısı iddiası yok.
+- Statik erişilebilir bağlantılar, canonical ve sitemap. 15 mevcut oyun, ses/müzik ve kayıtlar değişmedi.
