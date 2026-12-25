@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--navy:#1b1846;--purple:#37316a;--yellow:#ffd23f;--paper:#fff;--ink:#261d45;--orange:#ff7a3c;font-family:Rubik,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:#fff;background:#1b1846;overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#tuval{position:fixed;inset:0;width:100%;height:100%;display:block}
+#cells{position:absolute;inset:0;pointer-events:none}#cells button{position:absolute;padding:0;opacity:0;pointer-events:auto;background:transparent;border-radius:6px}#cells button:focus-visible{opacity:1;background:transparent;outline:3px solid var(--orange);outline-offset:-3px}
+.play-panel{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:11px;padding:14px 17px max(18px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--navy);min-height:326px}
+.play-meta{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--yellow);font-size:17px}
+.stop-pill{background:var(--orange);color:var(--ink);padding:6px 12px;border-radius:20px}
+.clue{font-weight:700;line-height:1.25;min-height:45px;margin:0;text-align:center;font-size:19px;display:grid;place-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 9px}
+.tile{border-radius:15px;background:#fff;color:var(--ink);min-height:61px;font:400 31px/1 "Paytone One",sans-serif;box-shadow:inset 0 -5px #c1b4d5;transition:transform 120ms ease;display:grid;place-items:center;padding-bottom:3px}
+.tile:active{transform:translateY(4px) scale(.97);box-shadow:inset 0 -1px #c1b4d5}
+.tile[disabled]{background:#2a2558;box-shadow:none;cursor:default}
+.play-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.play-actions button{min-height:49px;border-radius:17px;background:var(--purple);box-shadow:inset 0 -4px #2d275a;color:#fff;font:400 16px/1.1 "Paytone One",sans-serif;padding:8px}
+.play-actions button:first-child:active,.play-actions button:last-child:active{transform:translateY(2px)}
+.fly{position:fixed;z-index:9;pointer-events:none;background:#fff;color:var(--ink);font:400 23px "Paytone One";display:grid;place-items:center;border-radius:8px;box-shadow:0 3px #c1b4d5}
+@media(max-height:720px) and (orientation:portrait){.play-panel{min-height:296px;gap:8px;padding:12px 12px max(11px,env(safe-area-inset-bottom))}.tile{min-height:54px}.clue{font-size:17px;min-height:42px}.play-actions button{min-height:44px}}
+@media (orientation:landscape) and (max-height:550px){.play-panel{width:min(44vw,340px);left:auto;top:0;bottom:0;right:0;border-radius:24px 0 0 24px;justify-content:center;min-height:0}.tile{min-height:51px}.clue{font-size:17px}.play-actions button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:0.001ms!important}}
+.play-actions button:disabled{color:#b0aac8;background:#2b275a;box-shadow:none;cursor:default}
+.play-panel:has(.q-keyboard){gap:7px;min-height:360px;padding-top:10px}
+.q-keyboard{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.q-keyboard .tile{min-height:44px;border-radius:9px;font-size:21px;box-shadow:inset 0 -3px #c1b4d5}
+.q-keyboard .tile:last-child{grid-column:auto}
+@media(max-width:350px){.q-keyboard{grid-template-columns:repeat(6,minmax(0,1fr))}.q-keyboard .tile{min-height:44px}.play-panel:has(.q-keyboard){padding:10px 10px 10px;min-height:370px}}
+@media(orientation:landscape) and (max-height:550px){.play-panel:has(.q-keyboard){min-height:0}.q-keyboard{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.q-keyboard .tile{min-height:43px}}
+.q-keyboard{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:5px}.q-keyboard .tile{grid-column:span 2}.q-keyboard .tile:nth-child(25){grid-column:2/span 2}
+@media(max-width:350px){.q-keyboard{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3px}}
+@media(orientation:landscape) and (max-height:550px){.q-keyboard{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:4px}.q-keyboard .tile:last-child{grid-column:span 2}}
+@media(min-width:900px) and (min-height:551px){.play-panel{width:min(42vw,510px);left:auto;right:0;top:0;bottom:0;transform:none;justify-content:center;gap:18px;border-radius:26px 0 0 26px;padding:24px}.tile{min-height:78px;font-size:40px}.clue{font-size:24px;line-height:1.25;min-height:58px}.play-actions button{min-height:56px;font-size:18px}.q-keyboard .tile{min-height:55px}.play-panel:has(.q-keyboard){gap:14px}}
+.q-keyboard .tile:last-child{grid-column:span 2}

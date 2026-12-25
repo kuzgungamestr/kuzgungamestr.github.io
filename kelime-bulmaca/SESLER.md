@@ -1,13 +1,19 @@
-# Kelime Rotası — ses olayları (Claude'a not)
-Mevcut gerçek kayıt profili: kelime-fx-v2.mp3, kelime-music-v1.mp3. Dosyalar ve ortak kod Dot tarafından değiştirilmedi.
+# Kelime Rotası — tramvay sesleri (Claude'a not)
+Rehber 4. bölüm: yeni ses üretme yok. Oyun `window.Ses?.cal(ad)` ile olay çağırır; paket yoksa sessiz kalır. Bütün ortak ses dosyaları ve kodu Claude'da. Efekt varsayılan açık, müzik kapalı; kullanıcı tercihi korunur.
 
-| Olay | An | Ses |
+| Olay | Tam anı | Gerçek ses tanımı |
 |---|---|---|
-| start | Yeni tur başlarken bir kez | Kısa doğal defter sayfası çevirme (0,25–0,4 sn), baskın olmayan |
-| click | Yeni harf girme/silme veya favori değiştirme | Çok hafif kısa kâğıt/kurşun kalem dokunuşu (0,08–0,12 sn); tekrar eden harflerde yığılmasın |
-| pickup | İpucu gerçekten bir harf açtığında | Mevcut kayıt |
-| confirm | Doğru kelime kabul edildiğinde | Mevcut kayıt; hızlı oyuncuyu bekletmesin |
-| wrong | Benzersiz yanlış giriş kabul edildiğinde | Mevcut kayıt (boş, aynı veya eksik cevapta ses yok) |
-| win | Altıncı kelime kabul edildiğinde | Mevcut kayıt |
+| tas | Taş 140 ms uçup harf kutusuna inerken | Kısa mat seramik ya da ahşap tık, kuru, 0,10–0,17s |
+| geri | Taş seçili kutudan banka geri dönerken | Ufak kuru kayma ve tok yerine oturuş |
+| ray | Doğru kelime kabulü ve raylar sırayla döşenirken | Birkaç hafif metal ray bağlantı tıkı, ≤0,4s |
+| zil | Doğru kelimenin kabulünden 120ms sonra | Eski tramvaydan tek kısa mekanik zil (yaklaşık 0,35s) |
+| git | Zilden 55ms sonra tramvay hareket ederken | Kısa tekerlek ray yuvarlanması (≤0,65s), çevrim yok |
+| fren | Yanlış kelime veya zor sefer kaybı | Kısa mekanik fren, sert olmayan |
+| kap | Kuzgo kesişmeyen harfi pençesine alırken | Hafif kanat ve gerçek karga hareketi, kısa |
+| birak | Kuzgo harfi iade ederken (+50 veya -20) | Taşın düşmesi ve kısa kanat sesi |
+| durak | Tramvay hareketi bitip durak ışığı yanarken | Tek hafif tramvay mekanik duruş sesi |
+| kazan | Son durak, bilet damgası | Kısa neşeli gerçek ortam tepkisi/zil; müzik değil |
+| dokun | Menü ana düğmeleri | Kısa gerçek mekanik düğme |
+| gakMerak | Tek riskli ipucu istenince | Ortak gerçek Kuzgo merak ötüşü |
 
-start/click profilde henüz yok; olaylar sessiz kalır (üretim/sentetik yedek yok). Gerçek kayıt ve ortak profil Claude'un sorumluluğudur. Ses efektleri varsayılan açık, arka plan müziği kapalı; son oyuncu tercihi korunur.
+Paket `portal/oyun/ses.js` içinde Kelime olayları henüz tanımlı değilse gerçek kayıt hazırlanmasını bekler. Kamusal ortak ses dosyalarına Dot dokunmadı.

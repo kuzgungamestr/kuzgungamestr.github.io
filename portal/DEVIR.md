@@ -1,3 +1,15 @@
+# 26 Aralık 2026 02:02 TRT — sonraki yedi oyun talimatı (öncelikli)
+
+Batuhan `yedi-oyun-fikirleri.md` dosyasını verdi. Kelime Rotası gerçek yayın kapısından geçip 390×760 Kutu yan yana resmini kendisine göndermeden dosyayı açma veya okuma. Şu ana kadar okunmadı. Ancak bu koşul tamamlandıktan sonra sırayla Şehir Dedektifi, Mahalle Maçı, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla. Her biri için dosyadaki “Önce çiz” anı → oynanış → en son yazı/düğme. Biri kapıdan geçmeden ötekine başlama. Her bitişte Kutu'nun menü/oyun/bitiş ekranlarıyla gerçek karşılaştırma resmini Batuhan'a gönder. Eski rekor ve bağlantıları koru. 01:51 son talimat: GameGene resmi dizinde arandı ve bulunamadı; başka eklenti kurma.
+
+## V1.81 Kelime Rotası — Tramvay mahallesi (yayın doğrulaması bekleniyor)
+- Üç gerçek referans tam tur, sahne çizimi, tek kelime dokunuş testi, Kuzgo etkisi, altı durak ve bilet, kayıt/ipuçları; rehber sırası izlendi. 390×760 üç görsel karşılaştırma turu, ilk üç zayıflıklar düzeltildi. Menu/oyun/bitiş gerçek ekranları Kutu'nun gerçek galibiyet turuyla yan yana hazırlandı; canlı doğrulama sonrası gönder.
+- 624 özgün konuşma dili ipucu, 104 korunmuş kesişim geometrisi ve yanıtlar; 140ms taş uçuşu, 180ms otomatik kontrol, ray ve tramvay hareketi, üç seed'li çalıntı harf, +50 / -20, tek riskli Kuzgo sorusu. Zor sefer Türkçe Q ve üç can; günlük ayrı yeni bilet anahtarı, eski puanlar ve seri taşındı, eski kayıt bytes değişmedi.
+- 1768 model tur / 38160 harf hamlesi; gerçek 320, 390, 430, 740 yatay, 1366 normal tam 900, 390 zor ASCII 900, 430 kayıp/tekrar, 320 sessiz ve yenileme, gerçek eski/yeni paylaşım, yön, sekme, çıkış/yeniden giriş ve eski 600 bileti. 43 portal testi geçti; Claude'un geçici noindex Plaka denemesi sayac testini bozmuştu, kendi tarafında kaldırılınca tekrar geçti. Plaka, ortak sesler, ana sayfa ve Claude oyunları hiç değiştirilmedi. Mevcut sayac satırı ve ses sürüm referansları korunur, yeni ses veya takip eklenmez. Yeni mekanik gerçek kayıtları SESLER.md'de Claude'a not.
+- Canlı tam tur ve dağıtım kontrolü sonrasında durum bitti, resim gönderimi, ardından yeni dosyayı oku. Fiziksel telefon ve gerçek dinleme/native paylaşım henüz denenmedi.
+
+---
+
 # 26 Aralık 2026 01:49 TRT — YENİ SAHNE ODAKLI OYUN KURMA REHBERİ
 
 Batuhan yeniden başlattı; `dot-oyun-kurma-rehberi.md` ve `kelime-rotasi-hedef.png` görseli görünüş/oynanış konusunda önceki notların üstündedir. Önce **yalnız Kelime Rotası'nı sıfırdan** kur; V1.80 üzerine yama değil. Bu tamamlanmadan Şehir Dedektifi'ne geçme. Eski iş bölümü, yasaklar, kayıt koruması, yayın/test yetkisi ve anlık `portal/dot-simdi.json` dört alanlı durum gönderimi aynen geçerli. Plaka Kapışması Claude'da. Diğer yedi Dot oyunu kendi sırasıyla devam eder, sonsuz döngü. Kullanıcı dur derse dur.

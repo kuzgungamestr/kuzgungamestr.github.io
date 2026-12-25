@@ -1,5 +1,11 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## V1.81 · Kelime Rotası — tramvay mahallesi (26 Aralık 2026)
+- Form yerine dünya: akşam sokağı, kırmızı tramvay, kuşbakışı mahalle, taş harfler, ray, hareket ve tema son durağı; aynı sahnede menü/oyun/biletli bitiş. Paytone One/Rubik, gerçek sahne kapakları, karanlık renk düzeni.
+- Kesişen 104 bulmacanın geometri/yanıtı korunarak 624 konuşma dili ipucu; otomatik 180ms kontrol, taşın 140ms kutuya uçuşu, doğru ray/tramvay, yanlış fren ve yanlış harflerin geri düşmesi. Kuzgo üç kesişmeyen harfi çalar; +50 iade, -20 geri al, tek riskli soru. Normal taşlar, zor sefer Türkçe Q ve üç can; yeni bilet puanı 900 üst sınır, eski puan ayrı.
+- Yeni kayıt anahtarı, eski tamamlanmış gün/seri ve mevcut eski yarım gün aktarımı; eski kayıt verisi değişmedi. Eski v1/v2 ve yalın bağlantılar çalışır, yeni aynı-hat tohumlu paylaşım, ilk günlük bilet değişmez.
+- Yayın öncesi 1768 model tur, 38160 harf hamlesi, 43 portal test paketi. Beş ekran boyutunda gerçek normal tam tur, gerçek zor kazanma/kayıp/tekrar, yön/sekme/yenileme, paylaşım ve eski 600 kayıt; üç gerçek görsel karşılaştırma. Yeni gerçek ses olayları SESLER.md'de, ortak dosyalar değiştirilmedi. Fiziksel telefon/native paylaşım/dinleme denenmedi. Canlı doğrulama dağıtım sonrasında yapılacak.
+
 ## V1.80 · Kelime Rotası — yeni bulmaca defteri (26 Aralık 2026)
 - 90 yeni özgün günlük sayı, 540 ipucu; eski 14 sayı ve bağlantıları korunur. Yeni günlük takvim 27 Aralık'ta başlar; gelecek günlükler arşivden açılamaz.
 - Doğrudan kutuya yazma, 29 harfli Türkçe klavye, fiziksel ASCII harf toleransı, ortak kesişimler; üç hatalı zor rota ve Kuzgo'nun ipucusuz ilk denemede +50 puanlık tuzağı.

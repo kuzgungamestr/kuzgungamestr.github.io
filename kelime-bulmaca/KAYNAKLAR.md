@@ -20,3 +20,7 @@
 - [KGM trafik işaretleri yönetmeliği](https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Trafik/KanunYonetmelik/TrafikIsaretYonetmelik.pdf#page=3) — trafik ışığı renkleri.
 
 Bu kaynaklar belirli teknik anlamları desteklemek için kullanıldı; gündelik kelime tanımları ve mecazlar editoryal olarak yazıldı. Oyun sağlık/elektrik/trafik uygulaması için talimat vermez.
+
+## Tramvay dönemi: sahne odaklı yeniden kurulum
+- Batuhan'ın 26 Aralık 01:49 TRT rehberi ve hedef görseli: 104 aynı çözüm geometrisi; yeni 624 özgün Türkçe konuşma dili ipucu `clues-v3.tsv`, çalışma zamanı kaynağı `clues-v3.js`. Eski `puzzles.js`, `puzzles-new.js`, cevaplar ve indeksler değişmedi. Altı örnek Sabah sofrası ipucu kullanıcının rehberinden; diğerleri özgün. Kelime/konu ortak bilgisi, önceki sözlük ve cevap doğrulama kayıtları; yeni metinler kaynak sayfalarından alınmadı.
+- Kutu Kapışması, Bilgi Merdiveni, Çatı Kuryesi: güncel ana dalın 390×760 gerçek tam turları. Öğrenilen ilkeler: dünyanın içinde bir eylem, fiziksel hareketin öncesi/vuruş/sonrası, Kuzgo'nun karar etkisi. Kod, karakter ya da sahne başka oyunlardan alınmadı; izinli ortak Kuzgo çizimi kullanıldı.

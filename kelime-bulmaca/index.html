@@ -1,45 +1,53 @@
-<!doctype html><html lang="tr" data-sound-profile="kelime"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kelime Bulmaca Oyna – Kelime Rotası | Kuzgun Oyun</title><meta name="description" content="Her gün altı Türkçe kelimelik özgün çapraz bulmaca çöz. Kesişen harfleri bul, ipucunu kullan, günlük serini koru. Telefon ve bilgisayarda ücretsiz.">
+<!doctype html><html lang="tr" data-sound-profile="kelime"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kelime Bulmaca Oyna – Kelime Rotası | Kuzgun Oyun</title><meta name="description" content="Her gün altı Türkçe kelimeyi çöz, rayları döşe ve tramvayı son durağa götür. Kuzgo harf çalar; normal ve zor sefer ücretsiz.">
 <link rel="canonical" href="https://kuzgungames.com.tr/kelime-bulmaca/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Kuzgun Oyun">
 <meta property="og:url" content="https://kuzgungames.com.tr/kelime-bulmaca/">
 <meta property="og:title" content="Kelime Rotası | Günlük Türkçe kelime bulmaca">
-<meta property="og:description" content="Altı ipucu, kesişen harfler, her gün yeni bir rota.">
-<meta property="og:image" content="https://kuzgungames.com.tr/kelime-bulmaca/paylasim-3.jpg">
+<meta property="og:description" content="Altı durak, bir tramvay, Kuzgo üç harf çalar. Her gün yeni bir hat.">
+<meta property="og:image" content="https://kuzgungames.com.tr/kelime-bulmaca/paylasim-4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kelime Rotası oyunundan bir sahne ve oyunun adı">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kelime Rotası | Günlük Türkçe kelime bulmaca">
-<meta name="twitter:description" content="Altı ipucu, kesişen harfler, her gün yeni bir rota.">
-<meta name="twitter:image" content="https://kuzgungames.com.tr/kelime-bulmaca/paylasim-3.jpg">
-<link rel="stylesheet" href="/portal/sound.css?v=15"><link rel="stylesheet" href="/portal/oyun/kuzgo.css?v=1"><link rel="stylesheet" href="/kelime-bulmaca/rota.css?v=3"><link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<meta name="twitter:description" content="Altı durak, bir tramvay, Kuzgo üç harf çalar. Her gün yeni bir hat.">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kelime-bulmaca/paylasim-4.jpg">
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/kuzgo.css?v=1"><link rel="stylesheet" href="tram-core.css?v=1"><link rel="stylesheet" href="rota-world.css?v=1"><link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kelime Rotası","url":"https://kuzgungames.com.tr/kelime-bulmaca/","description":"Her gün altı özgün Türkçe ipucuyla kesişen kelimeleri çöz.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Kelime bulmaca","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
-</head><body><div class="shell">
-<header class="mast"><a href="/" aria-label="Kuzgun Oyun salonu">← Salon</a><b class="mast-title">KELİME ROTASI</b><button data-sound-toggle type="button" aria-pressed="true">Efekt açık</button><button data-music-toggle type="button" aria-pressed="false">Müzik kapalı</button></header>
-<main>
-<section id="menu"><div class="issue"><span class="eyebrow">KUZGO’NUN BULMACA DEFTERİ</span><time id="issueDate"></time></div><div class="cover"><div><h1>Kelime<br>Rotası<span>.</span></h1><p>Altı kelime.<br>Binbir çağrışım.</p></div><div class="cover-art" aria-hidden="true"><div id="dailyPreview"></div><img src="/img/kuzgo.webp" alt="" width="64" height="82"></div></div><div class="menu-meta"><span>Bugünün teması <b id="menuTheme"></b></span><span>Günlük seri <b id="menuStreak"></b></span></div>
-<section id="challengeCard" hidden><h2 id="challengeTheme"></h2><p id="challengeGoal"></p><button id="challengeStart" class="primary">Meydan okumayı başlat</button><p>Hedef oyuncunun bildirdiği sonuçtur.</p></section><p id="invalidChallenge" hidden>Bu meydan okuma kullanılamıyor.</p>
-<button id="start" class="primary">Bulmacayı çöz</button><button id="hardStart">Zor rota · 3 hata hakkı</button><details><summary>Arşiv · <span id="archiveCount"></span></summary><label for="archiveSelect">Geçmiş tema</label><select id="archiveSelect"></select><button id="archivePlay">Antrenman</button></details><button id="favorite" class="favorite" aria-pressed="false">Favoriye ekle</button>
-</section>
-<section id="gamePanel" hidden>
-<div class="game-head"><button id="backMenu" type="button" aria-label="Ana menü">← Menü</button><div class="game-title"><small id="modeLabel"></small><h2 id="theme"></h2></div><div class="game-stats"><span id="count"></span><b id="score"></b></div></div>
-<p id="dateLabel" class="sr"></p><p id="targetStrip" class="target" hidden></p>
-<div id="playArea" class="play-area">
-<div class="board-zone"><div id="board" role="group" tabindex="-1" aria-label="Bulmaca. Harf yaz veya yön tuşlarını kullan."></div><div id="clueTabs" aria-label="İpucu seçimi"></div><button id="cluesOpen" class="clues-open">Tüm ipuçları</button><div id="kuzgo" class="kuzgo-zone"></div></div>
-<div class="interaction-zone">
-<div class="clue-row"><button id="prev" aria-label="Önceki ipucu">‹</button><div><div id="clueNo"></div><p id="clueTrap" hidden>Kuzgo’nun tuzak kelimesi</p><p id="clue"></p></div><button id="next" aria-label="Sonraki ipucu">›</button></div>
-<div class="play-status"><span id="trapRule" hidden></span><span id="bonusLabel" hidden></span><span id="lives" hidden></span><p id="message" role="status" aria-live="polite" class="play-message"></p></div>
-<div id="keyboard" aria-label="Türkçe harf klavyesi"></div>
-<div class="actions"><button id="erase" aria-label="Harf sil">Sil</button><button id="hint">Harf aç (3)</button><button id="check" class="primary">Kontrol</button></div>
-</div></div>
-<section id="result" hidden><p class="result-kicker">BULMACA DEFTERİ</p><h2 id="resultTitle"></h2><p id="resultText"></p><p id="resultNote"></p><p id="comparison" hidden></p><button id="replay" class="primary">Tekrar oyna</button><button id="share">Meydan oku</button><button id="practiceBtn">Başka bulmaca</button><button id="resultMenu">Ana menü</button></section>
-</section>
-<section id="about"><h2>Nasıl oynanır?</h2><p>Bir kutu veya numaralı ipucu seç, klavye ile harfleri gir ve Kontrol’e bas. Doğru kelimelerin ortak harfleri kilitlenir. Normal rotada üç harf açma hakkın var: her ipucu 20, yanlış cevap 10 puan götürür. Yeni bulmacalarda Kuzgo’nun tuzağını ilk denemede ipucusuz çözersen 50 ek puan alırsın. Zor rotada ipucu yok; üçüncü yanlış turu bitirir. Günlük seri ve ilk sonuçlar cihazında saklanır. Arşivde geçmiş günlük bulmacalar bulunur. Arkadaş hedefleri oyuncunun bildirdiği skorlardır; sunucu doğrulaması yoktur.</p><p>Diğer oyunlar: <a href="/gunun-nobeti/">Günün Nöbeti</a> · <a href="/cati-kuryesi/">Çatı Kuryesi</a> · <a href="/plaka-oyunu/">Plaka Kapışması</a></p></section></main><footer><a href="/">Kuzgun Oyun</a><a href="/#gizlilik">Gizlilik</a><a href="/#sartlar">Şartlar</a></footer>
-</div>
-<dialog id="clueDialog"><h2>İpuçları</h2><div id="allClues"></div><button id="cluesClose">Kapat</button></dialog>
-<dialog id="shareDialog"><h2>Meydan okuma</h2><textarea id="shareText" readonly rows="5" aria-label="Paylaşım metni"></textarea><button id="nativeShare" class="primary" hidden>Paylaş</button><button id="copy">Metni kopyala</button><button id="closeShare">Kapat</button><p id="copyStatus" role="status"></p></dialog>
-<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/kuzgo.js?v=1"></script><script src="/kelime-bulmaca/puzzles.js?v=145"></script><script src="/kelime-bulmaca/puzzles-new.js?v=2"></script><script src="/kelime-bulmaca/engine.js?v=137"></script><script src="/kelime-bulmaca/rota-v2.js?v=2"></script><script src="/kelime-bulmaca/game-v2.js?v=2"></script><script src="/portal/sayac.js?v=2" defer></script></body></html>
+</head><body data-view="menu">
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header class="world-header">
+ <button id="back" class="round-icon" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+ <div id="progress" class="progress" role="img" aria-label="0 / 6 durak" hidden></div><span id="lives" class="life-count" hidden></span>
+ <button class="round-icon" data-ses aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor" stroke="none"/><path class="waves" d="M16 8c3 2 3 6 0 8m2-10c5 3 5 9 0 12"/><path class="cross" d="m16 9 5 6m0-6-5 6"/></svg></button>
+</header>
+<main id="menu-view">
+ <div class="scene-billboard" id="billboard"><h1>Kelime<br>Rotası</h1></div>
+ <section class="menu-buttons">
+  <button class="world-btn primary" id="start"><span id="start-title">Yola çık</span><small id="line-name">Bugünün hattı: Sabah sofrası</small></button>
+  <button class="world-btn secondary" id="hard-start">Zor sefer<small>Harf taşı yok, 3 can</small></button>
+  <div class="world-pair"><button id="archive" class="world-btn">Geçmiş hatlar<small id="archive-count">0 / 90</small></button><button id="tickets" class="world-btn">Biletlerim<small id="streak-count">0 günlük seri</small></button></div>
+  <div class="world-links"><button id="favorite" aria-pressed="false">Favorilere ekle</button><button type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></div>
+  <p id="bad-link" hidden>Bu paylaşım bağlantısı kullanılamıyor.</p>
+ </section>
+ <section class="world-about"><h2>Kelime Rotası nasıl oynanır?</h2><p>Eksik harfleri taşlarla tamamla. Her doğru kelime yeni bir ray açar, tramvay bir durak ilerler. Kuzgo üç durakta harf kapar: kalan harfleri bilirsen geri bırakır ve 50 puan kazanırsın. Harfi zorla geri almak 20 puan götürür. Zor seferde Türkçe klavye ve üç can var. Her gün herkese aynı hat, eski hatlarda istediğin kadar antrenman.</p><p>Biletler ve seriler bu cihazda saklanır. Puanların para karşılığı yoktur. <a href="/">Tüm oyunlar</a> · <a href="/#gizlilik">Gizlilik</a> · <a href="/#sartlar">Şartlar</a></p></section>
+</main>
+<main id="play-view" hidden>
+ <div id="cells" role="group" aria-label="Mahallenin sokak taşları"></div>
+ <section class="play-panel" id="play-panel"><div class="play-meta"><span class="stop-pill" id="stop">1. durak</span><span id="points">0 puan</span></div><p class="clue" id="clue" aria-live="polite"></p><div class="tiles" id="tiles" role="group" aria-label="Harf taşları"></div><div class="play-actions"><button id="undo">Harfi geri al</button><button id="ask">Kuzgo'ya sor</button></div></section>
+ <div id="spoken" role="status" class="sr-only"></div>
+</main>
+<main id="result-view" class="world-result" hidden>
+ <div class="finish-vista" id="finish-vista"><h2 id="finish-title">Son durak!</h2><p id="finish-line"></p></div>
+ <section class="ticket" aria-label="Tramvay bileti"><p id="ticket-head" class="ticket-head">Kelime hattı</p><p class="ticket-score"><strong id="ticket-score">0</strong><span>puan</span></p><div class="stamp" id="stamp">BRONZ<br>BİLET</div><div class="ticket-marks" id="ticket-marks" aria-label="Duraklar"></div></section>
+ <div class="result-talk"><img src="/img/kuzgo.webp" alt="Kuzgo"><p id="result-quip"></p></div>
+ <section class="end-buttons"><button id="again" class="world-btn primary">Bir sefer daha</button><div class="world-pair"><button id="share" class="world-btn">Paylaş</button><button id="result-menu" class="world-btn">Menü</button></div><p class="result-next" id="next-line"></p></section>
+</main>
+<main id="archive-view" class="list-screen" hidden><h2>Geçmiş hatlar</h2><div class="rows" id="archive-list"></div></main>
+<main id="tickets-view" class="list-screen" hidden><h2>Biletlerim</h2><div class="rows" id="ticket-list"></div></main>
+<div class="dialog" id="share-dialog" hidden><div class="dialog-panel" role="dialog" aria-label="Biletini paylaş" aria-modal="true"><h2>Biletini paylaş</h2><textarea id="share-text" rows="6" readonly></textarea><button id="native-share" class="world-btn primary" hidden>Paylaş</button><button id="copy-share" class="world-btn">Bağlantıyı kopyala</button><button id="close-share" class="world-btn">Kapat</button><p id="copy-status" role="status"></p></div></div>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=6"></script><script src="/portal/oyun/kuzgo.js?v=2"></script><script src="engine.js?v=137"></script><script src="puzzles.js?v=145"></script><script src="puzzles-new.js?v=2"></script><script src="clues-v3.js?v=1"></script><script src="rota-v2.js?v=2"></script><script src="rota-v3.js?v=1"></script><script src="cizim.js?v=1"></script><script src="tram-core.js?v=1"></script><script src="rota-store-v3.js?v=1"></script><script src="app-v3.js?v=1"></script><script src="/portal/sayac.js?v=2" defer></script></body></html>
