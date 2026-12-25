@@ -334,3 +334,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kutu hücreleri seçim/açılmada yeniden oluşturulmaz; mobilde sabit boyut, açılmış kutunun hem numarası hem puanı görünür, klavye odağı kaybolmaz. Yayın klavyesinde odaktaki kutu ve önceki seçim farklıysa önce seçer; ancak ikinci onay açar.
 - Kurgusal puan seçenekleri eşit görsel ağırlıkta, süre baskısı yok, bireysel menüye dönüşte yanlışlıkla tur kaybını önleyen iptal edilebilir diyalog. Sonuç ve teklif açıklaması net.
 - Gereksiz gecikmeli teklif ve yalnızca devam kararına özel ses kaldırıldı; hızlı kutu sesleri kesilmeyecek şekilde seyrekleşir, sonuç son cue'yu bitirir. Mevcut müzik ve tüm varlıklar, oyun motorları ve kural/matematik korunur.
+
+## V1.68 — Günün Nöbeti: belge karşılaştırma ve karar hissi
+- Yan yana belgelerin satırları birlikte hizalanır; cevap önceden işaretlenmez. Dosya aşamaları ve son beş saniye ayrı okunur, üç kararın dokunma alanları geniştir.
+- Karar sonrası seçilen ve doğru karar, +puan, gerekçe ve dosya işareti anında görünür. Klavyede odak Devam'a, ardından yeni dosya başlığına gider. Raporda her dosyanın doğru kararı ve gerekçesi okunur.
+- Son karar sesi tamamlanır; kusursuz nöbet, kısmi rapor ve süre dolumu ayrı ses olaylarıdır. Müzik isteğe bağlı; ses dosyaları, 36 dosya ve günlük sıraları, ilk günlük skor, meydan okuma ve antrenman korunur.
