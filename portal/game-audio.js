@@ -8,7 +8,7 @@
  const clamp=x=>Math.max(0,Math.min(1,x));
  let effects=false,music=false,volume=.5;
  try{effects=localStorage.getItem(FX)==='on';const p=JSON.parse(localStorage.getItem(MUSIC)||'null');music=typeof p?.enabled==='boolean'?p.enabled:effects;volume=Number.isFinite(p?.volume)?clamp(p.volume):.5}catch{}
- let ctx=null,fxGain=null,musicGain=null,gesture=false,active=false,fxSource=null,musicSource=null,musicOffset=0,musicStarted=0,musicPending=false,fxToken=0,musicToken=0;
+ let ctx=null,fxGain=null,musicGain=null,gesture=false,active=false,fxSource=null,musicSource=null,musicOffset=0,musicStarted=0,musicPending=false,fxToken=0,musicToken=0,fxEnd=0,fxQueue=null;
  const buffers=new Map(),pending=new Map(),status={effects:'idle',music:'idle'};
  function setButton(b,enabled,label,kind){
   const state=status[kind],failed=enabled&&state==='error',loading=enabled&&state==='loading';
@@ -17,7 +17,7 @@
   b.setAttribute('aria-label',!Context?'Bu tarayıcıda ses desteklenmiyor':failed?label+' yüklenemedi. Yeniden dene':loading?label+' yükleniyor; kapatmak için dokun':b.textContent);
   b.disabled=!Context;
  }
- function refresh(){for(const b of document.querySelectorAll('[data-sound-toggle]'))setButton(b,effects,'♪ Efekt','effects');for(const b of document.querySelectorAll('[data-music-toggle]'))setButton(b,music,'♫ Müzik','music');for(const b of document.querySelectorAll('[data-music-volume]'))b.value=String(Math.round(volume*100))}
+ function refresh(){for(const b of document.querySelectorAll('[data-sound-toggle]'))setButton(b,effects,'♪ Efekt','effects');for(const b of document.querySelectorAll('[data-music-toggle]'))setButton(b,music,'♫ Müzik','music');for(const b of document.querySelectorAll('[data-music-volume]'))b.value=String(Math.round(volume*100));for(const b of document.querySelectorAll('[data-play-with-sound]'))b.hidden=!Context||(effects&&music)}
  function saveMusic(){try{localStorage.setItem(MUSIC,JSON.stringify({enabled:music,volume}))}catch{}}
  function setStatus(kind,next){if(status[kind]!==next){status[kind]=next;refresh()}}
  // Each asset has one in-flight request. Its status belongs to the asset, not to
@@ -32,7 +32,8 @@
   const p=Promise.race([request,timeout]).then(b=>{if(!(b?.duration>0))throw Error('Empty audio');buffers.set(file,b);pending.delete(file);setStatus(kind,'ready');return b}).catch(e=>{pending.delete(file);setStatus(kind,'error');throw e}).finally(()=>clearTimeout(timer));
   pending.set(file,p);return p
  }
- function stopFx(){fxToken++;if(fxSource){try{fxSource.stop()}catch{}fxSource=null}}
+ function cancelQueuedFx(){if(fxQueue!==null){clearTimeout(fxQueue);fxQueue=null}}
+ function stopFx(){fxToken++;cancelQueuedFx();fxEnd=0;if(fxSource){try{fxSource.stop()}catch{}fxSource=null}}
  function stopMusic(reset=false){musicToken++;musicPending=false;if(musicSource){const b=buffers.get(cfg.music);if(b&&!reset)musicOffset=(musicOffset+Math.max(0,ctx.currentTime-musicStarted))%b.duration;try{musicSource.stop()}catch{}musicSource=null}if(reset)musicOffset=0}
  function musicReady(){return active&&music&&gesture&&ctx?.state==='running'&&!document.hidden&&status.music!=='error'}
  function syncMusic(){
@@ -61,18 +62,25 @@
   if(ctx&&status[kind]==='idle')getBuffer(kind).then(()=>{if(kind==='music')syncMusic()}).catch(()=>{})
  }
  let lastEvent='',lastAt=-Infinity;
- function play(event){
+ function play(event,afterCurrent=false){
   const mapped=cfg.aliases?.[event]||event,clip=cfg.events[mapped];
   if(!clip||!effects||!gesture||!ctx||document.hidden||status.effects==='error')return;
   const clickTime=performance.now();if(mapped==='tick'&&lastEvent!=='tick'&&clickTime-lastAt<220)return;if(mapped===lastEvent&&clickTime-lastAt<75)return;lastAt=clickTime;lastEvent=mapped;
-  const token=++fxToken;
+  cancelQueuedFx();const token=++fxToken;
   getBuffer('effects').then(b=>{
    if(token!==fxToken||!effects||document.hidden||ctx.state!=='running'||performance.now()-clickTime>450)return;
    const [offset,duration]=clip;if(offset+duration>b.duration+.02)return;
-   if(fxSource)try{fxSource.stop()}catch{}
-   let source;
-   try{source=ctx.createBufferSource();source.buffer=b;source.connect(fxGain);fxSource=source;source.onended=()=>{if(fxSource===source)fxSource=null;try{source.disconnect()}catch{}};source.start(0,offset,duration)}
-   catch{if(fxSource===source)fxSource=null;try{source?.disconnect()}catch{}setStatus('effects','error')}
+   const start=()=>{
+    fxQueue=null;if(token!==fxToken||!effects||document.hidden||ctx.state!=='running')return;
+    if(fxSource&&(!afterCurrent||ctx.currentTime<fxEnd-.02))try{fxSource.stop()}catch{}
+    let source;
+    try{source=ctx.createBufferSource();source.buffer=b;source.connect(fxGain);fxSource=source;fxEnd=ctx.currentTime+duration;source.onended=()=>{if(fxSource===source){fxSource=null;fxEnd=0}try{source.disconnect()}catch{}};source.start(0,offset,duration)}
+    catch{if(fxSource===source)fxSource=null;try{source?.disconnect()}catch{}setStatus('effects','error')}
+   };
+   // A result may appear immediately while the last answer sound finishes.
+   // Use audio time to preserve the tail; later actions/mute cancel this one-shot.
+   if(afterCurrent&&fxSource&&fxEnd>ctx.currentTime)fxQueue=setTimeout(start,Math.ceil((fxEnd-ctx.currentTime)*1000)+12);
+   else start()
   }).catch(()=>{})
  }
  function setActive(on,reset=false){active=!!on;if(!active)stopMusic(reset);else syncMusic()}
@@ -80,7 +88,9 @@
  function onInput(e){if(e.isTrusted)activate()}
  document.addEventListener('pointerdown',onInput,{capture:true,passive:true});document.addEventListener('keydown',onInput,{capture:true});
  document.addEventListener('click',e=>{
-  if(!e.isTrusted)return;const fx=e.target.closest('[data-sound-toggle]'),mu=e.target.closest('[data-music-toggle]');
+  if(!e.isTrusted)return;
+  if(e.target.closest('[data-play-with-sound]')){effects=music=true;try{localStorage.setItem(FX,'on')}catch{}saveMusic();activate();if(status.effects==='error')retry('effects');if(status.music==='error')retry('music');refresh();return}
+  const fx=e.target.closest('[data-sound-toggle]'),mu=e.target.closest('[data-music-toggle]');
   if(fx){if(effects&&status.effects==='error'){retry('effects');return}effects=!effects;try{localStorage.setItem(FX,effects?'on':'off')}catch{}if(!effects)stopFx();else if(status.effects==='error')retry('effects');else activate();refresh();return}
   if(mu){if(music&&status.music==='error'){retry('music');return}music=!music;saveMusic();if(!music)stopMusic();else if(status.music==='error')retry('music');else activate();refresh();return}
   activate()

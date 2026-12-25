@@ -293,3 +293,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - 15 oyunun ortak ses yükleyicisi düzeltildi: bağlantı, HTTP, çözümleme hatası veya 20 saniyelik yükleme zaman aşımında ilgili açık kanal "Tekrar" gösterir; dokunarak yeniden yüklenir. Diğer kanal bağımsız çalışır, tercih değişmez. Yükleme sırasında "Bekle" görünür.
 - Geciken ses isteği, oyuncu duraklatmış/gizlemiş/kapamışsa kendiliğinden çalmaz. Müzik devam ettiği yerde sürer; yeni turda başa döner. Refleks ölçümündeki sessizlik korunur.
 - 20 aktif oyun/yayın/antrenman sayfası yeni ses yükleyici sürümüne işaret eder. 15 ayrı müzik ve 74 efekt dosya olarak birebir korunur.
+
+## 2026-12-25 15:38 TRT — V1.60 · Plaka oyunun hissi
+- Tek dokunuşla isteğe bağlı müzik ve efektle başla; ayrı aç/kapat ve kayıtlı ses tercihi korunuyor.
+- Doğru sayacı, ilerleme işareti, ✓/× ve il-plaka çifti aynı cevapta anında; fiziksel basış, kısa oturma ve 3/5/10 seride küçük nabız. Hareket azaltma tercihi korunuyor; düelloda doğruluk hâlâ gizli.
+- Son yanlışın 489 ms'lik sesinin 360 ms sonra kesilmesi düzeltildi: sonuç hemen geliyor, tamamlanma sesi son efekt bittikten sonra. Yeni oyun/menü/sessizleştirme bekleyen efekti iptal eder.
+- 360/150 ms geçiş, 60 sn saat, soru motoru, kayıt ve meydan okuma formatları değişmedi. Yeni soru, bölüm, ses dosyası yok.
