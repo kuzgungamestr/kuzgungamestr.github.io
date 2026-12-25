@@ -9,7 +9,7 @@ const art={
  race:svg('#26354b','<rect x="101" y="0" width="98" height="160" fill="#454c5b"/><path d="M128 0v160M172 0v160" stroke="#f4ddb5" stroke-width="3" stroke-dasharray="12 14"/><path d="M95 0v160M205 0v160" stroke="#cfaf70" stroke-width="3"/><rect x="139" y="111" width="22" height="32" rx="4" fill="#eeb55d"/><rect x="143" y="117" width="14" height="9" rx="2" fill="#263a52"/><rect x="135" y="118" width="4" height="9" fill="#121c28"/><rect x="161" y="118" width="4" height="9" fill="#121c28"/><rect x="177" y="48" width="18" height="27" rx="3" fill="#d96863"/><rect x="104" y="16" width="18" height="25" rx="3" fill="#87aaa8"/><rect x="139" y="0" width="18" height="26" rx="3" fill="#b85f60"/><path d="M68 16h15M68 49h15M68 82h15M68 115h15" stroke="#728ba7" stroke-width="4" stroke-linecap="round"/><text x="22" y="19" fill="#f3c781" font-family="monospace" font-size="10">SKOR</text><text x="24" y="41" fill="#fff" font-family="monospace" font-size="23" font-weight="bold">12</text>')
 };
 const games=[
-{id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/plaka-oyunu/kapak.svg" alt="">',desc:'10 soru, 60 saniye. 81 ili koleksiyonuna kat.',href:'/plaka-oyunu/'},
+{id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/plaka-oyunu/kapak.svg?v=2" alt="">',desc:'Plakayı oku, 81 ili dolaş. Kuzgo yol arkadaşın.',href:'/plaka-oyunu/'},
 {id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Yeni',tags:['Yarışma'],art:'<img src="/sehir-dedektifi/kapak.svg" alt="">',desc:'Miras ve yöresel lezzetler. Üç ipucu, günlük yarış ve yayıncı modu.',href:'/sehir-dedektifi/'},
 {id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<picture><source media="(max-width:580px)" srcset="/fener-ve-poyraz/mobile.svg"><img src="/fener-ve-poyraz/kapak.svg" alt=""></picture>',desc:'İki arkadaş, sekiz oda. Kapıları ve köprüleri birlikte aç.',href:'/fener-ve-poyraz/'},
 {id:'kutu',title:'Kutu Kapışması',cat:'Yarışma',type:'Yeni',art:'<img src="/kutu-yarismasi/kapak.svg?v=2" alt="">',desc:'Kuzgo teklif veriyor, bazen yalan söylüyor.',href:'/kutu-yarismasi/'},
@@ -27,7 +27,7 @@ const games=[
 {id:'isiklar',archived:true,title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
 {id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/serit-kacisi/kapak.svg?v=1" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'}
 ];
-if($('heroArt'))$('heroArt').innerHTML='<picture><source media="(max-width:580px)" srcset="/plaka-oyunu/hero-mobile.svg"><img src="/plaka-oyunu/kapak.svg" alt="Plaka Kapışması, Türkiye plaka atölyesi"></picture><span class="game-caption">81 İL · GÜNLÜK YARIŞ</span>';
+if($('heroArt'))$('heroArt').innerHTML='<img src="/plaka-oyunu/kapak.svg?v=2" alt="Plaka Kapışması"><span class="game-caption">81 İL · GÜNÜN YOLU</span>';
 let filter='Tümü';
 const prefsKey='kuzgun-portal-preferences-v1';
 function prefs(){try{const v=JSON.parse(localStorage.getItem(prefsKey)||'{}');const valid=a=>Array.isArray(a)?[...new Set(a.filter(x=>games.some(g=>g.id===x)))]:[];return {favorites:valid(v?.favorites),recent:valid(v?.recent).slice(0,8)}}catch{return {favorites:[],recent:[]}}}

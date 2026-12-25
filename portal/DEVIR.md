@@ -339,3 +339,9 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Oyun artık motor.js + cizim.js + oyun.js + stil.css. Eski dört pist, gaz-fren ve `?etap=` meydan bağlantıları kalktı; bağlantı açılırsa menü gelir. Kayıt anahtarı `kuzgun-serit-v2`.
 - Sınama: `portal/tests/serit-yol.cjs` (12 yol bitirilebiliyor, üç şerit birden kapanmıyor).
 - `portal/oyun/ses.js?v=4` dört oyunda birden kullanılır; ses dosyaları ve ses.js birlikte güncellenir.
+
+## Plaka Kapışması yeniden kuruldu (Batuhan'ın isteği ve onayı, 26 Aralık 2026)
+- Oyun artık iller.js + motor.js + cizim.js + oyun.js + stil.css + yazi/. Eski game.js ve style.css geri getirilmez. engine.js yayıncı modunda ve eski kaydı okumada kullanılır, silinmez.
+- Kayıt anahtarı `kuzgun-plaka-v2`, yarım yolculuk `kuzgun-plaka-surer`. Eski `kuzgun-plaka-v1` yalnız okunur, değiştirilmez. Eski `?gun=` bağlantısı o günün yolunu açar.
+- iller.js haritadan üretilir, elle değiştirilmez. Harita: Natural Earth (kamu malı).
+- Sınama: `portal/tests/plaka-yol.cjs` (komşuluk, 81 yol, defter, yardım, günün yolu).

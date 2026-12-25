@@ -370,3 +370,9 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kuzgo tavandan yola ceviz atar; yeterince ceviz kırılırsa benzin bitince depoyu bir kez doldurur.
 - Sesler gerçek kayıt (`portal/oyun/ses/serit-v1.mp3`), motor sesi hızla değişir (`Ses.dongu`). Plaka için kayıtlar da hazır (`plaka-v1.mp3`), oyunu ayrıca gelecek.
 - Eski engine.js, feel.js, game.js, scene.js, kapaklar ve rally testleri kaldırıldı. Yeni test: portal/tests/serit-yol.cjs.
+
+## V1.77 — Plaka Kapışması baştan kuruldu (kullanıcı istedi, onayı var)
+- 12 illik yolculuk: haritada komşu komşu ilerle, tabeladaki ilin plakasını taşıyan aracı ya da plakanın ilini seç, bazen plakayı yaz. Vites puanı katlar, yanlış yakıt götürür. Günün yolu herkese aynı, iki kişi aynı ekranda, 81 il maratonu 5 dakika.
+- Kuzgo yanında: bir yanlış seçeneği kapatır, bilmediğin ili defterine yazıp yeniden sorar, bilirsen yakıtın döner. Molada çay, simit ya da kestirme.
+- Sesler gerçek kayıt (`portal/oyun/ses/plaka-v1.mp3`). Eski il koleksiyonu, maraton rekoru ve günlük seri yeni oyuna taşınır.
+- Eski game.js, style.css, road.svg, hero-mobile.svg ve paylaşım resimleri kaldırıldı. engine.js, stream-* ve stream.css yayıncı modu içindir. Yeni test: portal/tests/plaka-yol.cjs.

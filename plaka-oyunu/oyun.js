@@ -104,7 +104,7 @@ function sureCiz(d){
  const g=Math.min(d.W,680)-28,a=(d.W-g)/2;cizgi(a,a+g,'#00000055');if(o>.01)cizgi(a,a+g*o,son?'#ff5247':'#ffd23f');c.restore();
 }
 function kuzgoUcus(d){
- const u=S.ucus;if(!u)return;const x0=Math.max(66,d.W/2-Math.min(d.W,620)/2+66),y0=d.taban+4,s=olcek(d);u.t+=duraklat?0:1/60;
+ const u=S.ucus;$('panoKuzgo').classList.toggle('ucuyor',!!u&&(u.t<.5||S.evre==='sor'||S.evre==='gelis'));if(!u)return;const x0=Math.max(66,d.W/2-Math.min(d.W,620)/2+66),y0=d.taban+4,s=olcek(d);u.t+=duraklat?0:1/60;
  const hx=kolon(d,s,u.i),hy=S.q?.tur==='arac'?d.hy+s*.62:d.hy-1.02*s,p=C.kis(u.t/.5);if(u.t<.5){const e=yumusak(p);window.Kuzgo.ciz(c,C.ara(x0,hx,e),C.ara(y0,hy,e)-sin(Math.PI*e)*60,74,u.t,{yon:hx>=x0?1:-1})}else if(S.evre==='sor'||S.evre==='gelis')window.Kuzgo.ciz(c,hx,hy,.34*s,u.t,{yon:-1,kanat:u.t<.7?9:1.2});
 }
 const sin=Math.sin;
@@ -189,8 +189,8 @@ function harita({renk,cizgi=[],pim=0,yazi=false,canli=[]}={}){
 }
 const pl=(n,k='')=>'<span class="pl '+k+'"><b>'+M.kod(n)+'</b></span>',BOS='#e4d8b9';
 function yanlisKart(q,sc){
- const k=$('kart'),bu=kosu;ses('defter');const komsular=M.komsu(q.n).slice(0,4).map(x=>M.ad(x)+' '+M.kod(x)).join(', ');
- k.innerHTML='<h2 id="kartBaslik">'+pl(q.n)+M.ad(q.n)+'</h2><p>'+(sc===null?'Süre bitti.':'Sen <b>'+(M.HEP.includes(sc)?M.kod(sc)+' '+M.ad(sc):M.kod(sc)+', böyle bir plaka yok')+'</b> dedin.')+'</p><div class="deniz">'+harita({renk:n=>n===q.n?'#12874f':n===sc?'#e5484d':'#f6ecd2'})+'</div><p>'+M.not(q.n)+'</p><p>Komşuları: '+komsular+'.</p><div class="kz-satir"><img src="/portal/oyun/kuzgo-bas.webp" width="176" height="192" alt="Kuzgo"><p>'+(s.bitti==='kaldi'?sec(SOZ.kaldi):sec(sc===null?SOZ.sure:SOZ.yanlis))+'</p></div><button class="dugme sari" id="kartDevam" type="button">Devam et</button>';
+ const k=$('kart'),bu=kosu;ses('defter');const kl=M.komsu(q.n),komsular=kl.slice(0,6).map(x=>M.ad(x)+' '+M.kod(x)).join(', ');
+ k.innerHTML='<h2 id="kartBaslik">'+pl(q.n)+M.ad(q.n)+'</h2><p>'+(sc===null?'Süre bitti.':'Sen <b>'+(M.HEP.includes(sc)?M.kod(sc)+' '+M.ad(sc):M.kod(sc)+', böyle bir plaka yok')+'</b> dedin.')+'</p><div class="deniz">'+harita({renk:n=>n===q.n?'#12874f':n===sc?'#e5484d':'#f6ecd2'})+'</div><p>'+M.not(q.n)+'</p><p>'+(kl.length>6?'Bazı komşuları: ':'Komşuları: ')+komsular+'.</p><div class="kz-satir"><img src="/portal/oyun/kuzgo-bas.webp" width="176" height="192" alt="Kuzgo"><p>'+(s.bitti==='kaldi'?sec(SOZ.kaldi):sec(sc===null?SOZ.sure:SOZ.yanlis))+'</p></div><button class="dugme sari" id="kartDevam" type="button">Devam et</button>';
  k.hidden=false;k.scrollTop=0;$('kartDevam').onclick=()=>{if(bu!==kosu)return;ses('dokun');k.hidden=true;S.evre='cikis';S.ev=0;S.hedefHiz=hizi();ses('gecis')};$('kartDevam').focus({preventScroll:true});$('soruMetni').textContent='Yanlış. '+M.kod(q.n)+' '+M.ad(q.n)+'.';
 }
 $('sutunlar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.q)return;const i=+b.dataset.i;if(i===S.kapali)return;cevapla(S.q.secenek[i],i)});
