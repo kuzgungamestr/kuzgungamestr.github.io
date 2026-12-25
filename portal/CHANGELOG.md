@@ -237,3 +237,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Gerçek tamamlanmış turun skoru ve altı işaretiyle spoiler içermeyen 1080 × 1920 PNG hikâye kartı; cihazda üretilir, sunucuya yüklenmez.
 - Aynı soru seti ve süreli puan hedefi bağlantısı; kopyalama, destekleniyorsa cihaz paylaşım menüsü, PNG indirme.
 - Meydan okuma sonrasında menüden normal günlük başlatıldığında önceki hedef artık karışmıyor; ayrı günlük cihaz rekoruna kayıt normal çalışıyor.
+
+## V1.49 – Şehir Dedektifi özel yayın ekranı
+- Tek kişilik menüden görünen yayıncı modu bağlantısı; doğrudan ?yayin=1.
+- Ayrı 16:9 okunaklı arayüz, büyük süre ve seçenekler; 1–4 / Space / Enter / F, seçili cevap ve duraklama durumu. Tam ekran isteği yalnız kullanıcı etkileşiminde.
+- Sohbetten gelen seçimi yayıncı elle işaretler; otomatik Kick/Twitch bağlantısı ve oy sayımı yok. Aynı soru seti, sesler ve normal kayıtlar korunur.

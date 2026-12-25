@@ -10,3 +10,5 @@
 
 ### V1.47 Şehir Dedektifi
 25 farklı il için 75 özgün kısa ipucu; UNESCO Dünya Mirası ve aday kayıtları, kaynağı her cevapta gösterilir (aday alanlar ''Dünya Mirası'' diye etiketlenmez). İlk ipucu 100, ikinci 70, üçüncü 40 puan; 6 vaka/600 puan, sabit günlük set, yeni set ve hedef paylaşımı. Yayıncı 15–30 saniye, manuel chat seçimi ve açıklama; gerçek chat bağlantısı yok. Bütün mevcut 14 oyun korunur. Kaynak rehber: https://whc.unesco.org/en/statesparties/tr/ ve oyun data.js içindeki ilgili 25 doğrudan kayıt.
+
+V1.49: Şehir Dedektifi özel host ekranı https://kuzgungames.com.tr/sehir-dedektifi/?yayin=1. 16:9, 1–4/Space/Enter/F, büyük sayı/cevaplar, pause/cevap/seçim durumları. Pencere yakalama için OBS resmi bağlantısı kurulumda. Doğrudan chat otomasyonu yok, manuel; 5 ekran ölçüleri EXPERIMENTS.md. Sonuç aynı soru setinin solo hedef bağlantısına ve hikâye kartına dönüşür.
