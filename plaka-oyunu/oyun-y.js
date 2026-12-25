@@ -93,7 +93,7 @@ function menuAkis(){
 }
 function menuCiz(d){
  const {n,no,u}=menuAkis(),g=S.gun;c.save();c.beginPath();c.rect(0,0,d.W,d.yan?d.H:d.taban+2);c.clip();
- const v=C.manzara(c,d,{t:S.t,yol:S.yol,gun:g,bolge:S.bolge,eski:null,gecis:1,gok:{x:d.mw*(d.yan?.97:.87),y:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.3,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}});
+ const v=C.manzara(c,d,{t:S.t,yol:S.yol,gun:g,bolge:S.bolge,eski:null,gecis:1,gok:d.yan&&d.H>520?{x:d.mw*.97,y:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.3,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}:{x:d.mw*.68,y:29,b:d.ty+d.th/2+(d.hy-d.ty-d.th/2)*.22}});
  // tabela ve demir ayaklar
  const x1=d.mw/2-Math.min(d.mw*.465,d.tw*.62),x2=d.mw-x1,ust=d.ty-d.th*.38,ka=Math.max(6,d.th*.085);c.strokeStyle=v.koyu>.3?'#6d7488':'#8c939f';c.lineWidth=ka;c.beginPath();c.moveTo(x1,d.taban+4);c.lineTo(x1,ust);c.lineTo(x2,ust);c.lineTo(x2,d.taban+4);c.moveTo(x1,ust+d.th*.3);c.lineTo(x2,ust+d.th*.3);c.stroke();
  c.lineWidth=ka*.45;c.beginPath();for(let i=0;i<14;i++){const a=x1+(x2-x1)*i/14;c.moveTo(a,ust+(i%2?d.th*.3:0));c.lineTo(a+(x2-x1)/14,ust+(i%2?0:d.th*.3))}c.stroke();
