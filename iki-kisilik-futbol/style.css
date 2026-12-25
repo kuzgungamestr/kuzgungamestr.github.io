@@ -36,3 +36,11 @@ dialog{width:min(440px,calc(100% - 22px));max-height:86dvh;overflow:auto;border:
 .overlay{overflow:auto;align-items:safe center;justify-items:center}
 .sheet{max-height:100%;overflow:auto;overscroll-behavior:contain}
 @media(orientation:landscape) and (max-height:520px){.sheet{padding:9px 15px}.sheet h2{font-size:26px;margin:5px 0}.sheet p{margin:4px 0 6px;font-size:12px}.sheet button{margin-top:4px}.cup-series{padding:5px 7px}.result-score{padding:1px 0 2px}.format-choice button{min-height:44px;padding:5px 7px}}
+
+/* On-court feedback: same geometry, visible team-specific contact and points. */
+.team.scored{outline:2px solid var(--cream);outline-offset:-3px}
+.team.scored b{animation:score-hit .24s ease-out}
+@keyframes score-hit{0%{transform:scale(1.22)}100%{transform:scale(1)}}
+.toast.goal{font-size:clamp(23px,6vw,36px);letter-spacing:-.035em;max-width:94%;padding:8px 12px;border-color:#c5d8a9}
+.sound-start{background:#1b3945;color:#e8f0cf;border-color:#6d948e;min-height:44px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.team.scored b{animation:none}button:active:not(:disabled){transform:none}}

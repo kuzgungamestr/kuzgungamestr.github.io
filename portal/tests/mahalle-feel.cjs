@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('../../iki-kisilik-futbol/engine.js'),F=require('../../iki-kisilik-futbol/feel.js');
+const players=M.fresh().players;
+let q=F.create(M.W,M.H,M.MID);
+assert.equal(q.begin(1,{x:100,y:150},'solo'),false);
+assert(q.begin(2,{x:180,y:360},'solo'));assert(q.end(2));
+assert.deepEqual(q.targets(players,'solo'),[null,{x:180,y:360}]);assert.deepEqual(q.targets(players,'solo'),[null,null]);
+assert(q.begin(3,{x:100,y:300},'duo'));assert(q.begin(4,{x:200,y:100},'duo'));assert(!q.begin(5,{x:100,y:301},'duo'));
+assert.deepEqual(q.targets(players,'duo'),[{x:200,y:100},{x:100,y:300}]);
+assert(q.move(4,{x:100,y:399}));assert.deepEqual(q.targets(players,'duo'),[{x:100,y:399},{x:100,y:300}]);
+assert(q.move(4,{x:-1,y:100}));assert.deepEqual(q.targets(players,'duo'),[null,{x:100,y:300}]);assert.equal(q.pointers().length,1);
+assert(q.move(4,{x:10,y:200}));assert(q.end(4,true));assert.deepEqual(q.targets(players,'duo'),[null,{x:100,y:300}]);
+assert.deepEqual(q.clear(),[3]);assert.deepEqual(q.targets(players,'duo'),[null,null]);
+q.key('ArrowUp',true);q.key('ArrowUp',false);assert.deepEqual(q.targets(players,'solo'),[null,{x:160,y:290}]);assert.deepEqual(q.targets(players,'solo'),[null,null]);
+q.key('KeyA',true);q.key('ArrowRight',true);assert.deepEqual(q.targets(players,'duo'),[{x:50,y:100},{x:270,y:400}]);q.clear();q.key('KeyA',true,true);assert.deepEqual(q.targets(players,'duo'),[null,null]);
+assert(q.begin(6,{x:150,y:300},'solo'));q.end(6,true);assert.deepEqual(q.targets(players,'solo'),[null,null]);
+const a=M.fresh('duo'),b=M.fresh('duo');q=F.create(M.W,M.H,M.MID);q.begin(1,{x:140,y:160},'duo');q.begin(2,{x:160,y:280},'duo');
+for(let i=0;i<1500;i++){M.step(a,[{x:140,y:160},{x:160,y:280}],M.DT);M.step(b,q.targets(b.players,'duo'),M.DT)}assert.deepEqual(a,b);
+const kick=F.cue([{type:'wall'},{type:'kick'}],3);assert.equal(kick.sound,'kick');assert.equal(F.cue([{type:'wall'}],3.1,kick),null);assert.equal(F.cue([{type:'wall'}],3.15,kick).sound,'wall');
+const goal=F.cue([{type:'kick'},{type:'goal'}],3.05,kick);assert.equal(goal.sound,'goal');assert.equal(F.cue([{type:'kick'},{type:'wall'}],3.2,goal),null);assert.equal(F.cue([{type:'untrap'}],3.4,goal).sound,'start');assert.equal(F.cue([{type:'serve'}],4,goal),null);
+console.log('Mahalle: short tap, duo owner, drag-out/reentry/cancel, keyboard, 1500 step exact parity and sound priority PASS');
+
+assert.equal(F.meaningful({type:'wall'},{vx:0.01,vy:0.001}),false);assert.equal(F.meaningful({type:'kick'},{vx:20,vy:30}),true);assert.equal(F.meaningful({type:'goal'},{vx:0,vy:0}),true);

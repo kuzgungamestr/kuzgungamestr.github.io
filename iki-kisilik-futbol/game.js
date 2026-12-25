@@ -3,7 +3,7 @@
 const M=MATCH,$=id=>document.getElementById(id),canvas=$('pitch'),ctx=canvas.getContext('2d'),prefsKey='kuzgun-portal-preferences-v1',recordKey='kuzgun-mahalle-maci-v1';
 const cupKey='kuzgun-mahalle-cup-v1';
 const color=['#d35d50','#478fc4'],dark=['#803532','#245775'],light=['#f49a75','#86d1ef'];
-const sound=e=>window.KuzgunSound?.play(e);
+const sound=(e,after=false)=>window.KuzgunSound?.play(e,after);
 function get(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:f}catch{return f}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function getRecords(){const r=get(recordKey,{});return {matches:Math.max(0,Number(r.matches)||0),wins:Math.max(0,Number(r.wins)||0),local:Math.max(0,Number(r.local)||0)}}
@@ -31,20 +31,22 @@ function backdrop(){
  // Apartment silhouettes, terracotta curb and two small painted fan flags.
  rect(f,3,3,88,17,'#937a5e');rect(f,229,3,88,17,'#937a5e');rect(f,3,480,88,17,'#94785d');rect(f,229,480,88,17,'#94785d');for(const y of [7,484])for(let x=9;x<85;x+=12){rect(f,x,y,8,9,'#273e3d');rect(f,240+x-9,y,8,9,'#273e3d')}
 }backdrop();
-let s=M.fresh(),intro=true,keys=new Set(),pointers=new Map(),targets=[null,null],last=0,acc=0,saved=false,particles=[],trail=[],flash=0,screen='menu',lastMode='solo',lastDiff='normal',selectedMode='solo',lastWall=0,selectedFormat='match',lastFormat='match',cup=M.freshCup();
-function clearInputs(){keys.clear();pointers.clear();targets=[null,null]}
-let lastGoalSound=-Infinity;function setScreen(kind){window.KuzgunMusic?.setActive(kind==='play',kind!=='play'&&kind!=='pause');screen=kind;document.body.dataset.screen=kind;$('menuView').hidden=kind!=='menu';$('matchView').hidden=kind==='menu';if(scrollY)window.scrollTo(0,0)}
+let s=M.fresh(),intro=true,last=0,acc=0,saved=false,trail=[],screen='menu',lastMode='solo',lastDiff='normal',selectedMode='solo',selectedFormat='match',lastFormat='match',cup=M.freshCup();
+const controls=MatchFeel.create(W,H,M.MID),motion=matchMedia('(prefers-reduced-motion: reduce)');let effects=[],scorer=null,goalAge=0,previousCue=null,angles=[Math.PI/2,-Math.PI/2],lastTrailAge=-1,lastWallCue=-Infinity;
+function clearInputs(){for(const id of controls.clear())try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}catch{}}
+function resetFeel(){effects=[];trail=[];scorer=null;goalAge=0;previousCue=null;angles=[Math.PI/2,-Math.PI/2];lastTrailAge=-1;lastWallCue=-Infinity;window.KuzgunSound?.clear();for(const e of document.querySelectorAll('.team'))e.classList.remove('scored')}
+function setScreen(kind){window.KuzgunMusic?.setActive(kind==='play',kind!=='play'&&kind!=='pause');screen=kind;document.body.dataset.screen=kind;$('menuView').hidden=kind!=='menu';$('matchView').hidden=kind==='menu';if(scrollY)window.scrollTo(0,0)}
 function selectFormat(format,quiet=false){selectedFormat=format;$('regularFormat').setAttribute('aria-pressed',String(format==='match'));$('cupFormat').setAttribute('aria-pressed',String(format==='cup'));$('ruleSeconds').textContent=format==='cup'?'30':'90';$('ruleGoals').textContent=format==='cup'?'3':'5';$('playStart').textContent=format==='cup'?'KUPAYA BAŞLA ▶':'MAÇA BAŞLA ▶';if(!quiet)sound('click')}
 function selectMode(mode){selectedMode=mode;$('solo').setAttribute('aria-pressed',String(mode==='solo'));$('duo').setAttribute('aria-pressed',String(mode==='duo'));$('difficultyRow').hidden=mode!=='solo';$('modeHint').textContent=mode==='solo'?'Bilgisayara karşı':'Aynı cihazda iki oyuncu';sound('click')}
 function showOverlay(kind){setScreen(kind);$('overlay').hidden=false;$('resultControls').hidden=kind!=='result';$('pauseControls').hidden=kind!=='pause';if(kind==='pause'){$('overTag').textContent='DEVRE ARASI';$('overTitle').textContent='Maç durdu.';$('overText').textContent='Hazır olduğunda kaldığın yerden devam et.';$('resume').focus({preventScroll:true})}}
-function start(mode=selectedMode,difficulty=$('difficulty').value,format=selectedFormat,continuing=false){lastMode=mode;lastDiff=difficulty;lastFormat=format;if(!continuing)cup=M.freshCup();s=M.fresh(mode,difficulty,format);$('matchBrand').textContent=format==='cup'?'KUPA · MAÇ '+(cup.rounds.length+1)+'/3':'MAHALLE MAÇI';$('scoreRule').textContent=format==='cup'?'SERİ '+cup.wins.join('–')+' · 3 GOL':'5 GOL';$('sharePanel').hidden=true;$('shareStatus').textContent='';intro=false;saved=false;setScreen('play');clearInputs();particles=[];trail=[];flash=0;lastWall=0;$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Ⅱ Mola';$('redName').textContent=mode==='solo'?'RAKİP':'KIRMIZI';$('instruction').textContent=mode==='solo'?'Mavi: sürükle / yön tuşları':'Üst ve alt yarıya dokunup sürükle';played();lastGoalSound=-Infinity;sound('start');last=0;acc=0;hud()}
-function menu(){intro=true;s=M.fresh(lastMode,lastDiff);clearInputs();particles=[];trail=[];flash=0;$('pause').disabled=true;$('toast').hidden=true;$('overlay').hidden=true;$('redName').textContent='KIRMIZI';$('instruction').textContent='Mavi: ↑ ↓ ← → · Kırmızı: W A S D';setScreen('menu');selectMode(lastMode);selectFormat(lastFormat,true);$('difficulty').value=lastDiff;hud();$('playStart').focus({preventScroll:true})}
-function pause(){if(intro||s.phase==='over'||s.paused)return;s.paused=true;clearInputs();$('pause').textContent='▶ Devam';$('toast').hidden=true;showOverlay('pause');hud()}
+function start(mode=selectedMode,difficulty=$('difficulty').value,format=selectedFormat,continuing=false){lastMode=mode;lastDiff=difficulty;lastFormat=format;if(!continuing)cup=M.freshCup();s=M.fresh(mode,difficulty,format);$('matchBrand').textContent=format==='cup'?'KUPA · MAÇ '+(cup.rounds.length+1)+'/3':'MAHALLE MAÇI';$('scoreRule').textContent=format==='cup'?'SERİ '+cup.wins.join('–')+' · 3 GOL':'5 GOL';$('sharePanel').hidden=true;$('shareStatus').textContent='';intro=false;saved=false;setScreen('play');clearInputs();resetFeel();$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Ⅱ Mola';$('redName').textContent=mode==='solo'?'RAKİP':'KIRMIZI';$('instruction').textContent=mode==='solo'?'Mavi: sürükle / yön tuşları':'Üst ve alt yarıya dokunup sürükle';played();sound('start');last=0;acc=0;hud()}
+function menu(){intro=true;s=M.fresh(lastMode,lastDiff);clearInputs();resetFeel();$('pause').disabled=true;$('toast').hidden=true;$('overlay').hidden=true;$('redName').textContent='KIRMIZI';$('instruction').textContent='Mavi: ↑ ↓ ← → · Kırmızı: W A S D';setScreen('menu');selectMode(lastMode);selectFormat(lastFormat,true);$('difficulty').value=lastDiff;hud();$('playStart').focus({preventScroll:true})}
+function pause(){if(intro||s.phase==='over'||s.paused)return;s.paused=true;clearInputs();window.KuzgunSound?.clear();previousCue=null;$('pause').textContent='▶ Devam';$('toast').hidden=true;showOverlay('pause');hud()}
 function resume(){if(!s.paused)return;s.paused=false;clearInputs();last=0;acc=0;setScreen('play');$('overlay').hidden=true;$('pause').textContent='Ⅱ Mola';hud()}
 function finish(){
  if(saved)return;saved=true;clearInputs();$('pause').disabled=true;$('toast').hidden=true;
  const isCup=s.format==='cup';let winner=null;
- if(isCup){cup=M.cupResult(cup,s);winner=M.cupWinner(cup);if(winner!==null){const r=cupRecords();if(s.mode==='solo'){r.matches++;if(winner===1)r.wins++}else r.local++;put(cupKey,r)}}
+ if(isCup){cup=M.cupResult(cup,s);$('scoreRule').textContent='SERİ '+cup.wins.join('–')+' · 3 GOL';winner=M.cupWinner(cup);if(winner!==null){const r=cupRecords();if(s.mode==='solo'){r.matches++;if(winner===1)r.wins++}else r.local++;put(cupKey,r)}}
  else{const r=getRecords();if(s.mode==='solo'){r.matches++;if(s.winner===1)r.wins++}else r.local++;put(recordKey,r)}
  records();showOverlay('result');$('overTag').textContent=isCup?'SOKAK KUPASI / '+(winner===null?'MAÇ '+cup.rounds.length:'FİNAL'):'MAHALLE MAÇI / SONUÇ';
  const champion=isCup&&winner!==null?winner:s.winner;
@@ -52,7 +54,7 @@ function finish(){
  $('resultRed').textContent=s.score[0];$('resultBlue').textContent=s.score[1];$('resultRedLabel').textContent=s.mode==='solo'?'RAKİP':'KIRMIZI';$('overText').textContent=isCup?(winner===null?'İki galibiyete ulaşan kupayı alır.':'Kupa tamamlandı.'):(s.overtime?'Altın gol.':'Maç tamamlandı.');
  $('cupSeries').hidden=!isCup;$('cupScore').textContent='Seri '+cup.wins.join(' – ');$('cupRounds').textContent=cup.rounds.map(r=>r.score.join(':')).join('  ·  ');
  $('again').textContent=isCup?(winner===null?'Sıradaki maç ▶':'Kupa rövanşı'):'Rövanş';$('shareResult').textContent=isCup&&winner===null?'Maçı paylaş':'Sonucu paylaş';$('sharePanel').hidden=true;
- const finishedMatch=s,remaining=Math.max(0,323-(performance.now()-lastGoalSound));if(remaining)setTimeout(()=>{if(s===finishedMatch&&screen==='result')sound('win')},remaining);else sound('win');$('again').focus({preventScroll:true});
+ const done=s;queueMicrotask(()=>{if(s===done&&screen==='result')sound('win',true)});$('again').focus({preventScroll:true});
 }
 function shareText(){
  const isCup=s.format==='cup',done=isCup&&M.cupWinner(cup)!==null;
@@ -64,12 +66,12 @@ $('shareResult').onclick=()=>{$('sharePanel').hidden=false;$('shareText').value=
 $('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText($('shareText').value);$('shareStatus').textContent='Kopyalandı.'}catch{$('shareText').select();$('shareStatus').textContent='Metni seçip kopyalayabilirsin.'}};
 function setText(id,v){const el=$(id);const text=String(v);if(el.textContent!==text)el.textContent=text}
 function hud(){
- setText('redScore',s.score[0]);setText('blueScore',s.score[1]);const sec=Math.ceil(s.time);setText('clock',s.overtime?'ALTIN':Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'));setText('phase',intro?'MAÇ ÖNCESİ':s.paused?'MOLA':s.phase==='over'?'BİTTİ':s.overtime?'ALTIN GOL':s.phase==='goal'?'GOOOL!':'MAÇ');
- const toast=$('toast');if(intro||s.paused||s.phase==='over'||s.phase==='playing'){toast.hidden=true;return}toast.hidden=false;toast.classList.toggle('goal',s.phase==='goal');setText('toast',s.phase==='goal'?'GOOOL!':s.delay<.55?'BAŞLA!':Math.ceil(s.delay))
+ setText('redScore',s.score[0]);setText('blueScore',s.score[1]);const sec=Math.ceil(s.time);setText('clock',s.overtime?'ALTIN':Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'));setText('phase',intro?'MAÇ ÖNCESİ':s.paused?'MOLA':s.phase==='over'?'BİTTİ':s.phase==='goal'?'GOL':s.overtime?'ALTIN GOL':s.phase==='countdown'?'BAŞLAMA':'MAÇ');
+ const toast=$('toast');if(intro||s.paused||s.phase==='over'||s.phase==='playing'){toast.hidden=true;return}toast.hidden=false;toast.classList.toggle('goal',s.phase==='goal');setText('toast',s.phase==='goal'?(scorer===1?'MAVİ GOL!':s.mode==='solo'?'RAKİP GOL!':'KIRMIZI GOL!'):s.delay<.55?'BAŞLA!':Math.ceil(s.delay))
 }
 function drawPlayer(p,i){
  circle(ctx,p.x+2,p.y+4,M.PLAYER+2,'#20403788');circle(ctx,p.x,p.y,M.PLAYER+1,dark[i],'#fae2b9',1.5);circle(ctx,p.x,p.y,M.PLAYER-2,color[i]);circle(ctx,p.x,p.y,M.PLAYER-7,null,light[i],1.4);
- const angle=(i===0?Math.PI/2:-Math.PI/2);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.fillStyle=light[i];ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(5,-6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.restore();
+ const speed=Math.hypot(p.vx,p.vy);if(speed>6)angles[i]=Math.atan2(p.vy,p.vx);const angle=angles[i];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.fillStyle=light[i];ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(5,-6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.restore();
  ctx.fillStyle='#f9ecd4';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i===0?'7':'10',p.x,p.y+1)
 }
 function drawBall(b){
@@ -77,34 +79,41 @@ function drawBall(b){
 }
 function draw(){
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(field,0,0);ctx.setTransform(2,0,0,2,0,0);
- if(!intro&&s.phase==='playing'&&!s.paused){trail.push([s.ball.x,s.ball.y]);if(trail.length>7)trail.shift()}else trail=[];
- if(Math.hypot(s.ball.vx,s.ball.vy)>180)for(let i=0;i<trail.length-1;i++){let x=trail[i];circle(ctx,x[0],x[1],2+i*.35,'rgba(239,230,197,'+(i/trail.length*.18)+')')}
+ if(!intro&&s.phase==='playing'&&!s.paused&&!motion.matches){if(lastTrailAge!==s.age){trail.push([s.ball.x,s.ball.y]);if(trail.length>6)trail.shift();lastTrailAge=s.age}}else trail=[];
+ if(Math.hypot(s.ball.vx,s.ball.vy)>180)for(let i=0;i<trail.length-1;i++){const x=trail[i];ctx.globalAlpha=(i+1)/trail.length*.24;circle(ctx,x[0],x[1],2+i*.5,'#f5edce');ctx.globalAlpha=1}
+ // The target indicator belongs to the original touch's team, even across midfield.
+ if(s.phase==='playing'&&!s.paused)for(const {side,p} of controls.pointers()){
+  const y=M.limits(side),x=M.clamp(p.x,M.LEFT+M.PLAYER,M.RIGHT-M.PLAYER),yy=M.clamp(p.y,y.min,y.max),player=s.players[side];
+  ctx.globalAlpha=.6;ctx.setLineDash([3,5]);line(ctx,player.x,player.y,x,yy,light[side],1);ctx.setLineDash([]);circle(ctx,x,yy,7,null,light[side],1.4);ctx.globalAlpha=1;
+ }
+ if(scorer!==null&&goalAge>0){const y=scorer===1?0:476;ctx.globalAlpha=motion.matches?.50:Math.min(.66,goalAge*.85);rect(ctx,102,y,116,24,light[scorer]);ctx.globalAlpha=1;line(ctx,102,y+(scorer===1?23:0),218,y+(scorer===1?23:0),light[scorer],3)}
  drawPlayer(s.players[0],0);drawPlayer(s.players[1],1);drawBall(s.ball);
- for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);rect(ctx,p.x,p.y,p.size,p.size,p.color);ctx.globalAlpha=1}
- if(flash>0){ctx.fillStyle='rgba(255,224,162,'+Math.min(.16,flash)+')';ctx.fillRect(19,24,282,452)}
+ for(const p of effects){const t=1-p.life/p.duration;ctx.globalAlpha=Math.max(0,1-t)*.8;circle(ctx,p.x,p.y,motion.matches?11:9+t*13,null,p.color,1.8);ctx.globalAlpha=1}
 }
-function goalFX(side){flash=.22;const yy=side===0?M.BOTTOM:M.TOP;for(let i=0;i<30;i++)particles.push({x:160,y:yy,vx:(i*83%150)-75,vy:(side===0?-1:1)*(45+i*29%120),life:.95,size:2+i%4,color:i%2?color[side]:'#ffe1a3'});lastGoalSound=performance.now();sound('goal')}
-const keymap=[['KeyA','KeyD','KeyW','KeyS'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']];
-function inputs(){const out=[null,null];for(let i=0;i<2;i++){
- if(s.mode==='solo'&&i===0)continue;
- const p=s.players[i],k=keymap[i],dx=Number(keys.has(k[1]))-Number(keys.has(k[0])),dy=Number(keys.has(k[3]))-Number(keys.has(k[2]));
- out[i]=targets[i]||(dx||dy?{x:p.x+dx*110,y:p.y+dy*110}:null)
- }return out}
+function eventFX(e){
+ if(e.type==='goal'){scorer=e.side;goalAge=1.35;for(const [i,el] of [...document.querySelectorAll('.team')].entries())el.classList.toggle('scored',i===scorer);trail=[];return}
+ if(e.type==='kick'||e.type==='wall'){const duration=e.type==='kick'?.20:.12;effects.push({x:s.ball.x,y:s.ball.y,color:e.type==='kick'?light[e.side]:'#e4d0a4',life:duration,duration});if(effects.length>8)effects.shift()}
+ if(e.type==='serve'||e.type==='untrap')trail=[];
+}
 function loop(t){
  if(!last)last=t;const frame=Math.min(.05,(t-last)/1000);last=t;
- if(!intro&&!s.paused&&s.phase!=='over'){acc+=frame;while(acc>=M.DT){const events=M.step(s,inputs(),M.DT);for(const e of events){if(e.type==='kick')sound('confirm');if(e.type==='wall'&&s.age-lastWall>.15){sound('wall');lastWall=s.age}if(e.type==='goal')goalFX(e.side);if(e.type==='untrap')sound('click')}acc-=M.DT;if(s.phase==='over'){finish();break}}}
- if(!s.paused){flash=Math.max(0,flash-frame*.6);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx*frame;p.y+=p.vy*frame;p.vy+=40*frame;p.life-=frame}}
+ if(!intro&&!s.paused&&s.phase!=='over'){
+  acc+=frame;const all=[];while(acc>=M.DT){const targets=controls.targets(s.players,s.mode,true);const events=M.step(s,targets,M.DT);for(const e of events){if(!MatchFeel.meaningful(e,s.ball))continue;eventFX(e);if(e.type!=='wall'||s.age-lastWallCue>=.6)all.push(e)}acc-=M.DT;if(s.phase==='over')break}
+  const next=MatchFeel.cue(all,s.age,previousCue);if(next){previousCue=next;if(next.event==='wall')lastWallCue=s.age;sound(next.sound)}
+  if(s.phase==='over')finish();
+ }
+ if(!s.paused){goalAge=Math.max(0,goalAge-frame);if(goalAge===0&&scorer!==null){scorer=null;for(const e of document.querySelectorAll('.team'))e.classList.remove('scored')}effects=effects.filter(p=>p.life>frame);for(const p of effects)p.life-=frame}
  if(!intro)draw();hud();requestAnimationFrame(loop)
 }
 function loc(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
-canvas.addEventListener('pointerdown',e=>{if(intro||s.paused||s.phase==='over')return;e.preventDefault();const p=loc(e),i=p.y<M.MID?0:1;if(s.mode==='solo'&&i===0)return;if([...pointers.values()].includes(i))return;pointers.set(e.pointerId,i);targets[i]=p;try{canvas.setPointerCapture(e.pointerId)}catch{}});
-canvas.addEventListener('pointermove',e=>{const i=pointers.get(e.pointerId);if(i===undefined)return;e.preventDefault();targets[i]=loc(e)});
-function release(e){const i=pointers.get(e.pointerId);if(i===undefined)return;pointers.delete(e.pointerId);targets[i]=null}
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,release);
-document.addEventListener('keydown',e=>{if(e.code==='Escape'){if(s.paused)resume();else pause();return}if(intro||s.paused||s.phase==='over'||e.target instanceof HTMLSelectElement||!keymap.flat().includes(e.code))return;e.preventDefault();keys.add(e.code)});
-document.addEventListener('keyup',e=>keys.delete(e.code));
+canvas.addEventListener('pointerdown',e=>{if(intro||s.paused||s.phase==='over'||e.button!==0)return;e.preventDefault();if(controls.begin(e.pointerId,loc(e),s.mode)){try{canvas.setPointerCapture(e.pointerId)}catch{}}});
+canvas.addEventListener('pointermove',e=>{if(controls.move(e.pointerId,loc(e)))e.preventDefault()});
+canvas.addEventListener('pointerup',e=>controls.end(e.pointerId));
+for(const ev of ['pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>controls.end(e.pointerId,true));
+document.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){if(s.paused)resume();else pause();return}if(intro||s.paused||s.phase==='over'||e.target instanceof HTMLSelectElement)return;if(controls.key(e.code,true,e.repeat))e.preventDefault()});
+document.addEventListener('keyup',e=>controls.key(e.code,false));
 window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-$('solo').onclick=()=>selectMode('solo');$('duo').onclick=()=>selectMode('duo');$('playStart').onclick=()=>start();$('again').onclick=()=>start(lastMode,lastDiff,lastFormat,lastFormat==='cup'&&M.cupWinner(cup)===null);$('regularFormat').onclick=()=>selectFormat('match');$('cupFormat').onclick=()=>selectFormat('cup');$('menu').onclick=menu;$('leave').onclick=menu;$('resume').onclick=resume;$('pause').onclick=()=>s.paused?resume():pause();
+$('solo').onclick=()=>selectMode('solo');$('duo').onclick=()=>selectMode('duo');$('playStart').onclick=$('soundStart').onclick=()=>start();$('again').onclick=()=>start(lastMode,lastDiff,lastFormat,lastFormat==='cup'&&M.cupWinner(cup)===null);$('regularFormat').onclick=()=>selectFormat('match');$('cupFormat').onclick=()=>selectFormat('cup');$('menu').onclick=menu;$('leave').onclick=menu;$('resume').onclick=resume;$('pause').onclick=()=>s.paused?resume():pause();
 $('helpOpen').onclick=()=>{$('helpDialog').showModal();sound('click')};$('statsOpen').onclick=()=>{records();$('statsDialog').showModal();sound('click')};
 $('closeHelp').onclick=$('helpBack').onclick=()=>$('helpDialog').close();$('closeStats').onclick=$('statsBack').onclick=()=>$('statsDialog').close();
 selectFormat(location.hash==='#kupa'?'cup':'match',true);favorite();records();hud();draw();requestAnimationFrame(loop);

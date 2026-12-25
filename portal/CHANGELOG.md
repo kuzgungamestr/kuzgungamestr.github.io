@@ -304,3 +304,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Çok kısa dokunuş, fizik adımları arasında kaybolmuyor; yön tuşunun dışına sürükleyince hareket duruyor, geri gelince yön yeniden çalışıyor. İki karakterin bağımsız parmak/klavye kaynakları korunuyor; iptal, odak kaybı, duraklatma, karakter değiştirme ve düşüşte basılı girişler temizleniyor. Odaklı kontrol Space/Enter ile kullanılabilir.
 - Seçili karakterin halkası ve HUD, karaktere özel mühür/levha halkası, kapı/köprü/çıkış tepkileri, düşüş kenarı, hafif sıçrama esnemesi. Azaltılmış hareket tercihi animasyonları kaldırıyor; durum yazısı anlamı koruyor. Önemli kapı/mühür/düşüş sesini sıradan iniş/sıçrama kesmiyor; ses dosyaları aynen.
 - Sesli başlatma isteğe bağlı; yatay oyun alanı büyütüldü ve geri bildirim satırı taşmıyor. 8 oda, fizik motoru, zaman ve puan, arkadaş hedefleri ve eski yerel kayıt yapısı değişmedi.
+
+## V1.62 — Mahalle Maçı: kontrol ve vuruş hissi
+- Hızlı dokunuş/tuş bir 120 Hz simülasyon adımında örneklenir; iki takım bağımsız, sahadan çıkınca hedef kalkar, geri giriş mümkün, iptal/mola/menü temizler.
+- Gerçek hareket yönü, dokunma hedefi, top izi (tekrarlanan render noktası yok), anlamlı vuruş/duvar halkası, gol atan takımın tabelası ve ağ tepkisi. Tam ekran flaş yok, reduced-motion.
+- Köşede neredeyse hareketsiz sıkışmış topun tekrar eden fizik bildirimleri ses ve parçacık üretmez. Gol vuruştan, vuruş duvardan öncelikli; sonuçta mevcut son cue doğal bitişini koruyabilir. İsteğe bağlı sesli başlangıç. Motor, süre, gol/turnuva kuralları, kayıtlar, 15 müzik ve 74 cue dosyaları değişmedi.
