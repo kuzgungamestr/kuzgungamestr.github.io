@@ -64,3 +64,36 @@ body[data-host-mode=true][data-theme=lezzet] .paper h2{font-size:clamp(1.45rem,3
  body[data-theme=lezzet] .controls{margin-top:8px}
 }
 @media(max-width:360px){body[data-theme=lezzet] #feedback{padding:3px 0}body[data-theme=lezzet] .controls{margin-top:5px}}
+
+/* Case-file feedback; stable clue slots and no information in locked rows. */
+.clues li>span{flex:none}
+.clues li>div{min-width:0;overflow-wrap:break-word}
+.clues .locked>span{background:#b4a58e;color:#483c32}
+.clues .just-opened>div{animation:unfold-clue .24s ease-out}
+@keyframes unfold-clue{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+#options button{touch-action:manipulation;box-shadow:0 3px 0 #211f28;transition:transform .09s,box-shadow .09s,border-color .1s}
+#options button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #211f28;border-color:var(--accent)}
+#options button.right small{color:#d5f7db}#options button.wrong small{color:#ffe0d4}
+#options button.right{outline:2px solid #97cba7;outline-offset:-3px}
+#options button:not(.right):not(.wrong):disabled{opacity:.62}
+#options button.right:disabled,#options button.wrong:disabled{opacity:1}
+#clock[data-urgent=true] strong{color:#ff9a79}
+body[data-round-phase=play]:has(#clock[data-urgent=true]) .time span{background:#eb9c77}
+#feedback strong,#feedback>span{display:block}
+#feedback strong{font-size:1em;color:var(--accent);line-height:1.25}
+#feedback[data-kind=correct] strong{color:#b5e3b9}
+#feedback[data-kind=wrong] strong,#feedback[data-kind=timeout] strong{color:#ffb5a1}
+#feedback>span{margin-top:3px;color:var(--ink);line-height:1.35}
+#feedback[data-kind=selection]{color:var(--accent);font-weight:700}
+.sound-start{background:transparent;border-color:#927958;color:var(--accent);font-size:.85rem}
+body[data-scene=arena] footer{display:none}
+@media(max-width:700px){.clues li{min-height:61px;padding:6px 0}.choices #options button{min-height:53px}#feedback{padding:6px 0}#feedback:empty{min-height:0;padding:0}.game-head strong{font-size:1.4rem}.game-head>button{min-height:44px}.paper h2{line-height:1.1}.board{gap:10px}}
+@media(max-width:360px){body[data-scene=arena] main{padding:8px 10px}.paper{padding:10px}.paper h2{font-size:1.4rem;margin:6px 0}.clues li,body[data-theme=lezzet] .clues li{min-height:59px;padding:5px 0;font-size:.88rem}.marks{margin-bottom:7px}.time{margin:7px 0}#feedback strong{font-size:.92rem}#feedback>span{font-size:.84rem}}
+@media(max-height:460px) and (min-width:600px){.clues li{min-height:44px}.choices #options button{min-height:44px}#feedback>span{margin-top:2px}#feedback strong{font-size:.85em}body[data-host-mode=true] #options button small{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.clues .just-opened>div{animation:none}#options button:active:not(:disabled){transform:none;outline:2px solid var(--accent);outline-offset:-3px}}
+
+body[data-host-mode=true][data-round-phase=review] #options button{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+body[data-host-mode=true][data-round-phase=review] #options button small{font-size:clamp(.65rem,1vw,1rem);padding:3px 5px;line-height:1.1}
+@media(max-height:460px) and (min-width:600px){body[data-host-mode=true][data-round-phase=review] #options button{gap:1px;min-height:44px}body[data-host-mode=true][data-round-phase=review] #options button small{padding:1px 4px}}
+/* Answer review may compact the unlocked paper, without hiding a clue or fact. */
+@media(max-width:390px){body[data-round-phase=review] .clues li,body[data-round-phase=review][data-theme=lezzet] .clues li{min-height:42px;padding:5px 0}body[data-round-phase=review] #instruction{display:none}body[data-round-phase=review] .paper h2{font-size:1.35rem;margin:5px 0}body[data-round-phase=review] .controls{margin-top:5px}}

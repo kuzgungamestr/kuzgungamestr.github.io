@@ -319,3 +319,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Bir fizik adımından kısa yön/zıplama dokunuşları, bağımsız tuş/parmak kaynakları ve iptal/sürükleme temizliği. Coyote/buffer sıçramasının gerçek hız impulsu sesini tetikler; motor ve altı adres değişmedi.
 - İniş ve kalkışa küçük dünya işaretleri, paket halkası ve teslim kapısı tepkisi, gerçek TESLİM ✓ HUD; reduced-motion, daha yakın portre kontrolleri.
 - Pickup > jump > land, sonuç mevcut sesi gerektiğinde doğal bitişinde izler; müzik duraklatma ve opt-in sesli başlangıç. Gece vardiyası ve kayıt/puan/süre kuralları aynı.
+
+## V1.65 — Şehir Dedektifi: ipucu ve cevap hissi
+- Üç ipucu sabit konumda, yalnızca zamanı gelen ipucu açılır; geri sayım akıcı, seçenekler hareket etmez. Son beş saniye belirgin; süre dolunca gereksiz yeni ipucu sesi yok.
+- Doğru/yanlış geri bildirimi anlık ✓/×, doğru şehir, açıklama ve puan; yayıncının seçimi açıklamaya kadar tarafsız ve doğru cevap gizli. Son cevap ve sonuç sesi doğal sırada.
+- Küçük mobilde bütün ipuçları ve açıklama tek oyun ekranında, dokunma tepkisi ve hareket azaltma desteği. İsteğe bağlı sesli başlangıç; günlük, meydan okuma, puanlama, kayıtlar, veri ve ses dosyaları korunur.
