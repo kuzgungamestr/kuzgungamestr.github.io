@@ -39,7 +39,9 @@
  const shifts=new Map();
  function shift(b){if(!shifts.has(b)){let f=0;try{const d=b.getChannelData(0),n=Math.min(d.length,Math.round(b.sampleRate*.3));let i=0;while(i<n&&Math.abs(d[i])<.04)i++;const x=i/b.sampleRate-cfg.first;if(i<n&&Math.abs(x)>.004&&Math.abs(x)<.09)f=x}catch{}shifts.set(b,f)}return shifts.get(b)}
  function pick(event,clip){if(!Array.isArray(clip[0]))return clip;let i=Math.floor(Math.random()*clip.length);if(clip.length>1&&i===takes.get(event))i=(i+1)%clip.length;takes.set(event,i);return clip[i]}
- function stopMusic(reset=false){musicToken++;musicPending=false;if(musicSource){const b=buffers.get(cfg.music);if(b&&!reset)musicOffset=(musicOffset+Math.max(0,ctx.currentTime-musicStarted))%b.duration;try{musicSource.stop()}catch{}musicSource=null}if(reset)musicOffset=0}
+ // The music file has a little spare sound on both sides; only the part between the two loop points repeats.
+ function loopOf(b){const l=cfg.loop;return l&&l[1]<=b.duration?l:[0,b.duration]}
+ function stopMusic(reset=false){musicToken++;musicPending=false;if(musicSource){const b=buffers.get(cfg.music);if(b&&!reset)musicOffset=(musicOffset+Math.max(0,ctx.currentTime-musicStarted))%(loopOf(b)[1]-loopOf(b)[0]);try{musicSource.stop()}catch{}musicSource=null}if(reset)musicOffset=0}
  function musicReady(){return active&&music&&gesture&&ctx?.state==='running'&&!document.hidden&&status.music!=='error'}
  function syncMusic(){
   if(!musicReady()){if(musicSource||musicPending)stopMusic();return}
@@ -48,7 +50,7 @@
   getBuffer('music').then(b=>{
    if(token!==musicToken)return;musicPending=false;if(!musicReady())return;
    let source;
-   try{source=ctx.createBufferSource();source.buffer=b;source.loop=true;source.connect(musicGain);source.onended=()=>{if(musicSource===source)musicSource=null;try{source.disconnect()}catch{}};musicSource=source;musicStarted=ctx.currentTime;source.start(0,musicOffset%b.duration)}
+   try{source=ctx.createBufferSource();source.buffer=b;source.loop=true;const [from,to]=loopOf(b);source.loopStart=from;source.loopEnd=to;source.connect(musicGain);source.onended=()=>{if(musicSource===source)musicSource=null;try{source.disconnect()}catch{}};musicSource=source;musicStarted=ctx.currentTime;source.start(0,from+musicOffset%(to-from))}
    catch{if(musicSource===source)musicSource=null;try{source?.disconnect()}catch{}setStatus('music','error')}
   }).catch(()=>{if(token===musicToken)musicPending=false})
  }

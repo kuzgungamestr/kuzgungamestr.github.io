@@ -378,3 +378,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 ## iPhone koyu modu sayfa renklerini bozuyordu (Claude, Batuhan'ın isteğiyle, 26 Aralık 2026)
 - Safari 27.3'ün "Adaptive Dark Mode" ayarı, açık renkli sayfaları kendisi koyuya boyuyor. Hep açık kalan sayfalara `color-scheme: light only` eklendi: Plaka, Dolmuş, Kelime, ana sayfanın gündüz hali, arşivdeki iki oyun.
 - Dot'a not: Dolmuş ve Kelime'de yalnız bu satır (meta etiketi ve `:root`) ile css sürüm numarası değişti. Yeni sayfa açık renkliyse aynı satırı koy, koyuysa `color-scheme:dark` yaz.
+
+## Gerçek müzikler (Claude, Batuhan'ın seçimiyle, 26 Aralık 2026)
+- 15 oyunun müziği artık gerçek müzisyen kaydı: `portal/audio/*-music-v2.mp3`. Dönüş noktaları `audio-profiles.js` içindeki `loop` alanında, `game-audio.js` onu kullanır. Üçü birlikte güncellenir (`?v=181`).
+- Tavla, Mangala ve Dolmuş müziklerinde ad yazmak zorunlu (CC BY 4.0). Sayfa yeniden kurulsa da alttaki `/#muzikler` bağlantısı ve ana sayfadaki `#muzikler` bölümü kalır.
+- Dot'a not: Kelime Rotası'nda yalnız iki ses dosyasının sürüm numarası değişti. Yeni sayfan `audio-profiles.js?v=181` ve `game-audio.js?v=181` istesin.

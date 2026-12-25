@@ -9,7 +9,7 @@ Bütün efektler gerçek kayıtlardan kesildi ve karıştırıldı. Hepsi CC0 1.
 - VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE
 - CC0 metni: https://creativecommons.org/publicdomain/zero/1.0/
 
-Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor. Müzikler (`*-music-v1.mp3`) README.md içinde anlatıldığı gibi duruyor.
+Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor. Müzikler listenin sonunda.
 
 ## Kutu Kapışması
 - Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
@@ -873,3 +873,21 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_01
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_02
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_03
+
+## Müzikler (26 Aralık 2026)
+`*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
+- Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
+- Mahalle Dolmuşu: Üsküdar'a Gider İken (Uskudara Gideriken), Turku, Nomads of the Silk Road, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Turku_Nomads_of_the_Silk_Road_-_01_-_-Uskudara_Gideriken.ogg
+- Mangala: Yavuz-Akalin-Ney.wav (ney), çalan Yavuz Akalın, kaydeden xserra, CC BY 4.0, https://freesound.org/people/xserra/sounds/115615/
+- Okey: Saz, çalan Chen, kaydeden Hybridkin, CC0 1.0, https://freesound.org/people/Hybridkin/sounds/749332/
+- Fener ve Poyraz: Erik Satie, Gymnopédie No. 1, Robin Alciatore, Musopen, kamu malı, https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
+- Kelime Rotası: J. S. Bach, Goldberg Çeşitlemeleri, Aria, Kimiko Ishizaka, CC0 1.0, https://commons.wikimedia.org/wiki/File:Goldberg_Variations_01_Aria.ogg
+- Bilgi Merdiveni: Scott Joplin, Maple Leaf Rag, ABD Hava Kuvvetleri Bandosu, Strolling Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3
+- Kutu Kapışması: Shields ve Ragas, Clarinet Marmalade, ABD Hava Kuvvetleri Heritage of America Bandosu, Dixie Players, kamu malı, https://commons.wikimedia.org/wiki/File:Clarinet_Marmalade_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3
+- Çatı Kuryesi: Johannes Brahms, Macar Dansı No. 1, ABD Hava Kuvvetleri Bandosu, Strolling Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Hungarian_Dance_No._1_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3
+- Günün Nöbeti: Jazz at the park, Manwithmetalpig, CC0 1.0, https://commons.wikimedia.org/wiki/File:Jazz_at_the_park.ogg
+- Plaka Kapışması: Not On The Bus, ABD Kara Kuvvetleri, U.S. Army Blues, CC0 1.0, https://commons.wikimedia.org/wiki/File:US_Army_Blues_-_04_-_Not_On_The_Bus.ogg
+- Şerit Kaçışı: Swing Low, ABD Hava Kuvvetleri Akademisi Bandosu, Wild Blue Country, kamu malı, https://commons.wikimedia.org/wiki/File:Swing_Low_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3
+- Şehir Dedektifi: Tarantella (geleneksel), ABD Hava Kuvvetleri Bandosu, Air Force Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Tarantella_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3
+- Mahalle Maçı: Georges Bizet, Carmen, Prelüd, Musopen, CC0 1.0, https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
+- Yıldırım Refleks: Rimski-Korsakov, Arının Uçuşu, ABD Hava Kuvvetleri Rockies Bandosu, kamu malı, https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3
