@@ -45,3 +45,26 @@ body[data-screen="paused"] .stage,body[data-screen="result"] .stage{grid-column:
  body[data-screen="play"] .stage{max-width:min(100%,calc((100svh - 211px)*2))}
 }
 @media(max-width:340px){.game-room #roomNum{white-space:nowrap;font-size:8px;letter-spacing:-.035em}}
+
+/* Sarnıç touch feedback and clearer cooperation; the game engine is unchanged. */
+.sound-start{width:100%;min-height:44px;margin-top:8px;padding:6px 10px;background:#302934;color:#f1d1a0;border:1px solid #66534a;font-size:13px}
+.hud .char.active-role{outline:1px solid currentColor;outline-offset:2px;border-radius:3px}
+.hud .char.collected{box-shadow:inset 0 -3px currentColor}
+.pad-buttons button{position:relative;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 50ms ease,box-shadow 50ms ease,filter 80ms ease}
+.pad-buttons button.pressed{transform:translateY(3px);box-shadow:0 1px 0 #8d6843;filter:brightness(.91)}
+.pad#pad1 .pad-buttons button.pressed{box-shadow:0 1px 0 #477f76}
+.pad-buttons button[data-act=jump]{font-size:28px;letter-spacing:0}
+.pad-buttons button[data-act=jump]::after{content:"ZIPLA";display:block;font:800 9px var(--num);letter-spacing:.09em;margin-top:3px}
+.guidance{display:flex;flex-direction:column;gap:2px}
+.guidance .status{color:#f5e5cb;border-left:2px solid #e5b76e;padding:3px 7px;min-height:23px;background:#29232e;border-radius:0 3px 3px 0}
+.guidance .hint{min-height:0;padding:2px 3px;color:#c7b9c9}
+@media(max-height:520px) and (orientation:landscape){
+ body[data-screen="play"] .stage{max-width:min(100%,calc((100svh - 198px)*2))}
+ .game-top{gap:5px}
+ .guidance{flex-direction:row;align-items:center;gap:8px}
+ .guidance .status{flex:1;min-width:0;min-height:17px;padding:2px 5px}
+ .guidance .hint{flex:1;min-width:0;padding:1px 2px}
+ .pad-buttons button[data-act=jump]{font-size:21px}
+ .pad-buttons button[data-act=jump]::after{font-size:8px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.pad-buttons button{transition:none}.pad-buttons button.pressed{transform:none;filter:brightness(.88)}}

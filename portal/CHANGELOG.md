@@ -299,3 +299,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Doğru sayacı, ilerleme işareti, ✓/× ve il-plaka çifti aynı cevapta anında; fiziksel basış, kısa oturma ve 3/5/10 seride küçük nabız. Hareket azaltma tercihi korunuyor; düelloda doğruluk hâlâ gizli.
 - Son yanlışın 489 ms'lik sesinin 360 ms sonra kesilmesi düzeltildi: sonuç hemen geliyor, tamamlanma sesi son efekt bittikten sonra. Yeni oyun/menü/sessizleştirme bekleyen efekti iptal eder.
 - 360/150 ms geçiş, 60 sn saat, soru motoru, kayıt ve meydan okuma formatları değişmedi. Yeni soru, bölüm, ses dosyası yok.
+
+## 2026-12-25 16:17 TRT — V1.61 · Fener ve Poyraz kontrol hissi
+- Çok kısa dokunuş, fizik adımları arasında kaybolmuyor; yön tuşunun dışına sürükleyince hareket duruyor, geri gelince yön yeniden çalışıyor. İki karakterin bağımsız parmak/klavye kaynakları korunuyor; iptal, odak kaybı, duraklatma, karakter değiştirme ve düşüşte basılı girişler temizleniyor. Odaklı kontrol Space/Enter ile kullanılabilir.
+- Seçili karakterin halkası ve HUD, karaktere özel mühür/levha halkası, kapı/köprü/çıkış tepkileri, düşüş kenarı, hafif sıçrama esnemesi. Azaltılmış hareket tercihi animasyonları kaldırıyor; durum yazısı anlamı koruyor. Önemli kapı/mühür/düşüş sesini sıradan iniş/sıçrama kesmiyor; ses dosyaları aynen.
+- Sesli başlatma isteğe bağlı; yatay oyun alanı büyütüldü ve geri bildirim satırı taşmıyor. 8 oda, fizik motoru, zaman ve puan, arkadaş hedefleri ve eski yerel kayıt yapısı değişmedi.
