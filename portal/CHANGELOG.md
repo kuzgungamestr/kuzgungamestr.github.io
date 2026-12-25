@@ -344,3 +344,7 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Kuzgo kutunun içini bilir; her turda bir teklif ve bir söz söyler. Rakibe göre oyunda 1, 2 ya da 3 söz yalandır. Hedef puan, oyunda bir pazarlık, üç rakip, günün kutuları, rekor ve yarım kalan oyun eklendi.
 - Kutular bekletip açılır, teklif telefonla gelir, son iki kutuda değiştirme kararı Kuzgo'nun sözlerine göre verilir. Telefonda kaydırmadan tek ekranda oynanır.
 - Yeni dosyalar: kutu-yarismasi/motor.js, oyun.js, stil.css; ortak portal/oyun/ses.js ve ortak.css. Yayıncı modu eski engine.js, feel.js, host*.js ile aynen çalışır.
+
+## V1.70 — Bilgi Merdiveni: joker ve klavye düzeltmesi (kullanıcı onayladı)
+- "İki şık ele" jokeri kalan yanlış şıkkı rastgele bırakır; önceden kalan ikili çoğu turda doğru cevabı belli ediyordu. Aynı turda sonuç hep aynıdır, eski paylaşım bağlantıları aynı soruları açar.
+- Klavyede seçili şıktayken Enter artık cevabı kilitler, 1-4 tuşları odağı seçilen şıkka taşır. Yeni test: portal/tests/merdiven-joker.cjs.
