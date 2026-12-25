@@ -1,5 +1,5 @@
 /* Kuzgun Oyun ana sayfa: Mahalle */
-:root{color-scheme:light;--gok1:#7fd0f2;--gok2:#c9ecf7;--yazi:#231c3d;--soluk:#5b5475;--zemin:#fff;--alan:#ffd23f;--alanyazi:#231c3d;--kutu:#f1eef8;--cizgi:#d9d3e8;--vurgu:#d8392b;
+:root{color-scheme:light only;--gok1:#7fd0f2;--gok2:#c9ecf7;--yazi:#231c3d;--soluk:#5b5475;--zemin:#fff;--alan:#ffd23f;--alanyazi:#231c3d;--kutu:#f1eef8;--cizgi:#d9d3e8;--vurgu:#d8392b;
 --mercan:#ef6a50;--mercan2:#c94a36;--sari:#ffc93c;--turkuaz:#1fa79a;--turkuaz2:#137a72;--yesil:#2f7d4f;--yesil2:#1f5c39;--mor:#6a4bc4;--mor2:#4c3299;--mavi:#2c6fd6;--cam:#bfe6f5;--isik:#fff0b8;--uzak:#b3dfee;--orta:#8cc8df;--kaldirim:#d8d2df;--yol:#4a4760;--ink2:#2a2344;--bulut:#fff;--gunes:#ffe169;--tabela:#fff}
 :root[data-vakit=gece]{color-scheme:dark;--gok1:#1b2360;--gok2:#46408f;--yazi:#fff;--soluk:#c3bfe3;--zemin:#17183f;--alan:#ffc93c;--kutu:#262858;--cizgi:#3d4080;--vurgu:#ff8a6e;
 --mercan:#a8455a;--mercan2:#7e2f49;--sari:#f2b134;--turkuaz:#1a7484;--turkuaz2:#115463;--yesil:#245c56;--yesil2:#184340;--mor:#4d38a0;--mor2:#35257a;--mavi:#2a59b8;--cam:#3d5590;--isik:#ffdf7e;--uzak:#343a80;--orta:#292d6b;--kaldirim:#565288;--yol:#252347;--ink2:#120f2e;--bulut:#4a4a96;--gunes:#fff3cf}

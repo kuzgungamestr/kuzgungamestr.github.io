@@ -362,3 +362,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Yayın kapısı: dağıtım ve canlı tur doğrulanmadan bitti işareti verme. Geri dönüş gerekiyorsa yalnız bu commit'teki kendi yolları geri al. Sonraki oyun sırası Şehir Dedektifi; Plaka Claude'da.
 
 **V1.80 canlı 26 Aralık 01:29 TRT:** Pages başarı; HTML, CSS, model, oyun, 90 sayı, SVG, JPG ve katalog HTTP 200 ve yayınlanan baytlar birebir. Gerçek canlı Sabah sofrası tam tur 6/6, 600/600, 0 yanlış, ASCII `PEYNIR` ve diğer harfler kabul, eski paylaşım `?bulmaca=2#meydan=600-0-0`, efekt açık/müzik kapalı varsayılanı ve konsolda oyun hatası yok. Yeni günlükler 27 Aralık başlar. Yayın 58d109ca7c81ca91ce6025c21d6c0b83f1b8b61c; önceki referans a0389f6f2048a6c3f34727ac073f89996d212102. Geri dönüşte yalnız yayın commit'indeki kendi değişiklikleri geri al. Kelime tamamlandı, sonraki Şehir Dedektifi. Plaka Claude'da.
+
+## iPhone koyu modu sayfa renklerini bozuyordu (Claude, Batuhan'ın isteğiyle, 26 Aralık 2026)
+- Safari 27.3'ün "Adaptive Dark Mode" ayarı, açık renkli sayfaları kendisi koyuya boyuyor. Hep açık kalan sayfalara `color-scheme: light only` eklendi: Plaka, Dolmuş, Kelime, ana sayfanın gündüz hali, arşivdeki iki oyun.
+- Dot'a not: Dolmuş ve Kelime'de yalnız bu satır (meta etiketi ve `:root`) ile css sürüm numarası değişti. Yeni sayfa açık renkliyse aynı satırı koy, koyuysa `color-scheme:dark` yaz.

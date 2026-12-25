@@ -1,7 +1,7 @@
 /* Plaka Kapismasi: torpido, tabela ve kagit harita */
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/plaka-oyunu/yazi/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/plaka-oyunu/yazi/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
-:root{color-scheme:light;--kagit:#fdf3dc;--kagit2:#f3e4c0;--murekkep:#2c2440;--soluk:#6a5f73;--sari:#ffd23f}
+:root{color-scheme:light only;--kagit:#fdf3dc;--kagit2:#f3e4c0;--murekkep:#2c2440;--soluk:#6a5f73;--sari:#ffd23f}
 body{background:#5fb0e6;color:var(--murekkep);overflow:hidden}
 #tuval{position:fixed;inset:0;width:100%;height:100dvh;display:block}
 .ust{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));pointer-events:none}.ust>*{pointer-events:auto}
