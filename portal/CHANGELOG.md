@@ -314,3 +314,8 @@ Kullanıcının Türkiye odağı ve Firecrawl SEO-STRATEJISI.md (tavla oyna 165.
 - Gaz/fren fizik adımları arasında çok kısa dokunuşları örnekler, bağımsız pointer ve tuş kaynakları; iptal/mola/blur/menu temizliği. Şerit hareketi fiziksel basış anında, klavye/erişilebilir click parity.
 - Gerçek gaz ve fren durumu, hız göstergesi, fren lambaları, hafif şerit eğimi, gerçek temiz geçiş/darbe etiketi; reduced-motion. 1366×768 hedef ekranı taşması düzeltildi.
 - Darbe > ara geçiş > pedal önceliği, bitiş sesi son cue'yu kesmez. İsteğe bağlı sesli başlangıç. Motor, dört etap, önceki kayıt ve meydan okuma formatı ile mevcut ses/müzik dosyaları korunur.
+
+## V1.64 — Çatı Kuryesi: hareket ve teslimat hissi
+- Bir fizik adımından kısa yön/zıplama dokunuşları, bağımsız tuş/parmak kaynakları ve iptal/sürükleme temizliği. Coyote/buffer sıçramasının gerçek hız impulsu sesini tetikler; motor ve altı adres değişmedi.
+- İniş ve kalkışa küçük dünya işaretleri, paket halkası ve teslim kapısı tepkisi, gerçek TESLİM ✓ HUD; reduced-motion, daha yakın portre kontrolleri.
+- Pickup > jump > land, sonuç mevcut sesi gerektiğinde doğal bitişinde izler; müzik duraklatma ve opt-in sesli başlangıç. Gece vardiyası ve kayıt/puan/süre kuralları aynı.
