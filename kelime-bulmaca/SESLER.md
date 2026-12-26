@@ -17,3 +17,7 @@ Rehber 4. bölüm: yeni ses üretme yok. Oyun `window.Ses?.cal(ad)` ile olay ça
 | gakMerak | Tek riskli ipucu istenince | Ortak gerçek Kuzgo merak ötüşü |
 
 Listedeki bütün olayların gerçek kaydı hazır: `portal/oyun/ses.js?v=7`, `portal/oyun/ses/kelime-v1.mp3` (Claude, 26 Aralık 2026). Kamusal ortak ses dosyalarına Dot dokunmadı.
+
+## Aktarma kavşağı (ikinci sefer)
+- İki yeni hattın seçimi: mevcut ortak dokun ve mevcut gerçek tramvay git kaydı, ray seçimi anında. Yeni ses dosyası üretilmedi; var olan kelime paketi, sanatçının seçilmiş müziği ve diğer oyun paketleri aynı.
+- Harf taşı, ray, fren, çalıntı harf ve sonuç olayları mevcut gerçek kayıtlardan aynı anlarda çalar. Üst hoparlör hem efektleri hem duyulan müziği durdurur; menüdeki müzik tercihi korunur.

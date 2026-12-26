@@ -51,3 +51,29 @@ body[data-view="play"],body[data-view="result"]{overflow:hidden}
 .sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:350px){.progress{gap:4px;padding:8px}.progress i{width:14px;height:14px}.progress i:not(:first-child)::before{top:6px;width:5px}.life-count{font-size:17px;padding:3px 6px}.world-header{padding:7px 8px}}
 @media(min-width:900px) and (min-height:551px){body[data-view="play"] .world-header{width:calc(100vw - min(42vw,510px));left:0;transform:none}}
+/* Aktarma is a real junction scene, not another portal page. */
+body[data-view="transfer"]{overflow-y:auto}
+.transfer-screen{position:relative;min-height:100dvh;background:transparent;pointer-events:none}
+.transfer-vista{height:clamp(305px,55vh,434px);position:relative;text-align:center;padding-top:48px;pointer-events:none}
+.transfer-vista h2{display:inline-block;margin:0;color:#fff1d2;background:#1b1846df;border-radius:20px;padding:2px 15px 4px;font:400 clamp(36px,10vw,48px)/1.06 "Paytone One",sans-serif;text-shadow:0 3px #191638}
+.transfer-vista p{margin:4px 0;color:#fff;font:700 14px/1.3 Rubik,sans-serif;background:#1b1846dd;display:table;padding:5px 10px;border-radius:20px;margin:4px auto}
+.transfer-panel{pointer-events:auto;background:#1b1846;display:grid;gap:9px;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.transfer-note{display:flex;justify-content:space-between;align-items:center;color:#dfd9f1;font:600 12px Rubik,sans-serif;gap:8px}.transfer-note b{color:#ffd23f}
+.transfer-panel .world-btn{min-height:72px;display:flex;align-items:flex-start;text-align:left;padding:8px 13px;font-size:22px;box-shadow:inset 0 -5px #2e285d}
+.transfer-panel .world-btn small{font-size:11px;margin:2px 0 0}.transfer-panel .world-btn small:first-child{font-size:10px;letter-spacing:.75px}
+.transfer-panel .route-a{background:#ffd23f;color:#261d45;box-shadow:inset 0 -5px #d9a91f}.transfer-panel .route-b{background:#8ac9bc;color:#193c45;box-shadow:inset 0 -5px #5e9c90}
+.transfer-panel #resume-transfer{min-height:46px;font-size:15px;justify-content:center;align-items:center}
+.transfer-link{min-height:44px;background:none;border:0;color:#eee8fe;font:700 14px Rubik,sans-serif}
+.archive-transfer{width:100%;margin:0 0 16px;align-items:center!important}.archive-title{font:19px "Paytone One",sans-serif;margin:14px 0 9px;color:#efdbff}
+@media(max-width:350px){.transfer-vista{height:clamp(255px,48vh,330px);padding-top:45px}.transfer-vista h2{font-size:31px}.transfer-panel{padding:8px 12px;gap:5px}.transfer-panel .world-btn{min-height:59px;font-size:18px;padding:5px 11px}.transfer-panel .world-btn small{font-size:10px}.transfer-note{font-size:10px}.transfer-link{min-height:44px;font-size:12px}}
+@media(orientation:landscape) and (max-height:550px){.transfer-screen{display:grid;grid-template-columns:55vw 45vw;min-height:100vh}.transfer-vista{grid-column:1;height:100vh;padding-top:45px}.transfer-panel{grid-column:2;align-content:center;padding:8px 12px;gap:6px}.transfer-panel .world-btn{min-height:63px;font-size:18px}.transfer-panel .world-btn small{font-size:10px}.transfer-vista h2{font-size:31px}.transfer-vista p{font-size:12px}}
+@media(min-width:850px) and (min-height:551px){.transfer-screen{max-width:560px;margin:0 auto}.transfer-vista{height:clamp(305px,56vh,455px)}}
+
+.transfer-vista{padding-top:7px}.transfer-vista h2{font-size:30px;padding:4px 14px;background:#1b1846f0}.transfer-vista p{display:none}
+.transfer-panel{min-height:calc(100dvh - clamp(305px,55vh,434px));align-content:start;gap:12px}.transfer-panel .world-btn{min-height:91px;padding:11px 15px}.transfer-panel .world-btn small{font-size:13px}.transfer-panel .world-btn small:first-child{font-size:11px}.transfer-foot{text-align:center;font:600 13px/1.4 Rubik,sans-serif;color:#d9d1f3;margin:2px 0 5px}
+@media(max-width:350px){.transfer-vista{padding-top:8px}.transfer-vista h2{font-size:26px}.transfer-panel{min-height:calc(100dvh - clamp(255px,48vh,330px));gap:7px}.transfer-panel .world-btn{min-height:69px;font-size:18px;padding:6px 10px}.transfer-panel .world-btn small{font-size:11px}.transfer-foot{font-size:11px}}
+@media(orientation:landscape) and (max-height:550px){.transfer-vista{padding-top:7px}.transfer-vista h2{font-size:26px}.transfer-panel{min-height:100vh;align-content:center;gap:6px}.transfer-panel .world-btn{min-height:68px;font-size:18px;padding:7px 12px}.transfer-panel .world-btn small{font-size:11px}.transfer-foot{font-size:11px;margin:0}}
+@media(max-width:350px) and (orientation:portrait){
+ .finish-vista{padding-top:39px}.finish-vista h2{font-size:32px}.finish-vista p{font-size:15px;margin-top:3px}
+ .result-talk img{width:47px;height:60px;flex:none}
+}

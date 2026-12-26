@@ -59,7 +59,7 @@ function create(P,st){
   if(m[3][0]==='d'){if(!Number.isFinite(Date.parse(seed+'T12:00:00Z'))||V.dailyId(seed)!==+id||seed>today)return null}else if(+m[3].slice(1)!==+id)return null;
   return {id:+id,hard:m[1]==='h',points:+m[2],seed,version:3}
  }
- return {read,save,record,all,streak,share,target,key:KEY};
+ return {read,save,record,all,streak,share,target,key:KEY,sanitizeState:(p,raw,hard,seed)=>sanitize(p,raw,hard,seed)};
 }
 return {create,sanitize,KEY,OLD}
 });
