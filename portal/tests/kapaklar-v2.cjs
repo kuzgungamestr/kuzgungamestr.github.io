@@ -10,7 +10,7 @@ const mapped=active.filter(g=>{const slug=(g.href||({refleks:'/refleks-testi/'}[
 for(const g of active.filter(g=>!g.art.includes('/kapaklar/v2/'))){const m=g.art.match(/<img src="([^"]+)"/);assert(m&&fs.existsSync(path.join(root,m[1])),'new game must have a real existing cover: '+g.id);assert(g.art.includes('width="840" height="600"'));}
 assert.deepEqual(Array.from(mapped),list);
 const html=read('index.html'),panel=read('portal/pano-k7x4m2/pano.js');
-assert(html.includes('/portal/arcade.js?v=180'));assert(html.includes('/portal/home.css?v=8'));
+assert(Number(html.match(/\/portal\/arcade\.js\?v=(\d+)/)?.[1])>=180,'catalog cache version regressed');assert(Number(html.match(/\/portal\/home\.css\?v=(\d+)/)?.[1])>=8,'home style cache version regressed');
 for(const m of html.matchAll(/<img\b[^>]*src="\/kapaklar\/v2\/([^"]+)"[^>]*>/g))assert(list.includes(m[1]));
 const start=panel.indexOf('const KAPAK_ESKI='),end=panel.indexOf('\nconst yeniKart',start);
 const ctx2={TEMEL:{}};vm.createContext(ctx2);vm.runInContext(panel.slice(start,end)+';globalThis.getCover=resim;globalThis.isApproved=onayli',ctx2);

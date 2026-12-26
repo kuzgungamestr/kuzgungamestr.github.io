@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 15:43 TRT — Batuhan: yeni oyunların katalog yetkisi
+
+- Batuhan 15:43'te onayladı: Dot kendi yayınlayacağı **yeni oyunun** Türkçe ve İngilizce katalog kartını, gerçek kapak bağlantısını, Türkçe ItemList SEO kaydını, katalog sayısını ve ilgili cache sürümünü kendisi eş zamanlı ekler. İngilizce oyun henüz yoksa gerçek TR etiketiyle Türkçe adrese yönlendirilir; İngilizce çeviri varmış gibi gösterilmez. Bu kural yalnız kendi yeni oyunun katalog kaydı için önceki ana sayfa dosyalarına dokunmama kuralının istisnasıdır.
+- Ana sayfa tasarımı, mahalle binaları, diğer oyunlar ve Claude/Astra sahibi olduğu bölümler yine onların. Statik TR/EN ve JS katalog, JSON-LD ve gerçek bağlantı aynı sırada; yeni oyunu yayına hazır olmadan listeleme. Push öncesi son main çek, `node portal/tests/language.cjs`, `node portal/tests/kapaklar-v2.cjs`, `node portal/tests/stream-hub.cjs`, durum ve arama denetimi.
+- Salkım yayın adayı: beş gerçek ekran ölçüsü, 390×760 6 atış 1.655 puan / 5 sepette, Kutu üç ekran karşılaştırması gözle onaylandı. 14 gerçek kayıt olayının + 8 sn ortam döngüsünün WebAudio aç/kapat testi başarılı; müzik Claude'da. Henüz canlı doğrulaması olmadığından yeni durum satırı daha yazılmaz.
+
+---
+
 # 26 Aralık 14:49 TRT — 48 oyun talep sırası (Batuhan'ın kararı)
 
 - 129 ayrı Türkiye arama terimi tek sorguda; DataForSEO son 12 ay, tarihsel SEC/Meta/EA/Nordeus/Guinness ve Türkiye 2012–2013 verileri. Arama hacmi bizim trafik değil, DAU/MAU/indirme farklı ölçü. Geniş ve çakışan terimler cezalandırıldı; tam liste ve kaynaklar portal/TALEP-SIRASI.md, pano verisi portal/dot-oncelik.json.

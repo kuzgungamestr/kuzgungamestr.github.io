@@ -1093,6 +1093,25 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Skymary, Cat meow short, https://freesound.org/people/skymary/sounds/412017/
 - Veridiansunrise, Cat Purr, https://freesound.org/people/Veridiansunrise/sounds/337200/
 
+## Salkım Saçak gerçek hasat sesleri
+- Basket Creak by sheepfilms — sheepfilms, https://freesound.org/people/sheepfilms/sounds/202965/
+- Crickets on a hot summer night. by macdaddyno1 — macdaddyno1, https://freesound.org/people/macdaddyno1/sounds/320061/
+- Fruit Impact 1 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209012/
+- Fruit Impact 2 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209015/
+- Fruit Impact 3 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209018/
+- Glass Clink by Nightflame — Nightflame, https://freesound.org/people/Nightflame/sounds/397597/
+- Plucking an Elastic Band by dsebeste — dsebeste, https://freesound.org/people/dsebeste/sounds/355041/
+- Pop.wav by aaa008 — aaa008, https://freesound.org/people/aaa008/sounds/416513/
+- Rubber Band Snap.wav by baidonovan — baidonovan, https://freesound.org/people/baidonovan/sounds/187354/
+- Sitenin kendi kaydi: paket:kedi/kazan (kaynagi bu dosyadaki kedi listesinde)
+- Squish impact by Bertsz — Bertsz, https://freesound.org/people/Bertsz/sounds/500912/
+- Twig being snapped (multiple takes) by ZoshP — ZoshP, https://freesound.org/people/ZoshP/sounds/552006/
+- Twigs Breaking by Elements-Library — Elements-Library, https://freesound.org/people/Elements-Library/sounds/683793/
+- Water Drips/drops by acmkyne — acmkyne, https://freesound.org/people/acmkyne/sounds/273331/
+- bubble pop 1 by nomentero — nomentero, https://freesound.org/people/nomentero/sounds/744139/
+- bubble pop 3 by nomentero — nomentero, https://freesound.org/people/nomentero/sounds/744141/
+- suitcase-down-1.aif by toefur — toefur, https://freesound.org/people/toefur/sounds/288940/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
