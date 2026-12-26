@@ -6,3 +6,4 @@
 .klang a:focus-visible,#suggest a:focus-visible{outline:3px solid #42d7ef;outline-offset:1px}
 #menu .linkrow,#menu .mini-links{flex-wrap:wrap;align-items:center;row-gap:1px}
 #menu .studio-credit{font:600 11px system-ui;color:inherit;display:inline-flex;align-items:center;min-height:32px}
+.tile .game-lang{position:absolute;top:7px;right:7px;padding:2px 6px;border-radius:5px;color:#fff;background:#181631ed;font:700 11px/1.4 system-ui;pointer-events:none}

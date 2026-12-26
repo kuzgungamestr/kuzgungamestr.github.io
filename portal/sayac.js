@@ -3,6 +3,7 @@
    hrafel.com ayni hesabi kullanir: adresler /kuzgun ile baslar ki iki sitenin sayilari karismasin. */
 'use strict';
 (() => {
+  if (window.kuzgunChangingLanguage) return;
   // Oyun menulerindeki Hrafel Studio imzasi (portal/imza.js) her sayfada zaten olan bu dosyadan gelir.
   const imza = document.createElement('script');
   imza.src = '/portal/imza.js?v=2';

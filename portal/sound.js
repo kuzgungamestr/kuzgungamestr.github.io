@@ -41,6 +41,12 @@ try{enabled=localStorage.getItem(KEY)!=='off'}catch{}
 function refresh(){
  for(const b of document.querySelectorAll('[data-sound-toggle]')){
   b.setAttribute('aria-pressed',String(enabled&&!!Context));
+  if(document.documentElement.lang==='en'){
+    b.disabled=!Context;
+    b.textContent=!Context?'No audio':enabled?'♪ Sound on':'♪ Sound off';
+    b.setAttribute('aria-label',!Context?'Audio unavailable':enabled?'Mute game audio':'Unmute game audio');
+    continue;
+  }
   b.textContent=!Context?'Ses yok':enabled?'♪ Ses açık':'♪ Ses kapalı';
   b.setAttribute('aria-label',!Context?'Tarayıcı ses desteği yok':enabled?'Oyun sesini kapat':'Oyun sesini aç');
   b.disabled=!Context;

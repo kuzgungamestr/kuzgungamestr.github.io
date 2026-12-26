@@ -1,6 +1,6 @@
 # Kuzgun Oyun İngilizce pilotu
 
-Başlangıç noktası 970cb1a, uygulama 6b00096. Yayın ve main birleştirmesi için Batuhan’ın ayrıca onayı gerekir. Bu dalda dağıtım yapılmadı.
+Başlangıç noktası 970cb1a, uygulama 6b00096. Yayın ve main birleştirmesi için Batuhan’ın ayrıca onayı gerekir. İlk pilot #4 ile yayımlandı. Tasarım ve otomatik dil seçimi ayrı bir güncellemedir.
 
 ## Adresler ve kapsam
 
@@ -14,7 +14,9 @@ Türkçe kök / ve İngilizce kök /en/ kullanılır. İki kökte de aynı oyun 
 | tavla-oyna/ | Klasik Tavla | Classic Backgammon |
 | cati-kuryesi/ | Çatı Kuryesi | Rooftop Courier |
 
-Her sayfa statik. Her eş kendi canonical adresini ve karşılıklı tr, en ile varsayılan Türkçe x-default bağlantılarını içerir. İngilizce sayfa cihaz dilinden bağımsız olarak İngilizce açılır. Ana sayfadaki öneri önce kuzgun-language-v1 tercihini, sonra cihaz dilini okur. Tercih yoksa ve cihaz dili desteklenmiyorsa yalnızca TR ve EN bağlantıları görünür. Eski sürümler ve günlük tavla taktiği pilotun dışındadır. Paylaşım görsellerinde mevcut Türkçe sanat kullanılır.
+Her sayfa statik. Her eş kendi canonical adresini ve karşılıklı tr, en ile varsayılan Türkçe x-default bağlantılarını içerir. İngilizce sayfa cihaz dilinden bağımsız olarak İngilizce açılır. Ana girişte önce kuzgun-language-v1 okunur. Tercih yoksa tarayıcının Türkçe dili Türkçe sayfayı, diğer diller İngilizce sayfayı açar. Açık /en/ adresi, oyun yolları, ?oyun ve # bağlantıları korunur. Bilinen arama robotları ve JavaScript çalıştırmayan istemciler kökte statik Türkçe sayfayı alır. Dil geçişinde ara sayfa sayılmaz.
+
+Ana sayfalar aynı stil, sokak, ses ve katalog kodunu kullanır. İngilizce dizindeki statik kartlar İngilizce başlık, açıklama ve bağlantı kaynağıdır. Yeni oyun eklendiğinde aynı kimlikle İngilizce kartını ekle. TR etiketi oyun içinin Türkçe olduğunu gösterir. node portal/tests/language.cjs komutu dil ve katalog eşleşmesini çevrimdışı denetler. Eski sürümler ve günlük tavla taktiği pilotun dışındadır. Paylaşım görsellerinde mevcut Türkçe sanat kullanılır.
 
 ## Ölçüm ve panel
 

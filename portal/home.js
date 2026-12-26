@@ -1,12 +1,13 @@
 'use strict';
 (()=>{
+const en=document.documentElement.lang==='en';
 const kok=document.documentElement,dugme=document.getElementById('vakit'),kaydir=document.getElementById('kaydir');
 // Sokak, ziyaretcinin saatine gore gunduz ya da gece acilir.
 const saat=new Date().getHours();let gece=saat<7||saat>=19;
-function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.textContent=gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content=gece?'#1b2360':'#7fd0f2'}}
+function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.textContent=en?(gece?'Day mode':'Night mode'):gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content=gece?'#1b2360':'#7fd0f2'}}
 dugme.onclick=()=>{gece=!gece;boya()};boya();
 const tarih=document.getElementById('bugunTarih');
-if(tarih)tarih.textContent=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(new Date())+'. Bu dördü her gün yenilenir.';
+if(tarih)tarih.textContent=new Intl.DateTimeFormat(en?'en-GB':'tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(new Date())+(en?'. Four fresh challenges every day.':'. Bu dördü her gün yenilenir.');
 // Arama yazilinca sonuc gorunsun.
 const ara=document.getElementById('search');
 ara.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ara.blur();document.getElementById('tum-oyunlar').scrollIntoView({block:'start'})}});
@@ -31,7 +32,7 @@ function yeriAc(e,ad,adres){
 const istenen=new Set();
 function hazirla(adres){if(!sesAcik()||istenen.has(adres))return;istenen.add(adres);const l=document.createElement('link');l.rel='prefetch';l.href=adres;document.head.append(l)}
 window.addEventListener('pageshow',()=>{clearTimeout(gidiyor);gidiyor=0});
-const yerler=[...document.querySelectorAll('.spot')].map(y=>({y,id:y.id.slice(4),adres:y.getAttribute('href'),ad:y.getAttribute('aria-label').replace(' oyununu aç','').replace(/^.*: /,'')}));
+const yerler=[...document.querySelectorAll('.spot')].map(y=>({y,id:y.id.slice(4),adres:y.getAttribute('href'),ad:y.getAttribute('aria-label').replace(' oyununu aç','').replace(/^Play /,'').replace(/^.*: /,'')}));
 for(const o of yerler){o.y.addEventListener('pointerdown',()=>hazirla(o.adres));o.y.addEventListener('click',e=>yeriAc(e,o.id,o.adres))}
 // Kuzgo: basinca oter ve rastgele bir oyun onerir. Hepsi cikmadan ayni oyun tekrar gelmez.
 const kuzgo=document.getElementById('kuzgo'),oneri=document.getElementById('oneri'),ac=document.getElementById('oneriAc'),baska=document.getElementById('oneriBaska');
@@ -39,9 +40,16 @@ let torba=[],secili=null;
 function oner(){
  if(!torba.length){torba=yerler.slice();for(let i=torba.length;i>1;){const j=Math.floor(Math.random()*i--);[torba[i],torba[j]]=[torba[j],torba[i]]}if(torba.at(-1)===secili)torba.reverse()}
  secili=torba.pop();
- document.getElementById('oneriAd').textContent=secili.ad;ac.setAttribute('href',secili.adres);ac.setAttribute('aria-label',secili.ad+' oyununu aç');
- oneri.removeAttribute('display');oneri.parentNode.classList.add('onerili');
- document.getElementById('kuzgoDuyuru').textContent='Kuzgo '+secili.ad+' oyununu öneriyor.';
+ document.getElementById('oneriAd').textContent=secili.ad;ac.setAttribute('href',secili.adres);ac.setAttribute('aria-label',en?'Play '+secili.ad:secili.ad+' oyununu aç');
+ oneri.removeAttribute('display');
+ const title=document.getElementById('oneriAd');
+ title.removeAttribute('textLength');
+ if(title.getComputedTextLength()>304){
+   title.setAttribute('lengthAdjust','spacingAndGlyphs');
+   title.setAttribute('textLength','304');
+ }
+ oneri.parentNode.classList.add('onerili');
+ document.getElementById('kuzgoDuyuru').textContent=en?'Kuzgo suggests '+secili.ad:'Kuzgo '+secili.ad+' oyununu öneriyor.';
  kuzgo.classList.remove('gak');void kuzgo.getBoundingClientRect();kuzgo.classList.add('gak');cal('kuzgo');
  const a=oneri.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.right>b.right-8)kaydir.scrollLeft+=a.right-b.right+10;
 }
