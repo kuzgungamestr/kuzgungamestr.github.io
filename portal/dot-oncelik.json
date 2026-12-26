@@ -1,0 +1,863 @@
+{
+  "baslik": "Talep odaklı yapım sırası",
+  "tarih": "2026-12-26",
+  "yontem": "Türkiye Google Ads aylık arama hacmi tahminleri (DataForSEO, 2026 Kasım dahil son 12 ay), tarihsel doğrulanmış oyuncu/indirme kayıtları ve tarayıcı uyumu. Markalı/büyük genel aramaları özgün oyuna ait trafik sayma; benzer mevcut oyunları ayır. Öncelik editoryal tahmin, gerçek Kuzgun trafiği değil.",
+  "sira": [
+    {
+      "id": "salkim-sacak",
+      "sira": 1,
+      "not": "Balon patlatma oyunu: 90.500/ay; Bubble Witch Saga Türkiye 2012'de 4. sırada. Mobil tarayıcıya tam uyan niyet.",
+      "terimler": [
+        {
+          "terim": "balon patlatma oyunu",
+          "aylik": 90500
+        },
+        {
+          "terim": "bubble shooter",
+          "aylik": 12100
+        },
+        {
+          "terim": "renkli balon oyunu",
+          "aylik": 50
+        }
+      ]
+    },
+    {
+      "id": "sekerci-dukkani",
+      "sira": 2,
+      "not": "Candy Crush Saga 2014 Şubat 97 milyon günlük aktif kullanıcı; Türkiye'de marka 27.100/ay, şeker patlatma 1.600/ay.",
+      "terimler": [
+        {
+          "terim": "şeker patlatma oyunu",
+          "aylik": 1600
+        },
+        {
+          "terim": "candy crush",
+          "aylik": 27100
+        },
+        {
+          "terim": "3 eşleme oyunu",
+          "aylik": 10
+        }
+      ]
+    },
+    {
+      "id": "kuzgo-ciftligi",
+      "sira": 3,
+      "not": "FarmVille 2, Mayıs 2013 Türkiye'de 4,5 milyon kullanıcıyla birinci. Çiftlik oyunu 4.400/ay.",
+      "terimler": [
+        {
+          "terim": "çiftlik oyunu",
+          "aylik": 4400
+        },
+        {
+          "terim": "farmville",
+          "aylik": 4400
+        },
+        {
+          "terim": "bizim çiftlik",
+          "aylik": 1600
+        }
+      ]
+    },
+    {
+      "id": "bilardo-salonu",
+      "sira": 4,
+      "not": "Bilardo oyna 22.200/ay; 8 Ball Pool'un 796,7 milyon mobil indirmesi 2021'de doğrulandı.",
+      "terimler": [
+        {
+          "terim": "bilardo oyunu",
+          "aylik": 2400
+        },
+        {
+          "terim": "8 ball pool",
+          "aylik": 9900
+        },
+        {
+          "terim": "bilardo oyna",
+          "aylik": 22200
+        }
+      ]
+    },
+    {
+      "id": "dostlari-kurtar",
+      "sira": 5,
+      "not": "Pet Rescue Saga Şubat 2014 15 milyon günlük aktif; Türkiye Mayıs 2013 ikinci. Marka 1.900/ay.",
+      "terimler": [
+        {
+          "terim": "hayvan kurtarma oyunu",
+          "aylik": 210
+        },
+        {
+          "terim": "pet rescue saga",
+          "aylik": 1900
+        }
+      ]
+    },
+    {
+      "id": "mahalle-dosyalari",
+      "sira": 6,
+      "not": "Dedektif oyunu 12.100/ay; Criminal Case Facebook'un 2013 ABD yıl özetindeki en çok konuşulan oyunu.",
+      "terimler": [
+        {
+          "terim": "dedektif oyunu",
+          "aylik": 12100
+        },
+        {
+          "terim": "criminal case",
+          "aylik": 3600
+        },
+        {
+          "terim": "gizem çözme oyunu",
+          "aylik": 90
+        }
+      ]
+    },
+    {
+      "id": "mahalle-menajeri",
+      "sira": 7,
+      "not": "Top Eleven 300 milyon kayıtlı kullanıcı (2026 yayıncı açıklaması); Türkiye marka 4.400/ay. Kayıtlı kullanıcı aktif oyuncu değildir.",
+      "terimler": [
+        {
+          "terim": "futbol menajerlik oyunu",
+          "aylik": 110
+        },
+        {
+          "terim": "top eleven",
+          "aylik": 4400
+        },
+        {
+          "terim": "futbol menajerliği",
+          "aylik": 590
+        }
+      ]
+    },
+    {
+      "id": "mahalleni-kur",
+      "sira": 8,
+      "not": "CityVille 2011'de 69 milyon aylık aktif kullanıcı; şehir kurma oyunu 880/ay. Güçlü tarihsel dayanak.",
+      "terimler": [
+        {
+          "terim": "şehir kurma oyunu",
+          "aylik": 880
+        },
+        {
+          "terim": "cityville",
+          "aylik": 480
+        },
+        {
+          "terim": "simcity social",
+          "aylik": 20
+        }
+      ]
+    },
+    {
+      "id": "mahalle-kralliklari",
+      "sira": 9,
+      "not": "Krallık oyunu 201.000/ay ancak geniş/karışık niyet; Social Empires 2.400/ay, Social Wars 1.300/ay. Strateji derinliği şart.",
+      "terimler": [
+        {
+          "terim": "krallık oyunu",
+          "aylik": 201000
+        },
+        {
+          "terim": "social empires",
+          "aylik": 2400
+        },
+        {
+          "terim": "social wars",
+          "aylik": 1300
+        }
+      ]
+    },
+    {
+      "id": "efsanevi-dostlar",
+      "sira": 10,
+      "not": "Dragon City Meta 2012 kullanıcı puanı/etkileşim listesinde ikinci; marka 4.400/ay. Özgün yaratıklar.",
+      "terimler": [
+        {
+          "terim": "ejderha oyunu",
+          "aylik": 1600
+        },
+        {
+          "terim": "dragon city",
+          "aylik": 4400
+        },
+        {
+          "terim": "monster legends",
+          "aylik": 1000
+        }
+      ]
+    },
+    {
+      "id": "bahce-bloklari",
+      "sira": 11,
+      "not": "Farm Heroes Saga 2014 Şubat 20 milyon günlük aktif; marka 2.400/ay. Şekerci'den farklı hedefler şart.",
+      "terimler": [
+        {
+          "terim": "sebze eşleştirme oyunu",
+          "aylik": 140
+        },
+        {
+          "terim": "farm heroes saga",
+          "aylik": 2400
+        }
+      ]
+    },
+    {
+      "id": "kelime-kapismasi",
+      "sira": 12,
+      "not": "Kelime bulmaca 246.000/ay ancak Kelime Rotası zaten hedefliyor; özgün düello ile ayrı niyet gerek.",
+      "terimler": [
+        {
+          "terim": "kelime oyunu",
+          "aylik": 74000
+        },
+        {
+          "terim": "kelime bulmaca",
+          "aylik": 246000
+        },
+        {
+          "terim": "words with friends",
+          "aylik": 170
+        }
+      ]
+    },
+    {
+      "id": "mahalle-lokantasi",
+      "sira": 13,
+      "not": "Restaurant City 2011 EA açıklamasında yaklaşık 6 milyon aylık aktif; Kebap Dünyası 2.900/ay.",
+      "terimler": [
+        {
+          "terim": "restoran oyunu",
+          "aylik": 210
+        },
+        {
+          "terim": "lokanta oyunu",
+          "aylik": 110
+        },
+        {
+          "terim": "restaurant city",
+          "aylik": 140
+        },
+        {
+          "terim": "kebap dünyası",
+          "aylik": 2900
+        }
+      ]
+    },
+    {
+      "id": "golge-ustalari",
+      "sira": 14,
+      "not": "Dövüş oyunları 8.100/ay, Shadow Fight 2.900/ay; tarihsel tekil oyuncu sayısı doğrulanmadı.",
+      "terimler": [
+        {
+          "terim": "dövüş oyunu",
+          "aylik": 5400
+        },
+        {
+          "terim": "shadow fight",
+          "aylik": 2900
+        },
+        {
+          "terim": "dövüş oyunları",
+          "aylik": 8100
+        }
+      ]
+    },
+    {
+      "id": "bilgi-seferi",
+      "sira": 15,
+      "not": "Bil ve Fethet 5.400/ay; bilgi yarışması oyunu 1.300/ay. Harita taktiği mevcut bilgi oyunundan ayrılmalı.",
+      "terimler": [
+        {
+          "terim": "bilgi yarışması oyunu",
+          "aylik": 1300
+        },
+        {
+          "terim": "bil ve fethet",
+          "aylik": 5400
+        },
+        {
+          "terim": "trivia crack",
+          "aylik": 2400
+        }
+      ]
+    },
+    {
+      "id": "tugla-yarisi",
+      "sira": 16,
+      "not": "Blok oyunu 12.100/ay geniş; Tetris oyunu 2.900/ay. Özgün blok biçimleri ve iki kişilik beceri.",
+      "terimler": [
+        {
+          "terim": "tetris oyunu",
+          "aylik": 2900
+        },
+        {
+          "terim": "tetris battle",
+          "aylik": 50
+        },
+        {
+          "terim": "blok oyunu",
+          "aylik": 12100
+        }
+      ]
+    },
+    {
+      "id": "kuzgo-tarih-parki",
+      "sira": 17,
+      "not": "Dinozor oyunu 90.500/ay çok geniş; Jurassic Park Builder 210/ay. Park yönetimi niyeti ayrıca doğrulanmalı.",
+      "terimler": [
+        {
+          "terim": "dinozor oyunu",
+          "aylik": 90500
+        },
+        {
+          "terim": "jurassic park builder",
+          "aylik": 210
+        }
+      ]
+    },
+    {
+      "id": "antik-kartlar",
+      "sira": 18,
+      "not": "Solitaire oyunu 9.900/ay; gerçek erişilebilir kart bulmacası. Bahis yok.",
+      "terimler": [
+        {
+          "terim": "solitaire oyunu",
+          "aylik": 9900
+        },
+        {
+          "terim": "pyramid solitaire saga",
+          "aylik": 110
+        },
+        {
+          "terim": "iskambil bulmaca",
+          "aylik": null
+        }
+      ]
+    },
+    {
+      "id": "bisiklet-sokagi",
+      "sira": 19,
+      "not": "Bisiklet oyunu 5.400/ay; Bike Race Meta 2012 etkileşim/puan sıralamasında üçüncü.",
+      "terimler": [
+        {
+          "terim": "bisiklet oyunu",
+          "aylik": 5400
+        },
+        {
+          "terim": "bike race",
+          "aylik": 140
+        }
+      ]
+    },
+    {
+      "id": "kuzgun-macerasi",
+      "sira": 20,
+      "not": "Legend Online 12.100/ay; rol yapma oyunu 2.400/ay. Uzun RPG üretim riski ve markalı talep.",
+      "terimler": [
+        {
+          "terim": "rol yapma oyunu",
+          "aylik": 2400
+        },
+        {
+          "terim": "dungeon rampage",
+          "aylik": 3600
+        },
+        {
+          "terim": "legend online",
+          "aylik": 12100
+        }
+      ]
+    },
+    {
+      "id": "kuzgo-evi",
+      "sira": 21,
+      "not": "Pet Society 1.300/ay; Playfish'in 2009 portföyü 60 milyon aylık aktif, tek oyun rakamı değildir.",
+      "terimler": [
+        {
+          "terim": "evcil hayvan oyunu",
+          "aylik": 90
+        },
+        {
+          "terim": "pet society",
+          "aylik": 1300
+        },
+        {
+          "terim": "petville",
+          "aylik": 320
+        }
+      ]
+    },
+    {
+      "id": "sokak-pisti",
+      "sira": 22,
+      "not": "Araba yarış oyunu 12.100/ay; Şerit Kaçışı zaten kategoriye hizmet ediyor. Ayrı kurgusal araba geliştirme.",
+      "terimler": [
+        {
+          "terim": "araba yarış oyunu",
+          "aylik": 12100
+        },
+        {
+          "terim": "csr racing",
+          "aylik": 170
+        }
+      ]
+    },
+    {
+      "id": "garaj-ustasi",
+      "sira": 23,
+      "not": "Araba tamir oyunu 880/ay; Car Town 880/ay. Kullanıcı adı yerine gerçek servis deneyimi.",
+      "terimler": [
+        {
+          "terim": "araba tamir oyunu",
+          "aylik": 880
+        },
+        {
+          "terim": "araba modifiye oyunu",
+          "aylik": 480
+        },
+        {
+          "terim": "car town",
+          "aylik": 880
+        }
+      ]
+    },
+    {
+      "id": "bahce-savunmasi",
+      "sira": 24,
+      "not": "Empires Allies 1.600/ay; kule savunma 1.000/ay. Zynga 2011'de Empires & Allies'ın Facebook aylık sıralamasında ikinciye çıktığını bildirdi.",
+      "terimler": [
+        {
+          "terim": "kule savunma oyunu",
+          "aylik": 1000
+        },
+        {
+          "terim": "backyard monsters",
+          "aylik": 70
+        },
+        {
+          "terim": "empires allies",
+          "aylik": 1600
+        }
+      ]
+    },
+    {
+      "id": "mahalle-ceteleri",
+      "sira": 25,
+      "not": "Mafya oyunu 1.000/ay; Mafia Wars 320/ay. Soyut ekip rekabeti, gerçek suç yok.",
+      "terimler": [
+        {
+          "terim": "mafya oyunu",
+          "aylik": 1000
+        },
+        {
+          "terim": "mafia wars",
+          "aylik": 320
+        },
+        {
+          "terim": "mob wars",
+          "aylik": 30
+        }
+      ]
+    },
+    {
+      "id": "mahalle-ninja-okulu",
+      "sira": 26,
+      "not": "Ninja oyunu 3.600/ay; Ninja Saga 390/ay. Özgün beceri kartları.",
+      "terimler": [
+        {
+          "terim": "ninja oyunu",
+          "aylik": 3600
+        },
+        {
+          "terim": "ninja saga",
+          "aylik": 390
+        }
+      ]
+    },
+    {
+      "id": "minik-dost-meydani",
+      "sira": 27,
+      "not": "Wild Ones 1.600/ay; sıra tabanlı oyun 320/ay. Yerel iki kişilik potansiyel.",
+      "terimler": [
+        {
+          "terim": "wild ones",
+          "aylik": 1600
+        },
+        {
+          "terim": "iki kişilik atış oyunu",
+          "aylik": null
+        },
+        {
+          "terim": "sıra tabanlı oyun",
+          "aylik": 320
+        }
+      ]
+    },
+    {
+      "id": "mahalle-beyin-ligi",
+      "sira": 28,
+      "not": "Zeka oyunları 74.000/ay çok geniş; beyin egzersizi oyunu 70/ay. Tür rekabeti yüksek.",
+      "terimler": [
+        {
+          "terim": "zeka oyunları",
+          "aylik": 74000
+        },
+        {
+          "terim": "beyin egzersizi oyunu",
+          "aylik": 70
+        },
+        {
+          "terim": "who has the biggest brain",
+          "aylik": 30
+        }
+      ]
+    },
+    {
+      "id": "kayip-hatiralar",
+      "sira": 29,
+      "not": "Nesne bulma oyunu 480/ay; Gardens of Time 40/ay. Mahalle Dosyaları ile benzerliği azalt.",
+      "terimler": [
+        {
+          "terim": "nesne bulma oyunu",
+          "aylik": 480
+        },
+        {
+          "terim": "gizli nesne oyunları",
+          "aylik": 50
+        },
+        {
+          "terim": "gardens of time",
+          "aylik": 40
+        }
+      ]
+    },
+    {
+      "id": "balon-atolyesi",
+      "sira": 30,
+      "not": "Balon patlatma oyunu 90.500/ay Salkım ile aynı; ayrı niyet yoksa ileride Salkım'a mod.",
+      "terimler": [
+        {
+          "terim": "balon patlatma oyunu",
+          "aylik": 90500
+        },
+        {
+          "terim": "bubble witch saga",
+          "aylik": 320
+        }
+      ]
+    },
+    {
+      "id": "kebap-atesi",
+      "sira": 31,
+      "not": "Yemek pişirme oyunu 320/ay, kebap oyunu 140/ay; lokantadan hızlı beceriyle ayrılmalı.",
+      "terimler": [
+        {
+          "terim": "kebap oyunu",
+          "aylik": 140
+        },
+        {
+          "terim": "yemek pişirme oyunu",
+          "aylik": 320
+        },
+        {
+          "terim": "kitchen scramble",
+          "aylik": 30
+        }
+      ]
+    },
+    {
+      "id": "komsuluk-hayati",
+      "sira": 32,
+      "not": "YoWorld 1.300/ay; hayat simülasyonu oyunu 90/ay. Daha büyük yapım ve içerik gerektirir.",
+      "terimler": [
+        {
+          "terim": "hayat simülasyonu oyunu",
+          "aylik": 90
+        },
+        {
+          "terim": "the sims social",
+          "aylik": 70
+        },
+        {
+          "terim": "yoworld",
+          "aylik": 1300
+        }
+      ]
+    },
+    {
+      "id": "okul-yok",
+      "sira": 33,
+      "not": "Penguen oyunu 1.900/ay; penguen fırlatma oyunu 140/ay. Eski tarayıcı nostaljisi.",
+      "terimler": [
+        {
+          "terim": "penguen fırlatma oyunu",
+          "aylik": 140
+        },
+        {
+          "terim": "penguen oyunu",
+          "aylik": 1900
+        },
+        {
+          "terim": "kayak oyunu",
+          "aylik": 260
+        }
+      ]
+    },
+    {
+      "id": "sira-altindan",
+      "sira": 34,
+      "not": "Okul oyunları 2.900/ay geniş; yakalanmama oyunu 40/ay. Kesin niyet düşük.",
+      "terimler": [
+        {
+          "terim": "öğretmene yakalanmadan oyun",
+          "aylik": null
+        },
+        {
+          "terim": "yakalanmama oyunu",
+          "aylik": 40
+        },
+        {
+          "terim": "okul oyunları",
+          "aylik": 2900
+        }
+      ]
+    },
+    {
+      "id": "caylar-sirketten",
+      "sira": 35,
+      "not": "Garson oyunu 480/ay, barmen oyunu 390/ay. Eski KralOyun yemek/servis ilgisi.",
+      "terimler": [
+        {
+          "terim": "barmen oyunu",
+          "aylik": 390
+        },
+        {
+          "terim": "çay yapma oyunu",
+          "aylik": 10
+        },
+        {
+          "terim": "garson oyunu",
+          "aylik": 480
+        }
+      ]
+    },
+    {
+      "id": "mahalle-kahvesi",
+      "sira": 36,
+      "not": "Kahve oyunu 390/ay; kafe işletme oyunu 40/ay. Lokanta ile örtüşmemeli.",
+      "terimler": [
+        {
+          "terim": "kafe işletme oyunu",
+          "aylik": 40
+        },
+        {
+          "terim": "kahve oyunu",
+          "aylik": 390
+        },
+        {
+          "terim": "cafe world",
+          "aylik": 90
+        }
+      ]
+    },
+    {
+      "id": "balikci-dukkani",
+      "sira": 37,
+      "not": "Akvaryum oyunu 390/ay; Happy Aquarium 390/ay. Rahatlatıcı oyun niyeti.",
+      "terimler": [
+        {
+          "terim": "akvaryum oyunu",
+          "aylik": 390
+        },
+        {
+          "terim": "balık besleme oyunu",
+          "aylik": 210
+        },
+        {
+          "terim": "happy aquarium",
+          "aylik": 390
+        }
+      ]
+    },
+    {
+      "id": "macera-kervani",
+      "sira": 38,
+      "not": "Macera oyunu 5.400/ay geniş; Klondike 720/ay. Tekil tarihsel sayı doğrulanmadı.",
+      "terimler": [
+        {
+          "terim": "macera oyunu",
+          "aylik": 5400
+        },
+        {
+          "terim": "frontierville",
+          "aylik": 30
+        },
+        {
+          "terim": "klondike",
+          "aylik": 720
+        }
+      ]
+    },
+    {
+      "id": "ciz-ve-bul",
+      "sira": 39,
+      "not": "Draw Something 170/ay; çizim tahmin oyunu 40/ay. Yayıncı potansiyeli var, talep tahmini zayıf.",
+      "terimler": [
+        {
+          "terim": "çiz ve bil oyunu",
+          "aylik": 10
+        },
+        {
+          "terim": "çizim tahmin oyunu",
+          "aylik": 40
+        },
+        {
+          "terim": "draw something",
+          "aylik": 170
+        }
+      ]
+    },
+    {
+      "id": "kiymetli-taslar",
+      "sira": 40,
+      "not": "Diamond Dash 110/ay; elmas patlatma oyunu 20/ay. Şekerci ile benzerliği azalt.",
+      "terimler": [
+        {
+          "terim": "elmas patlatma oyunu",
+          "aylik": 20
+        },
+        {
+          "terim": "diamond dash",
+          "aylik": 110
+        },
+        {
+          "terim": "bejeweled blitz",
+          "aylik": 90
+        }
+      ]
+    },
+    {
+      "id": "findik-kazan",
+      "sira": 41,
+      "not": "Papa Pear Saga Şubat 2014 5 milyon günlük aktif; Türkiye marka 480/ay, top sektirme 260/ay.",
+      "terimler": [
+        {
+          "terim": "top sektirme oyunu",
+          "aylik": 260
+        },
+        {
+          "terim": "papa pear saga",
+          "aylik": 480
+        }
+      ]
+    },
+    {
+      "id": "mahalle-oteli",
+      "sira": 42,
+      "not": "Otel işletme oyunu 320/ay; Hotel City 210/ay. Tekil tarihsel sayı doğrulanmadı.",
+      "terimler": [
+        {
+          "terim": "otel işletme oyunu",
+          "aylik": 320
+        },
+        {
+          "terim": "hotel city",
+          "aylik": 210
+        }
+      ]
+    },
+    {
+      "id": "hayvan-bahcesi",
+      "sira": 43,
+      "not": "Hayvanat bahçesi oyunu 320/ay, Zoo World 110/ay. Çok varlık gerektiriyor.",
+      "terimler": [
+        {
+          "terim": "hayvanat bahçesi oyunu",
+          "aylik": 320
+        },
+        {
+          "terim": "zoo world",
+          "aylik": 110
+        }
+      ]
+    },
+    {
+      "id": "sokak-sahnesi",
+      "sira": 44,
+      "not": "Müzik oyunu 1.900/ay geniş; Nightclub City 50/ay. Lisanslı özgün seslerle sınırlı.",
+      "terimler": [
+        {
+          "terim": "müzik oyunu",
+          "aylik": 1900
+        },
+        {
+          "terim": "nightclub city",
+          "aylik": 50
+        }
+      ]
+    },
+    {
+      "id": "melodi-bulmaca",
+      "sira": 45,
+      "not": "SongPop Meta 2012 puan/etkileşim listesinde birinci, fakat marka 90/ay; müzik hakları nedeniyle temkinli.",
+      "terimler": [
+        {
+          "terim": "şarkı tahmin oyunu",
+          "aylik": 40
+        },
+        {
+          "terim": "songpop",
+          "aylik": 90
+        }
+      ]
+    },
+    {
+      "id": "sokak-vuruslari",
+      "sira": 46,
+      "not": "Beyzbol oyunu 480/ay; Baseball Heroes 20/ay. Türkiye'de geniş spor talebi değildir.",
+      "terimler": [
+        {
+          "terim": "beyzbol oyunu",
+          "aylik": 480
+        },
+        {
+          "terim": "baseball heroes",
+          "aylik": 20
+        }
+      ]
+    },
+    {
+      "id": "hazine-adasi",
+      "sira": 47,
+      "not": "Hazine bulma oyunu 40/ay, Treasure Isle 40/ay. Talep düşük ve tarihsel tekil veri eksik.",
+      "terimler": [
+        {
+          "terim": "hazine bulma oyunu",
+          "aylik": 40
+        },
+        {
+          "terim": "treasure isle",
+          "aylik": 40
+        }
+      ]
+    },
+    {
+      "id": "tatil-koyu",
+      "sira": 48,
+      "not": "Happy Island 40/ay; tatil köyü oyunu 10/ay. İlk adaylar içinde en zayıf güncel sinyal.",
+      "terimler": [
+        {
+          "terim": "tatil köyü oyunu",
+          "aylik": 10
+        },
+        {
+          "terim": "happy island",
+          "aylik": 40
+        }
+      ]
+    }
+  ]
+}

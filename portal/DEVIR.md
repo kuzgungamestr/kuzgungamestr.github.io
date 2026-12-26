@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 14:49 TRT — 48 oyun talep sırası (Batuhan'ın kararı)
+
+- 129 ayrı Türkiye arama terimi tek sorguda; DataForSEO son 12 ay, tarihsel SEC/Meta/EA/Nordeus/Guinness ve Türkiye 2012–2013 verileri. Arama hacmi bizim trafik değil, DAU/MAU/indirme farklı ölçü. Geniş ve çakışan terimler cezalandırıldı; tam liste ve kaynaklar portal/TALEP-SIRASI.md, pano verisi portal/dot-oncelik.json.
+- İlk sekiz: Salkım Saçak, Şekerci Dükkânı, Kuzgo’nun Çiftliği, Mahalle Bilardo Salonu, Dostları Kurtar, Mahalle Dosyaları, Mahalle Menajeri, Mahalleni Kur. Salkım balon patlatma oyunu 90.500/ay ve Türkiye tarihsel ilgi. Sırayı yayınlananlar ve yeni sahiplikler doğrulanırken güncel tut; aynı oyuna iki kişi yazmasın.
+- Pano gelecekteki 48 Dot fikrini ortak talep sırasına göre tek listede gösterir, yayınlanmamış oyuna tıklanabilir oyun bağlantısı yok; Claude'un JSON kaynaklarına dokunulmadı. Eski sabit sıranın yerini bu aldı.
+
+---
+
 # 26 Aralık 14:43 TRT — Kedi Kuyruğu V1.96 canlı doğrulandı
 
 - Sıfırdan özgün mahalle oyunu, 90 sn, kuyruğu avluya teslim, halka, köpek ve Kuzgo'nun balığı kapması, 24 özel günlük kedi ve meydan okuma. Duvar oyuncu yönünü değiştirmez; oyuncu görünür, sonuç ekranı beş ekran ölçüsüne uyar. Gerçek kayıt 10 olay + mırıltı, müzik Claude'da.
