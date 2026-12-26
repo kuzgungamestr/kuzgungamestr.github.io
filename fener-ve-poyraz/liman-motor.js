@@ -1,0 +1,67 @@
+/* Twenty hand-planned light/wind chambers. Deterministic fixed-step co-op.
+ * Simulation has no canvas, DOM, clocks, sound, saves or random global state. */
+(function(root,f){const v=f();if(typeof module==='object')module.exports=v;else root.FenerLiman=v})(typeof window!=='undefined'?window:globalThis,()=>{
+'use strict';
+const W=1060,H=570,STEP=1/120, G=1050, P=(x,y,w,type='stone',extra={})=>({x,y,w,h:22,type,...extra});
+const levels=[
+ {name:'Uyanan köprü',theme:0,ps:[P(0,480,246),P(246,480,218,'light'),P(464,480,188),P(702,441,358)],j:[[405,448],[805,409]],hint:'Fener’i köprüye yaklaştır, ışık yolu açar.'},
+ {name:'Yelkenli taş',theme:1,ps:[P(0,470,230),P(240,470,100,'sail',{tx:405,ty:470}),P(490,470,165),P(706,430,354)],j:[[563,439],[817,399]],hint:'Poyraz’la yelkene doğru üfle, köprüyü yaklaştır.',wind:[{x:275,y:420,kind:'sail',p:1}]},
+ {name:'Işıklı merdiven',theme:2,ps:[P(0,510,205),P(230,445,152,'light'),P(419,380,155),P(612,326,165,'light'),P(806,280,254)],j:[[332,413],[705,294]],hint:'İki gizli taş, iki ayrı fener ışığı.'},
+ {name:'Çarka nefes',theme:3,ps:[P(0,492,285),P(340,435,210),P(610,390,200),P(865,353,195)],j:[[450,403],[716,359]],wheels:[{x:242,y:445}],hint:'Çark yalnız Poyraz’ın yönüne tepki verir.'},
+ {name:'Kuzgo’nun anahtarı',theme:4,ps:[P(0,470,260),P(290,431,215),P(557,431,210),P(829,395,231)],j:[[440,399],[686,399]],bird:{x:417,y:355,tx:590,ty:350},hint:'Işık Kuzgo’yu yerinden kaldırır; Poyraz anahtarı düşürür.'},
+ {name:'Çifte mühür',theme:0,ps:[P(0,490,230),P(290,430,210),P(540,385,220),P(817,454,243)],j:[[359,398],[924,423]],plates:[{x:440,y:430,role:0},{x:649,y:385,role:1}],hint:'Ayrı renk ve biçimdeki iki levhayı sırayla yak.'},
+ {name:'Batık kayık',theme:1,ps:[P(0,477,218),P(230,477,122,'sail',{tx:365,ty:445}),P(497,445,185),P(735,390,150),P(918,390,142)],j:[[590,413],[805,358]],wind:[{x:280,y:423,kind:'sail',p:1}],hint:'Yelkenli taşı çapraz yukarı sür.'},
+ {name:'Kemerin gölgesi',theme:2,ps:[P(0,515,205),P(243,444,145,'light'),P(425,371,190),P(665,444,154,'light'),P(870,409,190)],j:[[315,412],[735,412]],bird:{x:558,y:296,tx:712,ty:370},hint:'Kemer üstündeki Kuzgo kaçınca aşağıya bak.'},
+ {name:'Dengesiz iskele',theme:3,ps:[P(0,505,230),P(294,452,120,'sail',{tx:367,ty:420}),P(538,390,165),P(775,377,285)],j:[[588,359],[909,345]],wind:[{x:326,y:406,kind:'sail',p:1}],wheels:[{x:635,y:330}],hint:'Önce yelkeni rüzgârla sür, çarkı en üstte döndür.'},
+ {name:'Ay ışığı',theme:4,ps:[P(0,490,235),P(290,430,190),P(540,361,155,'light'),P(755,310,305)],j:[[360,398],[818,278]],plates:[{x:400,y:430,role:0}],bird:{x:620,y:285,tx:812,ty:240},hint:'Fener önce levhayı, sonra kuşun tüneğini aydınlatsın.'},
+ {name:'Su kapıları',theme:0,ps:[P(0,500,220),P(274,445,195),P(506,403,155),P(725,350,170),P(925,350,135)],j:[[365,412],[777,317]],wheels:[{x:422,y:392},{x:820,y:300}],waterRise:1.3,hint:'İki çarkı döndürürsen su çekilir.'},
+ {name:'İki rüzgâr',theme:1,ps:[P(0,484,208),P(215,484,115,'sail',{tx:347,ty:456}),P(445,456,166),P(620,456,115,'sail',{tx:738,ty:419}),P(865,400,195)],j:[[515,423],[931,368]],wind:[{x:252,y:427,kind:'sail',p:1},{x:665,y:405,kind:'sail',p:3}],hint:'İki yelkeni de kendi hizasında yakala.'},
+ {name:'Mozaik koridor',theme:2,ps:[P(0,450,270),P(285,508,175,'light'),P(511,460,165),P(727,398,177),P(920,398,140)],j:[[365,476],[811,366]],plates:[{x:550,y:460,role:1}],bird:{x:600,y:386,tx:800,ty:326},hint:'Mozaik aşağıda; Kuzgo üstüne çıkınca ikiniz birlikte yaklaşın.'},
+ {name:'Paslı çark',theme:3,ps:[P(0,520,210),P(252,457,163),P(460,389,170,'light'),P(690,328,150),P(890,270,170)],j:[[324,425],[958,238]],wheels:[{x:365,y:404},{x:795,y:276}],waterRise:1.5,hint:'Çarklara arka arkaya yaklaş; ışık her yükseklikte lazım.'},
+ {name:'Saklanan anahtar',theme:4,ps:[P(0,510,222),P(278,450,170,'light'),P(500,399,150),P(710,470,180),P(936,391,124)],j:[[362,418],[986,359]],bird:{x:575,y:325,tx:791,ty:394},plates:[{x:835,y:470,role:1}],hint:'Kuzgo’nun ikinci tüneği aşağıda; Poyraz rüzgârı oraya çevir.'},
+ {name:'Yukarı akan su',theme:0,ps:[P(0,511,212),P(238,450,150,'light'),P(402,385,142),P(558,325,140,'light'),P(730,267,146),P(918,267,142)],j:[[477,353],[797,235]],wheels:[{x:500,y:337}],waterRise:1.7,hint:'Yüksel, suyu boşaltan çarkı çalıştır.'},
+ {name:'Köprü nöbeti',theme:1,ps:[P(0,487,260),P(265,487,175,'light'),P(480,431,150),P(650,431,120,'sail',{tx:776,ty:373}),P(875,373,185)],j:[[369,455],[927,342]],wind:[{x:686,y:382,kind:'sail',p:3}],plates:[{x:526,y:431,role:0},{x:941,y:373,role:1}],hint:'Işık köprüsü, iki levha, rüzgârla son iskele.'},
+ {name:'Gizli oda',theme:2,ps:[P(0,455,225),P(249,500,140,'light'),P(425,439,150),P(605,374,155,'light'),P(811,309,249)],j:[[480,407],[865,277]],bird:{x:671,y:300,tx:869,ty:236},wheels:[{x:538,y:391}],hint:'Karanlık inişten çık, çark ve iki tüneği birlikte çöz.'},
+ {name:'Son yükseliş',theme:3,ps:[P(0,520,210),P(241,458,155),P(429,396,108,'sail',{tx:480,ty:382}),P(628,352,140,'light'),P(813,293,247)],j:[[311,426],[900,261]],wind:[{x:469,y:445,kind:'sail',p:2}],wheels:[{x:718,y:304}],waterRise:1.9,hint:'Yukarıdaki yelkeni önden üfle, aydınlanan son kemere tırman.'},
+ {name:'Gün ışığı',theme:4,ps:[P(0,510,225),P(258,449,145,'light'),P(434,390,166),P(630,329,118,'sail',{tx:687,ty:315}),P(847,274,213)],j:[[502,358],[911,242]],wind:[{x:667,y:335,kind:'sail',p:3}],plates:[{x:343,y:449,role:0},{x:931,y:274,role:1}],wheels:[{x:555,y:343}],bird:{x:540,y:316,tx:895,ty:202},waterRise:1.6,hint:'Işığı, çarkı, rüzgârı ve Kuzgo’yu son çıkışa taşı.'}
+];
+const close=(x,y,X,Y,dx=35,dy=42)=>Math.abs(x-X)<dx&&Math.abs(y-Y)<dy,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function make(i){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=levels[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
+if(i===0)ps.push({...P(650,519,49,'stone'),id:ps.length,live:true,optional:true,fromX:650,fromY:519});
+return {room:i,name:l.name,theme:l.theme,phase:'playing',t:0,falls:0,water:555,waterRise:l.waterRise||0,platforms:ps,
+players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground:true,on:0,safe:{x:role===0?62:116,y:start},coyote:.1,jbuffer:0,lastJ:false,squash:0,windWait:0})),
+jewels:l.j.map((j,role)=>({role,x:j[0],y:j[1],got:false})),
+plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:1008,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
+function evt(s,x){s.events.push(x)}
+function cone(p,x,y,limit=218,height=100){return ((x-p.x)*p.face>=-18)&&((x-p.x)*p.face<limit)&&Math.abs(y-(p.y-37))<height}
+function checkpoint(p,plat){if(plat.type!=='sail'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
+function resetPlayer(s,p){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0; s.falls++;evt(s,'suya')}
+function wind(s,p){evt(s,'ufle');p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
+for(const a of s.wind){const pl=s.platforms[a.p];if(!pl.moved&&cone(p,pl.x+pl.w/2,pl.y-45,240,118)){pl.moved=true;evt(s,'yelken')}}
+for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.charge+.5);w.angle+=1.4;evt(s,'cark');if(w.charge>=1){w.on=true;s.water=Math.min(555,s.water+36)}}
+let b=s.bird;if(b&&b.stage===1&&cone(p,b.x,b.y,220,126)){b.stage=2;b.flight=true;b.key=false;s.keyDrop={x:b.tx,y:b.ty+32,vy:0,got:false};evt(s,'kanat');evt(s,'tasi')}
+}
+function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(480,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
+for(const a of s.platforms){if(a.type==='sail'&&a.moved){let px=a.x,py=a.y;a.x+=clamp((a.tx-a.x)*dt*3,-220*dt,220*dt);a.y+=clamp((a.ty-a.y)*dt*3,-165*dt,165*dt);if(Math.abs(a.tx-a.x)<.3)a.x=a.tx;if(Math.abs(a.ty-a.y)<.3)a.y=a.ty;for(const p of s.players)if(p.ground&&p.on===a.id){p.x+=a.x-px;p.y+=a.y-py}}}
+for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(dir)p.face=dir;
+let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,W-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
+if(a.jump&&!p.lastJ)p.jbuffer=.145;p.lastJ=!!a.jump;if(p.ground)p.coyote=.11;else p.coyote-=dt;
+if(p.jbuffer>0&&p.coyote>0){p.vy=role?-530:-495;p.ground=false;p.on=null;p.coyote=0;p.jbuffer=0;p.squash=-.14;evt(s,'zipla')}else p.jbuffer=Math.max(0,p.jbuffer-dt);
+let prev=p.y;p.vy+=G*dt;p.y+=p.vy*dt;let landed=null;if(p.vy>=0){for(const pl of s.platforms){if(pl.live&&p.x>pl.x-8&&p.x<pl.x+pl.w+8&&prev<=pl.y+.6&&p.y>=pl.y&&(!landed||pl.y<landed.y))landed=pl}}
+if(landed){if(!p.ground){p.squash=.18;if(p.vy>120)evt(s,'in')}p.y=landed.y;p.vy=0;p.ground=true;p.on=landed.id;checkpoint(p,landed)}else{p.ground=false;p.on=null}
+if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>H+25){resetPlayer(s,p);continue}
+if(role===1&&a.wind&&p.windWait<=0)wind(s,p);
+}
+const f=s.players[0];for(const pl of s.platforms)if(pl.type==='light'&&!pl.live){const target=pl.x+Math.min(pl.w/2,36);if(cone(f,target,pl.y-10,190,125)){pl.charge=Math.min(.28,pl.charge+dt);if(pl.charge>=.28){pl.live=true;evt(s,'isik')}}else pl.charge=Math.max(0,pl.charge-dt*1.5)}
+for(const j of s.jewels)if(!j.got&&close(s.players[j.role].x,s.players[j.role].y-31,j.x,j.y,30,48)){j.got=true;evt(s,'muhur')}
+for(const a of s.plates)if(!a.on&&close(s.players[a.role].x,s.players[a.role].y,a.x,a.y,24,8)){a.on=true;evt(s,'levha')}
+let b=s.bird;if(b){if(b.stage===0&&cone(f,b.x,b.y,205,123)){b.stun+=dt;if(b.stun>.25){b.stage=1;b.flight=true;evt(s,'kanat');evt(s,'gakMerak')}}else if(b.stage===0)b.stun=0;if(b.stage>0){const goal=b.stage===1?b.tx:b.tx+75,gy=b.stage===1?b.ty:b.ty-55;b.x+=clamp((goal-b.x)*dt*3.4,-190*dt,190*dt);b.y+=clamp((gy-b.y)*dt*3.4,-165*dt,165*dt);b.face=b.x<goal?1:-1}}
+if(s.keyDrop&&!s.keyDrop.got){const k=s.keyDrop;let old=k.y;k.vy+=G*dt;k.y+=k.vy*dt;for(const p of s.platforms)if(p.live&&k.x>=p.x&&k.x<=p.x+p.w&&old<=p.y-18&&k.y>=p.y-18){k.y=p.y-18;k.vy=0;break}if(k.y>H){let p=s.platforms.find(x=>x.live&&x.x+x.w>=k.x)||s.platforms[s.platforms.length-1];k.x=p.x+p.w/2;k.y=p.y-18;k.vy=0}for(const p of s.players)if(close(p.x,p.y-25,k.x,k.y,29,38)){k.got=true;evt(s,'muhur')}}
+s.windRings=s.windRings.filter(z=>(z.t+=dt)<.36);
+s.ready=s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
+if(s.ready&&!s.open){s.open=true;evt(s,'kapi')}
+if(s.open&&s.players.every(p=>close(p.x,p.y,s.gate.x,s.gate.y,55,28))){s.phase='won';if(s.bird&&s.falls===0&&s.keyDrop?.got){s.rare=true;evt(s,'gakSevin')}evt(s,'kazan')}
+return s}
+function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90):0,falls:s.falls}}
+return {W,H,STEP,levels,make,tick,score,cone}
+});
