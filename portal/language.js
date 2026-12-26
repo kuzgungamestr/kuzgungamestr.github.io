@@ -1,48 +1,34 @@
+// Only the neutral entry point follows browser preferences. Explicit URLs win.
 (() => {
-  const lang = document.documentElement.lang;
   const key = 'kuzgun-language-v1';
-  const links = document.querySelectorAll('.klang a');
-  for (const link of links) {
-    if (!document.querySelector('#suggest')) {
-      link.search = location.search;
-      link.hash = location.hash;
-    }
-    link.addEventListener('click', () => {
-      try { localStorage.setItem(key, link.lang); } catch {}
-    });
+  const url = new URL(location.href);
+  const home = url.pathname === '/' || url.pathname === '/index.html';
+  const entry = home && !url.hash && !url.searchParams.has('oyun');
+  const crawler = /bot\b|crawler|spider|GoogleOther|Google-InspectionTool|Google-Site-Verification|Mediapartners-Google/i.test(navigator.userAgent);
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const browser = (navigator.language || 'tr').split(/[-_]/)[0].toLowerCase();
+  const preferred = ['en', 'tr'].includes(saved) ? saved : browser === 'tr' ? 'tr' : 'en';
+  if (entry && !crawler && preferred === 'en' && url.searchParams.get('lang') !== 'tr') {
+    url.pathname = '/en/';
+    window.kuzgunChangingLanguage = true;
+    location.replace(url.href);
+    return;
   }
-  const suggestion = document.querySelector('#suggest');
-  if (suggestion) {
-    let preferred;
-    try { preferred = localStorage.getItem(key); } catch {}
-    preferred ||= navigator.language.split('-')[0].toLowerCase();
-    if (preferred !== lang && ['tr', 'en'].includes(preferred)) {
-      const offer = document.querySelector('.klang a[lang="'+preferred+'"]').cloneNode();
-      offer.textContent = preferred === 'en' ? 'Play in English →' : 'Türkçe oyna →';
-      offer.addEventListener('click', () => { try { localStorage.setItem(key, preferred); } catch {} });
-      suggestion.append(offer);
-    }
-  }
-  const buttons = document.querySelectorAll('[data-save]');
-  const prefs = 'kuzgun-portal-preferences-v1';
-  function refresh(toggle) {
-    if (!buttons.length) return;
-    let data;
-    try { data = JSON.parse(localStorage.getItem(prefs)) || {}; } catch { data = {}; }
-    const ids = new Set(Array.isArray(data.favorites) ? data.favorites : []);
-    if (toggle) {
-      if (ids.has(toggle)) ids.delete(toggle); else ids.add(toggle);
-      data.favorites = [...ids];
-      try { localStorage.setItem(prefs, JSON.stringify(data)); } catch { return; }
-    }
-    for (const b of buttons) {
-      const saved = ids.has(b.dataset.save);
-      b.textContent = saved ? '★' : '☆';
-      b.setAttribute('aria-pressed', String(saved));
+  function bind() {
+    for (const link of document.querySelectorAll('.klang a')) {
+      if (!document.body.classList.contains('portal-home')) {
+        link.search = location.search;
+        link.hash = location.hash;
+      }
+      link.addEventListener('click', () => {
+        try { localStorage.setItem(key, link.lang); }
+        catch {
+          if (link.pathname === '/') link.search = '?lang=tr';
+        }
+      });
     }
   }
-  for (const b of buttons) b.onclick = () => refresh(b.dataset.save);
-  addEventListener('pageshow', () => refresh());
-  addEventListener('storage', () => refresh());
-  refresh();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
 })();
