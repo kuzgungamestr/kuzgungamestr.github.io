@@ -26,7 +26,7 @@ if(b.key){jewel(c,b.x+21,y+19,false,0);line(c,b.x+21,y+21,b.x+37,y+21,'#ffd23f',
 }
 function drawDoor(c,d,open,ready){arch(c,d.x-33,d.y-99,66,103,open?'#ffda77':'#102a42','#a67c69');if(!open){for(let i=-24;i<=24;i+=12)line(c,d.x+i,d.y-78,d.x+i,d.y,'#596c7c',4);R(c,d.x-29,d.y-50,58,10,'#ba9b77',3);E(c,d.x,d.y-45,7,7,ready?'#ffdc75':'#914e65');}else{poly(c,[[d.x-14,d.y-78],[d.x+14,d.y-78],[d.x+48,d.y+5],[d.x-48,d.y+5]],'#fff1b6');}}
 function flower(c,x,y){line(c,x,y,x-2,y-15,'#769991',2);E(c,x-2,y-17,5,5,'#a2a4b0')}
-function backdrop(c,cam,worldW,worldH,t,theme=0){
+function backdrop(c,cam,worldW,worldH,t,theme=0,presentation=false){
  const palettes=[['#142b45','#25425a','#435b6e','#28465d'],['#202c4b','#343b62','#4a5977','#2b425c'],['#193b49','#30525e','#566c72','#244a53'],['#202d50','#384661','#505d78','#253b58'],['#1d394a','#30495a','#58727b','#30495c']];
  const [deep,mid,edge,inner]=palettes[theme%palettes.length]||palettes[0];
  R(c,cam.x-500,cam.y-800,worldW+1000,worldH+1600,deep);
@@ -47,6 +47,7 @@ function backdrop(c,cam,worldW,worldH,t,theme=0){
  }
  // Three lit fixtures separated by darker recesses; chain and warm lens.
  for(const [x,y,d] of [[117,72,1],[418,116,.83],[715,78,1],[994,139,.76]]){
+   if(presentation&&x===418)continue;
    line(c,x,-150,x,y-10,'#6b677f',3);for(let a=-130;a<y-12;a+=20)R(c,x-3,a,6,11,'#6d7189',3);
    E(c,x,y+19,32*d,37*d,'#4c5969');R(c,x-17*d,y-8,34*d,52*d,'#725e67',9);
    R(c,x-11*d,y,22*d,31*d,'#daa976',5);R(c,x-6*d,y+3,12*d,24*d,'#ffe3a8',4);R(c,x-19*d,y-10,38*d,7*d,'#b27e6e',4);R(c,x-18*d,y+34*d,36*d,8*d,'#b27e6e',4);
@@ -63,7 +64,7 @@ function backdrop(c,cam,worldW,worldH,t,theme=0){
  for(let i=0;i<26;i++){const x=(i*123.47)%1060,y=(i*83.37)%430+25;E(c,x,y+Math.sin(t*.7+i)*2,1,1,'#6c9199')}
 }
 
-function view(c,s,t,cam,w,h,opts={}){c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.scale(cam.zoom,cam.zoom);c.translate(-cam.x,-cam.y);backdrop(c,cam,w/cam.zoom,h/cam.zoom,t,s.theme||0);
+function view(c,s,t,cam,w,h,opts={}){c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.scale(cam.zoom,cam.zoom);c.translate(-cam.x,-cam.y);backdrop(c,cam,w/cam.zoom,h/cam.zoom,t,s.theme||0,opts.presentation);
 const water=s.water??552;if(water<H+20){R(c,-700,water,W+1400,H+500-water,'#1a526c');R(c,-700,water,W+1400,6,'#629eb0');for(let i=0;i<28;i++){const x=((i*57+t*12)%1280)-100;line(c,x,water+12+(i%3)*13,x+16+(i%4)*11,water+12+(i%3)*13,'#397a91',2)}}
 let p0=s.players[0];if(p0){const a=p0.face||1;c.globalAlpha=.25;poly(c,[[p0.x+a*21,p0.y-38],[p0.x+a*195,p0.y-145],[p0.x+a*210,p0.y+36]],'#ffd981');c.globalAlpha=1;}
 for(const p of s.platforms||[])stone(c,p,p.live||p.type!=='light',t);
@@ -77,5 +78,5 @@ for(const p of s.players||[])person(c,opts.reduced?{...p,squash:0}:p,t,opts.acti
 for(const z of s.windRings||[]){c.globalAlpha=Math.max(0,1-z.t/.32);for(let i=0;i<3;i++)line(c,z.x+z.face*(24+i*30+z.t*180),z.y-12+i*10,z.x+z.face*(39+i*30+z.t*180),z.y-12+i*10,'#c9f1f0',3);c.globalAlpha=1;}
 c.restore();}
 function render(canvas,state,t=0,opts={}){const c=canvas.getContext('2d'),rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height,dpr=Math.min(2,root.devicePixelRatio||1);if(!w||!h)return;if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}c.setTransform(dpr,0,0,dpr,0,0);
-const landscape=!opts.split&&w/h>1.25,zoom=opts.zoom??(landscape?Math.min(w/W,h/H):Math.max(.72,Math.min(.94,h/720)));const cw=w/zoom,ch=h/zoom,active=opts.active===1?1:0,focus=state.players[active]||{x:W/2,y:H/2};const x=landscape?(opts.cameraX!=null?opts.cameraX-cw*.5:(W-cw)/2):Math.max(-14,Math.min(W-cw+14,(opts.cameraX??focus.x)-cw*.48));const y=opts.cameraY??(landscape?(H-ch)/2+42:ch>H?(H-ch)/2+55:Math.max(-40,Math.min(H-ch+34,focus.y-ch*.70)));view(c,state,t,{x,y,zoom},w,h,opts);}
+const landscape=!opts.split&&w/h>1.25,zoom=opts.zoom??(landscape?Math.min(w/W,h/H):Math.max(.72,Math.min(.98,h/720)));const cw=w/zoom,ch=h/zoom,active=opts.active===1?1:0,focus=state.players[active]||{x:W/2,y:H/2};const x=landscape?(opts.cameraX!=null?opts.cameraX-cw*.5:(W-cw)/2):Math.max(-14,Math.min(W-cw+14,(opts.cameraX??focus.x)-cw*.48));const y=opts.cameraY??(landscape?(H-ch)/2+42:ch>H?(H-ch)/2+55:Math.max(-40,Math.min(H-ch+34,focus.y-ch*.70)));view(c,state,t,{x,y,zoom},w,h,opts);}
 root.FenerArt={render,view,W,H};})(typeof window!=='undefined'?window:globalThis);
