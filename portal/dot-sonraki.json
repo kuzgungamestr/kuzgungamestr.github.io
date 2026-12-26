@@ -1,9 +1,4 @@
 {
   "oyun": "kelime-bulmaca",
-  "adimlar": [
-    "Son canlı erişim onayını al.",
-    "İmzalı geçit ile sıralama servisini aç ve gerçek turu test et.",
-    "Günlük, hafta, tüm zamanlar ve misafir silmeyi canlı doğrula.",
-    "Kelime menüsünü yayımla; gerçek oyun testi ve panoyu güncelle."
-  ]
+  "adimlar": []
 }
