@@ -17,7 +17,7 @@ class TramRound{
  resize(){if(this.closed)return;const W=innerWidth,H=innerHeight,pr=Math.min(2,devicePixelRatio||1);
   this.canvas.width=Math.round(W*pr);this.canvas.height=Math.round(H*pr);this.c.setTransform(pr,0,0,pr,0,0);this.W=W;this.H=H;
   let isWide=W>H&&(H<550||W>=900),rect=this.panel.getBoundingClientRect(),maxW=isWide?rect.left:W;
-  this.sceneWidth=maxW;this.g=C.layout(this.p,maxW,H,isWide?12:57,isWide?H-10:rect.top);
+  this.sceneWidth=maxW;this.g=C.layout(this.p,maxW,H,isWide&&H<551?12:57,isWide?H-10:rect.top);
   this.makeCells();this.perch();this.draw(now());
  }
  makeCells(){

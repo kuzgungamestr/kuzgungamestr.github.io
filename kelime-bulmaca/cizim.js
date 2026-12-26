@@ -12,6 +12,16 @@ const hash=(x,y,seed=0)=>{let z=Math.imul(x+137,0x27d4eb2d)^Math.imul(y+79,0x165
 const font=(size)=>`${size}px "Paytone One",sans-serif`;
 const text=(c,s,x,y,size,col)=>{c.font=font(size);c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)};
 const roofColors=[['#d16646','#b34d37','#ae493a'],['#e2924d','#c47636','#b66235'],['#ab5578','#8e4165','#79395e'],['#c4574d','#a7453e','#963b39'],['#8f6d9e','#75577f','#68476f']];
+// The desktop district is drawn in a softer twilight palette; only tracks,
+// active letter stones and the tram should be high-contrast focal points.
+const duskRoofs=[['#82676a','#6d575d','#614e55'],['#8b705d','#725e51','#624f4c'],['#79617a','#65576d','#564d65'],['#845e60','#6c5359','#5b4851'],['#6c607b','#585269','#4b485f']];
+function quietRoof(c,x,y,w,h,k,seed,outer){
+ const pad=Math.max(2,Math.min(w,h)*.055),rx=x+pad,ry=y+pad,ww=w-pad*2,hh=h-pad*2;
+ c.save();if(outer)c.globalAlpha=.48;
+ if(k>.82){box(c,rx,ry,ww,hh,Math.min(w,h)*.10,'#4f635f');box(c,rx+ww*.32,ry,ww*.34,hh,1,'#6a6b63');const r=Math.min(ww,hh)*.16;circle(c,rx+ww*.20,ry+hh*.69,r,'#35564f');circle(c,rx+ww*.18,ry+hh*.63,r*.88,'#57776a');if(k>.93){circle(c,rx+ww*.77,ry+hh*.27,r,'#385b53');circle(c,rx+ww*.74,ry+hh*.23,r*.86,'#607b6c')}}
+ else{const v=duskRoofs[Math.floor(k*duskRoofs.length/.82)%duskRoofs.length];box(c,rx+1,ry+3,ww,hh,Math.min(w,h)*.07,'#28253c');box(c,rx,ry,ww,hh-1,Math.min(w,h)*.07,v[0]);poly(c,[[rx+ww*.07,ry+hh-2],[rx+ww*.47,ry+hh*.47],[rx+ww*.55,ry+hh*.47],[rx+ww*.93,ry+hh-2]],v[1]);poly(c,[[rx+ww*.93,ry+hh-2],[rx+ww*.55,ry+hh*.47],[rx+ww*.93,ry+hh*.10]],v[2]);if(seed>.70&&!outer){const sm=Math.min(ww,hh);box(c,rx+ww*.72,ry+hh*.18,sm*.12,sm*.14,2,'#a79877')}}
+ c.restore();
+}
 function roof(c,x,y,w,h,k,seed){
  const pad=Math.max(1.1,Math.min(w,h)*.045),rx=x+pad,ry=y+pad,ww=w-pad*2,hh=h-pad*2;
  if(k>.85){ // Courtyard, paving and orange tree lamps.
@@ -27,8 +37,20 @@ function roof(c,x,y,w,h,k,seed){
  const sm=Math.min(ww,hh);if(seed>.27)box(c,rx+ww*.68,ry+hh*.18,sm*.17,sm*.19,2,'#ffedbc');
  if(seed>.75){box(c,rx+ww*.12,ry+hh*.14,ww*.14,hh*.20,2,'#684050');box(c,rx+ww*.10,ry+hh*.12,ww*.19,hh*.07,1,'#fff0c2')}
 }
+// Station shelter behind the desktop controls. The foreground control sign is
+// intentionally quiet; a covered platform and two small lamps supply context.
+function quietStation(c,x,W,H){
+ const bw=W-x;if(bw<280)return;
+ c.fillStyle='#302b42';c.fillRect(x,0,bw,H);
+ const pad=Math.max(16,bw*.06),bx=x+pad,ww=bw-2*pad,top=Math.max(48,H*.11),bottom=H-top;
+ box(c,bx+4,top+6,ww,bottom-top,22,'#252137');box(c,bx,top,ww,bottom-top,22,'#40374c');
+ box(c,bx+12,top+12,ww-24,Math.min(64,H*.09),14,'#514556');
+ for(const f of [.22,.78]){const lx=bx+ww*f;line(c,lx,top+18,lx,top+35,3,'#74605e');circle(c,lx,top+40,7,'#a99977')}
+ const y=bottom-48;box(c,bx+18,y,ww-36,26,8,'#504657');
+ line(c,bx+28,y+13,bx+ww-28,y+13,2,'#685b66');
+}
 function layout(p,W,H,top=65,sceneBottom=Math.min(434,H*.57)){
- const sx=Math.min(W>620?73:43, Math.floor((W-26)/p.w), Math.floor((sceneBottom-top-10)/p.h));
+ const sx=Math.min(W>620&&H>=551?84:W>620?73:43, Math.floor((W-26)/p.w), Math.floor((sceneBottom-top-10)/p.h));
  return {x:(W-sx*p.w)/2,y:top+(sceneBottom-top-sx*p.h)/2,s:sx,w:p.w,h:p.h,bottom:sceneBottom};
 }
 const pos=(e,i)=>[e.x+(e.dir==='across'?i:0),e.y+(e.dir==='down'?i:0)];
@@ -58,28 +80,33 @@ function tramTop(c,x,y,s,angle=0,t=0){
 }
 function city(c,state){
  const {W,H,puzzle:p}=state,sceneW=state.sceneWidth||W,g=state.grid||layout(p,W,H,state.top||65,state.sceneBottom),s=g.s;
- c.fillStyle=C.road;c.fillRect(0,0,W,H);
+ const quiet=W>=900&&H>=551&&sceneW<W;
+ c.fillStyle=quiet?'#363342':C.road;c.fillRect(0,0,W,H);if(quiet)quietStation(c,sceneW,W,H);
  const cells=new Map();for(const e of p.entries)for(let i=0;i<e.answer.length;i++){const [x,y]=pos(e,i),k=cellKey(x,y);if(!cells.has(k))cells.set(k,{x,y,entries:[]});cells.get(k).entries.push(e)}
  const solved=new Set(state.solved||[]),active=p.entries.find(e=>e.id===state.active),selected=new Set(active?[...active.answer].map((_,i)=>cellKey(...pos(active,i))):[]);
  // Extend the same neighbourhood past the board on all four sides.
  const built=new Set();
- const lastCol=Math.ceil((W-g.x)/s)+1,lastRow=Math.ceil((H-g.y)/s)+1;
+ if(quiet){c.save();c.beginPath();c.rect(0,0,sceneW,H);c.clip()}
+ const lastCol=Math.ceil(((quiet?sceneW:W)-g.x)/s)+1,lastRow=Math.ceil((H-g.y)/s)+1;
  for(let row=-Math.ceil(g.y/s)-1;row<lastRow;row++)for(let col=-Math.ceil(g.x/s)-1;col<lastCol;col++){
    const x=g.x+col*s,y=g.y+row*s,k=cellKey(col,row);if(cells.has(k)||built.has(k))continue;
    const shape=hash(col,row,91),hue=hash(col,row,p.id||2),free=(a,b)=>!cells.has(cellKey(a,b))&&!built.has(cellKey(a,b));
    let cols=1,rows=1;
-   if(hue<.84&&shape<.41&&col+1<lastCol&&free(col+1,row))cols=2;
+   const outer=quiet&&(col<-1||col>=g.w+1||row<-1||row>=g.h+1);
+   if(outer&&col+1<lastCol&&row+1<lastRow&&free(col+1,row)&&free(col,row+1)&&free(col+1,row+1)) {cols=2;rows=2;}
+   else if(hue<.84&&shape<.41&&col+1<lastCol&&free(col+1,row))cols=2;
    else if(hue<.84&&shape>.70&&row+1<lastRow&&free(col,row+1))rows=2;
    for(let a=0;a<cols;a++)for(let b=0;b<rows;b++)built.add(cellKey(col+a,row+b));
-   roof(c,x,y,s*cols,s*rows,hue,hash(row,col,71));
+   if(quiet)quietRoof(c,x,y,s*cols,s*rows,hue,hash(row,col,71),outer);else roof(c,x,y,s*cols,s*rows,hue,hash(row,col,71));
  }
+ if(quiet)c.restore();
  // Unbuilt tracks are pale stones. Solved stones are solid sunshine yellow.
  for(const [k,a] of cells){let x=g.x+a.x*s,y=g.y+a.y*s;
   const done=a.entries.some(e=>solved.has(e.id)),isSel=selected.has(k)&&!done;
   let bounce=0;if(state.wave?.[k]!=null)bounce=Math.sin(Math.PI*clamp(state.wave[k],0,1))*s*.13;else if(state.pulse?.key===k)bounce=Math.sin(Math.PI*clamp(state.pulse.progress,0,1))*s*.11;
   if(state.shake&&isSel)x+=Math.sin(state.shake*35)*s*.075*state.shake;
   const gap=Math.max(1.5,s*.055),w=s-gap*2,h=s-gap*2;
-  box(c,x+gap,y+gap+s*.045,w,h,s*.12,'#55476e');box(c,x+gap,y+gap-bounce,w,h,s*.12,done?C.gold:isSel?C.orange:C.unseen);
+  box(c,x+gap,y+gap+s*.045,w,h,s*.12,'#55476e');box(c,x+gap,y+gap-bounce,w,h,s*.12,done?C.gold:isSel?C.orange:quiet?'#a8a4bb':C.unseen);
   if(isSel)box(c,x+gap+2.2,y+gap+2.2-bounce,w-4.4,h-4.4,s*.09,'#fffdf9');
  }
  for(const e of p.entries)if(solved.has(e.id))route(c,g,e,state.routeBuild?.id===e.id?state.routeBuild.len:Infinity);

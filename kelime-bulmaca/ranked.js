@@ -25,7 +25,7 @@ function resize(){
  c.setTransform(p,0,0,p,0,0);
  if(screen==='play'&&puzzle){
   const wide=W>H&&(H<550||W>=900),r=$('play-panel').getBoundingClientRect();sceneWidth=wide?r.left:W;
-  g=C.layout(puzzle,sceneWidth,H,wide?12:57,wide?H-10:r.top);findPerch();cells();
+  g=C.layout(puzzle,sceneWidth,H,wide&&H<551?12:57,wide?H-10:r.top);findPerch();cells();
  }
 }
 function refreshPuzzle(){

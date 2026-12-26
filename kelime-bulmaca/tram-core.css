@@ -31,3 +31,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 @media(orientation:landscape) and (max-height:550px){.q-keyboard{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:4px}.q-keyboard .tile:last-child{grid-column:span 2}}
 @media(min-width:900px) and (min-height:551px){.play-panel{width:min(42vw,510px);left:auto;right:0;top:0;bottom:0;transform:none;justify-content:center;gap:18px;border-radius:26px 0 0 26px;padding:24px}.tile{min-height:78px;font-size:40px}.clue{font-size:24px;line-height:1.25;min-height:58px}.play-actions button{min-height:56px;font-size:18px}.q-keyboard .tile{min-height:55px}.play-panel:has(.q-keyboard){gap:14px}}
 .q-keyboard .tile:last-child{grid-column:span 2}
+
+/* Wider PC district: a compact station console instead of a blank full-height slab. */
+@media(min-width:900px) and (min-height:551px) and (orientation:landscape){
+ .play-panel{width:clamp(340px,30vw,460px);right:24px;left:auto;top:50%;bottom:auto;transform:translateY(-50%);min-height:0;max-height:calc(100dvh - 62px);padding:26px;gap:16px;border-radius:26px;background:#25213e;box-shadow:0 8px #201d32;justify-content:center}
+ .play-panel .play-meta{font-size:17px}.play-panel .clue{color:#f6f0e6;font-size:clamp(18px,1.55vw,23px);line-height:1.35;min-height:56px}
+ .play-panel .tile{min-height:70px;font-size:36px;background:#f4eedf;color:#302942;box-shadow:inset 0 -5px #b4a9b9}
+ .play-panel .tile:disabled{background:#322c4a;box-shadow:none}
+ .play-panel .play-actions button{min-height:52px;background:#403857;box-shadow:inset 0 -4px #342e4b}
+ .play-panel .q-keyboard .tile{min-height:48px;font-size:24px}
+ .play-panel:has(.q-keyboard){gap:10px}
+}
+@media(min-width:900px) and (min-height:551px) and (max-height:670px) and (orientation:landscape){
+ .play-panel{padding:14px;gap:9px}.play-panel .clue{font-size:18px;min-height:42px}.play-panel .play-actions button{min-height:44px}.play-panel .q-keyboard .tile{min-height:44px;font-size:21px}.play-panel .tile{min-height:58px}
+}

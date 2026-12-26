@@ -77,3 +77,7 @@ body[data-view="transfer"]{overflow-y:auto}
  .finish-vista{padding-top:39px}.finish-vista h2{font-size:32px}.finish-vista p{font-size:15px;margin-top:3px}
  .result-talk img{width:47px;height:60px;flex:none}
 }
+
+@media(min-width:900px) and (min-height:551px) and (orientation:landscape){
+ body[data-view="play"] .world-header{width:calc(100vw - clamp(340px,30vw,460px) - 24px);left:0;transform:none}
+}
