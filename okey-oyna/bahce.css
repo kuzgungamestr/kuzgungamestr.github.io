@@ -218,3 +218,68 @@ header{background:linear-gradient(#192d3bd9,#192d3b00)}
  header span{text-align:left;padding-left:12px}
  #incoming{left:20.2%;width:13%;top:47.8%}
 }
+
+/* V208 — compact melamine stones, long two-tier rail, textured original felt and tactile pointer drag. */
+#stage[data-view=play] .rack{grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:4px 1.5px;padding:5px 4px 7px;background:linear-gradient(97deg,#9b6333,#b27b45 18%,#926036 44%,#bb8852 74%,#976039);border:3px solid #cb9e60;border-radius:8px;box-shadow:inset 0 2px #e5bb7c,inset 0 -2px #694528,0 5px #473025,0 8px 14px #0d202c76}
+#stage[data-view=play] .rack .slot{aspect-ratio:.67;min-height:0;position:relative;background:transparent;border-radius:4px}
+#stage[data-view=play] .rack .slot:empty{border:1px solid #68452225;background:#6b442026}
+#stage[data-view=play] .rack .tile{font-size:clamp(16px,4.5vw,26px);height:100%;width:100%}
+.tile,.tile.real,.tile[data-color]{background:linear-gradient(148deg,#fffdf4 0%,#f4edda 55%,#e9ddbf 100%);border:1px solid #b9ab8e;border-radius:5px;box-shadow:inset 1px 1px 1px #fffdf6,inset -1px -1px 2px #d8c9a5,0 2px 0 #c6b18b,0 4px 0 #94805d,0 5px 3px #14202770}
+.tile .tile-num{font-family:Arial,Helvetica,sans-serif;font-weight:700;text-shadow:0 1px #fff9,0 -0.6px #392d2940;letter-spacing:-.025em}
+.tile .tile-num::after{content:'';display:block;margin:2px auto 0;width:.24em;height:.24em;background:none;border-radius:50%}
+.tile.ghost,.tile[data-color].ghost{position:fixed!important;pointer-events:none!important;z-index:2147483646!important;transform:none;opacity:1!important;margin:0!important;box-shadow:0 7px 13px #091b2da0,inset 1px 1px #fffdf6,0 3px 0 #a99673;will-change:left,top,transform}
+.drag-origin,.slot.in-flight .tile{visibility:hidden!important}
+#thought{position:absolute;z-index:6;background:#fffae8;color:#263b46;border:1px solid #beaa88;border-radius:11px;box-shadow:0 3px #10253155;padding:7px 10px;font-size:12px;line-height:1.12;text-align:center;max-width:130px;pointer-events:none;font-weight:800}
+#thought:after{content:'';position:absolute;width:8px;height:8px;background:#fffae8;transform:rotate(45deg);bottom:-4px;left:19px}
+#thought[data-player="2"]{left:24%;top:21.5%}
+#thought[data-player="3"]{left:9%;top:27.8%}
+#thought[data-player="1"]{right:9%;top:27.8%}
+#stock{left:68.5%;top:40%;width:12.2%;height:9%;font-size:12px}
+#indicatorLabel{left:68%;top:50%;width:13%;text-align:center}
+#incoming{background:#17394cbb}
+#turn{background:#16394de8;top:67.2%;left:13%;width:74%}
+#stage[data-view=play] .rack-area{left:2%;right:2%;bottom:2%}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view=play] .rack-area{left:max(17%,calc((100% - 820px)/2));right:max(17%,calc((100% - 820px)/2));bottom:2%}
+ #stage[data-view=play] .rack{padding:6px 7px 8px;gap:5px 2px}
+ #stage[data-view=play] .rack .tile{font-size:clamp(19px,2.45vw,32px)}
+ #stock{left:65.5%;top:33%;width:6.2%;height:12.5%}
+ #indicatorLabel{left:65%;top:43.7%;width:7.2%}
+ #incoming{left:16.5%;top:54.2%;width:14%}
+ #throwZone{left:74%;top:54%;width:6.8%}
+ #turn{left:33%;width:32%;top:62.1%}
+ #thought[data-player="2"]{left:53%;top:17.8%}
+ #thought[data-player="3"]{left:13%;top:38%}
+ #thought[data-player="1"]{right:13%;top:38%}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #stage[data-view=play] .rack-area{left:17%;right:17%;bottom:1%}
+ #stage[data-view=play] .rack .tile{font-size:clamp(15px,2.2vw,22px)}
+ #turn{top:61.6%;padding:3px;font-size:10px}
+ #thought{font-size:10px;padding:5px 7px}
+}
+/* Quality pass: compact tactile rack, true printed pip, quiet uninterrupted playing area. */
+.tile .tile-num::after{background:currentColor;width:.19em;height:.19em;margin:3px auto 0;opacity:.93;box-shadow:0 1px #fff8}
+#indicatorLabel{left:74.6%;top:53%;width:13%;transform:translate(-50%,-100%)}
+#stock{top:42.8%}
+#turn{top:72%;background:#16394de8}
+.controls button:disabled{opacity:1;color:#94a1a3;background:#273f4d;box-shadow:0 2px #112633}
+.controls button.primary:disabled{color:#9d9986;background:#534b3d;box-shadow:0 2px #322e25}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view=play] .rack-area{left:max(19%,calc((100% - 720px)/2));right:max(19%,calc((100% - 720px)/2));bottom:2%}
+ #stage[data-view=play] .rack .tile{font-size:clamp(18px,2.25vw,29px)}
+ #stock{top:33%}
+ #indicatorLabel{left:68.6%;top:47.1%;width:7.2%}
+ #turn{top:60.6%}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #stage[data-view=play] .rack-area{left:19%;right:19%;bottom:1%}
+ #stage[data-view=play] .rack .tile{font-size:clamp(15px,2.1vw,21px)}
+ #turn{top:59%}
+}
+/* Result: separate legitimate groups without changing the score logic. */
+.reveal-row .tile.meld-start{margin-left:5px;border-left:2px solid #d5a44a}
+@media(max-width:360px){.reveal-row .tile.meld-start{margin-left:2px}}
+.assigned-joker{position:relative}
+.assigned-joker .joker-badge{position:absolute;right:1px;top:0;line-height:1;font-size:8px;color:#a2670c;font-style:normal;background:#fff5cf;border-radius:3px;padding:1px}
+.reveal-row .assigned-joker{outline:1px solid #d4a84d;outline-offset:-1px}

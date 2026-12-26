@@ -1,8 +1,8 @@
 (function(root,factory){const api=factory(typeof module==='object'?require('./engine.js'):root.Okey);if(typeof module==='object')module.exports=api;else root.BahceOkey=api;})(typeof globalThis==='object'?globalThis:this,O=>{
 'use strict';
-const NAMES=['Sen','Cem','Kuzgo','Ayşe'],levels=['easy','normal','hard'],slotCount=18;
+const NAMES=['Sen','Rıza Dayı','Kuzgo','Halil Usta'],levels=['easy','normal','hard'],slotCount=28;
 const clone=x=>JSON.parse(JSON.stringify(x)),rank=(id,ind)=>O.real(id,ind)<0?100:O.real(id,ind);
-function slots(hand){let a=Array(slotCount).fill(null);hand.forEach((id,i)=>a[i<8?i:i+1]=id);return a}
+function slots(hand){let a=Array(slotCount).fill(null);hand.forEach((id,i)=>a[i<12?i:i+2]=id);return a}
 function syncSlots(a,hand){let v=a.map(id=>hand.includes(id)?id:null);for(const id of hand)if(!v.includes(id)){let i=v.findIndex(x=>x===null);v[i]=id}return v}
 function moveSlot(a,from,to){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=slotCount||to>=slotCount||a[from]==null)return false;[a[from],a[to]]=[a[to],a[from]];return true}
 function getFinish(s){if(s.phase!=='discard'||s.result||s.hands[s.turn].length!==15)return [];const a=O.analysis(s.hands[s.turn],s.indicator);return s.hands[s.turn].filter((id,i)=>id!==s.drawnDiscard&&a.winning(a.full^(1<<i)))}
@@ -54,6 +54,7 @@ function indicator(m){let s=m.state,other=s.indicator^1,p=s.hands.findIndex(h=>h
 function next(m,rng=Math.random){if(!m.settled||m.over)return false;m.handNo++;m.state=O.start(rng,(m.handNo-1)%4);m.rack=slots(m.state.hands[0]);m.settled=false;m.lastActions=[null,null,null,null];m.tell={real:false,show:false,bluff:false,used:false,held:null};m.indicatorShown=0;return true}
 function tell(m,rng=Math.random){let s=m.state;if(s.result||s.hands[2].length!==14)return m.tell;const a=O.analysis(s.hands[2],s.indicator);let sig=s.hands[2].slice().sort((a,b)=>a-b).join(',');if(m.tell.sig===sig)return m.tell;const waiting=legalWaiting(s.hands[2],s.indicator,s.discards.flat());const real=waiting.length>0;
  let bluff=false;if(m.level==='hard'&&!real&&!m.tell.used&&a.covered(a.full)>=9&&rng()<.18){bluff=true;m.tell.used=true}m.tell={...m.tell,sig,real,show:real||bluff,bluff,held:m.lastActions[2]?.from==='discard'?O.real(m.lastActions[2].drawn,s.indicator):m.tell.held};return m.tell}
-function valid(m){return m?.v===2&&levels.includes(m.level)&&O.valid(m.state)&&Array.isArray(m.scores)&&m.scores.length===4&&m.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=20)&&Array.isArray(m.rack)&&m.rack.length===slotCount&&m.rack.filter(x=>x!==null).length===m.state.hands[0].length&&new Set(m.rack.filter(x=>x!==null)).size===m.state.hands[0].length&&m.rack.every(x=>x===null||m.state.hands[0].includes(x))&&Array.isArray(m.history)}
-return {NAMES,slotCount,slots,syncSlots,moveSlot,getFinish,legalWaiting,fastShape,move,chooseDraw,bot,start,settle,next,indicator,tell,valid,clone};
+function valid(m){return m?.v===2&&levels.includes(m.level)&&O.valid(m.state)&&Array.isArray(m.scores)&&m.scores.length===4&&m.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=20)&&Array.isArray(m.rack)&&[18,slotCount].includes(m.rack.length)&&m.rack.filter(x=>x!==null).length===m.state.hands[0].length&&new Set(m.rack.filter(x=>x!==null)).size===m.state.hands[0].length&&m.rack.every(x=>x===null||m.state.hands[0].includes(x))&&Array.isArray(m.history)}
+function upgrade(m){if(!valid(m))return null;if(m.rack.length===18){const old=m.rack,a=Array(slotCount).fill(null);old.forEach((v,i)=>a[i<9?i:i+5]=v);m.rack=a}return m}
+return {NAMES,slotCount,upgrade,slots,syncSlots,moveSlot,getFinish,legalWaiting,fastShape,move,chooseDraw,bot,start,settle,next,indicator,tell,valid,clone};
 });
