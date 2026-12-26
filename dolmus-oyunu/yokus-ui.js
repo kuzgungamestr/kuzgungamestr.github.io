@@ -60,7 +60,7 @@ function begin(level,seed=0,day='',force=false){
 }
 $('start').onclick=()=>target?begin(target.level,target.seed):begin(selection,0,'');
 $('daily').onclick=()=>{const d=D.daily();begin(d.level,d.seed,d.day)};
-$('routes').onclick=()=>{routeCards();$('routeDialog').showModal()};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('routes').onclick=()=>{routeCards();$('routeDialog').showModal()};$('howTo').onclick=()=>$('howDialog').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 $('back').onclick=e=>{if(view==='menu')return;e.preventDefault();if(view==='result'){setView('menu');return}pause()};
 function pause(){if(view!=='play'||paused)return;paused=true;clearHold();persist();$('pauseDialog').showModal();music()}
 $('resume').onclick=()=>{$('pauseDialog').close()};$('pauseDialog').onclose=()=>{paused=false;last=performance.now();music()};$('exitTrip').onclick=()=>{persist();$('pauseDialog').close();setView('menu')};

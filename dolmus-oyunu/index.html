@@ -14,7 +14,7 @@
  <div class="menu-board">
  <button id="start" class="primary"><span id="startLabel">Sefere çık</span><small id="startRoute">Sabah pazarı</small></button>
  <div class="row"><button id="daily" class="secondary"><span>Günün hattı</span><small id="dailyName"></small></button><button id="routes" class="secondary"><span>Hat seç</span><small>5 mahalle</small></button></div>
- <div class="minor"><button id="favorite" aria-pressed="false">Favorilere ekle</button><a href="harita.html">Eski harita</a></div>
+ <div class="minor"><button id="howTo">Nasıl oynanır?</button><button id="favorite" aria-pressed="false">Favorilere ekle</button><a href="harita.html">Eski harita</a></div>
  </div>
 </section>
 <section id="play" class="view play" hidden>
@@ -40,8 +40,9 @@
  </div>
 </section>
 <dialog id="routeDialog"><header><h2>Mahalle hatları</h2><button class="close" data-close="routeDialog" aria-label="Kapat">×</button></header><div id="routeList"></div><p>Eski harita rekorların olduğu gibi saklanır.</p></dialog>
+<dialog id="howDialog" aria-labelledby="how-title"><header><h2 id="how-title">Dolmuş oyunu nasıl oynanır?</h2><button class="close" data-close="howDialog" aria-label="Kapat">×</button></header><p>Mahalle Dolmuşu, Ankara yokuşlarında geçen ücretsiz bir dolmuş oyunudur. Sefere çık düğmesine dokun ve ilk durağa doğru ilerle. Gaz düğmesini basılı tutunca dolmuş hızlanır; parmağını kaldırınca yavaşlar. Yokuş yukarı ve aşağı fren mesafesi değişir. Durağın yaklaşma göstergesine bak, doğru yerde dur ve kapının açılmasını bekle.</p><p>Yolcu sayısı ve sıradaki durağı göstergelerden takip edebilirsin. Sekiz koltuğun dolduğunda herkesi alamazsın; bekleyen yolcuların sabrı tükenmeden ulaşmaya çalış. Yol ayrımında ana cadde veya ara sokak seçilir. Kısa yol her zaman en iyi yol değildir: trafik ışıklarını ve bekleyen yolcuları düşün. Kuzgo'ya bir seferde en fazla iki kez yol sorabilirsin.</p><p>Beş farklı mahalle hattı var; Hat seç ile birini, Günün hattı ile herkese aynı gün sunulan rotayı seç. Zamanında ulaştırdığın yolcular ve tam duruşlar yıldız kazandırır. Sonuç biletini paylaşabilir ve eski harita rekorlarına yine ulaşabilirsin.</p><p>Bunları da dene: <a href="/serit-kacisi/">Şerit Kaçışı</a> · <a href="/cati-kuryesi/">Çatı Kuryesi</a> · <a href="/gunun-nobeti/">Günün Nöbeti</a></p></dialog>
 <dialog id="pauseDialog"><h2>Bir mola?</h2><p>Yolcular seni bekliyor.</p><button id="resume" class="primary">Sefere dön</button><button id="exitTrip" class="secondary">Menüye dön</button></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 </main>
-<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script><script src="yokus-cizim.js?v=3"></script><script src="yokus-motor.js?v=3"></script><script src="yokus-ui.js?v=4"></script><script src="/portal/sayac.js?v=2" defer></script>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script><script src="yokus-cizim.js?v=3"></script><script src="yokus-motor.js?v=3"></script><script src="yokus-ui.js?v=5"></script><script src="/portal/sayac.js?v=2" defer></script>
 </body></html>
