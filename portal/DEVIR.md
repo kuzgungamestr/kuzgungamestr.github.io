@@ -13,6 +13,15 @@
 
 ---
 
+# 26 Aralık 14:43 TRT — Kedi Kuyruğu V1.96 canlı doğrulandı
+
+- Sıfırdan özgün mahalle oyunu, 90 sn, kuyruğu avluya teslim, halka, köpek ve Kuzgo'nun balığı kapması, 24 özel günlük kedi ve meydan okuma. Duvar oyuncu yönünü değiştirmez; oyuncu görünür, sonuç ekranı beş ekran ölçüsüne uyar. Gerçek kayıt 10 olay + mırıltı, müzik Claude'da.
+- 58 Node test, 500 harita, 200 tam simülasyon, 100 hiç yön verilmeyen tur 0 puan. Son aday gerçek 320/390/430, 740 yatay, 1363 geniş tur, kayıp ve tekrar, paylaşım/album. 19/19 canlı dosya birebir, 390×760 canlı 65 puan/11 kedi/2 sefer, paylaşım UI ve 24 albüm hücresi, yenilenince günlük ilk 65 ve rekor 65. Fiziksel cihaz ve kulakla dinleme yapılmadı; gerçek WebAudio decode/loop/mute ölçüldü.
+- Arama: kedi oyunu, başlık Kedi Oyunu – Kedi Kuyruğu | Kuzgun Oyun, 230 kelime, 39 KB JS+CSS. SEO 0 hata, 2 uyarı: ana sayfadan statik bağlantı ve gelen iç bağlantılar Claude tarafından eklenecek. PageSpeed mobil API HTTP 429, puan ölçülemedi. Yeni katalog kartı ve site haritası canlı; ana sayfa statik HTML değiştirilmedi.
+- Yayın commit cd62558b085639b3f54e2b1e36b2833f5aef72fa; 14:43 canlı test tamamlandı. Şimdi Batuhan'ın 13:59 talep odaklı sırası uygulanır. Kutu ile menü/oyun/bitiş gerçek karşılaştırması hazır.
+
+---
+
 # 26 Aralık 13:59 TRT — Batuhan: sırayı talebe göre belirle
 
 - Kedi Kuyruğu tamamlanıp canlıda denenecek ve Kutu ile gerçek üç ekran karşılaştırması kendisine gönderilecek. Sonra Dot'un sahip olduğu sıradaki tüm oyunları tarihsel gerçek oyuncu sayıları/ilgi ve Türkiye arama talebiyle değerlendirip yüksekten düşüğe sırala. Veri bulunmayanı tahmin diye etiketle; rakip trafiği uydurma. GameGene ile üç mekanik referansını incele. Öncelik listesini kendi pano verisine yansıt; Claude/Astra dosyalarını ve sahipliklerini değiştirme. Eski sabit sıra ve Mahalle Lokantası ilk şartı yalnız sıra açısından geçersiz. Tek oyun, yayın kapısı ve kayıt kuralları aynen.
