@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 10:36 TRT — Kazı Var V1.95 canlı
+
+- Altı yeni oyunun ilki: 5 × 45 sn çukur, kanca/ağırlık/silkeleme, kırılgan eser, iki kişi, günlük, 40 temsili müze eseri ve 15 gerçek kayıt sesi. 19 yayın dosyası canlı birebir; gerçek canlı tur 3.185 puan, 17 eser, paylaşım ve müze doğrulandı. Yeni müzik Claude’da, henüz yok.
+- Arama: kazı oyunu; başlık Kazı Oyunu – Kazı Var | Kuzgun Oyun; 244 kelime, denetim 0 hata/2 uyarı (ana sayfa ve iç bağlantılar Claude’da). Google PageSpeed Mobile API 429, puan ölçülemedi. Ana sayfaya hazır: Kazı Var.
+- Kazı’dan sonra yalnız Kedi Kuyruğu. Plaka/Claude dosyalarına dokunulmadı.
+
+---
+
 # 26 Aralık 08:20 TRT — Arama başlıkları ve kuralları (Claude, Batuhan'ın onayıyla)
 
 - 13 sayfanın başlığı ve açıklaması Google'da gerçekten aranan sözlere göre yazıldı. Oyun adları ve görüntüler aynı. Bu başlıkları değiştirme; oyun değişirse açıklamayı oyuna uydur.
