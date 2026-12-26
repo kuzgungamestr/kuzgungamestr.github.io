@@ -13,6 +13,15 @@
 
 ---
 
+# 26 Aralık 15:52 TRT — Salkım Saçak V1.97 CANLI
+
+- Yayın commit d9ab9648d5ee0a763d4906b1537f33cb945ef15b; 24/24 HTTPS yayın dosyası birebir. Gerçek 390×760 canlı tam tur: 40 tane başlangıç, 6 atış, 1.673 puan, en iri salkım 4, 5 sepete, 1 kavanoz, paylaşım bağlantısı açılarak hedef 1.673 doğrulandı; yeniden yükleyince ilk günlük ve rekor 1.673, 1/7 raf. Farklı ekran ölçülerinde aday gerçek etkileşim 320/390/430, 740 yatay büyük kontroller, masaüstü klavye; fiziksel cihazda test veya kulakla dinleme yapılmadı.
+- 62 Node paketi PASS. 500 bağlı deterministik harita, 100 atış izi, 200 tam tur, 10 hareketsiz tur 0 puan. 98/100 ustaca kazanma vs 35/100 rastgele. Beceri toplamı 157.472 vs 84.189 puan. Gerçek kayıt sesleri 14 olay ve 8 saniye ortam; native WebAudio atış, patlama, sepet, loop, mute/unmute/stop test edildi. Müzik Claude'un işi.
+- Arama: balon patlatma oyunu; başlık Balon Patlatma Oyunu – Salkım Saçak | Kuzgun Oyun; 319 kelime, 40 KB JS+CSS; arama denetimi 0 hata/0 uyarı. PageSpeed mobil HTTP 429, LCP, CLS ve performans puanı ölçülemedi. TR ve EN katalog 18 oyun, gerçek kapak ve bağlantı tarayıcıda görüldü; EN kart TR oyuna açıkça işaret ediyor. Batuhan 15:43'te yalnız yeni oyunun katalog kayıtlarını Dot'a verdi. Kutu üç ekran karşılaştırması kullanıcıya 15:52'de gönderildi.
+- Panoda yalnız Salkım kendi satırı güncel; önceki Facebook Nostaljisi bağlantısı sıralı görünümde de korunuyor, 48 araştırma sırası değişmedi, sıradaki **Şekerci Dükkânı**. Şekerci Facebook nostaljisi havuzunda ilk talep odaklı aktif oyun, eskiden Mahalle Lokantası pilotu denmişti ama Batuhan'ın daha yeni talep sırası geçerli.
+
+---
+
 # 26 Aralık 15:43 TRT — Batuhan: yeni oyunların katalog yetkisi
 
 - Batuhan 15:43'te onayladı: Dot kendi yayınlayacağı **yeni oyunun** Türkçe ve İngilizce katalog kartını, gerçek kapak bağlantısını, Türkçe ItemList SEO kaydını, katalog sayısını ve ilgili cache sürümünü kendisi eş zamanlı ekler. İngilizce oyun henüz yoksa gerçek TR etiketiyle Türkçe adrese yönlendirilir; İngilizce çeviri varmış gibi gösterilmez. Bu kural yalnız kendi yeni oyunun katalog kaydı için önceki ana sayfa dosyalarına dokunmama kuralının istisnasıdır.

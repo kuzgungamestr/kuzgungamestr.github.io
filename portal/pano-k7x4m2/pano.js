@@ -131,7 +131,7 @@ const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.sli
 const nostaljiListe=()=>{const all=al('sira').filter(o=>o.nostalji),groups=[...new Set(all.map(o=>o.dal))];return all.length?`<h3 id="facebook-nostaljisi">Facebook Nostaljisi · ${all.length} oyun fikri</h3><p class="haber">Mevcut oyunlar bittikten sonra, sıra ile. Henüz yayında değiller. <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar ve araştırma dosyası</a></p>${groups.map((g,i)=>`<details class="nostalji-grup"${i===0?' open':''}><summary>${e(g)} · ${all.filter(o=>o.dal===g).length}</summary><ul class="gelecek">${all.filter(o=>o.dal===g).map(yeniKart).join('')}</ul></details>`).join('')}`:''};
 const talepSirasi=()=>{const all=al('sira').filter(o=>o.gelecek&&siradaOnayli(o));if(!all.length||!all.some(o=>o.oncelik))return null;
  const sorted=[...all].sort((a,b)=>(a.oncelik?.sira??9999)-(b.oncelik?.sira??9999)),n=all.filter(o=>o.nostalji).length;
- return `<h3>Dot’un sırası · Yeni oyunlar · Talebe göre</h3><p class="haber">Türkiye'deki arama ilgisi ve tarihsel oyuncu kanıtıyla belirlenen geliştirme sırası. Bunlar bizim oyuncu sayımız değil. <a href="/portal/TALEP-SIRASI.md">Araştırma ve ölçümler</a> · Facebook Nostaljisi · ${n} oyun fikri · <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar</a></p><ul class="gelecek">${sorted.map(yeniKart).join('')}</ul>`};
+ return `<h3>Dot’un sırası · Yeni oyunlar · Talebe göre</h3><p class="haber">Türkiye'deki arama ilgisi ve tarihsel oyuncu kanıtıyla belirlenen geliştirme sırası. Bunlar bizim oyuncu sayımız değil. <a href="/portal/TALEP-SIRASI.md">Araştırma ve ölçümler</a> · <span id="facebook-nostaljisi">Facebook Nostaljisi · ${n} oyun fikri</span> · <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar</a></p><ul class="gelecek">${sorted.map(yeniKart).join('')}</ul>`};
 const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
   sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(talepSirasi()??((x=>x.length?`<h3>Dot’un sırası · Yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!o.nostalji&&siradaOnayli(o)))+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!siradaOnayli(o)))+nostaljiListe()))};
 const renk=['#ef6a50','#1fa79a','#ffc93c','#2c6fd6','#6a4bc4','#2f7d4f'],boy=[74,100,82,64,92,70,86,60,78,66,88,72,58,80,68];
@@ -143,6 +143,7 @@ const ust=()=>{
   x.lastChild.textContent=hal==='canli'?(t?'Canlı, son yazı '+once(t):'Canlı'):hal==='bekle'?'Bağlanıyor':'Şu an bağlanamadı, son bilinen hali';
   u.hidden=!bozuk.length;u.textContent=bozuk.length?`${bozuk.join(' ve ')} dosyasında yazım hatası var, son sağlam hali duruyor.`:'';
   document.querySelectorAll('[data-z]').forEach(z=>{z.textContent=once(+z.dataset.z)})};
+let nostaljiKonumlandi=false;
 const ciz=()=>{
   kur();
   yaz('say',G.filter(g=>g[0]!=='gorev').map(([d,t])=>`<a class="${d}" href="#${d}"><b>${hal==='bekle'&&!elde?'–':say(d)}</b>${t}</a>`).join(''));
@@ -150,7 +151,15 @@ const ciz=()=>{
   const b=al('yapim').filter(bekler);$('onay').hidden=!b.length;
   yaz('onay',b.map(o=>`<div class="ic"><div><h2>${e(o.ad)} onayını bekliyor</h2><p>Taslağı oyna. Beğenirsen sohbette “${e(o.ad)}: siteye koy” yaz.</p></div><a class="dugme" href="${e(o.taslak)}">Taslağı oyna</a></div>`).join(''));
   if(hal!=='bekle'||elde)for(const [d,t] of G)yaz(d,`<h2>${t} <span>${d==='gorev'?gorevler().filter(k=>bilgi.gd[k.id]?.durum!=='bitti').length:say(d)}</span></h2>${icerik[d]()}`);
-  ust()};
+  ust();
+  // Eski paylaşılan bağlantıyı sıralama geldikten sonra yalnız bir kere konumlandır.
+  if(!nostaljiKonumlandi&&typeof location!=='undefined'&&location.hash==='#facebook-nostaljisi'){
+    const hedef=document.getElementById('facebook-nostaljisi');
+    if(hedef&&typeof hedef.scrollIntoView==='function'){nostaljiKonumlandi=true;
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>hedef.scrollIntoView({block:'start'}));else hedef.scrollIntoView({block:'start'});
+    }
+  }
+};
 
 /* ---------- cekme ----------
    Sitenin kendi kopyasi yayindan sonra gecikebilir. Once GitHub'a son kaydin numarasi sorulur (saatte 60 soru hakki),
