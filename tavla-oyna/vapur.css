@@ -38,3 +38,84 @@ dialog{width:min(340px,92vw);padding:15px;background:#244751;color:var(--paper);
 @media(min-width:1000px) and (min-height:600px) and (orientation:landscape){.window{gap:12px;padding-top:54px}.window svg{max-height:60%;margin:0}.window .left-log{font-size:16px;padding:15px;margin:0 15px}.left-log b{font-size:13px}.window .quote{font-size:15px;margin:0 15px 20px;padding:12px}.point b.num{font-size:12px}.checker{max-width:43px}.bar .checker{max-width:19px}}
 @media(max-height:460px) and (min-width:600px) and (orientation:landscape){.window{padding:42px 0 4px;gap:3px}.window svg{max-height:52%}.window .left-log{gap:2px;font-size:10px;padding:5px}.left-log b{font-size:9px}.window .quote{font-size:10px;margin:0 4px 2px}}
 #rulesDialog p{font-size:14px;line-height:1.5;margin:0 0 10px}#rulesDialog form{max-height:75svh;overflow:auto}#rulesDialog p a{min-height:44px;color:#ffd17a;text-decoration:underline}
+
+/* V210 — the open case stays landscape at desktop dimensions; controls belong to the board. */
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+ .stage{max-width:1440px}
+ .table{
+  --board-width-limit:calc((100svh - 166px) * 1.40);
+  grid-template-columns:minmax(240px,.70fr) minmax(0,1.58fr);
+  grid-template-rows:auto auto;align-content:center;align-items:center;
+  gap:10px 14px;padding:10px 14px 12px;
+ }
+ .window{align-self:stretch;min-height:0;min-width:0;height:auto;border:1px solid #4e7678;border-radius:13px;
+  background:#244650;gap:10px;padding-top:51px}
+ .window svg{width:100%;height:auto;max-height:56%;object-fit:contain}
+ .window .left-log{flex:1;min-height:0;align-content:start;margin:0 12px;padding:10px 12px;font-size:clamp(12px,1.3vw,16px);border-left:2px solid #d3aa78}
+ .window .quote{margin:0 12px 12px;padding:10px;max-width:none!important}
+ .table .board-frame{
+  width:min(100%,var(--board-width-limit));aspect-ratio:1.40;height:auto;min-height:0;
+  justify-self:center;align-self:end;border-width:8px;border-radius:13px;padding:5px;gap:4px;
+  box-shadow:0 6px #3c2d27,inset 0 0 0 3px #f0c68b,0 10px 25px #10263062;
+ }
+ .table-controls{width:min(100%,var(--board-width-limit));min-width:0;justify-self:center;align-self:start;gap:7px;padding:0 0 3px}
+ .board{grid-template-columns:repeat(6,minmax(0,1fr)) clamp(25px,3.1vw,43px) repeat(6,minmax(0,1fr))}
+ .point:before{inset:0 1px 19px}
+ .point.bottom:before{inset:19px 1px 0}
+ .point b.num{font-size:11px;bottom:4px}.point.bottom b.num{bottom:auto;top:4px}
+ .checker{width:calc(100% - 3px);max-width:clamp(29px,calc((100svh - 180px)/10.5),56px);margin-bottom:-2px}
+ .bar .checker{max-width:calc(100% - 3px)}
+ .offtray{width:clamp(35px,3.2vw,46px)}
+ .offtray span{font-size:10px}.offtray b{font-size:21px}
+ .dice-area{left:10%;right:15%}
+ .die{width:clamp(32px,3vw,42px);height:clamp(32px,3vw,42px)}
+ .turn-line strong{font-size:clamp(15px,1.45vw,19px)}
+ .turn-line span,#notice{font-size:clamp(11px,1.1vw,14px)}
+ .turn-actions button{min-height:45px;font-size:clamp(13px,1.2vw,17px)}
+ .menu{width:min(100%,1180px);align-self:center}
+}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px) and (max-height:640px) {
+ .table{--board-width-limit:calc((100svh - 151px) * 1.40);gap:6px 10px;padding:7px 8px}
+ .table .board-frame{border-width:6px;padding:4px}
+ .window{padding-top:42px;gap:5px}
+ .window .left-log{font-size:12px;padding:6px 8px;margin:0 8px}
+ .window .quote{font-size:11px;margin:0 8px 6px;padding:6px 8px}
+ .table-controls{gap:4px}
+ .turn-actions button{min-height:43px}
+}
+/* A fly is not capped at the mobile checker diameter. Its actual width is copied at takeoff. */
+.fly{max-width:none!important;aspect-ratio:auto!important}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+ .table{--board-width-limit:calc((100svh - 194px) * 1.40)}
+ .window{background:linear-gradient(#244650 0 50%,#956b42 50% 52%,#674a38 52% 100%);padding-bottom:12px}
+ .window .left-log{flex:0 0 auto;background:#f2dfb6;color:#2e4748;border-left:5px solid #b9915c;border-radius:4px 9px 9px 4px;box-shadow:0 3px #392d2a55;gap:7px;margin:4px 14px;padding:13px}
+ .window .left-log b{color:#8e5338}
+ .window .quote{margin-top:auto;margin-left:14px;margin-right:14px}
+ .checker{max-width:clamp(28px,calc((100svh - 205px)/10.5),56px)}
+}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px) and (max-height:640px){
+ .table{--board-width-limit:calc((100svh - 176px) * 1.40)}
+ .window .left-log{margin:2px 8px;padding:7px 9px;gap:3px}
+ .window .quote{margin-left:8px;margin-right:8px}
+}
+
+/* V210 final pass: the cabin and the arrival remain a wide, composed scene. */
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+ .window{background:linear-gradient(#244650 0 50%,#956b42 50% 52%,#674a3800 52% 100%),repeating-linear-gradient(0deg,#70513c 0 44px,#654835 44px 46px,#70513c 46px 88px)}
+ #result{width:min(100%,1180px);padding:12px 23px 15px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:repeat(8,auto);align-content:center;align-items:center;gap:10px 22px;text-align:center}
+ #result>.finish-art{grid-column:1;grid-row:1/-1;align-self:center;width:100%;height:auto;min-height:0;max-height:calc(100svh - 110px);aspect-ratio:390/300;border-radius:14px;box-shadow:0 5px #102a33}
+ #result>:not(.finish-art){grid-column:2;min-width:0}
+ #result h2{font-size:clamp(30px,3.5vw,50px);line-height:1.03}
+ #result .ticket{padding:15px}
+ #result .result-actions button,#result>.review{min-height:47px}
+ #result #reviewText{max-height:100px;overflow:auto}
+}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px) and (max-height:640px){
+ #result{gap:6px 14px;padding:8px 12px}
+ #result .ticket{padding:9px}
+ #result .result-actions button,#result>.review{min-height:43px}
+}
+@media (orientation:portrait),(max-width:599px){
+ .stage{height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin-top:env(safe-area-inset-top,0px);margin-bottom:env(safe-area-inset-bottom,0px)}
+ .table-controls{padding-bottom:7px}.menu-controls{padding-bottom:8px}
+}

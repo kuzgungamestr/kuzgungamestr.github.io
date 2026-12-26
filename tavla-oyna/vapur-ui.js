@@ -107,8 +107,10 @@ function animateMove(from,to,p,hit,done){
  if(reduce){done();return}
  const a=posButton(from,p)?.getBoundingClientRect(),b=posButton(to,p)?.getBoundingClientRect();if(!a||!b){done();return}
  const fromEl=posButton(from,p),endEl=posButton(to,p),old=fromEl?.querySelector('.checker:last-of-type'),land=endEl?.querySelector('.checker:not(.fly):last-of-type');
- let r=old?.getBoundingClientRect()||a;const size=Math.min(31,Math.max(18,a.width-1)),y1=old?r.y:a.y+(a.height-size)/2,y2=land?land.getBoundingClientRect().y:b.y+(b.height-size)/2;
- const fly=checker(p);fly.classList.add('fly');Object.assign(fly.style,{left:(a.left+a.width/2-size/2)+'px',top:y1+'px',width:size+'px',height:size+'px'});document.body.append(fly);requestAnimationFrame(()=>{fly.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${y2-y1}px)`});setTimeout(()=>{fly.remove();done()},155)
+ let r=old?.getBoundingClientRect()||a;const size=old?Math.max(12,r.width):Math.min(31,Math.max(18,a.width-1)),y1=old?r.y:a.y+(a.height-size)/2;
+ const sameStack=land?.classList.contains(p?'black':'white'),bottom=endEl?.classList.contains('bottom');
+ const y2=to==='off'?b.y+(b.height-size)/2:land&&sameStack?Math.max(b.y,Math.min(b.bottom-size,land.getBoundingClientRect().y+(bottom?-1:1)*(size-2))):(bottom?b.bottom-size:b.y);
+ const fly=checker(p);fly.classList.add('fly');if(old)old.style.visibility='hidden';Object.assign(fly.style,{left:(a.left+a.width/2-size/2)+'px',top:y1+'px',width:size+'px',height:size+'px'});document.body.append(fly);requestAnimationFrame(()=>{fly.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${y2-y1}px)`});setTimeout(()=>{fly.remove();if(old)old.style.visibility='';done()},155)
 }
 function applyPath(path,bot=false){
  if(!g||scene!=='play'||g.phase!=='play'||rolling||animating||(!bot&&isBot())||!path?.length)return;
@@ -197,6 +199,11 @@ function renderResult(){
 $('modal').addEventListener('close',()=>{if(scene==='play')ambience()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;clearInterval(audioTimer);audioTimer=0;loop(null);music(false);if(rolling){rolling=false;$('diceArea').classList.remove('rolling')}if(pointer)pointer=null}else{if(scene==='play'&&!$('modal').open){ambience();render();schedule()}else if(scene==='menu')ambience()}});
 window.addEventListener('pagehide',()=>{clear();loop(null);music(false)});
-window.addEventListener('storage',e=>{if(e.key!==key)return;const z=read(key,{});g=safe(z.game);stats={...standard(),...z.stats};menu()});
+window.addEventListener('storage',e=>{if(e.key!==key)return;const z=read(key,{}),incoming=safe(z.game),incomingStats={...standard(),...z.stats};
+ // Respond to genuine changes from another tab, never write the received snapshot back.
+ // The old menu() saved again and could echo a new hand back into the active tab.
+ if(JSON.stringify(incoming)===JSON.stringify(safe(g))&&JSON.stringify(incomingStats)===JSON.stringify(stats))return;
+ clear();rolling=animating=false;chosen=null;targets=[];g=incoming;stats=incomingStats;view('menu');renderMenu()
+});
 favorite();view('menu');renderMenu();
 })();
