@@ -13,7 +13,8 @@
 "kedi-kuyrugu": {"ad": "Kedi Kuyruğu", "not": "Telefondaki yılanın tadı: elinde balık, peşinde uzayan kediler.", "sira": 220},
 "salkim-sacak": {"ad": "Salkım Saçak", "not": "Balon patlatmanın tadı: sapanla vur, koca salkımı sepete düşür.", "sira": 230},
 "okul-yok": {"ad": "Okul Yok", "not": "Penguen fırlatmanın tadı: poşetle karlı yokuştan en uzağa.", "sira": 240},
-"sira-altindan": {"ad": "Sıra Altından", "not": "Yakalanmama oyunlarının tadı: kartı öğretmen görmeden dolaştır.", "sira": 250}
+"sira-altindan": {"ad": "Sıra Altından", "not": "Yakalanmama oyunlarının tadı: kartı öğretmen görmeden dolaştır.", "sira": 250},
+"caylar-sirketten": {"ad": "Çaylar Şirketten", "not": "Süper Barmen'in tadı: çayın demini tuttur, hana yetiştir.", "sira": 260}
 },
 "adimlar": [
 {"yol": "sehir-dedektifi", "kim": "Dot", "zaman": "2026-12-25T23:30:44Z", "adim": "Harita ve dedektif masası sahnesini hazırlıyor."},
