@@ -1,0 +1,9 @@
+# Kedi Kuyruğu — aday, yayın değil
+26 Aralık 12:20 TRT. Önceki yerel aday ve 11:11 görselleri yeni bulut oturumunda bulunamadı; diğer iki bilgisayar çevrimdışı, GitHub'da Kedi dalı yoktu. Yeniden kurulum bu ayrı Git dalında korunur. Main veya canlı siteye yeni oyun eklenmedi. 
+- Sahne 3 kez çizildi; 390×760 yerel aynı canvas çizim fonksiyonundan alınan PNG'ler gözle incelendi. Dolgun 2D ıslak taşlar, balıkçı tezgâhı, kiremit çatı, dar sokak, kedi dizisi, uyuyan köpek, gerçek Kuzgo ve küçük çatılı büfe. Henüz Kutu Kapışması kapısına hazır değil. 
+- Motor: sabit adımlı sürekli yürüyüş, yön, duvar, takip sırası, katlanarak puan ve gerçek avlu dönüşü, halka / kuyruk dolaşması, köpek, Kuzgo balık çalma ve halka ile geri alma, 24 günlük kedi seçimi. 500 belirlenimci harita, 200 tam simülasyon, gerçek motor adımlarıyla avlu dönüşü ve halka/köpek senaryosu. 
+- `sahne-prova.html` ile `hareket-prova.html` yalnız aday/prova. Nihai yayın dosyası olmaz. Sonraki iş: hareketin gerçek telefon ölçüsünde dokunarak denenmesi ve ardından menü/oyun/bitiş, kayıt, paylaşım, albüm ve ses bağlama. 
+- Yerel Chromium çalıştırıcısı kendisini işaret eden ikiliyi bulamıyor: `/usr/lib/chromium/chromium: not found`. Resmi Playwright Chromium indirme adresi HTTP 403; bulut tarayıcı yerel sunucuya ERR_CONNECTION_REFUSED. Bu yüzden gerçek tarayıcı/touch testi **yapılmadı**, yalnız Node @napi-rs/canvas ve motor simülasyonu kullanıldı. Erişim düzelmeden yayın yok. 
+- Sesler SES-REHBERI.md ile yalnız CC0 gerçek kayıt; kod/AI ses yok, yeni müzik Claude'un. Önceki ses paketi de bulunmadı. 
+- Kaynaklar: GameGene Slither.io sarmalama (8da60d55-9981-402c-954b-20c9129e5b96) ve Katamari sade büyüme (2cb3b1a0-3383-47c8-bcd8-3abd223d4f92) önceden araştırılmıştı. İsim/çizim/kod kopyalanmadı. 
+- Bir oyun bitmeden diğerine geçilmez. Plaka ve Astra'nın beş oyununa, ana sayfaya dokunma.

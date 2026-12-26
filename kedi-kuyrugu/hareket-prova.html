@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>html,body{margin:0;overflow:hidden;background:#638581}canvas{touch-action:none;display:block;width:100vw;height:100dvh}</style><canvas id="c" aria-label="Kedi Kuyruğu hareket sahnesi"></canvas><script src="dunya.js"></script><script src="cizim.js"></script><script src="motor.js"></script><script>
+const c=document.getElementById('c'),ctx=c.getContext('2d'),bird=new Image();bird.src='/img/kuzgo.webp';
+let s=KediMotor.create({seed:42}),t=performance.now(),acc=0,drag=null,w=390,h=760,z=.83,pixel=1,cam={x:0,y:0,scale:z};
+function size(){pixel=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*pixel;c.height=h*pixel;z=Math.min(1.1,w/470,h/430);ctx.setTransform(pixel,0,0,pixel,0,0);cam.scale=z}
+size();addEventListener('resize',size);
+function clamp(val,min,max){return Math.max(min,Math.min(max,val))}
+function frame(now){acc+=Math.min(0.1,(now-t)/1000);t=now;while(acc>=1/60){KediMotor.step(s,1/60);acc-=1/60}cam.x=clamp(s.player.x-w/z*.5,0,Math.max(0,KediDunya.W-w/z));cam.y=clamp(s.player.y-h/z*.55,0,Math.max(0,KediDunya.H-h/z));KediCizim.draw(ctx,s,w,h,cam,bird);requestAnimationFrame(frame)}
+c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)>9){KediMotor.steer(s,x,y);drag.x=e.clientX;drag.y=e.clientY}});
+function clear(e){if(drag&&drag.id===e.pointerId){if(c.hasPointerCapture(e.pointerId))c.releasePointerCapture(e.pointerId);drag=null}}
+c.addEventListener('pointerup',clear);c.addEventListener('pointercancel',clear);addEventListener('blur',()=>{drag=null;s.paused=true});addEventListener('focus',()=>{s.paused=false});
+addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();KediMotor.steer(s,...d)}});
+requestAnimationFrame(frame)
+</script></html>
