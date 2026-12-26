@@ -27,6 +27,16 @@
 
 ---
 
+# 26 Aralık 17:26 TRT — Salkım Saçak REHBER YENİDEN YAPIM CANLI
+
+- Kullanıcının 16:02 düzeltme isteği: Kazı Var Astra işi, Kedi sonrası Salkım; yeni üretimler için güncel rehber a55621f araştırma ekini de içeriyor. Tam rehber 17:10 ve yayın kontrolünde son haliyle tekrar okundu. Kaynak: Game Accessibility Guidelines (renk ve yalnız sese bağlı bilgi); dört özgün desen, sepetin/dalın fiziksel hareketi, sessiz gerçek 390 turunda 260 puan ve 4 yakalama; gri ton gerçek önce/sonra farkı görünür. Renk görme engelli kişi testi değildir.
+- Dört gerçek görsel tur Kutu ile karşılaştırıldı. Sakin tepeler, ışıklı evler, üzüm, büyük çocuk, sepet, mevcut Kuzgo; gerçek motor kopuşu/düşüş/vuruş ve uçuş. Üçer kusur: başlık, çift Kuzgo, sonuç boşluğu; menü kuş konumu, hedef ışığı, sonuç nesnesi; tek HUD, değiştir, yakın hedef. Son aday ekte: 1675 puan, 4 sepette, 8 atış, 1750 hedefe 75; anında tekrar. 320/430 gerçek dokunma 180, yatay kontrol ve masaüstü klavye. Rehberin yedi kapısı gerçek oynanış ve görsellerle doğrulandı; CSS ve meta dark ölçüldü, fiziksel iPhone/kişisel kulak testi yapılmadı.
+- 63/63 test, 500 deterministik harita, 100 iz, 200 tam/10 hareketsiz tur; beceri-rastgele kıyası, Kuzgo iki vuruş vs normal üç, fiziksel yakalama testi. SEO 0 hata/0 uyarı, 43 KB, 314 kelime; PageSpeed mobil HTTP 429 kota sınırı; puan, LCP ve CLS ölçülemedi. Ses paketi korundu; 13.030/20.046 sn MP3 decode, WebAudio 3 olay ve 8 sn ambience start/stop/mute dönüşü çalıştı; Claude müziğine dokunulmadı. Aynı 840×600 kapak ve 1200×630 paylaşım yolu, gerçek render.
+- Yayın b054df3d1531c9140098252354f5948be9c9a4a2, 11/11 HTTPS birebir. Canlı 390×760 gerçek 8 atış, 1.527 puan, 4 sepette, en iri 4, çardak temiz, paylaşımın gerçek URL'si açıldı ve hedef 1.527 göründü; önceki ilk günlük 1.673, rekor 1.673, raf 1/7 aynen. Eski kayit.js byte-for-byte korunmuş.
+- Sırada araştırma/talep #2 Şekerci Dükkânı; yeni rehberin araştırma ekini koddan önce uygula. İlgili dal hazır, diğer oyunlara dokunma. Panoda yalnız Salkım satırı güncellendi ve sonraki adımlar bitirildi.
+
+---
+
 # 26 Aralık 16:42 TRT — Kedi Kuyruğu REHBER YENİDEN YAPIM CANLI
 
 - Batuhan 16:02'de önce Kazı Var ve sonrasının rehbere göre yeniden denetlenmesini istedi, 16:13'te düzeltmelerden sonra kalan sıraya dönmeyi onayladı. Kazı Var devredilmiş, Dot değiştirmedi. Şekerci kaydedildi ve bekliyor.
