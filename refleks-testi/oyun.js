@@ -41,6 +41,7 @@ const SOZ={
 /* ---- gorunum ---- */
 function gorun(a){for(const x of ['menu','rakipler','saha','bitis'])$(x).hidden=x!==a;document.body.dataset.gorunum=a;const oyunda=a==='saha';window.KuzgunMusic?.setActive(oyunda,!oyunda);$('geri').setAttribute('aria-label',a==='menu'?'Oyunlara dön':oyunda?'Oyunu durdur':'Menüye dön');$('skor').hidden=!oyunda||mod==='iki';$('noktalar').hidden=!oyunda||mod==='iki'}
 function menu(){
+ window.HrafelGameMetrics?.stop('exit');
  mod='';evre='menu';i=0;parca=[];gorun('menu');const y=yildizlar(),n=Math.min(k.acik,SON);vitrin();
  $('basla').querySelector('b').textContent=k.acik||y?'Devam et':'Oyna';$('basla').querySelector('small').textContent=k.acik>SON?'Bütün Kuzgolar yenildi':'Rakip: '+M.LIG[n].ad;
  $('yildizToplam').textContent=y+' / '+(SON+1)*3+' yıldız';const gu=k.gun?.tarih===tarih()?k.gun:null;$('gunAlt').textContent=gu?say(gu.puan)+' puan'+(k.gunSeri>1?', '+k.gunSeri+' gün':''):'Herkese aynı 12 tur';
@@ -59,6 +60,7 @@ const susKz=()=>{clearTimeout(baloncuk);$('kzSoz').hidden=true};
 
 /* ---- oyun akisi ---- */
 function basla(m,n=0){
+ window.HrafelGameMetrics?.start(m);
  mod=m;no=n;sen=kz=puan=0;izler=[];msler=[];iki=[0,0];parca=[];konustu=0;kaptigi=0;sonOynanan();
  const toh=Math.floor(Math.random()*1e6);L=m==='lig'?M.lig(n,toh):m==='gun'?M.gunluk(tarih()):m==='test'?M.olcum(toh):M.ikili(toh);
  i=0;gorun('saha');susKz();skorYaz();if(m==='lig'){soyle(SOZ.bas[n],{sure:2300});ses('gakMerak')}tur();calistir();
@@ -68,6 +70,7 @@ function skorYaz(){
  const n=mod==='test'?5:mod==='lig'?M.LIG[no].n:L.length;$('noktalar').innerHTML=Array.from({length:n},(_,q)=>'<i class="'+(izler[q]||'')+(q===izler.length?' sira':'')+'"></i>').join('');
 }
 function tur(){
+ window.HrafelGameMetrics?.stage(i+1);
  const z=L[i],T=M.TUR[z.tur];g={z,t:0,c:0,canli:false,sahteler:[],on:new Set(),iska:0,kart:0};evre='tanit';bitT=performance.now()+(k.bilir[z.tur]?i?950:1500:2100);if(!i&&mod==='lig')bitT+=900;ikiSon=null;
  $('band').hidden=true;$('sonuc').hidden=true;$('tanit').hidden=mod==='iki';const h=mod==='lig'?M.hedef(M.LIG[no].n):0,mac=h&&(sen===h-1||kz===h-1);
  $('tanitAd').textContent=mod==='test'?(i?'Bir daha':'Hazır ol'):T.ad;$('tanitKural').textContent=T.kural;$('tanitUst').textContent=mac?(sen===h-1&&kz===h-1?'Son tur':sen===h-1?'Bunu al, bitir':'Kaçırma, bitiyor'):'';ses('tur',1+i%3);
@@ -81,6 +84,7 @@ function sahteler(){
  if(g.sahte&&g.t>g.sahte.son)g.sahte=null;for(const s of g.sahteler)s.c=g.t-s.bas;g.sahteler=g.sahteler.filter(s=>s.c<s.sure);
 }
 function adim(now,dt){
+ window.HrafelGameMetrics?.sample(evre==='bekle'||evre==='canli');
  senB=Math.max(0,senB-dt*3);kzB=Math.max(0,kzB-dt*3);kzEgim+=((kzB>.4?-.2:0)-kzEgim)*Math.min(1,dt*16);sars=Math.max(0,sars-dt);simsek=Math.max(0,simsek-dt*2.4);
  for(const p of parca){p.t+=dt;p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parca=parca.filter(p=>p.t<p.s);
  if(evre==='menu'){if(!g)return;g.t=now-basT;if(!g.canli&&g.t>g.z.bekle){g.canli=true;canT=now}if(g.canli){g.c=now-canT;if(g.c>g.z.kz&&!g.kzBasti){g.kzBasti=true;kzB=1}if(g.c>1500)vitrin()}return}
@@ -153,6 +157,7 @@ function ikiBitti(kazanan,neden,basan,ms){
  if(g.z.tur==='bardak'&&neden==='gec'){g.kirikT=sonT;g.kirik=1;g.c=g.z.sure;ses('kirildi')}else if(neden==='iyi'){ses(g.z.tur==='bardak'?'tuttu':'vurus');ses('sen');titre(12)}else if(neden==='sabir')ses('sen');else{ses('yanlis');titre(45)}
 }
 function ikiSonuc(){
+ window.HrafelGameMetrics?.stop('complete');
  const w=iki[0]>iki[1]?0:1,ad=ikiAd(w);gorun('bitis');evre='son';ses('kazan');
  $('bitis').innerHTML='<h2>'+ad+' kazandı!</h2><p class="puan">'+iki[w]+' : '+iki[1-w]+'</p><button class="dugme sari iri" data-is="tekrar">Rövanş</button><div class="ikili"><button class="dugme koyu" data-is="menu">Menü</button><button class="dugme koyu" data-is="gun">Kuzgo\'ya karşı</button></div>';kuzgoSonuc(['Kaybedenle ben oynarım.','İkinizi de yenerim.'],false);
 }
@@ -193,6 +198,7 @@ function calistir(){if(donuyor)return;donuyor=true;son=performance.now();request
 const noktalar=()=>'<div class="noktalar iri-nokta" role="img" aria-label="'+sen+' tur senin, '+kz+' tur Kuzgo\'nun">'+izler.map(x=>'<i class="'+x+'"></i>').join('')+'</div>';
 function kuzgoSonuc(s,kotu){if(!window.Kuzgo)return;const d=document.createElement('div');d.className='kuzgo-sonuc';$('bitis').querySelector('h2').after(d);window.Kuzgo.kur(d,{boy:96}).soyle(s,{hal:kotu?'uzgun':'guler'})}
 function bitir(){
+ window.HrafelGameMetrics?.stop('complete');
  const y=$('bitis');susKz();gorun('bitis');evre='son';const ort=msler.length?msler.reduce((a,b)=>a+b,0)/msler.length:0;
  if(mod==='test'){
   const o=Math.round(ort),once=k.test,rekor=!once||o<once;if(rekor)k.test=o;kaydet();const r=oku(ESKI,{});if(!(+r.refleks>0)||o<r.refleks){r.refleks=o;yazK(ESKI,r)}ses(rekor?'kazan':'sen');const yer=Math.max(2,Math.min(98,(o-150)/(500-150)*100)),ky=(345-150)/350*100;
@@ -217,8 +223,8 @@ const arka=()=>{mod='';evre='menu';vitrin();calistir()};
 
 /* ---- durdurma: tur bastan baslar ---- */
 let onceki='';
-function durdur(){if(evre==='dur'||$('saha').hidden)return;onceki=evre;evre='dur';$('perde').hidden=false;window.KuzgunMusic?.setActive(false,false);$('devam').focus()}
-function surdur(){if($('perde').hidden)return;$('perde').hidden=true;window.KuzgunMusic?.setActive(true,false);calistir();if(onceki==='sonuc'){evre='sonuc';sonraki()}else tur()}
+function durdur(){window.HrafelGameMetrics?.pause();if(evre==='dur'||$('saha').hidden)return;onceki=evre;evre='dur';$('perde').hidden=false;window.KuzgunMusic?.setActive(false,false);$('devam').focus()}
+function surdur(){window.HrafelGameMetrics?.pause();if($('perde').hidden)return;$('perde').hidden=true;window.KuzgunMusic?.setActive(true,false);calistir();if(onceki==='sonuc'){evre='sonuc';sonraki()}else tur()}
 $('devam').onclick=()=>{ses('dokun');surdur()};$('bastan').onclick=()=>{ses('dokun');$('perde').hidden=true;basla(mod,no)};$('cik').onclick=()=>{ses('dokun');$('perde').hidden=true;susKz();menu()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('saha').hidden)durdur();donuyor=false}else if(evre!=='son')calistir()});
 
