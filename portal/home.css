@@ -68,3 +68,7 @@ body:not(.is-filtered) .tile-wrap:has([data-fav=plaka],[data-fav=nobet],[data-fa
 .ic{padding-inline:16px}.bugun-liste{gap:18px 14px}.bugun-liste img{height:128px;border-radius:13px}.bugun-liste strong{font-size:17px}
 .controls{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.controls::-webkit-scrollbar{display:none}.chip{flex:none}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.tile p{display:none}.tile h3{font-size:16px}.tile .info{padding:9px 40px 8px 1px;min-height:52px}.tile .art{border-radius:13px}.recent-area{padding:26px 0 24px}}
+
+/* Onaylanan 7:5 katalog kapakları: kırpmadan göster. */
+.tile .art:has(img[src^="/kapaklar/v2/"]){aspect-ratio:7/5}
+.bugun-liste img[src^="/kapaklar/v2/"]{height:auto;aspect-ratio:7/5;object-fit:contain}

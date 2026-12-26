@@ -108,7 +108,9 @@ const siradaOnayli=o=>!o.gelecek||o.nostalji||(yeniSira.has(o.yol)&&['alindi','y
 const say=d=>al(d).filter(o=>d!=='sira'||siradaOnayli(o)).length;
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
 const adimi=o=>{const a=adimlar.find(a=>a.yol===o.yol);return a?`<p class="adim${!ilk&&Date.now()-ms(a)<18e4?' taze':''}">${e(a.adim)}<small>${zaman(ms(a))} yazıldı</small></p>`:''};
-const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
+const KAPAK_ESKI={"bilgi-yarismasi":"","cati-kuryesi":"","dolmus-oyunu":"/dolmus-oyunu/kapak-v3.webp","fener-ve-poyraz":"/fener-ve-poyraz/kapak-v3.webp","gunun-nobeti":"","iki-kisilik-futbol":"/iki-kisilik-futbol/kapak-v3.webp","kazi-var":"/kazi-var/kapak-v1.webp","kelime-bulmaca":"","kutu-yarismasi":"","mangala-oyna":"/mangala-oyna/kapak-v3.webp","okey-oyna":"/okey-oyna/kapak-v3.webp","plaka-oyunu":"","refleks-testi":"","sehir-dedektifi":"/sehir-dedektifi/kapak-v3.webp","serit-kacisi":"","tavla-oyna":"/tavla-oyna/kapak-v3.webp"};
+const onayli=o=>Object.hasOwn(KAPAK_ESKI,o.yol)&&(!o.resim||o.resim===KAPAK_ESKI[o.yol]||o.resim===`/kapaklar/v2/${o.yol}.webp`);
+const resim=o=>onayli(o)?`/kapaklar/v2/${o.yol}.webp`:/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
 const yeniKart=o=>`<li><b>${e(o.ad)}</b><span>${o.nostalji&&o.esin?.length?`<small style="display:block;color:#bcb8da;margin-bottom:5px">Esin: ${e(o.esin.join(' · '))}</small>`:''}${e(o.not)}</span></li>`;
 const gorevKart=(k,i)=>{
   const d=bilgi.gd[k.id],b=d&&d.durum==='bitti',t=d&&zam(d.zaman),h=k.hazir===false?'Tarif hazırlanıyor':d?GD[d.durum]:'Dot henüz görmedi';
@@ -118,7 +120,7 @@ const gorevler=()=>{const l=bilgi.gorevler.filter(k=>!k.iptal).sort((a,b)=>(a.si
   return [...l.filter(k=>!bt(k)),...l.filter(bt).slice(-3).reverse()]};
 const kart=o=>{
   const site=`/${e(o.yol)}/`,b=bekler(o),alt=[`<b>${e(o.kim)}</b>`,o.puan&&o.durum!=='yeni'?e(o.puan)+' puan':'',e(o.tarih)].filter(Boolean).join(' · ');
-  return `<article class="oyun${b?' bekler':''}"><img src="${e(resim(o))}" data-yedek="${TEMEL[o.yol]?`img/${e(o.yol)}.jpg`:'img/simge.png'}" alt="" style="object-position:${e(/^\d{1,3}%$/.test(o.odak)?o.odak:'50%')} 50%"><div>${b?'<span class="et">Onayını bekliyor</span>':''}${o.gelecek?`<span class="ad">${e(o.ad)}</span>`:`<a class="ad" href="${b?e(o.taslak):site}">${e(o.ad)}</a>`}<p class="not">${e(o.not)}</p>${o.durum==='yapim'&&!b?adimi(o):''}<p class="alt">${alt}</p>${b?`<a class="eski" href="${site}">Sitedeki eski hali</a>`:''}</div></article>`};
+  return `<article class="oyun${b?' bekler':''}"><img src="${e(resim(o))}" data-yedek="${TEMEL[o.yol]?`img/${e(o.yol)}.jpg`:'img/simge.png'}" alt="" style="object-position:${e(onayli(o)?'50%':/^\d{1,3}%$/.test(o.odak)?o.odak:'50%')} 50%"><div>${b?'<span class="et">Onayını bekliyor</span>':''}${o.gelecek?`<span class="ad">${e(o.ad)}</span>`:`<a class="ad" href="${b?e(o.taslak):site}">${e(o.ad)}</a>`}<p class="not">${e(o.not)}</p>${o.durum==='yapim'&&!b?adimi(o):''}<p class="alt">${alt}</p>${b?`<a class="eski" href="${site}">Sitedeki eski hali</a>`:''}</div></article>`};
 const liste=a=>`<div class="liste${a.length===2||a.length===4?' iki':''}">${a.map(kart).join('')}</div>`;
 const haber=t=>`<p class="haber">${t}</p>`;
 const dotSoz=()=>{const s=bilgi.simdi,o=s&&oyunlar.find(o=>o.yol===s.oyun);return !s?haber('Henüz haber vermedi. Bir oyuna başlayınca burada görünecek.'):s.durum!=='bosta'&&o?haber(`${e(o.ad)} işini ${zaman(Math.max(zam(s.basladi),zam(o.zaman)))} bitirdi, yenisine başlamadı.`):haber('Şu an bir oyunla uğraşmıyor.')};
