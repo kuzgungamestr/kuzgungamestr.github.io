@@ -10,3 +10,6 @@ Status: owner authorized enabling opt-in pilot on 26 Dec 2026; no real requests 
 Docs: https://posthog.com/docs/api/capture and https://posthog.com/docs/data/anonymous-vs-identified-events
 
 - Browser runner prepared; actual headless launch blocked because Chromium executable is absent. Mock DOM and network adapter test passed. Physical device and independent visual QA pending.
+
+## Physical QA candidate
+- Open /refleks-testi/?hrafel_qa=1 or /en/refleks-testi/?hrafel_qa=1 after the candidate is published. The banner identifies QA; separate default-off consent, separate environment=test. The GoatCounter page counter is skipped on this exact QA route; production remains unchanged. Enter via link and run normally, pause then exit; verify only aggregate test events appear. Never relabel them real players.

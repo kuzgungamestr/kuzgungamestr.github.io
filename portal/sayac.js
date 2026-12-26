@@ -9,6 +9,8 @@
   imza.src = '/portal/imza.js?v=2';
   document.head.append(imza);
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
+  // QA link does not increment real visitor counts. Production pages are unchanged.
+  if (/^\/(en\/)?refleks-testi\/$/.test(location.pathname)&&/(?:^|[?&])hrafel_qa=1(?:&|$)/.test(location.search||'')) return;
   const ADLAR = {
     '/en/': 'Kuzgun Oyun English',
     '/en/iki-kisilik-futbol/': 'Street Football',
