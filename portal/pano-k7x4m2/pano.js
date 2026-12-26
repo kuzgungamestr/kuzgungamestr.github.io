@@ -98,7 +98,11 @@ const kur=()=>{
 const once=t=>{const d=Math.max(0,Date.now()-t)/6e4,x=new Date(t);return d<1?'az önce':d<60?Math.floor(d)+' dk önce':d<360?Math.floor(d/60)+' saat önce':`${x.getDate()} ${AY[x.getMonth()]} ${String(x.getHours()).padStart(2,0)}.${String(x.getMinutes()).padStart(2,0)}`};
 const zaman=t=>`<span data-z="${t}">${once(t)}</span>`;
 const yaz=(id,k)=>{const x=$(id);if(x._k!==k){x._k=k;x.innerHTML=k}};
-const al=d=>oyunlar.filter(o=>o.durum===d),say=d=>al(d).filter(o=>d!=='sira'||!o.gelecek).length;
+const al=d=>oyunlar.filter(o=>o.durum===d);
+/* Yalnız Batuhan'ın sıraya aldığı altı yeni oyun sayaca girer; yayınlanmadan bağlantı verilmez. */
+const yeniSira=new Set(['kazi-var','kedi-kuyrugu','salkim-sacak','okul-yok','sira-altindan','caylar-sirketten']);
+const siradaOnayli=o=>!o.gelecek||(yeniSira.has(o.yol)&&['alindi','yapiliyor'].includes(bilgi.gd['eski-oyunlar']?.durum));
+const say=d=>al(d).filter(o=>d!=='sira'||siradaOnayli(o)).length;
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
 const adimi=o=>{const a=adimlar.find(a=>a.yol===o.yol);return a?`<p class="adim${!ilk&&Date.now()-ms(a)<18e4?' taze':''}">${e(a.adim)}<small>${zaman(ms(a))} yazıldı</small></p>`:''};
 const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
@@ -118,7 +122,7 @@ const dotSoz=()=>{const s=bilgi.simdi,o=s&&oyunlar.find(o=>o.yol===s.oyun);retur
 const kisi=k=>{const x=al('yapim').filter(o=>o.kim===k).sort((a,b)=>bekler(a)-bekler(b));return `<div class="kisi${x.length?'':' bos'}"><h3>${k} şu an</h3>${x.length?x.map(kart).join(''):k==='Dot'?dotSoz():haber('Şu an yapımda oyun yok.')}</div>`};
 const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.slice(0,5).map(a=>{const o=oyunlar.find(o=>o.yol===a.yol);return `<li>${o?`<b>${e(o.ad)}:</b> `:''}${e(a.adim)}<small>${e(a.kim)} · ${zaman(ms(a))}</small></li>`}).join('')}</ul>`:'';
 const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
-  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek))};
+  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(x=>x.length?`<h3>Dot’un sırası · Yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&siradaOnayli(o)))+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!siradaOnayli(o)))};
 const renk=['#ef6a50','#1fa79a','#ffc93c','#2c6fd6','#6a4bc4','#2f7d4f'],boy=[74,100,82,64,92,70,86,60,78,66,88,72,58,80,68];
 $('ana').innerHTML=G.map(([d])=>`<section class="${d}" id="${d}"></section>`).join('');
 /* Kapak acilmazsa eski kapaga don */
