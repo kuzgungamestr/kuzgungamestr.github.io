@@ -1,4 +1,11 @@
 {
-  "oyun": "salkim-sacak",
-  "adimlar": []
+  "oyun": "sekerci-dukkani",
+  "adimlar": [
+    "Kutu Kapışması, Bilgi Merdiveni ve Çatı Kuryesi oyunlarını yeniden oyna; iki tasarım kaynağını incele.",
+    "Yazısız şekerci sahnesini gör ve gerekirse yeniden çiz.",
+    "Oynanış, gerçek sipariş kutusu ve Kuzgo karşı hamlesini kur; 30 bölümü çözerek dene.",
+    "Menü, oyun, bitiş, gerçek kayıt sesleri ve arama kurallarını uygula.",
+    "Üç Kutu karşılaştırması ve yedi yayın kapısını tamamla.",
+    "Canlıda oyna, karşılaştırmayı gönder ve paneli güncelle."
+  ]
 }
