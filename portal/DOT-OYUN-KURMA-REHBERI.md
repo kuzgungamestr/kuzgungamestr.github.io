@@ -220,3 +220,27 @@ Kapı resmini "bitti" mesajına ekle. Batuhan resme bakar, test sayısına deği
 2. `portal/dot-simdi.json` dosyasına Kelime Rotası'na başladığını yaz.
 3. Kelime Rotası'nı bölüm 4'teki yapım sırasıyla baştan kur. Bitip kapıdan geçmeden başka oyuna geçme.
 4. Sonraki her oyunda bölüm 3'ü baştan uygula. Tramvayı kopyalama, o oyunun kendi yerini bul.
+
+---
+
+## Ek — Yeni oyun ve yeniden yapım için araştırma
+
+Dot2 ve bu rehberi kullanan diğer geliştiriciler, bölüm 2’deki üç oyunu oynadıktan sonra, kod yazmadan önce çözmek istediğiniz bir soruyu seçin. Aşağıdan ilgili bir veya iki kaynağı inceleyin. Çıkardığınız fikri oyunun kendi sahnesine uyarlayın. Mevcut çalışma notuna kaynak bağlantısını, aldığınız kararı ve test sonucunu kısaca yazın.
+
+Örneğin “Oyuncu sesi kapalıyken doğru hamleyi nasıl anlar?” sorusu için hareket ve erişilebilirlik örneklerine bakın. Doğru kutunun kapağını açıp ödülü görünür kılın. 390×760 ekranda sesi kapatın, yazıları gizleyin ve hamleden önceki ve sonraki görüntüleri karşılaştırın. Renk değişimini kaldırınca da sonuç anlaşılıyor mu?
+
+| Tasarım sorusu | Kaynak | Oyunda neyi dene? |
+|---|---|---|
+| İlk bakışta neye dokunulur? | [Game UI Database](https://gameuidatabase.com/) | Ana eylemi sahnede öne çıkar. İlk 10 saniyeyi yazısız dene. |
+| Simge küçükken okunuyor mu? | [Game Icons](https://game-icons.net/) | Siluetleri karşılaştır, kendi simgeni çiz ve gerçek boyutunda kontrol et. |
+| Oyuncu fondan ayrılıyor mu? | [Lospec](https://lospec.com/) | Sınırlı bir palet dene. Rehberdeki sarı kullanımını koru. |
+| Hamle ne zaman hissediliyor? | [Easings](https://easings.net/) | Aynı hareketi iki hız eğrisiyle dene. Yeni dokunuşu geciktirmeyeni seç. |
+| Ses veya renk olmadan oynanıyor mu? | [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/) | Başarı ve hatayı şekil veya konumla da göster. |
+| Karakter engeli nasıl aşacak? | [Red Blob Games](https://www.redblobgames.com/) | Açık, dolambaçlı ve kapalı yollarda rota davranışını sına. |
+| Bölüm nerede zorlaşıyor? | [Tiled](https://www.mapeditor.org/) | Engel yerleşimini taslakta değiştir, ilk hamleyi tekrar oyna. |
+| Işık efekti sahneyi iyileştiriyor mu? | [Shadertoy](https://www.shadertoy.com/) | Tekniği incele. Özgün efekti mobilde açık ve kapalı karşılaştır. |
+| Hamleye hangi gerçek ses uyuyor? | [Freesound](https://freesound.org/) | Dot kendi oyunlarında yalnızca dosya bazında CC0 olduğu doğrulanmış gerçek kayıtları kullanır. Kaynak ve lisansı kaydet. |
+| Tekrar oynayınca ne sıfırlanmalı? | [Game Programming Patterns](https://gameprogrammingpatterns.com/) | İki tur üst üste oyna. Önceki turun olayları ikinci turda tetiklenmemeli. |
+| Oyunun vaadi tek karede görünüyor mu? | [How To Market A Game](https://howtomarketagame.com/) | Tanıtım için gerçek oyundan, kararı ve riski gösteren bir an seç. |
+
+Ekran, karakter, kod ve efektleri kopyalama. Bir kaynağın listede olması kullanım izni vermez. Harici varlıklarda ticari kullanım ve atıf koşullarını doğrula. Seslerde [ses rehberi](SES-REHBERI.md), görev paylaşımında [güncel devir notları](DEVIR.md) geçerlidir. Bu ek oyun sırasını, yetkileri veya bölüm 5’teki yedi yayın ölçütünü değiştirmez.
