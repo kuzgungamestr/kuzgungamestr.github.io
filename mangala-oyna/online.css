@@ -22,3 +22,5 @@
  #result .result-title h2{font-size:44px}
  #result .set-score{font-size:52px}
 }
+
+#inviteValue{pointer-events:auto;min-height:44px;width:100%;border:1px solid #88a578;border-radius:10px;background:#304c38;color:#fff0c8;font:700 12px Rubik;padding:8px;text-overflow:ellipsis}
