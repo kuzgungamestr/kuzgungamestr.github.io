@@ -2,7 +2,7 @@
 "kelime-bulmaca": {"durum": "yeni", "zaman": "2026-12-26T02:28:50+03:00", "not": "Baştan yapıldı: tramvay harflerin üstünden gidiyor, Kuzgo harf çalıyor.", "resim": "/kelime-bulmaca/kapak-v3.webp"},
 "sehir-dedektifi": {"durum": "yeni", "zaman": "2026-12-26T02:55:19+03:00", "not": "Baştan yapıldı: haritada iğne, gerçek uzaklık ve sahte eşya ile üç vaka.", "resim": "/sehir-dedektifi/kapak-v3.webp"},
 "iki-kisilik-futbol": {"durum": "yeni", "zaman": "2026-12-26T03:27:52+03:00", "not": "Baştan yapıldı: falsolu şut, yanan pencereler ve Kuzgo ile sokak futbolu.", "resim": "/iki-kisilik-futbol/kapak-v3.webp"},
-"dolmus-oyunu": {"durum": "sira", "tarih": "25 Aralık", "not": "Sabrı azalan yolcular ve her gün yeni hat gelecek."},
+"dolmus-oyunu": {"durum": "yeni", "zaman": "2026-12-26T07:09:31+03:00", "not": "Baştan yapıldı: Ankara yokuşunda fren, yolcu sabrı ve günlük hat.", "resim": "/dolmus-oyunu/kapak-v3.webp"},
 "mangala-oyna": {"durum": "sira", "tarih": "25 Aralık", "not": "Hep aynı oynamayan rakip ve sınırlı ipucu gelecek."},
 "okey-oyna": {"durum": "sira", "tarih": "24 Aralık", "not": "Sürüklenen taşlar ve tam maç gelecek."},
 "fener-ve-poyraz": {"durum": "sira", "tarih": "25 Aralık", "not": "En az 20 oda ve yeni tehlikeler gelecek."},
