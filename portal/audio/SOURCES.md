@@ -1054,6 +1054,15 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Sitenin kendi kaydi: profil:fener/win (kaynagi bu dosyadaki fener listesinde)
 - alegemaate Water Splashes #364701, https://freesound.org/s/364701/
 
+## Klasik Tavla vapur masası gerçek ses paketi V1
+- Ferry Horn — bone666138, https://freesound.org/people/bone666138/sounds/398415/
+- Seagull trill and whine — nigelcoop, https://freesound.org/people/nigelcoop/sounds/75195/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:tavla/confirm (kaynagi bu dosyadaki tavla listesinde)
+- Sitenin kendi kaydi: profil:tavla/move (kaynagi bu dosyadaki tavla listesinde)
+- Sitenin kendi kaydi: profil:tavla/roll (kaynagi bu dosyadaki tavla listesinde)
+- The Black Sea - waves rustle — tomattka, https://freesound.org/people/tomattka/sounds/400660/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

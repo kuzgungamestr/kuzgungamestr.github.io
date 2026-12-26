@@ -1,0 +1,421 @@
+{
+  "ad": "tavla",
+  "klasor": "tavla-oyna",
+  "baslik": "Klasik Tavla vapur masası gerçek ses paketi V1",
+  "surum": 1,
+  "olaylar": {
+    "zar": {
+      "duzey": -19,
+      "enuzun": 0.5,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/roll#1",
+            "sure": 0.47,
+            "incekes": 5300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/roll#2",
+            "sure": 0.47,
+            "incekes": 5300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/roll#3",
+            "sure": 0.47,
+            "incekes": 5300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/roll#4",
+            "sure": 0.47,
+            "incekes": 5300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/roll#5",
+            "sure": 0.47,
+            "incekes": 5300
+          }
+        ]
+      ]
+    },
+    "zarDur": {
+      "duzey": -22,
+      "enuzun": 0.16,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#1",
+            "sure": 0.15,
+            "incekes": 3900,
+            "perde": 2
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#2",
+            "sure": 0.15,
+            "incekes": 3900,
+            "perde": 2
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#4",
+            "sure": 0.15,
+            "incekes": 3900,
+            "perde": 2
+          }
+        ]
+      ]
+    },
+    "pul": {
+      "duzey": -23,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#1",
+            "sure": 0.23,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#2",
+            "sure": 0.23,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#3",
+            "sure": 0.23,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#4",
+            "sure": 0.23,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#5",
+            "sure": 0.23,
+            "incekes": 4200
+          }
+        ]
+      ]
+    },
+    "kapi": {
+      "duzey": -19,
+      "enuzun": 0.35,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/confirm#1",
+            "sure": 0.27,
+            "incekes": 4200
+          },
+          {
+            "kayit": "profil:tavla/move#1",
+            "sure": 0.14,
+            "gecik": 0.09,
+            "db": -7,
+            "incekes": 3800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/confirm#2",
+            "sure": 0.27,
+            "incekes": 4200
+          },
+          {
+            "kayit": "profil:tavla/move#2",
+            "sure": 0.14,
+            "gecik": 0.09,
+            "db": -7,
+            "incekes": 3800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/confirm#3",
+            "sure": 0.27,
+            "incekes": 4200
+          },
+          {
+            "kayit": "profil:tavla/move#3",
+            "sure": 0.14,
+            "gecik": 0.09,
+            "db": -7,
+            "incekes": 3800
+          }
+        ]
+      ]
+    },
+    "kir": {
+      "duzey": -17,
+      "enuzun": 0.5,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/confirm#1",
+            "sure": 0.32,
+            "incekes": 5000,
+            "perde": -1
+          },
+          {
+            "kayit": "profil:tavla/move#2",
+            "sure": 0.18,
+            "gecik": 0.16,
+            "db": -5,
+            "incekes": 4400
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/confirm#2",
+            "sure": 0.32,
+            "incekes": 5000,
+            "perde": -1
+          },
+          {
+            "kayit": "profil:tavla/move#3",
+            "sure": 0.18,
+            "gecik": 0.16,
+            "db": -5,
+            "incekes": 4400
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/confirm#3",
+            "sure": 0.32,
+            "incekes": 5000,
+            "perde": -1
+          },
+          {
+            "kayit": "profil:tavla/move#4",
+            "sure": 0.18,
+            "gecik": 0.16,
+            "db": -5,
+            "incekes": 4400
+          }
+        ]
+      ]
+    },
+    "topla": {
+      "duzey": -20,
+      "enuzun": 0.3,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#1",
+            "sure": 0.21,
+            "incekes": 3800,
+            "perde": -2
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#3",
+            "sure": 0.21,
+            "incekes": 3800,
+            "perde": -2
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#5",
+            "sure": 0.21,
+            "incekes": 3800,
+            "perde": -2
+          }
+        ]
+      ]
+    },
+    "geri": {
+      "duzey": -24,
+      "enuzun": 0.2,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#2",
+            "sure": 0.18,
+            "incekes": 3200,
+            "perde": 2
+          }
+        ]
+      ]
+    },
+    "sec": {
+      "duzey": -25,
+      "enuzun": 0.14,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#1",
+            "sure": 0.13,
+            "incekes": 3300,
+            "perde": 3
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#3",
+            "sure": 0.13,
+            "incekes": 3300,
+            "perde": 3
+          }
+        ],
+        [
+          {
+            "kayit": "profil:tavla/move#4",
+            "sure": 0.13,
+            "incekes": 3300,
+            "perde": 3
+          }
+        ]
+      ]
+    },
+    "pas": {
+      "duzey": -25,
+      "enuzun": 0.2,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:tavla/move#5",
+            "sure": 0.16,
+            "incekes": 2500,
+            "perde": -3
+          }
+        ]
+      ]
+    },
+    "iskele": {
+      "duzey": -20,
+      "enuzun": 1.4,
+      "cesit": [
+        [
+          {
+            "kayit": "horn",
+            "bas": 0.205,
+            "sure": 1.4,
+            "incekes": 2600,
+            "kalinkes": 75,
+            "giris": 15,
+            "cikis": 220
+          }
+        ]
+      ]
+    },
+    "mars": {
+      "duzey": -14,
+      "enuzun": 2.1,
+      "cesit": [
+        [
+          {
+            "kayit": "gull",
+            "bas": 0.03,
+            "sure": 1.78,
+            "cikis": 90,
+            "incekes": 4300
+          },
+          {
+            "kayit": "horn",
+            "bas": 0.205,
+            "sure": 1.7,
+            "gecik": 0.28,
+            "db": -8,
+            "incekes": 1900,
+            "cikis": 250
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 2.25,
+      "cesit": [
+        [
+          {
+            "kayit": "horn",
+            "bas": 0.205,
+            "sure": 1.92,
+            "incekes": 3500,
+            "cikis": 170
+          },
+          {
+            "kayit": "gull",
+            "bas": 1.275,
+            "sure": 0.45,
+            "gecik": 1.4,
+            "db": -7,
+            "incekes": 4400
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -14,
+      "enuzun": 1.85,
+      "cesit": [
+        [
+          {
+            "kayit": "horn",
+            "bas": 3.1,
+            "sure": 1.8,
+            "incekes": 1500,
+            "kalinkes": 70,
+            "giris": 100,
+            "cikis": 280
+          }
+        ]
+      ]
+    }
+  },
+  "donguler": {
+    "deniz": {
+      "duzey": -31,
+      "sure": 7,
+      "kayit": {
+        "kayit": "sea",
+        "bas": 11.4,
+        "sure": 8.0,
+        "incekes": 2200,
+        "kalinkes": 75
+      }
+    }
+  },
+  "kayitlar": {
+    "sea": {
+      "ad": "The Black Sea - waves rustle — tomattka",
+      "sayfa": "https://freesound.org/people/tomattka/sounds/400660/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/the-black-sea-waves-rustle-400660.ogg"
+    },
+    "horn": {
+      "ad": "Ferry Horn — bone666138",
+      "sayfa": "https://freesound.org/people/bone666138/sounds/398415/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/ferry-horn-398415.ogg"
+    },
+    "gull": {
+      "ad": "Seagull trill and whine — nigelcoop",
+      "sayfa": "https://freesound.org/people/nigelcoop/sounds/75195/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/seagull-trill-and-whine-75195.ogg"
+    }
+  }
+}
