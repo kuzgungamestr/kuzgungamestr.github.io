@@ -1,7 +1,11 @@
 {
-  "oyun": "okey-oyna",
+  "oyun": "sekerci-dukkani",
   "adimlar": [
-    "Canlıda güncel renkleri ve soldan çekmeyi doğrula.",
-    "Okey durumunu güncelle, Şekerci Dükkânı arayüzüne dön."
+    "Menü, oyun ve bitiş arayüzünü aynı sahne üzerine kur.",
+    "Gerçek kayıt seslerini ve arama kurallarını uygula.",
+    "Telefon ve diğer boyutlarda gerçek oynanışı ve kayıtları dene.",
+    "Üç Kutu karşılaştırması yap, eksikleri gider.",
+    "Yedi yayın kapısını doğrula.",
+    "Canlıda oyna, karşılaştırmayı gönder ve paneli güncelle."
   ]
 }

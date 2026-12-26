@@ -27,6 +27,15 @@
 
 ---
 
+# 26 Aralık 18:14 TRT — Okey kullanıcı geri bildirimi DÜZELTİLDİ, CANLI
+
+- Batuhan 18:00:38'de renkleri ve soldan taş almayı bildirdi. Şekerci dalında güvenle kayıtlıydı. Güncel rehber baştan sona tekrar okundu. Eski canlı 390 masada opak düğme açık taşın üstünü örtüyordu; normal dokunma çalışıyordu fakat sürükleme yoktu.
+- Doygun yeşil çuha, lacivert, Paytone/Rubik; ayrı dört taş rengi, şerit ve dört şekil, ölçülen yazı kontrastı 5,22–17,42. Soldan gerçek taşın sayısı/rengi açık, dokun veya ıstaka gözüne sürükle; dışarı bırakınca iptal; bir defa çek, aynı taşı o tur geri atma uyarısı, önceki yığındaki taş yeniden alınabilir gibi görünmez. Gerçek fiziksel hareket, 14→15 ve 15→14.
+- Adayda 390'da iki gerçek el sonuca ve tekrar; 320 dokunma, 430 dışarı bırakınca 14 taş kaldı ve sonra dokunma, 740×390 sürükleme; kayıttan devam. Kutu üç ekran karşılaştırması ve gerçek hamle öncesi/sonrası görüldü, kullanıcıya gönderildi. 60 deterministik sol çekiş + Okey testleri PASS, SEO 0 hata/0 uyarı. 63/64 Node paketi; ilgisiz facebook-nostalji.cjs aynı eski main'de de aynı yerde başarısız, bu düzeltmenin regresyonu değil. Yeni ses/müzik, motor, kayıt, paylaşım veya kapak dosyası değiştirilmedi.
+- Yayın 70e014bba61eeab17e8367ac44addda983e0b0db, 6/6 HTTPS dosyası birebir. Canlı 390 eski el ve 20 şeker korundu; Mavi 8 18. göze sürüklendi, Siyah 10 dokunarak alındı, aynı taş atma kilidi ve başka taşa geçince atma açık doğrulandı. Fiziksel iPhone testi yok. Şekerci Dükkânı'na kaldığı yerden dön.
+
+---
+
 # 26 Aralık 17:26 TRT — Salkım Saçak REHBER YENİDEN YAPIM CANLI
 
 - Kullanıcının 16:02 düzeltme isteği: Kazı Var Astra işi, Kedi sonrası Salkım; yeni üretimler için güncel rehber a55621f araştırma ekini de içeriyor. Tam rehber 17:10 ve yayın kontrolünde son haliyle tekrar okundu. Kaynak: Game Accessibility Guidelines (renk ve yalnız sese bağlı bilgi); dört özgün desen, sepetin/dalın fiziksel hareketi, sessiz gerçek 390 turunda 260 puan ve 4 yakalama; gri ton gerçek önce/sonra farkı görünür. Renk görme engelli kişi testi değildir.
