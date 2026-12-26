@@ -1,0 +1,49 @@
+<!doctype html><html lang="en" data-sound-profile="courier"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2360">
+<title>Rooftop Courier – One-Touch Parkour Game | Kuzgun Oyun</title>
+<meta name="description" content="Jump between rooftops and glide with an umbrella. Catch Kuzgo, recover parcels and explore 20 levels or try the daily route.">
+<link rel="canonical" href="https://kuzgungames.com.tr/en/cati-kuryesi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:url" content="https://kuzgungames.com.tr/en/cati-kuryesi/">
+<meta property="og:title" content="Rooftop Courier – One-Touch Parkour Game | Kuzgun Oyun">
+<meta property="og:description" content="Jump between rooftops and glide with an umbrella. Catch Kuzgo, recover parcels and explore 20 levels or try the daily route.">
+<meta property="og:image" content="https://kuzgungames.com.tr/cati-kuryesi/paylasim-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rooftop Courier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rooftop Courier – One-Touch Parkour Game | Kuzgun Oyun">
+<meta name="twitter:description" content="Jump between rooftops and glide with an umbrella. Catch Kuzgo, recover parcels and explore 20 levels or try the daily route.">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/cati-kuryesi/paylasim-2.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/ortak.css?v=1"><link rel="stylesheet" href="/portal/oyun/kuzgo.css?v=1"><link rel="stylesheet" href="/cati-kuryesi/stil.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hrafel.com/#org", "name": "Hrafel Studio", "url": "https://hrafel.com/"}, {"@type": "WebSite", "@id": "https://kuzgungames.com.tr/#site", "name": "Kuzgun Oyun", "url": "https://kuzgungames.com.tr/", "publisher": {"@id": "https://hrafel.com/#org"}, "inLanguage": ["tr", "en"]}, {"@type": "WebPage", "url": "https://kuzgungames.com.tr/en/cati-kuryesi/", "name": "Rooftop Courier – One-Touch Parkour Game | Kuzgun Oyun", "description": "Jump between rooftops and glide with an umbrella. Catch Kuzgo, recover parcels and explore 20 levels or try the daily route.", "inLanguage": "en", "publisher": {"@id": "https://hrafel.com/#org"}, "isPartOf": {"@id": "https://kuzgungames.com.tr/#site"}, "mainEntity": {"@id": "https://kuzgungames.com.tr/en/cati-kuryesi/#game"}}, {"@type": ["VideoGame", "WebApplication"], "@id": "https://kuzgungames.com.tr/en/cati-kuryesi/#game", "name": "Rooftop Courier", "url": "https://kuzgungames.com.tr/en/cati-kuryesi/", "description": "Jump between rooftops and glide with an umbrella. Catch Kuzgo, recover parcels and explore 20 levels or try the daily route.", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "creator": {"@id": "https://hrafel.com/#org"}, "publisher": {"@id": "https://hrafel.com/#org"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}]}</script>
+<link rel="alternate" hreflang="tr" href="https://kuzgungames.com.tr/cati-kuryesi/"><link rel="alternate" hreflang="en" href="https://kuzgungames.com.tr/en/cati-kuryesi/"><link rel="alternate" hreflang="x-default" href="https://kuzgungames.com.tr/cati-kuryesi/"><link rel="stylesheet" href="/portal/language.css"><script defer src="/portal/language.js"></script></head><body>
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header class="ust"><a class="yuvar" id="geri" href="/en/" aria-label="Back to games"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="baslik" id="baslik" hidden><b id="ad"></b><span class="pk" id="paketler" role="img"></span><span class="cubuk" id="cubuk"><i id="ilerle"></i></span></div>
+<button class="yuvar" data-ses type="button" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></svg></button></header>
+
+<main id="menu" class="menu">
+ <h1>Rooftop Courier</h1>
+ <div class="manzara" id="manzara" aria-hidden="true"></div>
+ <div class="panel">
+  <button class="dugme sari iri" id="basla" type="button"><b>Play</b><small></small></button>
+  <div class="ikili"><button class="dugme koyu iki" id="bolumlerAc" type="button"><span>Levels</span><small id="paketToplam"></small></button><button class="dugme koyu iki" id="gunluk" type="button"><span>Daily route</span><small id="gunAlt"></small></button></div>
+  <div class="semsiyeler" id="semsiyeler" role="group" aria-label="Choose an umbrella"></div>
+  <div class="alt-dugmeler"><button class="duz" id="fav" type="button" aria-pressed="false">Add to favourites</button><span class="klang" role="group" aria-label="Language"><a lang="tr" hreflang="tr" href="/cati-kuryesi/" aria-label="Türkçe">TR</a><a lang="en" hreflang="en" href="/en/cati-kuryesi/" aria-current="page" aria-label="English">EN</a></span><button class="duz" type="button" data-music-toggle aria-pressed="false">♫ Music off</button></div>
+  <section class="hakkinda"><h2>How to play Rooftop Courier</h2><p>Rooftop Courier is a free one-touch runner on <a href="/en/">Kuzgun Oyun</a> by Hrafel Studio.</p><p>The courier runs automatically. Tap to jump and hold to jump higher. Tap again in the air and hold to glide with your umbrella. You can also use Space or a mouse.</p><p>Bounce off awnings and pigeons. Open the umbrella to ride the wind. Avoid chimneys and sparks. Collect three parcels per level to unlock umbrellas. Chase Kuzgo and snatch a stolen parcel back in midair.</p><p>Explore 20 levels across four districts. Everyone gets the same endless daily route. Your progress stays in this browser without an account.</p><p><a href="/en/">All games</a> · <a href="/#gizlilik">Privacy (TR)</a></p><p class="ilgili">Try these too <a href="/serit-kacisi/">Lane Escape (TR)</a> · <a href="/en/fener-ve-poyraz/">Fener and Poyraz</a> · <a href="/en/refleks-testi/">Reaction test</a></p></section>
+ </div>
+</main>
+
+<main id="harita" class="harita" hidden><h1>Levels</h1><div id="haritaIc"></div></main>
+
+<main id="saha" class="saha" hidden><p class="ipucu" id="ipucu" role="status" aria-live="polite"></p><button class="dugme yavasla" id="yavasla" type="button" hidden>Slow down</button></main>
+
+<main id="bitis" class="bitis" hidden></main>
+
+<div class="perde" id="perde" hidden><div class="pencere" role="dialog" aria-modal="true" aria-label="Game paused"><h2>Pause</h2><button class="dugme sari iri" id="devam" type="button">Continue</button><button class="dugme mavi" id="bastan" type="button">Restart</button><button class="dugme" id="hizli" type="button" aria-pressed="false">Slow mode</button><button class="dugme" id="cik" type="button">Exit</button></div></div>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/en/portal/game-audio.js?v=182"></script><script src="/en/portal/oyun/ses.js?v=6"></script><script src="/portal/oyun/kuzgo.js?v=2"></script><script src="/en/cati-kuryesi/motor.js?v=2"></script><script src="/en/cati-kuryesi/cizim.js?v=2"></script><script src="/en/cati-kuryesi/oyun.js?v=3"></script><script src="/portal/sayac.js?v=2" defer></script></body></html>

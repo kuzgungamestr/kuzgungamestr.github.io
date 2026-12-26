@@ -9,6 +9,12 @@
   document.head.append(imza);
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
   const ADLAR = {
+    '/en/': 'Kuzgun Oyun English',
+    '/en/iki-kisilik-futbol/': 'Street Football',
+    '/en/fener-ve-poyraz/': 'Fener and Poyraz',
+    '/en/refleks-testi/': 'Lightning Reflexes',
+    '/en/tavla-oyna/': 'Classic Backgammon',
+    '/en/cati-kuryesi/': 'Rooftop Courier',
     '/': 'Kuzgun Oyun ana sayfa',
     '/bilgi-yarismasi/': 'Bilgi Merdiveni',
     '/cati-kuryesi/': 'Çatı Kuryesi',
