@@ -1,0 +1,7 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#356c6b}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas><script src="dunya.js"></script><script src="cizim.js"></script><script>
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),bird=new Image();bird.src='/img/kuzgo.webp';
+const trail=[];for(let i=0;i<12;i++){let u=i*24;trail.push({id:i,kind:i%5,x:u<165?388:388-(u-165),y:u<165?395+u:560,a:u<165?-Math.PI/2:0})}
+const s={player:{x:388,y:370,a:-Math.PI/2},tail:trail,cats:[{x:355,y:280,kind:0,id:20},{x:420,y:310,kind:2,id:21},{x:415,y:700,kind:1,id:22}],bird:'stolen',preview:true,t:0};
+function paint(){let z=devicePixelRatio||1;c.width=innerWidth*z;c.height=innerHeight*z;ctx.setTransform(z,0,0,z,0,0);KediCizim.draw(ctx,s,innerWidth,innerHeight,{x:92,y:222,scale:innerWidth/650},bird)}
+bird.onload=paint;paint();addEventListener('resize',paint)
+</script></html>
