@@ -1018,6 +1018,17 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (100-CC0-SFX): switch_01
 - rubberduck (100-CC0-SFX): switch_02
 
+## Mangala Çınar altında gerçek ses paketi V1
+- Iamgiorgio, F8_wind leaves.mp3, https://freesound.org/people/Iamgiorgio/sounds/371719/
+- Kenney, Impact Sounds: impactWood_medium_001, https://kenney.nl/assets/impact-sounds
+- Kenney, Impact Sounds: impactWood_medium_002, https://kenney.nl/assets/impact-sounds
+- Kenney, Impact Sounds: impactWood_medium_003, https://kenney.nl/assets/impact-sounds
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:mangala/card (kaynagi bu dosyadaki mangala listesinde)
+- Sitenin kendi kaydi: profil:mangala/pickup (kaynagi bu dosyadaki mangala listesinde)
+- Sitenin kendi kaydi: profil:mangala/win (kaynagi bu dosyadaki mangala listesinde)
+- Yoyodaman234, dirt/gravel footstep 3, https://freesound.org/people/Yoyodaman234/sounds/223154/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

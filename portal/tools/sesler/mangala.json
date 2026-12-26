@@ -1,0 +1,473 @@
+{
+  "ad": "mangala",
+  "klasor": "mangala-oyna",
+  "baslik": "Mangala Çınar altında gerçek ses paketi V1",
+  "surum": 1,
+  "olaylar": {
+    "basla": {
+      "duzey": -20,
+      "enuzun": 0.45,
+      "cesit": [
+        [
+          {
+            "kayit": "tahta-1",
+            "sure": 0.26,
+            "incekes": 3600
+          },
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.16,
+            "gecik": 0.11,
+            "db": -8,
+            "incekes": 3500
+          }
+        ],
+        [
+          {
+            "kayit": "tahta-2",
+            "sure": 0.26,
+            "incekes": 3600
+          },
+          {
+            "kayit": "profil:mangala/card#3",
+            "sure": 0.16,
+            "gecik": 0.13,
+            "db": -9,
+            "incekes": 3500
+          }
+        ]
+      ]
+    },
+    "topla": {
+      "duzey": -23,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/pickup#1",
+            "sure": 0.23,
+            "incekes": 3700
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.01,
+            "sure": 0.12,
+            "db": -12,
+            "incekes": 2600
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/pickup#2",
+            "sure": 0.23,
+            "incekes": 3800
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.01,
+            "sure": 0.15,
+            "db": -13,
+            "incekes": 2800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#4",
+            "sure": 0.145,
+            "incekes": 3600
+          },
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.13,
+            "gecik": 0.072,
+            "db": -6,
+            "incekes": 3200
+          }
+        ]
+      ]
+    },
+    "tas": {
+      "duzey": -23,
+      "enuzun": 0.2,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/card#1",
+            "sure": 0.16,
+            "incekes": 3700
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.01,
+            "sure": 0.125,
+            "db": -13,
+            "incekes": 2600
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.16,
+            "incekes": 3600
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.02,
+            "sure": 0.14,
+            "db": -14,
+            "incekes": 2800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#3",
+            "sure": 0.17,
+            "incekes": 3900
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.015,
+            "sure": 0.13,
+            "db": -14,
+            "incekes": 2700
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#4",
+            "sure": 0.16,
+            "incekes": 3800
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.015,
+            "sure": 0.14,
+            "db": -14,
+            "incekes": 2900
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#5",
+            "sure": 0.17,
+            "incekes": 3500
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.02,
+            "sure": 0.13,
+            "db": -15,
+            "incekes": 2500
+          }
+        ]
+      ]
+    },
+    "hazine": {
+      "duzey": -20,
+      "enuzun": 0.32,
+      "cesit": [
+        [
+          {
+            "kayit": "tahta-1",
+            "sure": 0.23,
+            "incekes": 2900
+          },
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.13,
+            "gecik": 0.085,
+            "db": -8,
+            "incekes": 3500
+          }
+        ],
+        [
+          {
+            "kayit": "tahta-2",
+            "sure": 0.22,
+            "incekes": 3000
+          },
+          {
+            "kayit": "profil:mangala/card#3",
+            "sure": 0.13,
+            "gecik": 0.1,
+            "db": -9,
+            "incekes": 3700
+          }
+        ],
+        [
+          {
+            "kayit": "tahta-3",
+            "sure": 0.24,
+            "incekes": 3000
+          },
+          {
+            "kayit": "profil:mangala/card#4",
+            "sure": 0.13,
+            "gecik": 0.075,
+            "db": -8,
+            "incekes": 3200
+          }
+        ]
+      ]
+    },
+    "cift": {
+      "duzey": -17,
+      "enuzun": 0.68,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/pickup#1",
+            "sure": 0.62,
+            "incekes": 4300
+          },
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.14,
+            "gecik": 0.09,
+            "db": -7,
+            "incekes": 3500
+          },
+          {
+            "kayit": "tahta-1",
+            "sure": 0.2,
+            "gecik": 0.32,
+            "db": -9,
+            "incekes": 2800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/pickup#2",
+            "sure": 0.62,
+            "incekes": 4200
+          },
+          {
+            "kayit": "profil:mangala/card#3",
+            "sure": 0.14,
+            "gecik": 0.135,
+            "db": -8,
+            "incekes": 3700
+          },
+          {
+            "kayit": "tahta-2",
+            "sure": 0.2,
+            "gecik": 0.38,
+            "db": -9,
+            "incekes": 2800
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/pickup#1",
+            "bas": 0.07,
+            "sure": 0.55,
+            "incekes": 4000
+          },
+          {
+            "kayit": "profil:mangala/card#4",
+            "sure": 0.14,
+            "gecik": 0.16,
+            "db": -7,
+            "incekes": 3600
+          },
+          {
+            "kayit": "tahta-3",
+            "sure": 0.2,
+            "gecik": 0.36,
+            "db": -10,
+            "incekes": 3000
+          }
+        ]
+      ]
+    },
+    "kalan": {
+      "duzey": -19,
+      "enuzun": 0.74,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/pickup#2",
+            "sure": 0.66,
+            "incekes": 3900
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.02,
+            "sure": 0.2,
+            "gecik": 0.09,
+            "db": -12,
+            "incekes": 2400
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/pickup#1",
+            "sure": 0.65,
+            "incekes": 3700
+          },
+          {
+            "kayit": "toprak",
+            "bas": 0.01,
+            "sure": 0.19,
+            "gecik": 0.12,
+            "db": -12,
+            "incekes": 2500
+          }
+        ]
+      ]
+    },
+    "ipucu": {
+      "duzey": -24,
+      "enuzun": 0.23,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/card#4",
+            "sure": 0.19,
+            "incekes": 3200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:mangala/card#2",
+            "sure": 0.19,
+            "incekes": 3500
+          }
+        ]
+      ]
+    },
+    "yanlis": {
+      "duzey": -23,
+      "enuzun": 0.26,
+      "cesit": [
+        [
+          {
+            "kayit": "tahta-2",
+            "sure": 0.22,
+            "incekes": 2200,
+            "perde": -2
+          }
+        ],
+        [
+          {
+            "kayit": "tahta-3",
+            "sure": 0.22,
+            "incekes": 2300,
+            "perde": -2
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 2.7,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:mangala/win",
+            "sure": 2.7,
+            "cikis": 180
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -17,
+      "enuzun": 0.72,
+      "cesit": [
+        [
+          {
+            "kayit": "tahta-2",
+            "sure": 0.2,
+            "incekes": 1700,
+            "db": -3
+          },
+          {
+            "kayit": "yaprak",
+            "bas": 2.2,
+            "sure": 0.58,
+            "gecik": 0.04,
+            "db": 0,
+            "kalinkes": 120,
+            "incekes": 3000,
+            "giris": 6,
+            "cikis": 100
+          }
+        ]
+      ]
+    },
+    "yaprak": {
+      "duzey": -25,
+      "enuzun": 0.45,
+      "cesit": [
+        [
+          {
+            "kayit": "yaprak",
+            "bas": 2.2,
+            "sure": 0.42,
+            "kalinkes": 130,
+            "incekes": 4500,
+            "giris": 10,
+            "cikis": 100
+          }
+        ],
+        [
+          {
+            "kayit": "yaprak",
+            "bas": 5.0,
+            "sure": 0.42,
+            "kalinkes": 130,
+            "incekes": 4200,
+            "giris": 10,
+            "cikis": 100
+          }
+        ]
+      ]
+    }
+  },
+  "donguler": {
+    "ruzgar": {
+      "duzey": -32,
+      "sure": 6,
+      "kayit": {
+        "kayit": "yaprak",
+        "bas": 2,
+        "sure": 7,
+        "kalinkes": 100,
+        "incekes": 4500
+      }
+    }
+  },
+  "kayitlar": {
+    "tahta-1": {
+      "ad": "Kenney, Impact Sounds: impactWood_medium_001",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_001.ogg"
+    },
+    "tahta-2": {
+      "ad": "Kenney, Impact Sounds: impactWood_medium_002",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_002.ogg"
+    },
+    "tahta-3": {
+      "ad": "Kenney, Impact Sounds: impactWood_medium_003",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_003.ogg"
+    },
+    "toprak": {
+      "ad": "Yoyodaman234, dirt/gravel footstep 3",
+      "sayfa": "https://freesound.org/people/Yoyodaman234/sounds/223154/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/dirt-gravel-footstep-223154.ogg"
+    },
+    "yaprak": {
+      "ad": "Iamgiorgio, F8_wind leaves.mp3",
+      "sayfa": "https://freesound.org/people/Iamgiorgio/sounds/371719/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/wind-leaves-371719.ogg"
+    }
+  }
+}
