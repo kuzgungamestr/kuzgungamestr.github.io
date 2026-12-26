@@ -31,3 +31,39 @@ header button[data-sound-toggle],header button[data-music-toggle]{width:auto;max
 .result-sheet button.primary{background:#ffd23f}.result-sheet h2{color:#ffe78c;letter-spacing:0}
 #incoming.can-take .incoming-caption::after{content:"Dokun / sürükle";display:block;font-size:8px;color:#d6eacd;font-weight:600;margin-top:2px}
 @media(max-width:340px){#incoming.can-take .incoming-caption::after{font-size:7.5px}#turn{font-size:11px}}
+
+/* PC: the rack is a physical object with proportional tiles, not a stretched grid. */
+@media(orientation:landscape) and (min-width:900px) and (min-height:520px){
+  #stage{width:min(100%,calc(100dvh * 1.42),1280px)}
+  #stage[data-view=play]::before{content:"";position:absolute;inset:0 0 0 54%;background:radial-gradient(ellipse at 50% 52%,#315449 0%,#203e3d 55%,#192e39 100%);border-left:5px solid #ac7b4a;box-shadow:inset 0 0 0 9px #182d3866}
+  .rack-area{left:56%;right:2%;top:55%;bottom:auto;transform:translateY(-50%);grid-template-rows:auto 48px;padding:12px;border-width:8px}
+  .rack{grid-template-rows:repeat(2,auto);gap:9px 4px;padding:4px;align-content:start}
+  .rack .slot{aspect-ratio:0.68;min-height:0;height:auto}
+  .rack .tile{height:100%;width:100%;font-size:clamp(20px,2.1vw,31px)}
+  .rack .tile small{font-size:10px}
+  #turn{position:absolute;top:20%;left:104%;right:auto;width:81%;max-width:none;padding:10px;font-size:15px}
+  #stage[data-view=play] .world{width:54%;right:46%}
+  #stage[data-view=play] .world header{padding:8px 12px}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:520px){
+  #stage{width:min(100%,170dvh,1450px);container-type:inline-size}
+  #stage[data-view=play] .world{width:min(53cqw,73dvh);right:auto}
+  #stage[data-view=play]::before{left:min(53cqw,73dvh)}
+  .rack-area{left:calc(min(53cqw,73dvh) + 2cqw);right:2cqw;top:54%}
+  #turn{left:calc(100% + 2cqw);width:calc(96cqw - min(53cqw,73dvh));top:17%}
+  .rack .tile{font-size:clamp(22px,2.5vw,36px)}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:520px){
+  #stage[data-view]::before{content:"";position:absolute;inset:0 0 0 min(53cqw,73dvh);background:radial-gradient(ellipse at 50% 52%,#315449 0%,#203e3d 55%,#192e39 100%);border-left:5px solid #ac7b4a;box-shadow:inset 0 0 0 9px #182d3866}
+  #stage[data-view] .world{width:min(53cqw,73dvh);right:auto}
+  #stage[data-view=menu] #menu{width:100cqw;right:auto}
+  #stage[data-view=menu] .menu-title{top:14%;left:calc(min(53cqw,73dvh) + 3cqw);right:3cqw}
+  #stage[data-view=menu] .menu-bottom{top:42%;left:calc(min(53cqw,73dvh) + 3cqw);right:3cqw;max-width:none;padding:18px}
+  #stage[data-view=result] #result{left:min(53cqw,73dvh);padding:14px;align-items:center;background:transparent}
+  #stage[data-view=result] .result-sheet{max-width:100%;max-height:94%}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:520px){
+  .result-sheet .reveal-row{min-height:40px;gap:3px;padding:4px}
+  .result-sheet .reveal-row .tile{max-width:38px;height:clamp(30px,3.6cqw,44px);font-size:clamp(12px,1.45cqw,18px)}
+  .result-sheet .reveal-row .tile small{font-size:7px}
+}
