@@ -49,3 +49,25 @@ for(const [i,[,path,name,description]] of cards.entries()){
   assert(en.includes('data-game-id="'+ids[i]+'" href="'+path+'"') || en.includes('data-game-id="'+ids[i]+'" href="/en'+path+'"'));
 }
 console.log('PASS static cards and JSON-LD',cards.length);
+
+// Keep the platform identity consistent across both localized catalogues.
+for (const [html,lang,pathname] of [[tr,'tr','/'],[en,'en','/en/']]) {
+  const nodes=JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])['@graph'];
+  const byType=type=>nodes.find(n=>n['@type']===type);
+  const site=byType('WebSite'), page=byType('CollectionPage'), games=byType('ItemList');
+  assert.equal(site.name,'Kuzgun Oyun');
+  assert(!site.alternateName.includes('Kuzgun Games'));
+  assert(site.alternateName.includes('Kuzgun Games by Hrafel Studio'));
+  assert.equal(site.publisher['@id'],'https://hrafel.com/#org');
+  assert.equal(byType('Organization')['@id'],site.publisher['@id']);
+  assert.equal(page.publisher['@id'],site.publisher['@id']);
+  assert.equal(page.isPartOf['@id'],site['@id']);
+  assert.equal(page.inLanguage,lang);
+  assert.equal(page.url,'https://kuzgungames.com.tr'+pathname);
+  assert(html.includes('rel="canonical" href="'+page.url+'"'));
+  assert(page.name.includes('Hrafel Studio') && html.includes('<title>'+page.name+'</title>'));
+  assert(html.includes('name="description" content="'+page.description+'"'));
+  assert.equal(page.mainEntity['@id'],games['@id']);
+  assert.equal(games.numberOfItems,games.itemListElement.length);
+}
+console.log('PASS TR/EN platform identity and catalogue metadata');
