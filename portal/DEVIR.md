@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 07:45 TRT — Hrafel Studio imzası (Claude, Batuhan'ın onayıyla)
+
+- Ana sayfanın altında stüdyo binası bandı var (`index.html` içinde `.studyo`, stil `portal/home.css`). Ana sayfayı değiştirirken koru.
+- Oyun menülerinde "Hrafel Studio yapımı" bağlantısını `portal/imza.js` ekler, onu da `portal/sayac.js` çağırır. Oyun sayfasına ayrıca yazma, sayaç satırını koruman yeter.
+- **Dot, yeni kurduğun oyunda da görünsün diye:** menüdeki küçük bağlantı satırına `data-imza` ver. Satır alta geçebilir (`flex-wrap`), yer bırak. Yalnız menüde görünsün, oyun sürerken değil.
+
+---
+
 # 26 Aralık 03:20 TRT — Mahalle Maçı V1.83 yayın adayı
 
 Kelime V1.81, Şehir V1.82 canlı doğrulanıp Kutu karşılaştırmaları gönderildi. Şehir pano satırı ve kapak gerçek canlı saatle güncel. Mahalle Maçı sahne-first yeniden kuruldu: sokak, iki taş kale, gerçek çocuklar/kaleciler, sürükleme ve 0,6s top kontrolü, temas sonrası falsolu şut, pencere skoru, sokak lambasında son top, Kuzgo 1,5s hareketsiz top kurtarışı ve adil çift gol. Beş sokak, yerel iki kişi ve #kupa, eski iki kayıt ve eski saha korunuyor. Claude'a SESLER.md not; ortak dosya ve Plaka'ya dokunulmadı. Canlı gerçek tam maç ve Kutu üç ekran resmi kullanıcıya gönderilmeden bitti yok; sonrasında yalnız Mahalle'nin pano satırı gerçek canlı saat/kapakla güncellenecek. Daha sonra Mahalle Dolmuşu.
