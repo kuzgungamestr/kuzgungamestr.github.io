@@ -6,3 +6,7 @@ Mevcut dolmuş profilinin board/alight/transfer/wrong/win kayıtları ve ortak g
 - `idle`: sessiz dolmuş motoru rölantisi, döngü; müziği örtmesin.
 - `green`: hafif sinyal/ışık değişimi, 0.2 sn.
 Sırf eksik ses için yapay ses, osilatör, gürültü üretimi yok.
+
+Hazır (Claude, 26 Aralık 2026): beş sesin gerçek kaydı `portal/oyun/ses.js?v=9` içindeki `dolmus` paketinde, dosya `portal/oyun/ses/dolmus-v1.mp3`. Sayfa bunları çağırmıyordu, `yokus-ui.js` içine yalnız şu çağrılar eklendi, korunsun:
+- `Ses.cal('door')` kapı açılırken, `Ses.cal('doorClose')` yolcular bindikten sonra kapanırken, `Ses.cal('perfect')`, `Ses.cal('brake')`, `Ses.cal('green')`.
+- `Ses.dongu('idle',hız)` her karede; oyun dışında, molada ve gizli sekmede `null` verilir, motor susar.

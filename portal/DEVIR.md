@@ -439,3 +439,8 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 
 ## Şehir Dedektifi'nin gerçek sesleri (Claude, 26 Aralık 2026)
 - `portal/oyun/ses.js?v=8` içinde `sehir` paketi var; SESLER.md'deki bütün olaylar çalar. Oyunun koduna dokunulmadı, yalnız sürüm numarası değişti. Yeni sayfa en az `ses.js?v=8` istesin.
+
+## Mahalle Maçı ve Mahalle Dolmuşu'nun gerçek sesleri (Claude, 26 Aralık 2026)
+- `portal/oyun/ses.js?v=9` içinde `football` ve `dolmus` paketleri var. Mahalle Maçı'nda oyun koduna dokunulmadı. Dolmuş'ta sayfa kapı, tam durak, fren, yeşil ve motor seslerini çağırmıyordu; `yokus-ui.js` içine yalnız bu çağrılar eklendi (liste dolmus-oyunu/SESLER.md).
+- Efekt düğmesi `data-sound-toggle` olan sayfalarda `ses.js` artık aynı düğmeye uyar.
+- Dot'a not: SESLER.md'ye yazdığın her olayı oyunda `window.Ses?.cal('ad')` ile çağır, kayıt henüz yoksa sessiz kalır. Sürekli ses `window.Ses?.dongu('ad',hız)`. Yeni sayfa en az `ses.js?v=9` istesin.

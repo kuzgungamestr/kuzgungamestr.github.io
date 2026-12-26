@@ -65,12 +65,13 @@ $('back').onclick=e=>{if(view==='menu')return;e.preventDefault();if(view==='resu
 function pause(){if(view!=='play'||paused)return;paused=true;clearHold();persist();$('pauseDialog').showModal();music()}
 $('resume').onclick=()=>{$('pauseDialog').close()};$('pauseDialog').onclose=()=>{paused=false;last=performance.now();music()};$('exitTrip').onclick=()=>{persist();$('pauseDialog').close();setView('menu')};
 function handle(e){
- if(e.type==='perfect')showMessage(phrase('perfect'),'good');
- else if(e.type==='service'){if(!e.perfect)showMessage(phrase('service'),'good');sound(e.alight&&e.board?'transfer':e.alight?'alight':e.board?'board':'');persist();}
- else if(e.type==='hardBrake'){showMessage(phrase(e.type),'bad')}
+ if(e.type==='perfect'){showMessage(phrase('perfect'),'good');window.Ses?.cal('perfect')}
+ else if(e.type==='door')window.Ses?.cal('door');
+ else if(e.type==='service'){if(!e.perfect)showMessage(phrase('service'),'good');sound(e.alight&&e.board?'transfer':e.alight?'alight':e.board?'board':'');window.Ses?.cal('doorClose');persist();}
+ else if(e.type==='hardBrake'){showMessage(phrase(e.type),'bad');window.Ses?.cal('brake')}
  else if(e.type==='missedStop'||e.type==='walkAway'){showMessage(phrase(e.type),'bad');sound('wrong');persist()}
  else if(e.type==='scout'){showMessage(phrase('scout'));window.Ses?.cal('kanat');persist()}
- else if(e.type==='manualDoor'||e.type==='traffic'||e.type==='green')showMessage(phrase(e.type))
+ else if(e.type==='manualDoor'||e.type==='traffic'||e.type==='green'){showMessage(phrase(e.type));if(e.type==='green')window.Ses?.cal('green')}
  else if(e.type==='fork')persist();
  else if(e.type==='finish'||e.type==='lose'||e.type==='timeout'){endTrip();}
 }
@@ -112,6 +113,7 @@ window.addEventListener('hashchange',()=>{if(location.hash!==initialHash)locatio
 function draw(now){
  let dt=Math.min(.1,(now-last)/1000);last=now;worldT+=dt;
  if(view==='play'&&!paused&&!document.hidden&&s){D.tick(s,dt,pressed||keyHeld);for(const e of s.events.filter(e=>e.seq>lastSeq)){lastSeq=e.seq;handle(e)}if(s.state!=='playing'&&view==='play')endTrip();if(worldT-lastPersist>1.5){persist();lastPersist=worldT}updateHUD()}
+ window.Ses?.dongu(view==='play'&&!paused&&!document.hidden&&s?.state==='playing'?'idle':null,1+(s?.v||0)/D.MAX*.45);
  const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const active=view==='play'&&s,end=view==='result'&&s,st=active?D.target(s):null,d=active?D.distance(s):0,sl=active?D.slope(s):end?.14:.13;visualSlope+= (sl-visualSlope)*Math.min(1,dt*7);
  const passengers=active?s.onboard.map(p=>({...p,icon:D.stops(s).find(x=>x.id===p.dest)?.icon,lean:visualSlope+(s.bag>12?.6:0),wave:p.dest===st?.id&&d<30})):[],

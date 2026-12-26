@@ -960,6 +960,64 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (100-CC0-wood-metal-SFX): wood_cracking_01
 - rubberduck (80-CC0-RPG-SFX): book_01
 
+## Mahalle Maçı yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 1
+- Bird Flap B 02 (Adam_N), https://freesound.org/s/330965/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crow (konstantinusz), https://freesound.org/s/348192/
+- Hand slaps wall clap (morganveilleux), https://freesound.org/s/389990/
+- Kenney, Impact Sounds: impactPunch_medium_000
+- Kenney, Impact Sounds: impactPunch_medium_001
+- Kenney, Impact Sounds: impactPunch_medium_002
+- Kenney, Impact Sounds: impactPunch_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, RPG Audio: dropLeather
+- Kenney, RPG Audio: handleSmallLeather
+- Kenney, RPG Audio: handleSmallLeather2
+- Kenney, RPG Audio: metalLatch
+- Outdoor Basketball Shot (fattirewhitey), https://freesound.org/s/381410/
+- Small crowd cheering (HowardV), https://freesound.org/s/264377/
+- Soft Chilled Crickets Field Recording (rayjensen), https://freesound.org/s/202749/
+- Versilian Community Sample Library: Main_BallWhistle_Long-001
+- Wings2 (Godowan), https://freesound.org/s/240469/
+- rubberduck (100-CC0-SFX): switch_01
+- site arsivi portal/sfx/ball-kick1.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+- site arsivi portal/sfx/ball-kick2.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+- site arsivi portal/sfx/ball-kick3.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+
+## Mahalle Dolmuşu yeni sürüm
+- Ben Burnes (BB_Retail Therapy Sample Pack): Crinkle Plastic 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Crinkle Plastic 4
+- Ben Burnes (BB_Retail Therapy Sample Pack): Muted Rolling 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Muted Rolling 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 1
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 2
+- Engine idle (Pól), https://freesound.org/s/385929/
+- Glass Slider Door Closet (afleetingspeck), https://freesound.org/s/151179/
+- Kenney, Impact Sounds: impactMetal_heavy_000
+- Kenney, Impact Sounds: impactMetal_heavy_001
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_004
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Tram Budapest (freesoundjon01), https://freesound.org/s/322203/
+- Van door (LOVEBURD), https://freesound.org/s/329624/
+- rubberduck (100-CC0-SFX): switch_01
+- rubberduck (100-CC0-SFX): switch_02
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

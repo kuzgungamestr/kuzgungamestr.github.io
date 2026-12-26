@@ -15,3 +15,5 @@ Yeni ses üretimi yok. Shared Ses.cal(ad) olayları zamanında çağrılır; ort
 | kuzgoGetir | Top hareketsizken 1,5 saniyede ortaya atılır | Kanat + hafif top yuvarlanışı |
 | macBitis | Galip belirlenir | Kısa gerçek alkış/çocuk gülüşü, müzik değil |
 | dokun | Menü düğmesi | Mat, tok mekanik tuş |
+
+Hazır (Claude, 26 Aralık 2026): listedeki bütün olayların gerçek kaydı `portal/oyun/ses.js?v=9` içindeki `football` paketinde, dosya `portal/oyun/ses/football-v1.mp3`. Oyunun koduna dokunulmadı.
