@@ -20,7 +20,7 @@ const games=[
 {id:'okey',title:'Kahve Masası: Okey',cat:'Masa',type:'Okey',art:'<img src="/okey-oyna/kapak.svg" alt="">',desc:'Üç rakip, gerçek taşlar ve klasik okey.',href:'/okey-oyna/'},
 {id:'tavla',title:'Klasik Tavla',cat:'Masa',type:'İki kişilik',art:'<img src="/tavla-oyna/kapak.svg" alt="">',desc:'Gerçek tavla kuralları. Arkadaşına veya bilgisayara karşı.',href:'/tavla-oyna/'},
 {id:'mangala',title:'Mangala',cat:'Masa',type:'İki kişilik',art:'<img src="/mangala-oyna/kapak.svg" alt="">',desc:'48 taş, iki hazine. Tek kişi veya iki kişi.',href:'/mangala-oyna/'},
-{id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak.svg" alt="">',desc:'Aynı cihazda arkadaşına karşı veya tek kişilik futbol.',href:'/iki-kisilik-futbol/'},
+{id:'mahalle',title:'Mahalle Maçı',cat:'İki kişilik',type:'Futbol',art:'<img src="/iki-kisilik-futbol/kapak-v3.webp?v=1" alt="">',desc:'İki taş kale, falsolu şutlar, yanan apartman pencereleri. Tek veya iki kişi.',href:'/iki-kisilik-futbol/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kelime-bulmaca/kapak-v3.webp?v=1" alt="">',desc:'Altı kelime, altı durak. Rayları döşe, Kuzgo’nun çaldığı harfi al.',href:'/kelime-bulmaca/'},
 {id:'eslestir',archived:true,title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
 {id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/refleks-testi/kapak.svg?v=2" alt="">',desc:'Kuzgo’dan önce bas: 7 çeşit hızlı tur, refleks testi ve iki kişilik mod.'},

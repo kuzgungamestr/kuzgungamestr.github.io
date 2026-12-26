@@ -1,3 +1,7 @@
+# 26 Aralık 03:20 TRT — Mahalle Maçı V1.83 yayın adayı
+
+Kelime V1.81, Şehir V1.82 canlı doğrulanıp Kutu karşılaştırmaları gönderildi. Şehir pano satırı ve kapak gerçek canlı saatle güncel. Mahalle Maçı sahne-first yeniden kuruldu: sokak, iki taş kale, gerçek çocuklar/kaleciler, sürükleme ve 0,6s top kontrolü, temas sonrası falsolu şut, pencere skoru, sokak lambasında son top, Kuzgo 1,5s hareketsiz top kurtarışı ve adil çift gol. Beş sokak, yerel iki kişi ve #kupa, eski iki kayıt ve eski saha korunuyor. Claude'a SESLER.md not; ortak dosya ve Plaka'ya dokunulmadı. Canlı gerçek tam maç ve Kutu üç ekran resmi kullanıcıya gönderilmeden bitti yok; sonrasında yalnız Mahalle'nin pano satırı gerçek canlı saat/kapakla güncellenecek. Daha sonra Mahalle Dolmuşu.
+
 # 26 Aralık 02:50 TRT — Şehir Dedektifi V1.82 yayın adayı
 
 Kelime V1.81 canlı ve görsel gönderildi; Şehir 37 il ile sahne-first yeniden kuruldu. Harita iğnesi, gerçek yaklaşık uzaklık/yön ve kırmızı ip, dört eşya (ilk gerçek, bir başka ilden), şehir açılır ve Kuzgo bavulla çıkar; süre yok, sahte +30, üç bavul toplu. Yeni kayıt yalnız ilk günlük, eski iki anahtar ve eski URL eski.html ile korunur. Yedi oyun sırası değişmez. Canlı test ve karşılaştırma tesliminden önce tamamlandı işareti yok. Claude'a not: SESLER.md yeni oyun ses anları; ortak ses ve Plaka'ya dokunulmadı.

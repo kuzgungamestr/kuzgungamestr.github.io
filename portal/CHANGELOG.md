@@ -1,5 +1,12 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## V1.83 · Mahalle Maçı — sokakta falsolu futbol (26 Aralık 2026)
+- Artık iki numaralı pul değil: akşam sokağı, dört oyuncu/kaleci, iki taş kale, fırın, çamaşır ipi, park etmiş araba. Atılan golde takımın apartmanında pencere yanar. Sokak lambası son topu bildirir, bitişte kazananın pencereleri yanar.
+- Tek parmakla sürükle, 0,6s top kontrolü, temas sonrası gerçek hız ve kavisle şut, rakip kaleciler, beş farklı sokak. Son golde yarım hız ve daha güçlü görsel tepki. Kuzgo 1,5s ölü topu geri getirir, altı saniyelik adil sektirme çift gol fırsatı.
+- Tek/iki kişi, Sokak Kupası #kupa (iki galibiyet), eski iki kayıt anahtarı ve eski saha korunur. Yeni kayıt ayrı, favori ve son oynananlar aynı. Gerçek sahne kapağı ve sosyal kart, SESLER.md Claude'a not.
+- 200 gürültülü girişli model maçı, falsolu şut A/B, gerçek iki dokunuş, kupa tamamlanışı ve beş ekran ölçüsü. Canlı doğrulama yayın sonrasında.
+
+
 ## V1.82 · Şehir Dedektifi — dedektif masası (26 Aralık 2026)
 - Tek lambalı gece masası, doğal il haritası, fiziksel paket ve dört eşya; il büyüteci, iğne, yanlışta gerçek yaklaşık kilometre/yön ve kopan ip, doğru il açılır kâğıt sahnesi ve bavullu Kuzgo.
 - 37 kaynaklı il, ilk hafta 21 farklı il, üç günlük vaka; eşya −20, yanlış iğne −15 (min10), sahte eşya +30, süre yok. Üç bavul toplu doğrulama, harita koleksiyonu, ilk günlük puan değişmez; yarım kalan günlük tur yenilemede devam eder, alıştırma onu silmez.
