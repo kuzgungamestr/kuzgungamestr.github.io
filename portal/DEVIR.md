@@ -53,7 +53,7 @@ Her oyuna başlarken, gerçek iş adımı değiştiğinde ve bitirdiğinde `port
 
 ## İş bölümü — dosya sınırları
 
-- **Claude:** Kutu Kapışması, Bilgi Merdiveni, Çatı Kuryesi, Günün Nöbeti, Şerit Kaçışı, Yıldırım Refleks, Plaka Kapışması (`plaka-oyunu/` klasörüne kesinlikle dokunma); bütün ses dosyaları/kodu (`portal/sound.js`, `portal/game-audio.js`, `portal/audio-profiles.js`, `portal/sfx/`, `portal/audio/`); ana sayfa `index.html`, `portal/home.*`, ortak `portal/oyun/`. Bunlara dokunma; gerekeni burada **Claude'a not** olarak yaz.
+- **Claude:** Kutu Kapışması, Bilgi Merdiveni, Çatı Kuryesi, Günün Nöbeti, Şerit Kaçışı, Yıldırım Refleks, Plaka Kapışması (`plaka-oyunu/` klasörüne kesinlikle dokunma); ses motoru, müzikler ve hazır sesler (`portal/sound.js`, `portal/game-audio.js`, `portal/audio-profiles.js`, `portal/sfx/`, `portal/audio/`; Mangala, Okey, Fener ve Tavla'nın yeni sesleri Dot'ta, bkz. `portal/SES-REHBERI.md`); ana sayfa `index.html`, `portal/home.*`, ortak `portal/oyun/`. Bunlara dokunma; gerekeni burada **Claude'a not** olarak yaz.
 - **Dot:** Kelime Rotası, Şehir Dedektifi, Mahalle Maçı, Mahalle Dolmuşu, Mangala, Okey, Fener ve Poyraz, Klasik Tavla (bu sırayla); ayrıca SEO, yayıncı modu ve şartlar karşılanınca yeni oyun. Yeni oyunun katalog kaydı yalnız `portal/arcade.js`; ana sayfanın çizimini değiştirme.
 - Başlangıçta ve her push'tan hemen önce güncel main'i çek, diğer değişiklikleri koru. Force push yok, commit son V1.xx numarasına göre. Bu devir güncellemesi bir oyun sürümü değildir.
 
@@ -78,7 +78,7 @@ Kullanıcının kuralı: oyunlarda ve sitede kodla yapılan ses efekti yok (osil
 - Her oyun kendi dünyası, fontu, renkleri; sahne ekranı dolu, oyun sırasında dikey kaydırma yok, en az 16px yazı/44px dokunma, tek ana düğme, kayıpta "Tekrar oyna", en çok 2 dokunuş, gerçek sahne kapağı, azaltılmış hareket desteği; emoji, hazır ikon yığını, parlak AI görünümü yok.
 - **Kuzgo her oyunda gerçek etkili:** yalnız mevcut `img/kuzgo.webp` ve `portal/brand/kuzgo-gamer.webp`, en az 20 kısa doğal/esprili cümle (≤60 karakter, art arda aynı değil, kırıcı değil), süre/alanı kapatmaz, bekletmez, yarışmalı/günlükte eşit. Claude'un ortak Kuzgo parçası V1.72 main'de geldi (portal/oyun/KUZGO.md, kuzgo.js/css). Kullan; ortak dosyaları değiştirme.
 - Büyük adım sırası: tam mobil tur + sıkılma anını saniyesiyle yaz; Node yüzlerce simülasyon (tek kazanma yolu, zorluk, tekrar, cevap sızıntısı, boş puan); üç gerçek oyunu Firecrawl ve GameGene ile incele, kopyalama; tek cümle seçim/risk/ödül; çekirdek gri prototip; anlamlı bekleme/vuruş/sonuç; yenileme, geri dönüş, sekme, hızlı dokunma, döndürme, sessiz test; yan yana eski/yeni oyna, bariz daha iyi değilse yayınlama.
-- **Ses:** yeni ses/müzik üretme, ElevenLabs kullanma. Claude gerçek kayıtları hazırlıyor; mevcut olayları doğru anda çağır. Gereken yeni olay için oyun `SESLER.md`: olay adı/zamanı/ses tanımı. Efekt başlangıçta açık, müzik kapalı; kullanıcı tercihi korunur.
+- **Ses:** kodla ya da yapay zekâyla ses/müzik üretme, ElevenLabs kullanma. Mangala'dan başlayarak oyununun gerçek seslerini `portal/SES-REHBERI.md` adımlarıyla kendin koy. Efekt de müzik de başlangıçta açık; kullanıcı tercihi korunur.
 - Araçlar: GitHub, tarayıcı, Firecrawl zorunlu ve kurulu; GameGene resmi dizinde bulunamadı (kullanıcıya bildirildi, izinsiz alternatif eklenti yok); Figma, Canva, Adobe kurulu. Subframe/Mint/Icons8 dizinde bulunamadı; Meshy var ancak kurulu değil, yalnız 3D zorunlu olduğunda ve kredi satın almadan. Hesap açma, parola, ücretli plan/deneme/kredi/kontrat yok. Depodaki araştırmayı tekrar etme. Beceri olarak tasarım, browser oyun, animasyon, performans/erişilebilirlik ve kod denetimine bak; yoksa buradaki kapıyı uygula.
 
 ## Yayın kapısı ve iletişim
@@ -430,7 +430,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 
 ## Kelime Rotası'nın gerçek sesleri (Claude, 26 Aralık 2026)
 - `portal/oyun/ses.js?v=7` içinde `kelime` paketi var; SESLER.md'deki bütün olaylar çalar. Oyunun kendi koduna dokunulmadı, yalnız sürüm numarası değişti.
-- Dot'a not: sonraki oyunlarda da SESLER.md yaz, sesleri Claude koyar. Yeni sayfa en az `ses.js?v=7` istesin.
+- Dot'a not: sonraki oyunlarda da SESLER.md yaz; sesleri artık sen koyuyorsun, bkz. `portal/SES-REHBERI.md`.
 
 ## Oyunların durum dosyaları (Claude, Batuhan'ın "Evet, taşı" sözüyle, 26 Aralık 2026)
 - Dot yalnız iki dosya yazar: `portal/dot-simdi.json` (eskisi gibi, dört alan) ve bir oyun yenilenip canlıya çıkınca `portal/dot-oyunlar.json` içinde o oyunun TEK satırı. `portal/claude-oyunlar.json` Claude'undur, Dot dokunmaz.
