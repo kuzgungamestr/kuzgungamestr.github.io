@@ -16,3 +16,10 @@ dialog{border:0;border-radius:23px;background:#302b60;color:#fff;padding:22px;wi
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 @media(min-width:361px) and (max-width:679px){#controls .duo-pads{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}#controls .duo-pads button{min-width:44px}.pad{gap:3px}.pad.poyraz{gap:3px}}
+
+/* End card: make the earned score the primary number. */
+#endStats{font-size:clamp(16px,4.6vw,22px);line-height:1.34}#result .result-actions{gap:10px}#result #stars{font-size:46px}
+
+@media(min-width:1050px) and (min-height:650px) and (orientation:landscape){#hud{font-size:20px;padding:12px 17px;gap:14px;min-height:51px}#roomNo{font-size:21px}#relics i{width:16px;height:16px}#status{font-size:17px;top:76px}#mini{top:111px;width:200px}#coach,#offscreen{top:133px}#controls{width:min(830px,92vw)}#controls button{min-height:60px}.title,.result-title,#menu .menu-actions,#result .result-actions{width:min(38vw,520px)}}
+
+#endStats strong{display:block;font:400 clamp(28px,8vw,40px)/1.05 Paytone One,Rubik,sans-serif;color:#fff4d6;margin-bottom:4px}#endStats span{display:block;font:600 13px/1.3 Rubik,sans-serif}#result #stars{font-size:41px}@media(max-height:470px) and (orientation:landscape){#endStats strong{font-size:22px}#endStats span{font-size:11px}#result #stars{font-size:25px}}
