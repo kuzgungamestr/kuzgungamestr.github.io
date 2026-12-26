@@ -25,6 +25,17 @@
 
 ---
 
+# 26 Aralık 16:42 TRT — Kedi Kuyruğu REHBER YENİDEN YAPIM CANLI
+
+- Batuhan 16:02'de önce Kazı Var ve sonrasının rehbere göre yeniden denetlenmesini istedi, 16:13'te düzeltmelerden sonra kalan sıraya dönmeyi onayladı. Kazı Var devredilmiş, Dot değiştirmedi. Şekerci kaydedildi ve bekliyor.
+- Önce üç gerçek referans oyun 390×760 oynandı: Kutu 6.500 teklif, Bilgi 6/6, Çatı günlük 21 m. Üç tek cümlelik adaydan kedi halkasıyla Kuzgo'nun balığı geri bırakması seçildi. Yazısız 390×760 sahne iki kez çizilip görüldü; sonra motor ve arayüz. Eski soluk, küçük varlıklar yerine doygun su mavisi kiremit mahalle, büyük oyuncu/kediler ve mevcut Kuzgo, üç katman, hareketli aynı avlu menü/bitiş.
+- Dört görsel karşılaştırma turu ve her tur kusur düzeltmesi: gagada balık, kuşun yüzünün görünmesi, taşların sokak gibi olması, küçücük kuşun gerçek takip/kaçırma hareketi, çatı çevresi dar yol sorunu, 8 kediyle gerçek açısal halka, üst HUD'a kaçmayan kamera, kayıpta krem başlık, yalın tekrar, deniz kıyısında tekne. Gerçek tarayıcıda ilk 4–6 s sekiz kedi, gerçek balık kaçırma ve kısa kuyrukta balık iade/kedi toplamaya devam, gerçek tarayıcıda aday tur 34 puan/8 kedi/2 sefer, paylaşım ve anında tekrar. Çevreleme gerçek motor öncesi/sonrası 8/10/12/17 kedi testinde; fiziksel parmakla kusursuz halka başarısı iddia edilmez.
+- GÖRSEL KAPI: gerçek 3 ekran Kutu ile yan yana görüldü; yazısız sahne anlaşılır; balık, kuş, kuyruk ve avlu gerçekten yer değiştiriyor; Kuzgo çıkarılırsa balık çalma/geri alma kuralı yok olur; ilk saniyelerde 8 kedi, dokunarak yön verme; tekrar gerçek; 390×760 koyu `meta` ve CSS dark, yatay/dikey/masaüstü ekran kontrolleri. Fiziksel iPhone ve kulakla dinleme yapılmadı. Gerçek kayıt paketi korundu, hazır gerçek Kuzgo kanat/ötüş olayları doğru anda çağırılıyor. Müzik Claude.
+- 62/62 Node testi PASS, son motor 500 deterministik harita/200 tam tur/100 hareketsiz sıfır skor; çatı halkası çıkışı, 8/10/12/17 karşı hamle; uyarı/uçuş, avlu animasyon anı, yetersiz kuyruk kilitlenmez. Arama denetimi 0 hata, 0 uyarı; mobil PSI puanı ölçülmedi. Yeni kapak ve OG aynı dosya yolunda gerçek sahne çiziminden (840×600, 1200×630). Yeni motor eski `kayit.js` ve meydan okuma yapısını değiştirmedi.
+- Ana dal yayın 1fc7f2f96bb1ba54f96dcac1efb35cd861485316, 10/10 HTTPS dosyası birebir, gerçek canlı 390×760 tam günlük tur 41 puan/9 kedi/2 sefer/en uzun 8, paylaşım kopyalandı; yenilemede önceki 65 rekor ve ilk günlük 65 aynen. Canlı katalog kapak dosyası 840 genişlikte yüklenmiş gözlendi. Karşılaştırma resmi kullanıcıya gönderildi. Kedi yayın kapısı tamam; sırada **Salkım Saçak rehber yeniden yapımı**, sonra Şekerci.
+
+---
+
 # 26 Aralık 15:52 TRT — Salkım Saçak V1.97 CANLI
 
 - Yayın commit d9ab9648d5ee0a763d4906b1537f33cb945ef15b; 24/24 HTTPS yayın dosyası birebir. Gerçek 390×760 canlı tam tur: 40 tane başlangıç, 6 atış, 1.673 puan, en iri salkım 4, 5 sepete, 1 kavanoz, paylaşım bağlantısı açılarak hedef 1.673 doğrulandı; yeniden yükleyince ilk günlük ve rekor 1.673, 1/7 raf. Farklı ekran ölçülerinde aday gerçek etkileşim 320/390/430, 740 yatay büyük kontroller, masaüstü klavye; fiziksel cihazda test veya kulakla dinleme yapılmadı.
