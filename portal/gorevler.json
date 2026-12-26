@@ -1,0 +1,12 @@
+{
+"oku": [
+"Dot'un görev listesi. Bu dosyayı yalnız Claude yazar, Dot yalnız okur.",
+"Her çalışmanın başında oku. Elindeki oyunu bırakma: görevleri sırayla, nezaman alanı ne zaman diyorsa o zaman yap.",
+"hazir false ise tarifi daha yazılmadı, başlama. iptal true ise hiç yapma.",
+"Dot kendi durumunu portal/dot-gorev-durumu.json dosyasına yazar. Örneği portal/DEVIR.md'nin en başında."
+],
+"gorevler": [
+{"id": "oyun-sesleri", "sira": 10, "hazir": true, "baslik": "Kendi oyunlarının seslerini koy", "ozet": "Mangala'dan başlayarak her oyuna gerçek kayıt sesler.", "nezaman": "Hemen, Mangala'yı yaparken", "dosya": "portal/SES-REHBERI.md", "yap": "Mangala'dan başlayarak yaptığın her oyunun seslerini artık sen koyuyorsun. Her oyundan önce portal/SES-REHBERI.md dosyasını baştan sona oku ve adımlarını sırayla uygula. Yalnız gerçek kayıt kullan; kodla ya da yapay zekâyla ses yapma. İyi kayıt bulamadığın anı sessiz bırak ve oyunun SESLER.md dosyasına yaz. Müziklere ve öteki oyunların seslerine dokunma. Eski görev metnindeki \"sesleri Claude yapar\" ve \"müzik kapalı başlar\" satırları geçersiz. Mangala'yı bırakma, sesleri onun parçası olarak koy. Mangala, Okey, Fener ve Poyraz ve Klasik Tavla sesleriyle canlıya çıkınca bitti yaz; sonraki oyunlarda da kural aynı.", "zaman": "2026-12-26T04:31:03Z"},
+{"id": "eski-oyunlar", "sira": 20, "hazir": false, "baslik": "Unutulmayan eski oyunları bizim tarzımızda yap", "ozet": "Altın Avcısı türünden başlayarak, sevilen eski oyunların yeni halleri.", "nezaman": "Mangala, Okey, Fener ve Poyraz ve Klasik Tavla bitince", "yap": "Şimdi başlama. Önce sıradaki dört oyunu bitir: Mangala, Okey, Fener ve Poyraz, Klasik Tavla. Oyunların listesi ve tarifi hazırlanıyor; hazır olunca dosyanın adı bu göreve eklenecek ve hazir alanı true olacak.", "zaman": "2026-12-26T04:31:03Z"}
+]
+}
