@@ -6,6 +6,6 @@ const rpc=async(name:string,args:Record<string,unknown>)=>{
  const j=await r.json();if(!r.ok){const m=String(j?.message||'');throw {kind:/quota/.test(m)?'quota':/challenge unavailable/.test(m)?'missing':/stale revision/.test(m)?'stale':/too fast/.test(m)?'fast':'server'}}
  return j;
 };
-// Staging only: public ranking remains disabled while gateway and DB controls are verified.
-// Production activation requires the final verification/approval.
-Deno.serve(makeHandler({rpc,secret,enabled:false}));
+// Owner explicitly approved the JWT-protected ranking release on 27 December 00:43 TRT.
+// Private daily boards are individually enabled only after gateway verification.
+Deno.serve(makeHandler({rpc,secret,enabled:true}));
