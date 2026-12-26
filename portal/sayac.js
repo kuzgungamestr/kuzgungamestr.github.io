@@ -28,6 +28,7 @@
     '/kazi-var/': 'Kazı Var',
     '/kedi-kuyrugu/': 'Kedi Kuyruğu',
     '/salkim-sacak/': 'Salkım Saçak',
+    '/sekerci-dukkani/': 'Şekerci Dükkânı',
     '/kelime-bulmaca/': 'Kelime Rotası',
     '/kutu-yarismasi/': 'Kutu Kapışması',
     '/mangala-oyna/': 'Mangala',

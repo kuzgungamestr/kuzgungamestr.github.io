@@ -1112,6 +1112,17 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - bubble pop 3 by nomentero — nomentero, https://freesound.org/people/nomentero/sounds/744141/
 - suitcase-down-1.aif by toefur — toefur, https://freesound.org/people/toefur/sounds/288940/
 
+## Şekerci Dükkânı gerçek şekerci sesleri
+- rubberduck, 100 CC0 SFX: glass_01 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_02 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_03 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_04 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_01 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_02 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_03 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_04 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: wooded_box_open (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
