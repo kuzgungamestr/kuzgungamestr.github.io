@@ -13,6 +13,12 @@
 
 ---
 
+# 26 Aralık 13:59 TRT — Batuhan: sırayı talebe göre belirle
+
+- Kedi Kuyruğu tamamlanıp canlıda denenecek ve Kutu ile gerçek üç ekran karşılaştırması kendisine gönderilecek. Sonra Dot'un sahip olduğu sıradaki tüm oyunları tarihsel gerçek oyuncu sayıları/ilgi ve Türkiye arama talebiyle değerlendirip yüksekten düşüğe sırala. Veri bulunmayanı tahmin diye etiketle; rakip trafiği uydurma. GameGene ile üç mekanik referansını incele. Öncelik listesini kendi pano verisine yansıt; Claude/Astra dosyalarını ve sahipliklerini değiştirme. Eski sabit sıra ve Mahalle Lokantası ilk şartı yalnız sıra açısından geçersiz. Tek oyun, yayın kapısı ve kayıt kuralları aynen.
+
+---
+
 # 26 Aralık 11:44 TRT — Facebook Nostaljisi geliştirme havuzu (Batuhan'ın doğrudan kararı)
 
 - Mevcut altı oyunun sırasını kesmeden, sonrasında Facebook döneminden esinlenen **44 özgün oyun adayı / 93 tarihî referans**. Araştırma, GameGene kaynaklı kararlar, senaryolar ve ilk teslim kriterleri: portal/FACEBOOK-NOSTALJISI.md. Dot’un listesi: portal/dot-facebook-nostalji.json; geliştirme panosunda ayrı gruplar, yayınlanmamış oyuna tıklanabilir oyun bağlantısı yok.
