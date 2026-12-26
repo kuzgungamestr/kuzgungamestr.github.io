@@ -1,0 +1,732 @@
+{
+  "ad": "salkim",
+  "klasor": "salkim-sacak",
+  "baslik": "Salkım Saçak gerçek hasat sesleri",
+  "surum": 1,
+  "olaylar": {
+    "dokun": {
+      "duzey": -26,
+      "enuzun": 0.19,
+      "cesit": [
+        [
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.18,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 3600
+          }
+        ],
+        [
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.18,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 3600
+          }
+        ],
+        [
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.18,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 3600
+          }
+        ]
+      ]
+    },
+    "ger": {
+      "duzey": -31,
+      "enuzun": 0.23,
+      "cesit": [
+        [
+          {
+            "kayit": "band2",
+            "bas": 0.215,
+            "sure": 0.175,
+            "giris": 2,
+            "cikis": 55,
+            "kalinkes": 100,
+            "incekes": 4000
+          }
+        ]
+      ]
+    },
+    "sal": {
+      "duzey": -20,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "band",
+            "bas": 0.14,
+            "sure": 0.23,
+            "giris": 2,
+            "cikis": 50,
+            "kalinkes": 80
+          }
+        ],
+        [
+          {
+            "kayit": "band",
+            "bas": 2.7,
+            "sure": 0.23,
+            "giris": 2,
+            "cikis": 50,
+            "kalinkes": 75
+          }
+        ],
+        [
+          {
+            "kayit": "band",
+            "bas": 6.31,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 50,
+            "kalinkes": 70
+          }
+        ]
+      ]
+    },
+    "sek": {
+      "duzey": -25,
+      "enuzun": 0.23,
+      "cesit": [
+        [
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.22,
+            "giris": 2,
+            "cikis": 45,
+            "incekes": 5000
+          }
+        ],
+        [
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.22,
+            "giris": 2,
+            "cikis": 45,
+            "incekes": 5000
+          }
+        ],
+        [
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.22,
+            "giris": 2,
+            "cikis": 45,
+            "incekes": 5000
+          }
+        ]
+      ]
+    },
+    "deg": {
+      "duzey": -22,
+      "enuzun": 0.26,
+      "cesit": [
+        [
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6200
+          }
+        ],
+        [
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6500
+          }
+        ],
+        [
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.28,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6600
+          }
+        ]
+      ]
+    },
+    "pat": {
+      "duzey": -19,
+      "enuzun": 0.36,
+      "cesit": [
+        [
+          {
+            "kayit": "pop2",
+            "bas": 0.008,
+            "sure": 0.142,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 90
+          },
+          {
+            "kayit": "pop3",
+            "bas": 0.018,
+            "sure": 0.2,
+            "giris": 2,
+            "cikis": 30,
+            "kalinkes": 90,
+            "gecik": 0.09,
+            "db": -5,
+            "perde": 1
+          },
+          {
+            "kayit": "pop",
+            "bas": 0.755,
+            "sure": 0.13,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 85,
+            "gecik": 0.16,
+            "db": -8,
+            "perde": 2
+          }
+        ],
+        [
+          {
+            "kayit": "pop3",
+            "bas": 0.018,
+            "sure": 0.2,
+            "giris": 2,
+            "cikis": 30,
+            "kalinkes": 90
+          },
+          {
+            "kayit": "pop",
+            "bas": 0.755,
+            "sure": 0.13,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 85,
+            "gecik": 0.08,
+            "db": -4,
+            "perde": 1
+          },
+          {
+            "kayit": "pop2",
+            "bas": 0.008,
+            "sure": 0.142,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 90,
+            "gecik": 0.15,
+            "db": -7,
+            "perde": 2
+          }
+        ],
+        [
+          {
+            "kayit": "pop",
+            "bas": 0.755,
+            "sure": 0.13,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 85
+          },
+          {
+            "kayit": "pop2",
+            "bas": 0.008,
+            "sure": 0.142,
+            "giris": 2,
+            "cikis": 25,
+            "kalinkes": 90,
+            "gecik": 0.07,
+            "db": -4,
+            "perde": 1
+          },
+          {
+            "kayit": "pop3",
+            "bas": 0.018,
+            "sure": 0.2,
+            "giris": 2,
+            "cikis": 30,
+            "kalinkes": 90,
+            "gecik": 0.14,
+            "db": -7,
+            "perde": 2
+          }
+        ]
+      ]
+    },
+    "kop": {
+      "duzey": -17,
+      "enuzun": 0.42,
+      "cesit": [
+        [
+          {
+            "kayit": "twig2",
+            "bas": 0.88,
+            "sure": 0.23,
+            "giris": 2,
+            "cikis": 60,
+            "kalinkes": 100
+          },
+          {
+            "kayit": "wicker",
+            "bas": 3.25,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "gecik": 0.075,
+            "db": -9,
+            "incekes": 3500
+          }
+        ],
+        [
+          {
+            "kayit": "twig",
+            "bas": 0.39,
+            "sure": 0.23,
+            "giris": 2,
+            "cikis": 65,
+            "kalinkes": 110
+          },
+          {
+            "kayit": "wicker",
+            "bas": 14.17,
+            "sure": 0.22,
+            "giris": 2,
+            "cikis": 35,
+            "gecik": 0.075,
+            "db": -8,
+            "incekes": 3500
+          }
+        ]
+      ]
+    },
+    "sepet": {
+      "duzey": -15,
+      "enuzun": 0.9,
+      "cesit": [
+        [
+          {
+            "kayit": "basket",
+            "bas": 0.19,
+            "sure": 0.36,
+            "giris": 2,
+            "cikis": 90,
+            "kalinkes": 70
+          },
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6500,
+            "gecik": 0.1,
+            "db": -3
+          },
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.28,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6600,
+            "gecik": 0.19,
+            "db": -6
+          },
+          {
+            "kayit": "water",
+            "bas": 1.02,
+            "sure": 0.16,
+            "giris": 2,
+            "cikis": 50,
+            "gecik": 0.24,
+            "db": -11
+          }
+        ],
+        [
+          {
+            "kayit": "wicker",
+            "bas": 7.12,
+            "sure": 0.61,
+            "giris": 2,
+            "cikis": 140,
+            "incekes": 5500,
+            "kalinkes": 75
+          },
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6200,
+            "gecik": 0.03,
+            "db": -2
+          },
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.28,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6600,
+            "gecik": 0.13,
+            "db": -5
+          },
+          {
+            "kayit": "water",
+            "bas": 1.57,
+            "sure": 0.15,
+            "giris": 2,
+            "cikis": 45,
+            "gecik": 0.22,
+            "db": -10
+          }
+        ]
+      ]
+    },
+    "masa": {
+      "duzey": -18,
+      "enuzun": 0.65,
+      "cesit": [
+        [
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6200
+          },
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.28,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6600,
+            "gecik": 0.12,
+            "db": -2
+          },
+          {
+            "kayit": "squish",
+            "bas": 0,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 85,
+            "gecik": 0.06,
+            "db": -8,
+            "incekes": 3000
+          }
+        ],
+        [
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6500
+          },
+          {
+            "kayit": "hit1",
+            "bas": 0.105,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6200,
+            "gecik": 0.11,
+            "db": -3
+          },
+          {
+            "kayit": "squish",
+            "bas": 0.005,
+            "sure": 0.25,
+            "giris": 2,
+            "cikis": 80,
+            "gecik": 0.08,
+            "db": -9,
+            "incekes": 2900
+          }
+        ]
+      ]
+    },
+    "degis": {
+      "duzey": -24,
+      "enuzun": 0.24,
+      "cesit": [
+        [
+          {
+            "kayit": "hit1",
+            "bas": 0.1,
+            "sure": 0.18,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 3800
+          }
+        ],
+        [
+          {
+            "kayit": "hit2",
+            "bas": 0.035,
+            "sure": 0.19,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.19,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 4100
+          }
+        ]
+      ]
+    },
+    "cardak": {
+      "duzey": -26,
+      "enuzun": 0.48,
+      "cesit": [
+        [
+          {
+            "kayit": "wicker",
+            "bas": 27.24,
+            "sure": 0.47,
+            "giris": 2,
+            "cikis": 100,
+            "kalinkes": 110,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "wicker",
+            "bas": 23.575,
+            "sure": 0.4,
+            "giris": 2,
+            "cikis": 80,
+            "kalinkes": 110,
+            "incekes": 3800
+          }
+        ]
+      ]
+    },
+    "sure": {
+      "duzey": -29,
+      "enuzun": 0.2,
+      "cesit": [
+        [
+          {
+            "kayit": "cup",
+            "bas": 5.62,
+            "sure": 0.18,
+            "giris": 2,
+            "cikis": 60,
+            "incekes": 4500
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -16,
+      "enuzun": 1.75,
+      "cesit": [
+        [
+          {
+            "kayit": "cup",
+            "bas": 0.3,
+            "sure": 0.34,
+            "giris": 2,
+            "cikis": 75,
+            "kalinkes": 100
+          },
+          {
+            "kayit": "cup",
+            "bas": 2.15,
+            "sure": 0.38,
+            "giris": 2,
+            "cikis": 80,
+            "gecik": 0.23,
+            "db": -2,
+            "kalinkes": 80
+          },
+          {
+            "kayit": "cup",
+            "bas": 5.62,
+            "sure": 0.21,
+            "giris": 2,
+            "cikis": 65,
+            "gecik": 0.56,
+            "db": -5
+          },
+          {
+            "kayit": "paket:kedi/kazan",
+            "bas": 0.15,
+            "sure": 1.28,
+            "gecik": 0.25,
+            "db": -11,
+            "incekes": 4800,
+            "cikis": 160
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -23,
+      "enuzun": 0.72,
+      "cesit": [
+        [
+          {
+            "kayit": "wicker",
+            "bas": 7.12,
+            "sure": 0.6,
+            "giris": 2,
+            "cikis": 120,
+            "kalinkes": 100,
+            "incekes": 3600
+          },
+          {
+            "kayit": "hit3",
+            "bas": 0.035,
+            "sure": 0.28,
+            "giris": 2,
+            "cikis": 35,
+            "incekes": 6600,
+            "gecik": 0.08,
+            "db": -7
+          }
+        ]
+      ]
+    }
+  },
+  "donguler": {
+    "aksam": {
+      "kayit": {
+        "kayit": "cricket",
+        "bas": 0.35,
+        "sure": 9.25,
+        "giris": 2,
+        "cikis": 40,
+        "kalinkes": 180,
+        "incekes": 4200
+      },
+      "sure": 8,
+      "duzey": -33
+    }
+  },
+  "kayitlar": {
+    "band": {
+      "ad": "Plucking an Elastic Band by dsebeste — dsebeste",
+      "sayfa": "https://freesound.org/people/dsebeste/sounds/355041/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/355/355041_3907739-hq.mp3"
+    },
+    "band2": {
+      "ad": "Rubber Band Snap.wav by baidonovan — baidonovan",
+      "sayfa": "https://freesound.org/people/baidonovan/sounds/187354/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/187/187354_3297044-hq.mp3"
+    },
+    "basket": {
+      "ad": "suitcase-down-1.aif by toefur — toefur",
+      "sayfa": "https://freesound.org/people/toefur/sounds/288940/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/288/288940_34567-hq.mp3"
+    },
+    "cricket": {
+      "ad": "Crickets on a hot summer night. by macdaddyno1 — macdaddyno1",
+      "sayfa": "https://freesound.org/people/macdaddyno1/sounds/320061/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/320/320061_313780-hq.mp3"
+    },
+    "cup": {
+      "ad": "Glass Clink by Nightflame — Nightflame",
+      "sayfa": "https://freesound.org/people/Nightflame/sounds/397597/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/397/397597_3302499-hq.mp3"
+    },
+    "hit1": {
+      "ad": "Fruit Impact 1 by OwlStorm — OwlStorm",
+      "sayfa": "https://freesound.org/people/OwlStorm/sounds/209012/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/209/209012_140737-hq.mp3"
+    },
+    "hit2": {
+      "ad": "Fruit Impact 2 by OwlStorm — OwlStorm",
+      "sayfa": "https://freesound.org/people/OwlStorm/sounds/209015/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/209/209015_140737-hq.mp3"
+    },
+    "hit3": {
+      "ad": "Fruit Impact 3 by OwlStorm — OwlStorm",
+      "sayfa": "https://freesound.org/people/OwlStorm/sounds/209018/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/209/209018_140737-hq.mp3"
+    },
+    "pop": {
+      "ad": "Pop.wav by aaa008 — aaa008",
+      "sayfa": "https://freesound.org/people/aaa008/sounds/416513/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/416/416513_6074058-hq.mp3"
+    },
+    "pop2": {
+      "ad": "bubble pop 1 by nomentero — nomentero",
+      "sayfa": "https://freesound.org/people/nomentero/sounds/744139/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/744/744139_934979-hq.mp3"
+    },
+    "pop3": {
+      "ad": "bubble pop 3 by nomentero — nomentero",
+      "sayfa": "https://freesound.org/people/nomentero/sounds/744141/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/744/744141_934979-hq.mp3"
+    },
+    "squish": {
+      "ad": "Squish impact by Bertsz — Bertsz",
+      "sayfa": "https://freesound.org/people/Bertsz/sounds/500912/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/500/500912_6714882-hq.mp3"
+    },
+    "twig": {
+      "ad": "Twig being snapped (multiple takes) by ZoshP — ZoshP",
+      "sayfa": "https://freesound.org/people/ZoshP/sounds/552006/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/552/552006_11786132-hq.mp3"
+    },
+    "twig2": {
+      "ad": "Twigs Breaking by Elements-Library — Elements-Library",
+      "sayfa": "https://freesound.org/people/Elements-Library/sounds/683793/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/683/683793_14876768-hq.mp3"
+    },
+    "water": {
+      "ad": "Water Drips/drops by acmkyne — acmkyne",
+      "sayfa": "https://freesound.org/people/acmkyne/sounds/273331/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/273/273331_2395329-hq.mp3"
+    },
+    "wicker": {
+      "ad": "Basket Creak by sheepfilms — sheepfilms",
+      "sayfa": "https://freesound.org/people/sheepfilms/sounds/202965/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/202/202965_1027757-hq.mp3"
+    }
+  }
+}

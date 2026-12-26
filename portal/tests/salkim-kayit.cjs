@@ -1,0 +1,15 @@
+'use strict';
+const A=require('node:assert/strict'),M=require('../../salkim-sacak/motor.js'),K=require('../../salkim-sacak/kayit.js');
+let s=K.blank(),x=M.create(K.daily('2026-12-26',M.hash));x.score=100;x.bestDrop=6;x.shots=14;x.win=true;
+s=K.finish(s,x,'daily');A.equal(s.days[x.day].score,100);A.equal(s.jars.length,1);A.equal(s.best,100);A.equal(s.bestBunch,6);
+x.score=190;x.bestDrop=8;s=K.finish(s,x,'daily');A.equal(s.days[x.day].score,100);A.equal(s.jars.length,1);A.equal(s.best,190);A.equal(s.bestBunch,8);
+x.day='2026-12-25';s=K.finish(s,x,'archive');A.equal(s.jars.length,1);A.equal(s.days[x.day],undefined);
+s=K.finish(s,x,'practice');A.equal(s.jars.length,1);s=K.finish(s,x,'challenge');A.equal(s.jars.length,1);
+x.score=0;s=K.finish(s,x,'daily');A.equal(s.jars.length,1);A.equal(s.days[x.day].score,0);
+x.score=60;s=K.finish(s,x,'daily');A.equal(s.jars.length,2);A.equal(s.days[x.day].score,0);
+A.equal(K.validDay('2026-02-30'),false);A.deepEqual(K.past('2026-01-01',2),['2025-12-31','2025-12-30']);
+const link=K.challenge(4294967295,6,999999,'2026-12-26');A.deepEqual(K.parse(link),{seed:4294967295,level:6,score:999999,day:'2026-12-26'});for(const bad of ['#salkim=4294967296.6.100.2026-12-26','#salkim=1.99.100.2026-12-26','#salkim=4.1.100.2026-02-30','#salkim=1.1.9999999.2026-12-26','#x'])A.equal(K.parse(bad),null);
+const store={v:null,getItem(){return this.v},setItem(k,v){this.v=v}};A.equal(K.save(store,s),true);A.deepEqual(K.load(store),K.clean(s));store.v='{';A.deepEqual(K.load(store),K.blank());A.deepEqual(K.load({getItem(){throw Error('disabled')}}),K.blank());
+let q=K.clean({best:-5,bestBunch:999,days:{'2026-02-30':{score:10},'2026-01-10':{score:10,shots:-1}},jars:['2026-12-26','2026-12-26','bad']});A.equal(q.best,0);A.equal(q.bestBunch,0);A.equal(q.jars.length,1);A.equal(q.days['2026-01-10'].shots,0);
+A.deepEqual(K.daily('2026-12-26',M.hash),K.daily('2026-12-26',M.hash));A.notEqual(K.daily('2026-12-26',M.hash).seed,K.daily('2026-12-25',M.hash).seed);
+console.log('Daily first, unique jar, archive/practice/challenge isolation, date rollover, invalid links, storage, deterministic daily PASS');
