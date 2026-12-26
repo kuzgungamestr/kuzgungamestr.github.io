@@ -21,3 +21,5 @@
 | Kuzgo | konma/kanat/gak | hazır ortak gerçek Kuzgo paketi |
 
 Sık üç olayın üçer farklı kaydı var; kalıplaşmış tek bir ses tekrarlanmaz. Derece ve pitch gerçek kayıtların kesim/işlemidir. Kayıtların ölçümü yapıldı, kulakla dinleme henüz yapılmadı. Crickets kaydının sürekli tabanı var; ambiyans olarak -33 dB hedefe indirildi. Müzik Claude'un işi, burada eklenmedi.
+
+26 Aralık 17:17 TRT yeniden yapım: önceki CC0 paket ve tarif aynen korundu; gerçek tarayıcı sapan bırakma, patlama, dört sepet, masaya düşme ve Kuzgo olayları yeni sahnede çalıştı. Ses testinde iki gerçek MP3 (13.030/20.046 s) decode edildi; üç kısa cue ve 8 s akşam döngüsü WebAudio'da başladı, mute ve döngü durduruldu/geri geldi. 430 ekranda gerçek mute/unmute. Kulakla ve fiziksel iPhone'da dinlenmedi; müziğe değişiklik yapılmadı.

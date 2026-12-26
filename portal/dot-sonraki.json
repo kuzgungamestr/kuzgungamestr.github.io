@@ -1,9 +1,8 @@
 {
   "oyun": "salkim-sacak",
   "adimlar": [
-    "Üçüncü Kutu Kapışması görsel kıyasını yap, son eksikleri gider.",
-    "Gerçek kayıtları, mobil/masaüstü kontrolleri ve meydan okuma bağlantısını denetle.",
-    "Yedi yayın kriteri, eski kayıtlar ve arama denetimini tamamla.",
-    "Canlıda oyna, üç ekran karşılaştırmasını gönder ve paneli güncelle."
+    "Yeni dosyaların canlı siteye ulaştığını doğrula.",
+    "Canlı 390 piksel tam tur, kayıt ve paylaşımı dene.",
+    "Karşılaştırma resmini gönder, yalnız Salkım panel satırını tamamla."
   ]
 }

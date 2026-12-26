@@ -38,3 +38,33 @@ button,a{font:inherit;font-weight:600;touch-action:manipulation;-webkit-tap-high
  .land-row{display:flex;gap:8px}.land-row button,.land-secondary,.land-primary{font-size:17px;color:#fff1d3;border:0;border-radius:13px;background:#624662;min-height:48px;flex:1;box-shadow:0 3px #261a2f}.land-row button{font-size:26px;touch-action:none;user-select:none}.land-primary{font-family:Paytone,sans-serif;color:#37233d;background:#ffd14b;box-shadow:0 4px #b9862e}.land-secondary{font-size:14px}.land-panel button:disabled{opacity:.45;cursor:default}.land-panel button:active{transform:translateY(2px);box-shadow:none}.land-score{display:flex;justify-content:space-around;text-align:center;color:#f4dba9;font-size:12px}.land-score b{display:block;color:#ffce5a;font:26px Paytone,sans-serif;margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(orientation:landscape) and (max-height:490px){#game{box-shadow:0 0 0 1px #6e4c58}}
+
+/* Rehber v2: one full-bleed world, shared deep palette and CTA only. */
+:root{--plum:#1b1846;--deep:#17143b;--light:#fff6df;--yellow:#ffd23f;--panel:#39316a;--shadow:#110e2b;background:#1b1846}
+body{background:#1b1846}
+#game{background:#1b1846;box-shadow:none}
+.screen.menu{background:linear-gradient(180deg,#1b1846c0 0,#1b184640 18%,transparent 32%,transparent 59%,#1b1846b0 70%,#1b1846 79%)}
+.circle{position:relative;background:#1b1846e8;border:0;box-shadow:0 3px #110e2b85;color:#fff}
+.wordmark{padding:0}.wordmark h1{font-size:15cqw;line-height:.91;color:#fff;text-shadow:0 1.2cqw #1b1846}.wordmark h1 em{color:#fff}.wordmark p{margin:2.6cqw 0 0;font-weight:600}
+.bottom{background:#1b1846;border-radius:7cqw 7cqw 0 0;box-shadow:none;padding:3.5cqw 4.4cqw}
+.primary{background:#ffd23f;color:#1b1846;box-shadow:0 1.5cqw #c38a22;font-size:7cqw}
+.minor{background:#39316a;color:#fff;border:0;box-shadow:0 .9cqw #23204f;font-size:3.8cqw}.minor small{color:#e4dffa}
+.links{color:#ddd4f1}.links button,.links a,.links span{color:#ddd4f1}
+.hud{background:#1b1846e9;box-shadow:none;padding:1.8cqw 2cqw;gap:1.5cqw}.hud span+span{border:0}.hud b{color:#fff6df}.hud small{color:#e4dff4}.hud .urgent{color:#ff916d}
+.tally{position:absolute;top:17cqw;right:2.6cqw;margin:0;justify-content:flex-end}.tally .misses{background:#1b1846c6}.misses i{border-color:#e0d9f4}.grapeDot{display:none}
+.notice{top:51%;background:#1b1846;color:white;box-shadow:0 3px #110e2b80}
+.basket-help{top:67.6%;background:#1b1846e2;color:#fff}
+.swap{background:none;top:90%;left:58%;color:#fff}.bottomHint{background:#1b1846c0;margin: auto 0 0;padding:.6cqw;font-size:3.5cqw;color:#fff}
+.result{background:linear-gradient(180deg,#1b1846b0 0,#1b184620 30%,transparent 53%,#1b184690 61%,#1b1846 75%)}
+.result-head h2{color:#fff;text-shadow:0 .8cqw #1b1846}.result-head h2.win{color:#ffd23f}.result-head p{font-weight:600;color:#fff}
+.result-bottom .scorecard{background:#fff3d8;color:#1b1846;padding:3cqw 4cqw;box-shadow:0 .9cqw #12102e}.bigStat strong{font-size:13cqw;color:#1b1846}.bigStat small,.bigStat span{color:#6d5a57}.statstack b{color:#1b1846}
+.near-miss{color:#eee5ff;text-align:center;font-size:3.5cqw;margin:0 0 3cqw}
+.dialog{background:#39316a;border:0;color:#fff;box-shadow:0 2cqw #17143b}.dialog h2{color:#fff}.dialog a{color:#eee5ff}.closeX{background:#1b1846}
+.land-panel:not([hidden]){background:#1b1846}.land-row button,.land-secondary{background:#39316a}.land-primary{color:#1b1846;background:#ffd23f}
+
+.screen.menu{background:linear-gradient(180deg,#1b1846a8 0,#1b18462d 20%,transparent 35%,transparent 67%,#1b1846c5 77%,#1b1846 86%)}.wordmark p{background:#1b1846b3;display:inline-block;padding:1.2cqw 3cqw;border-radius:8cqw}.result-head p{background:#1b1846c0;display:inline-block;border-radius:8cqw;padding:1.5cqw 3cqw}.result{background:linear-gradient(180deg,#1b184697 0,#1b184600 29%,transparent 55%,#1b18465a 66%,#1b1846 82%)}
+
+.basket-help{font-size:3.6cqw;padding:1.6cqw 3.6cqw;box-shadow:0 2px #1b184680}.bottomHint{font-weight:600}.result-head p{font-size:3.8cqw}.wordmark p{font-size:3.9cqw}
+
+/* Tek üst sıra, kolay okunan tane değişimi ve rahat hedef. */
+.hud .shot-stat{position:relative;padding-right:5.5cqw}.hud .misses{position:absolute;display:flex;flex-direction:column;gap:.55cqw;right:0;top:50%;transform:translateY(-50%);padding:0;background:none;border:none}.hud .misses i{width:1.8cqw;height:1.8cqw;border-color:#e0d9f4}.swap{width:14%;left:57%;top:89.3%;height:8.3%;display:block;background:transparent;border:2px solid #fff2c57b;border-radius:20px;text-align:center;text-shadow:none}.swap span{position:absolute;top:-2cqw;right:-1.5cqw;background:#1b1846;border-radius:50%;color:#fff;display:grid;place-items:center;width:6cqw;height:6cqw;font:4.3cqw Rubik}.swap small{position:absolute;white-space:nowrap;left:50%;bottom:-1cqw;transform:translateX(-50%);background:#1b1846;color:#fff2c5;border-radius:20px;padding:1cqw 1.7cqw;margin:0;font:600 2.7cqw Rubik}.swap:disabled{opacity:.3}.near-miss{font-weight:600;color:#fff2d5}

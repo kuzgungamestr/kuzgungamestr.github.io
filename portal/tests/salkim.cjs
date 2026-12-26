@@ -7,6 +7,21 @@ for(let seed=0;seed<500;seed++){
 const board=[{r:0,c:3,k:0},{r:1,c:3,k:0},{r:2,c:4,k:1},{r:3,c:3,k:2}];
 let z=M.evaluate(board,{r:0,c:4,k:0},null);assert.equal(z.removed.length,3);assert.equal(z.falling.length,2);assert.equal(z.remain.length,0);
 z=M.evaluate(board,{r:0,c:2,k:0},{r:0,c:3,shots:3});assert(z.birdIn&&z.removed.length>=2);
+// Kuzgo is a real rule: two adjacent tiles pop only if the bird marks the connected color.
+const pair=[{r:0,c:1,k:2},{r:0,c:6,k:1}],added={r:0,c:2,k:2};
+assert.equal(M.evaluate(pair,added,null).removed.length,0);
+assert.equal(M.evaluate(pair,added,{r:0,c:1,shots:3}).removed.length,2);
+for(let seed=0;seed<20;seed++){const a=M.create({seed}),b=M.create({seed});assert.deepEqual(a.bird,b.bird);assert.deepEqual(a.birdMotion,b.birdMotion);}
+let witnessed=false;
+for(let seed=0;seed<30&&!witnessed;seed++){
+ const s=M.create({seed});for(let i=0;i<3000&&!s.done&&!witnessed;i++){
+  if(s.phase==='ready')M.fire(s,M.chooseAngle(s,25).angle);
+  if(s.phase==='fall'&&s.drops.length)M.moveBasket(s,s.drops[0].x);
+  const before=s.caught;M.step(s,1/60);
+  if(s.impact?.caught&&s.caught>before){assert(s.impact.n>=1);assert.equal(s.caught-before,s.impact.n);assert.equal(s.impact.at,s.time);witnessed=true;}
+ }
+}
+assert(witnessed,'real catch impact must exist');
 for(let seed=0;seed<100;seed++){
  const s=M.create({seed}),a=-Math.PI+.25+2.65*((seed%33)/32),p=M.trace(s.board,s.offset,a);assert(p.snap);assert(!s.board.some(v=>v.r===p.snap.r&&v.c===p.snap.c));
  assert(p.points.every(p=>p.x>=M.LEFT-.01&&p.x<=M.RIGHT+.01));

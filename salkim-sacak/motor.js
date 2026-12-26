@@ -27,8 +27,8 @@ function pick(s){
  for(let i=0;i<32;i++){const k=Math.floor(s.fruitRng()*4);if(available.has(k))return k}
  return [...available].sort((a,b)=>a-b)[0]
 }
-function birdPick(s){if(!s.board.length){s.bird=null;return}const a=s.board.filter(x=>x.r>=1),p=(a.length?a:s.board)[Math.floor(s.rng()*(a.length||s.board.length))];s.bird={r:p.r,c:p.c,shots:3}}
-function create({seed=1,day=dayKey(),level=1}={}){const s={seed:seed>>>0,day,level,rng:rng((seed^0x2eacff)>>>0),fruitRng:rng((seed^0x6723a9)>>>0),fxRng:rng((seed^0x3a7421)>>>0),board:build(seed,level),offset:0,time:0,phase:'ready',shot:null,drops:[],particles:[],basket:195,basketTarget:195,score:0,shots:0,misses:0,streak:0,popped:0,fallen:0,caught:0,bestDrop:0,bestBunch:[],events:[],bird:null,swapped:false,paused:false,done:false,win:false,notice:'',noticeAt:0,lastCatch:0,firstClear:0,clearBonus:0};s.current=pick(s);s.next=pick(s);birdPick(s);return s}
+function birdPick(s){if(!s.board.length){s.bird=null;return}const a=s.board.filter(x=>x.r>=1),p=(a.length?a:s.board)[Math.floor(s.rng()*(a.length||s.board.length))];const old=s.bird&&pos(s.bird.r,s.bird.c,s.offset);s.bird={r:p.r,c:p.c,shots:3};s.birdMotion={at:s.time,from:old||{x:p.c<4?-40:430,y:190},to:pos(p.r,p.c,s.offset),kind:'land'}}
+function create({seed=1,day=dayKey(),level=1}={}){const s={seed:seed>>>0,day,level,rng:rng((seed^0x2eacff)>>>0),fruitRng:rng((seed^0x6723a9)>>>0),fxRng:rng((seed^0x3a7421)>>>0),board:build(seed,level),offset:0,time:0,phase:'ready',shot:null,drops:[],particles:[],basket:195,basketTarget:195,score:0,shots:0,misses:0,streak:0,popped:0,fallen:0,caught:0,bestDrop:0,bestBunch:[],events:[],bird:null,birdMotion:null,lastDescend:-9,lastMiss:-9,lastCatch:0,impact:null,swapped:false,paused:false,done:false,win:false,notice:'',noticeAt:0,firstClear:0,clearBonus:0};s.current=pick(s);s.next=pick(s);birdPick(s);return s}
 function aimAngle(dx,dy){let a=Math.atan2(dy,dx);if(a>=0)a=dx>=0?-.18:-Math.PI+.18;return clamp(a,-Math.PI+.18,-.18)}
 function slot(board,offset,x,y,hit){const map=mapOf(board),allowed=new Map();const add=(r,c)=>{if(valid(r,c)&&!map.has(key(r,c)))allowed.set(key(r,c),{r,c,...pos(r,c,offset)})};
  if(hit)for(const [r,c] of near(hit.r,hit.c))add(r,c);
@@ -59,11 +59,11 @@ function createDrop(s,group){const points=group.map(v=>({...v,...pos(v.r,v.c,s.o
 function launchDrops(s,falling){for(const group of components(falling)){const d=createDrop(s,group);s.drops.push(d);if(d.n>s.bestDrop){s.bestDrop=d.n;s.bestBunch=d.balls.map(b=>({...b}));}s.fallen+=d.n;emit(s,'kop',d.n)}}
 function resolve(s){const z=s.shot;s.shot=null;const placed={r:z.snap.r,c:z.snap.c,k:z.k},r=evaluate(s.board,placed,s.bird);s.board=r.remain;emit(s,'deg',1);
  if(r.removed.length){s.popped+=r.removed.length;s.score+=r.removed.length*10;s.streak++;s.misses=0;emit(s,'pat',r.removed.length);for(const v of r.removed){const p=pos(v.r,v.c,s.offset);s.particles.push({...p,k:v.k,age:0})}}
- else {s.streak=0;s.misses++;if(s.misses>=3){s.offset+=16;s.misses=0;emit(s,'cardak');say(s,'Çardak biraz indi!')}}
+ else {s.streak=0;s.misses++;if(s.misses>=3){s.offset+=16;s.lastDescend=s.time;s.misses=0;emit(s,'cardak');say(s,'Çardak biraz indi!')}}
  if(r.falling.length)launchDrops(s,r.falling);
- if(s.bird){const exists=s.board.some(v=>v.r===s.bird.r&&v.c===s.bird.c);if(!exists){s.bird=null;emit(s,'kanat');say(s,'Kuzgo uçtu!')}
+ if(s.bird){const exists=s.board.some(v=>v.r===s.bird.r&&v.c===s.bird.c);if(!exists){const prev=pos(s.bird.r,s.bird.c,s.offset);s.birdMotion={at:s.time,from:prev,to:{x:prev.x<195?-85:475,y:185},kind:'leave'};s.bird=null;emit(s,'kanat');say(s,'Kuzgo uçtu!')}
  else if(near(placed.r,placed.c).some(([a,b])=>s.bird.r===a&&s.bird.c===b)&&!r.removed.length){birdPick(s);emit(s,'gakKisa')}
- else if(--s.bird.shots<=0){const b=s.bird;s.bird=null;s.board=s.board.filter(v=>v.r!==b.r||v.c!==b.c);const top=connected(s.board,s.board.filter(v=>v.r===0).map(v=>key(v.r,v.c)));const drop=s.board.filter(v=>!top.has(key(v.r,v.c)));s.board=s.board.filter(v=>top.has(key(v.r,v.c)));if(drop.length)launchDrops(s,drop);emit(s,'gakKiz');say(s,'Kuzgo bir tane yedi!')}}
+ else if(--s.bird.shots<=0){const b=s.bird,prev=pos(b.r,b.c,s.offset);s.birdMotion={at:s.time,from:prev,to:{x:prev.x<195?-85:475,y:150},kind:'eat'};s.bird=null;s.board=s.board.filter(v=>v.r!==b.r||v.c!==b.c);const top=connected(s.board,s.board.filter(v=>v.r===0).map(v=>key(v.r,v.c)));const drop=s.board.filter(v=>!top.has(key(v.r,v.c)));s.board=s.board.filter(v=>top.has(key(v.r,v.c)));if(drop.length)launchDrops(s,drop);emit(s,'gakKiz');say(s,'Kuzgo bir tane yedi!')}}
  if(!s.bird&&s.shots%5===0&&s.board.length){birdPick(s);emit(s,'gakMerak')}
  s.current=s.board.some(v=>v.k===s.next)?s.next:pick(s);s.next=pick(s);s.swapped=false;s.phase=s.drops.length?'fall':'ready';
  if(s.phase==='ready')afterShot(s)
@@ -76,8 +76,8 @@ function step(s,dt=1/60){if(s.done||s.paused)return s;dt=clamp(dt,0,.05);s.time+
  if(s.phase==='flight'){
   const z=s.shot;z.dist+=SHOT_SPEED*dt;const next=Math.min(z.points.length-1,Math.floor(z.dist/STEP));const b0=z.points[z.i].bounces,b1=z.points[next].bounces;for(let i=b0;i<b1;i++)emit(s,'sek');z.i=next;if(z.i===z.points.length-1)resolve(s)
  }else if(s.phase==='fall'){
-  for(const d of s.drops){d.age+=dt;if(d.age<.18)continue;d.vy+=650*dt;d.y+=d.vy*dt;d.rot+=d.spin*dt;
-   if(d.y+d.extent>=BASKET_Y){d.end=true;const caught=Math.abs(d.x-s.basket)<=52;const add=d.n*(caught?40:20);s.score+=add;if(caught){s.caught+=d.n;s.lastCatch=s.time;emit(s,'sepet',d.n)}else emit(s,'masa',d.n);say(s,'+'+add+' · '+d.n+' tane '+(caught?'sepette!':'masada!'))}
+  for(const d of s.drops){d.age+=dt;if(d.age<.32)continue;d.vy+=720*dt;d.y+=d.vy*dt;d.rot+=d.spin*dt;
+   if(d.y+d.extent>=BASKET_Y){d.end=true;const caught=Math.abs(d.x-s.basket)<=52;const add=d.n*(caught?40:20);s.score+=add;s.impact={at:s.time,x:d.x,n:d.n,caught,k:d.balls[0]?.k||0};if(caught){s.caught+=d.n;s.lastCatch=s.time;emit(s,'sepet',d.n)}else{s.lastMiss=s.time;emit(s,'masa',d.n);}say(s,'+'+add+' · '+d.n+' tane '+(caught?'sepette!':'masada!'))}
   }
   s.drops=s.drops.filter(d=>!d.end);
   if(!s.drops.length){s.phase='ready';afterShot(s)}
