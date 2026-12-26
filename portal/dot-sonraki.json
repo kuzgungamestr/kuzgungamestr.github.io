@@ -1,10 +1,9 @@
 {
   "oyun": "kelime-bulmaca",
   "adimlar": [
-    "Sıralamalı günlük hatların özgün bulmacalarını hazırla.",
-    "Tramvay sahnesine sunucu doğrulamalı hamleleri bağla.",
-    "Günlük, haftalık ve genel gerçek skor tablosunu sına.",
-    "Telefon ve PC tam tur; Kutu Kapışması görsel kapısı.",
-    "Canlıda test ve panoyu güncelle."
+    "Son canlı erişim onayını al.",
+    "İmzalı geçit ile sıralama servisini aç ve gerçek turu test et.",
+    "Günlük, hafta, tüm zamanlar ve misafir silmeyi canlı doğrula.",
+    "Kelime menüsünü yayımla; gerçek oyun testi ve panoyu güncelle."
   ]
 }
