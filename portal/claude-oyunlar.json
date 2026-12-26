@@ -8,6 +8,9 @@
 "refleks-testi": {"durum": "yeni", "tarih": "26 Aralık", "not": "Baştan yapıldı: 7 çeşit tur, 8 rakip, refleks testi, iki kişi."},
 "bilgi-yarismasi": {"durum": "yeni", "tarih": "26 Aralık", "not": "6 merdiven, 285 soru, gerçek tırmanış. Kuzgo cevizle zor soruya çağırıyor."}
 },
+"yeniOyunlar": {
+"kazi-var": {"ad": "Kazı Var", "not": "Altın Avcısı'nın tadı: sokağın altına kanca sal, ağır ağır çek.", "sira": 210}
+},
 "adimlar": [
 {"yol": "sehir-dedektifi", "kim": "Dot", "zaman": "2026-12-25T23:30:44Z", "adim": "Harita ve dedektif masası sahnesini hazırlıyor."},
 {"yol": "plaka-oyunu", "kim": "Claude", "zaman": "2026-12-25T23:23:00Z", "adim": "Yeni açılış ekranı yayında."},
