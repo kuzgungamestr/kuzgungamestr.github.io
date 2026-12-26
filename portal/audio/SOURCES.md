@@ -1039,6 +1039,21 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Sitenin kendi kaydi: profil:okey/wrong (kaynagi bu dosyadaki okey listesinde)
 - Waves bouncing on port — Ittaisha, 399652, https://freesound.org/people/Ittaisha/sounds/399652/
 
+## Fener ve Poyraz dikey sarnıç gerçek ses paketi V1
+- KieranKeegan Footsteps_Stone_2 #422756, https://freesound.org/s/422756/
+- KieranKeegan Footsteps_Stone_4 #422762, https://freesound.org/s/422762/
+- NHumphrey Rain Dripping 01 #200972, https://freesound.org/s/200972/
+- SamuelGremaud WIND CROSSING REEDS - 2 #411846, https://freesound.org/s/411846/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:fener/fall (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/gate (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/jump (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/land (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/pickup (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/plate (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/win (kaynagi bu dosyadaki fener listesinde)
+- alegemaate Water Splashes #364701, https://freesound.org/s/364701/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
