@@ -63,3 +63,5 @@ body{background:#1b1846}
 .land-panel:not([hidden]){background:#1b1846}.land-row button,.land-secondary{background:#39316a}.land-primary{color:#1b1846;background:#ffd23f}
 
 .screen.menu{background:linear-gradient(180deg,#1b1846a8 0,#1b18462d 20%,transparent 35%,transparent 67%,#1b1846c5 77%,#1b1846 86%)}.wordmark p{background:#1b1846b3;display:inline-block;padding:1.2cqw 3cqw;border-radius:8cqw}.result-head p{background:#1b1846c0;display:inline-block;border-radius:8cqw;padding:1.5cqw 3cqw}.result{background:linear-gradient(180deg,#1b184697 0,#1b184600 29%,transparent 55%,#1b18465a 66%,#1b1846 82%)}
+
+.basket-help{font-size:3.6cqw;padding:1.6cqw 3.6cqw;box-shadow:0 2px #1b184680}.bottomHint{font-weight:600}.result-head p{font-size:3.8cqw}.wordmark p{font-size:3.9cqw}

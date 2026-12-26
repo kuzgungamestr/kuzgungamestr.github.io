@@ -31,7 +31,7 @@ function flush(){for(const e of state.events.splice(0)){const type=e.type;const 
 function hud(){if(!state)return;const sec=Math.max(0,Math.ceil(M.TIME-state.time));if(sec!==prevSec){$('timer').textContent=sec;$('timer').classList.toggle('urgent',sec<=15);prevSec=sec;if(sec===10)window.Ses?.cal('sure')}
  $('landTime').textContent=sec;$('landPoints').textContent=tr(state.score);$('score').textContent=tr(state.score);$('shots').textContent=state.shots;$('remaining').textContent=state.board.length;for(let i=0;i<3;i++)$('misses').children[i].classList.toggle('on',i<state.misses);
  $('swap').disabled=state.phase!=='ready'||state.swapped||state.paused;$('landSwap').disabled=$('swap').disabled;$('landFire').disabled=state.phase!=='ready'||state.paused;$('aimL').disabled=$('aimR').disabled=state.phase!=='ready'||state.paused;
- const hint=state.phase==='fall'?'Düşen salkımı sepete yetiştir!':state.phase==='flight'?'Sepeti şimdiden konumlandır.':state.shots===0?'Sapanı geri çek, bırak.':'Üç aynı tane • sepet 2×';
+ const hint=state.phase==='fall'?'Sepeti ışığın altına sürükle!':state.phase==='flight'?'Sepeti şimdiden konumlandır.':state.shots===0?'Sapanı geri çek, bırak.':'Üç aynı tane • sepet 2×';
  $('hint').textContent=hint;if($('notice').textContent!==state.notice)$('notice').textContent=state.notice;
  $('basketHelp').setAttribute('aria-hidden',String(!(state.phase==='fall'||state.shots===0)));
 }
