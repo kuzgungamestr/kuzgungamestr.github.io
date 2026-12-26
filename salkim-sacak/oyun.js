@@ -16,12 +16,29 @@ function start(next='daily',options=null,retry=false){
  if(!retry){mode=next;if(next==='challenge'&&target)config={seed:target.seed,level:target.level,day:target.day};else if(next==='archive'&&options)config=K.daily(options,M.hash);else if(next==='practice'){const seed=crypto.getRandomValues(new Uint32Array(1))[0]>>>0;config={seed,day:today,level:1+seed%6}}else config=daily;}
  state=M.create(config);drawHint=true;finished=false;angle=-Math.PI/2;last=performance.now();acc=0;prevSec=-1;prevEvent='';screenTo('play');c.focus({preventScroll:true});hud();window.Ses?.cal('dokun');window.Ses?.dongu('aksam',1,.35);activeMusic(true)
 }
-function size(){const b=$('game').getBoundingClientRect();scale=Math.max(1,Math.min(2,devicePixelRatio||1)*Math.min(b.width/390,b.height/760));c.width=Math.round(390*scale);c.height=Math.round(760*scale)}
+const desktop=matchMedia('(orientation: landscape) and (min-width:900px) and (min-height:511px)');
+let view={wide:false,k:1,x:0,y:0,extent:null};
+function size(){
+ const b=$('game').getBoundingClientRect(); const wide=desktop.matches;
+ if(wide){
+  const k=Math.min(b.width/390,b.height/760),x=(b.width-390*k)/2,y=(b.height-760*k)/2,dpr=Math.min(2,devicePixelRatio||1);
+  view={wide,k,x,y,extent:{left:-x/k,right:(b.width-x)/k}};
+  c.width=Math.round(b.width*dpr);c.height=Math.round(b.height*dpr);
+  $('game').style.setProperty('--field-width',(390*k)+'px');
+ }else{
+  view={wide:false,k:1,x:0,y:0,extent:null};
+  scale=Math.max(1,Math.min(2,devicePixelRatio||1)*Math.min(b.width/390,b.height/760));
+  c.width=Math.round(390*scale);c.height=Math.round(760*scale);
+  $('game').style.removeProperty('--field-width');
+ }
+}
 function currentGuide(){if(!state||state.phase!=='ready'||state.done)return null;if(preview)return preview;if(!drawHint)return null;const k=state.shots+':'+state.offset+':'+angle;if(k!==guideKey||!guideCache){guideCache=M.trace(state.board,state.offset,angle);guideKey=k}return guideCache}
-function paint(t){ctx.setTransform(c.width/390,0,0,c.height/760,0,0);
- if(screen==='play'&&state)S.drawGame(ctx,state,{mascot:bird,preview:currentGuide(),pull});
- else if(screen==='result'&&state)S.resultWorld(ctx,t,bird,state);
- else S.menuWorld(ctx,t,bird,record.jars.length)
+function paint(t){
+ if(view.wide){const b=c.getBoundingClientRect(),sx=c.width/b.width,sy=c.height/b.height;ctx.setTransform(sx*view.k,0,0,sy*view.k,sx*view.x,sy*view.y)}
+ else ctx.setTransform(c.width/390,0,0,c.height/760,0,0);
+ if(screen==='play'&&state)S.drawGame(ctx,state,{mascot:bird,preview:currentGuide(),pull,extent:view.extent});
+ else if(screen==='result'&&state)S.resultWorld(ctx,t,bird,state,view.extent);
+ else S.menuWorld(ctx,t,bird,record.jars.length,view.extent)
 }
 function flush(){for(const e of state.events.splice(0)){const type=e.type;const n=(type==='pat'||type==='kop'||type==='sepet'||type==='masa')?Math.min(6,Math.max(1,e.n)):0;window.Ses?.cal(type,n);
  if(type==='pat'&&e.n>=3){noticeText=e.n+' tane!  +'+e.n*10;state.notice=noticeText;state.noticeAt=state.time+1}
@@ -61,12 +78,14 @@ async function share(){if(!state)return;const url=location.origin+location.pathn
  if(navigator.share){try{await navigator.share({title:'Salkım Saçak',text:msg,url});$('shareStatus').textContent='Meydan okuma hazır';return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(msg+' '+url);$('shareStatus').textContent='Bağlantı kopyalandı!'}catch{$('shareStatus').textContent=url}
 }
-const point=e=>{const b=c.getBoundingClientRect();return {x:(e.clientX-b.left)*390/b.width,y:(e.clientY-b.top)*760/b.height}};
+const point=e=>{const b=c.getBoundingClientRect();
+ return view.wide?{x:(e.clientX-b.left-view.x)/view.k,y:(e.clientY-b.top-view.y)/view.k}:{x:(e.clientX-b.left)*390/b.width,y:(e.clientY-b.top)*760/b.height}};
+const inField=p=>p.x>=0&&p.x<=390&&p.y>=0&&p.y<=760;
 function aim(p,d){let vx,vy;if(d.mode==='direct'){vx=p.x-M.ORIGIN.x;vy=p.y-M.ORIGIN.y}else {vx=d.start.x-p.x;vy=d.start.y-p.y}
  if(Math.hypot(vx,vy)<4)return;angle=M.aimAngle(vx,vy);preview=M.trace(state.board,state.offset,angle);const len=Math.min(22,Math.hypot(vx,vy)*.33);pull={x:-Math.cos(angle)*len,y:-Math.sin(angle)*len};d.moved=true;
 }
 function fire(){if(!state||!M.fire(state,angle))return false;drawHint=false;return true}
-c.addEventListener('pointerdown',e=>{if(screen!=='play'||!state||state.paused||drag||e.button>0)return;const p=point(e);if(state.done)return;
+c.addEventListener('pointerdown',e=>{if(screen!=='play'||!state||state.paused||drag||e.button>0)return;const p=point(e);if(state.done||(view.wide&&!inField(p)))return;
  if(state.phase==='ready'&&Math.hypot(p.x-249,p.y-710)<27){M.swap(state);return}
  const mode=state.phase!=='ready'||(p.y>=540&&p.y<651)?'basket':p.y>=651?'pull':'direct';
  drag={id:e.pointerId,start:p,mode,moved:false};c.setPointerCapture(e.pointerId);e.preventDefault();
@@ -81,8 +100,8 @@ addEventListener('keydown',e=>{if(modalFrom){if(e.key==='Escape'){if(modalFrom==
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{clearDrag();keys.clear()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();activeMusic(false)}else if(screen!=='play')activeMusic(true)});
 function adjustAim(dir){if(!state||state.paused||state.phase!=='ready')return;angle=Math.max(-Math.PI+.18,Math.min(-.18,angle+dir*.08));drawHint=true;preview=M.trace(state.board,state.offset,angle)}
-function holdBasket(id,dir){const b=$(id),key=dir<0?'a':'d';b.addEventListener('pointerdown',e=>{if(!state||state.paused)return;keys.add(key);M.moveBasket(state,state.basketTarget+dir*44);b.setPointerCapture(e.pointerId);e.preventDefault()});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>keys.delete(key))}
-$('aimL').onclick=()=>adjustAim(-1);$('aimR').onclick=()=>adjustAim(1);$('landFire').onclick=()=>fire();$('landSwap').onclick=()=>{M.swap(state);drawHint=true};$('landPause').onclick=pause;holdBasket('basketL',-1);holdBasket('basketR',1);
+function holdBasket(id,dir){const b=$(id),key=dir<0?'a':'d';b.addEventListener('pointerdown',e=>{if(!state||state.paused)return;c.focus({preventScroll:true});keys.add(key);M.moveBasket(state,state.basketTarget+dir*44);b.setPointerCapture(e.pointerId);e.preventDefault()});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>keys.delete(key))}
+$('aimL').onclick=()=>{adjustAim(-1);c.focus({preventScroll:true})};$('aimR').onclick=()=>{adjustAim(1);c.focus({preventScroll:true})};$('landFire').onclick=()=>{fire();c.focus({preventScroll:true})};$('landSwap').onclick=()=>{M.swap(state);drawHint=true;c.focus({preventScroll:true})};$('landPause').onclick=pause;holdBasket('basketL',-1);holdBasket('basketR',1);
 $('helpTopClose').onclick=()=>closeModal('help');$('archiveTopClose').onclick=()=>closeModal('archive');
 $('daily').onclick=()=>start(target?'challenge':'daily');$('practice').onclick=()=>start('practice');$('shelfBtn').onclick=openShelf;$('endShelf').onclick=openShelf;$('shelfClose').onclick=()=>closeModal('shelf');$('archiveBtn').onclick=openArchive;$('archiveClose').onclick=()=>closeModal('archive');$('helpBtn').onclick=()=>openModal('help');$('helpClose').onclick=()=>closeModal('help');
 $('pauseBtn').onclick=pause;$('resume').onclick=()=>{resume();c.focus({preventScroll:true})};$('restart').onclick=()=>start(mode,null,true);$('exit').onclick=menu;$('goMenu').onclick=menu;$('again').onclick=()=>start(mode,null,true);$('share').onclick=share;$('swap').onclick=()=>{if(M.swap(state)){drawHint=true;guideCache=null;c.focus({preventScroll:true})}};
