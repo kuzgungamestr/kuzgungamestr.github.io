@@ -1,0 +1,97 @@
+/* Kazı Var deterministic, fixed-step original gameplay. No DOM, network, audio, or timers. */
+(function(root,factory){const A=typeof module==='object'&&module.exports?require('./eserler.js'):root.KaziEser;const v=factory(A);if(typeof module==='object'&&module.exports)module.exports=v;else root.KaziMotor=v})(typeof globalThis!=='undefined'?globalThis:this,A=>{
+'use strict';
+const W=390,H=760,AX=195,AY=166,MIN=30,MAXT=45,PITS=5,SWING=1.06,STEP=1/120;
+const U=Object.freeze([
+ {id:'oil',name:'Makara yağı',detail:'Çekiş %75 hızlanır.'},
+ {id:'magnet',name:'Mıknatıs',detail:'Yakın metal kancaya gelir.'},
+ {id:'lamp',name:'Fener',detail:'Topraktaki kıymetli eşya belirginleşir.'},
+ {id:'glove',name:'Kalın eldiven',detail:'İlk silkelemede kırılgan eşya korunur.'}
+]);
+const hash=s=>{let n=2166136261;for(let c of String(s))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0};
+function rng(seed){let n=hash(seed);return ()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296}}
+function shuffle(list,r){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),round=n=>Math.round(n*1000)/1000,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const daily=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const dailySeed=d=>'kazi-d1-'+d;
+const pitch=(x,y)=>Math.atan2(x-AX,y-AY);
+function pos(a,l){return {x:AX+Math.sin(a)*l,y:AY+Math.cos(a)*l}}
+function maxLen(a){const sx=Math.sin(a),sy=Math.cos(a),lx=sx>0?(W-14-AX)/sx:sx<0?(14-AX)/sx:Infinity;return Math.min(lx,(708-AY)/sy)}
+const angleAt=t=>SWING*Math.sin(Math.PI*t/.9);
+const makeObj=(a,id,x,y)=>({...a,uid:id,x:round(x),y:round(y),removed:false,buried:true,cracked:false});
+function layout(seed,pit){
+ if(!Number.isInteger(pit)||pit<0||pit>=PITS)throw new TypeError('pit');
+ const r=rng(seed+'-pit-'+pit),era=A.era(pit),an=shuffle(era,r),slots=shuffle([
+ [93,266],[193,254],[296,268],
+ [59,372],[153,367],[249,383],[337,375],
+ [61,493],[156,488],[255,510],[336,514],
+ [102,629],[210,640],[309,631]
+ ],r);
+ const objects=[];for(let i=0;i<10;i++){const p=slots[i],x=p[0]+Math.round((r()-.5)*15),y=p[1]+Math.round((r()-.5)*24);
+  if(i<8)objects.push(makeObj(an[i],i,x,y));
+  else{const rr=24+Math.floor(r()*6);objects.push(makeObj({id:'rock-'+i,name:'Ağır taş',kind:'rock',r:rr,points:0,mass:3.6+(.5*r()),fragile:false,metal:false,payload:r()<.35?an[Math.floor(r()*an.length)].id:null},i,x,y))}
+ }
+ // Hazard is placed on a free socket, never stealing one of the eight artifact slots.
+ const p=slots[10];objects.push(makeObj({id:'pipe',name:'Su borusu',kind:'pipe',r:20,mass:.1,points:0,metal:false},10,p[0],p[1]));
+ const goals=an.slice(0,3).map(o=>o.id);
+ const choices=shuffle(U,r).slice(0,3).map(o=>o.id);
+ return {objects,goals,choices,era:A.ERAS[pit]};
+}
+function game(seed,{mode='practice',upgrade=null}={}){
+ seed=String(seed||'practice');if(seed.length>80)throw Error('seed too long');
+ const s={v:1,seed,mode,pit:0,status:'playing',score:0,all:[],results:[],gear:upgrade,events:[],stats:{casts:0,miss:0,rocks:0,shakes:0,broken:0,pipes:0,birds:0,finds:0,goals:0},totalElapsed:0};
+ begin(s,0,upgrade);return s;
+}
+function emit(s,type,more={}){s.events.push({type,pit:s.pit,t:round(s.elapsed),...more});}
+function begin(s,pit,gear=null){const map=layout(s.seed,pit);Object.assign(s,{pit,status:'playing',phase:'swing',elapsed:0,remaining:MAXT,swingT:0,angle:0,len:MIN,held:null,holes:[],objects:map.objects,goals:map.goals,found:[],choices:map.choices,era:map.era,gear,glove:gear==='glove',mud:0,bird:null,birdStarted:false,settle:0,washPending:false,cheerPending:false,shakeCd:0,crank:0,pitScore:0,pitFinds:0,last:null,stepCarry:0});
+ // Two appearances per full expedition, first within ten seconds; never choose an unfair instant theft.
+ s.birdTime=(pit===0||pit===2)?8+(hash(s.seed+'bird'+pit)%31)/10:Infinity;emit(s,'pit',{era:map.era})}
+const drain=s=>s.events.splice(0);
+function getHook(s){return pos(s.angle,s.len)}
+function find(s,o){if(!o||!A.byId[o.id])return 0;const target=s.goals.includes(o.id)&&!s.found.includes(o.id),n=o.points*(target?2:1);if(target){s.found.push(o.id);s.stats.goals++;emit(s,'goal',{id:o.id,points:n})}s.score+=n;s.pitScore+=n;s.pitFinds++;s.stats.finds++;if(!s.all.includes(o.id))s.all.push(o.id);s.last={id:o.id,name:o.name,points:n,target};emit(s,'find',{id:o.id,kind:o.kind,points:n,target});return n}
+function birdTarget(s){return [...s.objects].filter(o=>!o.removed&&A.byId[o.id]).sort((a,b)=>(+b.metal-+a.metal)||b.points-a.points||a.uid-b.uid)[0]}
+function birdAct(s,dt){if(!s.birdStarted&&s.elapsed>=s.birdTime){s.birdStarted=true;const o=birdTarget(s);if(o){s.bird={uid:o.uid,x:o.x,y:o.y-31,age:0,stage:'warn',carrying:null,fromX:W+45,fromY:220};emit(s,'bird-warning')}}
+ const b=s.bird;if(!b)return;b.age+=dt;
+ if(b.stage==='warn'&&b.age>=1){b.stage='perch';emit(s,'bird-in')}
+ const o=s.objects.find(x=>x.uid===b.uid);
+ if((b.stage==='warn'||b.stage==='perch')&&(!o||o.removed)){s.bird=null;return}
+ if(b.stage==='perch'&&b.age>=7&&o){o.removed=true;b.carrying={...o,removed:false};s.holes.push({x:o.x,y:o.y,r:o.r});b.stage='carry';b.fromX=b.x;b.fromY=b.y;b.destinationX=clamp(o.x<195?o.x+88:o.x-88,35,355);b.destinationY=clamp(o.y-56,230,630);emit(s,'bird-steal',{id:o.id})}
+ if(b.stage==='carry'){const f=clamp((b.age-7)/1.5,0,1);b.x=b.fromX+(b.destinationX-b.fromX)*f;b.y=b.fromY+(b.destinationY-b.fromY)*f-22*Math.sin(f*Math.PI);if(b.age>=14){const o=b.carrying;o.x=b.x;o.y=b.y+24;o.removed=false;o.buried=false;Object.assign(s.objects.find(z=>z.uid===o.uid),o);s.bird=null;emit(s,'bird-away')}}
+}
+function launch(s){if(s.phase!=='swing'||s.status!=='playing')return false;s.phase='extend';s.soilHit=false;s.stats.casts++;emit(s,'launch');return true}
+function shake(s){if(s.phase!=='pull'||!s.held||s.shakeCd>0||s.status!=='playing'||s.held.shaken||s.held.kind==='rock'&&s.held.cracked)return false;s.stats.shakes++;s.shakeCd=.42;const o=s.held;emit(s,'shake',{kind:o.kind});
+ if(o.kind==='rock'){if(!o.cracked){o.cracked=true;o.mass*=.43;s.stats.rocks++;emit(s,'crack');if(o.payload){const a=A.byId[o.payload];s.held={...a,uid:o.uid,x:o.x,y:o.y,buried:false,removed:false,cracked:false};emit(s,'reveal',{id:a.id})}}return true}
+ if(o.fragile){if(s.glove){s.glove=false;o.mass*=.70;emit(s,'protected',{id:o.id});return true}s.stats.broken++;emit(s,'break',{id:o.id});s.held=null;return true}
+ // Harmless for metal; gives a small one-time quickening, never stacks.
+ if(!o.shaken){o.mass*=.85;o.shaken=true;emit(s,'loosen',{id:o.id})}return true
+}
+function action(s){if(s.status!=='playing')return false;return s.phase==='swing'?launch(s):s.phase==='pull'?shake(s):false}
+function hit(s,o){if(o.kind==='pipe'){s.stats.pipes++;o.removed=true;s.mud=3;s.phase='pull';s.held=null;emit(s,'pipe',{x:o.x,y:o.y});return}
+ o.removed=true;s.holes.push({x:o.x,y:o.y,r:o.r});s.held={...o,removed:false,buried:false};s.phase='pull';emit(s,'grab',{id:o.id,kind:o.kind,mass:o.mass});}
+function birdHit(s){const b=s.bird;if(!b)return false;let o=b.carrying||s.objects.find(v=>v.uid===b.uid&&!v.removed);if(!o)return false;
+ if(!o.removed&&!b.carrying){o.removed=true;s.holes.push({x:o.x,y:o.y,r:o.r})}
+ s.held={...o,removed:false,buried:false,x:b.x,y:b.y};s.stats.birds++;s.bird=null;s.phase='pull';emit(s,'bird-caught',{id:o.id});return true}
+function checkSegment(s,old,next){let hitList=[];const dx=next.x-old.x,dy=next.y-old.y,l2=dx*dx+dy*dy;const scan=(o,r,bird=false)=>{const k=l2?clamp(((o.x-old.x)*dx+(o.y-old.y)*dy)/l2,0,1):0;const x=old.x+dx*k,y=old.y+dy*k;if(Math.hypot(x-o.x,y-o.y)<=r)hitList.push({k,o,bird})}
+ for(const o of s.objects){if(o.removed)continue;const magnet=s.gear==='magnet'&&o.metal?22:0;scan(o,o.r*.78+8+magnet)}
+ if(s.bird&&s.bird.stage!=='warn')scan(s.bird,25,true);
+ hitList.sort((a,b)=>a.k-b.k||Number(b.bird)-Number(a.bird));const h=hitList[0];if(!h)return false;
+ s.len=clamp(Math.hypot(h.o.x-AX,h.o.y-AY)-(h.bird?3:0),MIN,maxLen(s.angle));if(h.bird)return birdHit(s);hit(s,h.o);return true
+}
+function finish(s){if(s.status!=='playing')return;s.status=s.pit===PITS-1?'done':'upgrade';s.phase='end';s.remaining=0;s.held=null;s.bird=null;s.mud=0;s.results.push({pit:s.pit,score:s.pitScore,finds:s.pitFinds,goals:s.found.length,gear:s.gear});emit(s,s.status==='done'?'end':'pit-end',{score:s.score,goals:s.found.length})}
+function choose(s,id){if(s.status!=='upgrade'||!s.choices.includes(id))return false;begin(s,s.pit+1,id);emit(s,'upgrade',{id});return true}
+function advance(s,dt){
+ if(s.status!=='playing')return;
+ s.elapsed=Math.min(MAXT,s.elapsed+dt);s.totalElapsed+=dt;s.remaining=Math.max(0,MAXT-s.elapsed);s.shakeCd=Math.max(0,s.shakeCd-dt);s.mud=Math.max(0,s.mud-dt);birdAct(s,dt);
+ if(s.remaining<=.000001){finish(s);return}
+ if(s.phase==='swing'&&!s.held&&!s.bird&&!s.objects.some(o=>!o.removed&&A.byId[o.id])){finish(s);return}
+ if(s.phase==='swing'){s.swingT+=dt*(s.mud>.001?1.42:1);s.angle=angleAt(s.swingT)+(s.mud>.001?.06*Math.sin(s.elapsed*13):0);s.len=MIN;}
+ else if(s.phase==='extend'){const old=getHook(s);s.len=Math.min(maxLen(s.angle),s.len+dt*(s.mud>0?235:390));const next=getHook(s);if(!s.soilHit&&next.y>=218){s.soilHit=true;emit(s,'soil')}if(!checkSegment(s,old,next)&&s.len>=maxLen(s.angle)-.001){s.phase='pull';s.stats.miss++;emit(s,'miss')}}
+ else if(s.phase==='pull'){const mass=s.held?.mass||0,boost=s.gear==='oil'?1.75:1;const speed=(mass?290/(.65+mass*.68):440)*boost*(s.mud>0?.62:1);s.len=Math.max(MIN,s.len-speed*dt);s.crank+=dt*speed/100;
+  if(s.len<=MIN+.001){if(s.held){const o=s.held;if(o.kind!=='rock'){find(s,o);s.washPending=true;s.cheerPending=!!s.last?.target}else{s.washPending=false;s.cheerPending=false;emit(s,'rock-out')}s.held=null;s.phase='settle';s.settle=o.kind==='rock'?.15:.50}else{s.phase='swing';s.swingT=Math.asin(clamp(s.angle/SWING,-1,1))*.9/Math.PI;s.angle=angleAt(s.swingT)}}}
+ else if(s.phase==='settle'){s.settle-=dt;if(s.washPending&&s.settle<.30){s.washPending=false;emit(s,'wash',{id:s.last?.id})}if(s.settle<=0){if(s.cheerPending){emit(s,'target-celebrate');s.cheerPending=false}s.phase='swing';s.swingT=Math.asin(clamp(s.angle/SWING,-1,1))*.9/Math.PI}}
+}
+function step(s,seconds){if(!Number.isFinite(seconds)||seconds<0)return;let left=Math.min(1,seconds)+s.stepCarry;s.stepCarry=0;while(left+1e-12>=STEP&&s.status==='playing'){advance(s,STEP);left-=STEP}if(s.status==='playing')s.stepCarry=Math.max(0,left)}
+function snapshot(s){const p=getHook(s);const b=s.bird;let bird=null;if(b){const f=clamp(b.age,0,1);bird={...b,x:b.stage==='warn'?b.fromX+(b.x-b.fromX)*f:b.x,y:b.stage==='warn'?b.fromY+(b.y-b.fromY)*f:b.y,air:b.stage==='warn'||b.stage==='carry'&&b.age<8.5,coin:!!b.carrying||b.stage==='perch',item:b.carrying||s.objects.find(o=>o.uid===b.uid)}}
+ return {t:s.elapsed,depth:s.pit,phase:s.phase,angle:s.angle,hook:p,shake:s.shakeCd>.20,held:s.held,objects:s.objects.map(o=>({...o,target:s.gear==='lamp'&&!!A.byId[o.id]&&!o.removed,revealed:s.gear==='lamp'&&!!o.payload&&!o.cracked&&!o.removed})),holes:s.holes,bird,strain:s.held?Math.min(1,s.held.mass/3.4):0,water:s.mud>0?{x:s.objects[10].x,y:s.objects[10].y}:null,crank:s.crank,last:s.last,settle:s.settle,washed:s.last&&A.byId[s.last.id]};}
+return Object.freeze({W,H,AX,AY,MIN,MAXT,PITS,SWING,STEP,U,hash,rng,shuffle,clamp,pos,pitch,maxLen,angleAt,daily,dailySeed,layout,game,begin,drain,getHook,action,launch,shake,choose,step,snapshot,find});
+});

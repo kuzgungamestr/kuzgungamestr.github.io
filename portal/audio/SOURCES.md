@@ -1063,6 +1063,23 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Sitenin kendi kaydi: profil:tavla/roll (kaynagi bu dosyadaki tavla listesinde)
 - The Black Sea - waves rustle — tomattka, https://freesound.org/people/tomattka/sounds/400660/
 
+## Kazı Var özgün gerçek kazı sesleri
+- Breviceps — Freesound 508178, https://freesound.org/people/Breviceps/sounds/508178/
+- KieranKeegan — Freesound 422743, https://freesound.org/people/KieranKeegan/sounds/422743/
+- Kinoton — Freesound 399080, https://freesound.org/people/Kinoton/sounds/399080/
+- Mediasaur — Freesound 788073, https://freesound.org/people/Mediasaur/sounds/788073/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- SoundCollectah — Freesound 109360, https://freesound.org/people/SoundCollectah/sounds/109360/
+- Vrymaa — Freesound 802696, https://freesound.org/people/Vrymaa/sounds/802696/
+- Yoyodaman234 — Freesound 166510, https://freesound.org/people/Yoyodaman234/sounds/166510/
+- Yoyodaman234 — Freesound 223154, https://freesound.org/people/Yoyodaman234/sounds/223154/
+- aerror — Freesound 350749, https://freesound.org/people/aerror/sounds/350749/
+- aerror — Freesound 350750, https://freesound.org/people/aerror/sounds/350750/
+- anna_bliss — Freesound 810043, https://freesound.org/people/anna_bliss/sounds/810043/
+- elliott.klein — Freesound 162759, https://freesound.org/people/elliott.klein/sounds/162759/
+- mikewest — Freesound 394222, https://freesound.org/people/mikewest/sounds/394222/
+- peridactyloptrix — Applause enthusiastic short 196091, https://freesound.org/people/peridactyloptrix/sounds/196091/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

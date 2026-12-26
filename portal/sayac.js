@@ -18,6 +18,7 @@
     '/hafiza-oyunu/': 'Çiftini Bul',
     '/iki-kisilik-futbol/': 'Mahalle Maçı',
     '/isiklari-sondur/': 'Işıkları Söndür',
+    '/kazi-var/': 'Kazı Var',
     '/kelime-bulmaca/': 'Kelime Rotası',
     '/kutu-yarismasi/': 'Kutu Kapışması',
     '/mangala-oyna/': 'Mangala',

@@ -1,0 +1,22 @@
+# Kazı Var gerçek kayıt sesleri
+Yeni müzik üretilmez. Kazının havası: akşamüstü mahalle, sıcak ve hareketli ama kancanın, taşın ve çıkrığın sesini bastırmayan gerçek enstrüman kaydı. Müzik için Claude'a not; şu anda bu oyun için seçilmiş parça olmadığı için müzik çalmıyor. Mevcut diğer oyun müzikleri değişmez.
+| Olay | Tam anı | Gerçek kayıt |
+|---|---|---|
+| sal | Kanca uzamaya başladığı kare | Gerçek ip sürtünmesi, üç ayrı kesit |
+| toprak | Kanca toprağa girer; temasla aynı kareyse ayrı ses çalmaz | Toprak/çakıl adımı, üç gerçek foley kaydı |
+| tut | Cisim kancaya takılır | Taş vuruşu ve ip sürtünmesi, üç çeşit |
+| silk | Silkeleme hareketi | İp ve toprak sesi |
+| tas | Taş takılır/çıkar | Gerçek taşların birbirine vuruşu, üç çeşit |
+| catlak | Ağır taş hafifler | Taşın parçalanma kaydı |
+| kir | Kırılgan cisim dağılır | Gerçek çömlek kırılması, üç farklı vuruş |
+| su | Boruya değince 3 saniyelik çamur | Kovaya akan gerçek su |
+| sikke | Küçük metal müzeye çıkar | Madeni nesne düşüşünün kaydı |
+| esya | Müze eşyası çıkar | Yumuşak taş/toprak, üç çeşit |
+| hedef | Müzenin istediği eser yıkandıktan sonra | Kısa gerçek alkış |
+| yika | Dede kovayı döker | Kovadan akan su, iki kesit |
+| durak | Çukur kapanır | Çıkrık duruşu, taş ve ip |
+| kazan | Sonuç ekranı | Mahalle seyircilerinin yerine gerçek kısa alkış |
+| kaybet | Hiç eser olmadan biter | Kısık tok taş |
+| cikrik | Çekiş sırasında, ağırlıkla değişen hız | Gerçek büyük ip makarası, 3,1 s çapraz geçişli döngü |
+| gak, gakMerak, gakSevin, gakKiz, kanat | Kuzgo görünür, çalar, yakalanır | Sitedeki hazır karga kayıtları |
+Kaynak sayfaları CC0 olarak ayrı ayrı kontrol edildi; araç ölçümleri ve kaynaklar portal/tools/sesler/kazi.json ve portal/audio/SOURCES.md. Müzik yok, yeni müzik uydurulmadı. Gerçek kayıtların kesitleri dışında ses üretilmedi. 
