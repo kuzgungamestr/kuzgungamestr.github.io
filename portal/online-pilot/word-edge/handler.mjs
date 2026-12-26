@@ -40,12 +40,12 @@ export function makeHandler({rpc,secret,enabled=false}){
  if(t){if(!token(t))reject(401,'Misafir oturumu geçersiz.');u=await rpc('kuzgun_rank_v1_guest_verify',{p_hash:await digest(t)});if(!uuid(u))reject(401,'Misafir oturumu geçersiz.')}
  if(b.action==='list'){
   if(!shape(b,['action','mode','period'])||!mode(b.mode)||!period(b.period))reject(400,'Geçersiz sıralama.');
-  if(!await rpc('kuzgun_rank_v1_quota',{p_key:'word-list-'+(u||bucket),p_max:300})||!await rpc('kuzgun_rank_v1_quota',{p_key:'word-list-global',p_max:10000}))reject(429,'Liste istek sınırı.');
+  if(!await rpc('kuzgun_rank_v1_quota',{p_key:'word-list-'+(u||bucket),p_max:300})||!await rpc('kuzgun_rank_v1_quota',{p_key:'word-list-global',p_max:2500}))reject(429,'Liste istek sınırı.');
   return reply(200,await rpc('kuzgun_word_v1_list',{p_user:u,p_mode:b.mode,p_period:b.period}));
  }
  if(!u)reject(401,'Misafir oturumu gerekli.');
- if(!await rpc('kuzgun_rank_v1_quota',{p_key:'word-api-'+u,p_max:1500}))reject(429,'Günlük istek sınırı.');
  if(b.action==='remove'&&shape(b,['action']))return reply(200,{removed:await rpc('kuzgun_rank_v1_guest_remove',{p_user:u})});
+ if(!await rpc('kuzgun_rank_v1_quota',{p_key:'word-api-'+u,p_max:1500})||!await rpc('kuzgun_rank_v1_quota',{p_key:'word-api-global',p_max:6000}))reject(429,'Günlük istek sınırı.');
  if(b.action==='read'&&shape(b,['action','mode'])&&mode(b.mode)){
   const r=await rpc('kuzgun_word_v1_read',{p_user:u,p_mode:b.mode});return reply(200,r?projection(r):null);
  }

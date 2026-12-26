@@ -6,5 +6,6 @@ const rpc=async(name:string,args:Record<string,unknown>)=>{
  const j=await r.json();if(!r.ok){const m=String(j?.message||'');throw {kind:/quota/.test(m)?'quota':/challenge unavailable/.test(m)?'missing':/stale revision/.test(m)?'stale':/too fast/.test(m)?'fast':'server'}}
  return j;
 };
-// Fail closed unless an isolated, separately verified release explicitly enables it.
-Deno.serve(makeHandler({rpc,secret,enabled:Deno.env.get('KUZGUN_WORD_RANK_ENABLED')==='true'}));
+// The daily boards are independently disabled by default in PostgreSQL.
+// An emergency deployment may turn this false without touching other features.
+Deno.serve(makeHandler({rpc,secret,enabled:true}));
