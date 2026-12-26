@@ -2,7 +2,7 @@
 'use strict';
 const raven=new Image();raven.src='/img/kuzgo.webp';const halil=new Image(),riza=new Image();halil.src='/okey-oyna/halil-cizgi.webp?v=209';riza.src='/okey-oyna/riza-cizgi.webp?v=209';
 const color=['#b31c2a','#202020','#1559ab','#805600'];
-function geom(land){return land?{W:1000,H:600,table:[94,94,812,496],top:[500,86],left:[103,283],right:[897,283],rack:[155,410,690,145],stock:[686,230],indicator:[686,306],incoming:[230,360],throwAt:[770,360],tea:[[177,170],[823,170],[580,165],[100,423]],discard:[[770,360],[785,230],[610,170],[230,360]]}:{W:390,H:760,table:[7,187,376,431],top:[195,117],left:[63,166],right:[327,166],rack:[11,590,368,115],stock:[158,350],indicator:[232,350],incoming:[58,466],throwAt:[328,466],tea:[[33,330],[357,330]],discard:[[328,466],[316,278],[235,240],[58,466]]}}
+function geom(land){return land?{W:1000,H:600,table:[94,94,812,496],top:[500,86],left:[103,283],right:[897,283],rack:[155,410,690,145],stock:[686,230],indicator:[686,306],incoming:[230,360],throwAt:[770,360],tea:[[177,170],[823,170],[580,165],[100,423]],discard:[[770,360],[785,230],[610,170],[230,360]]}:{W:390,H:760,table:[7,187,376,431],top:[195,117],left:[43,273],right:[347,273],rack:[11,590,368,115],stock:[158,350],indicator:[232,350],incoming:[58,466],throwAt:[328,466],tea:[[28,407],[362,407]],discard:[[328,466],[292,248],[235,240],[58,466]]}}
 function draw(canvas,st={}){
  const land=st.landscape??canvas.clientWidth>canvas.clientHeight,g=geom(land),{W,H}=g,c=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),cw=canvas.clientWidth||W,ch=canvas.clientHeight||H;
  if(canvas.width!==Math.round(cw*dpr)||canvas.height!==Math.round(ch*dpr)){canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr)}
@@ -55,9 +55,9 @@ function draw(canvas,st={}){
  for(let i=0;i<220;i++){let x=tx+21+(i*57)%(tw-42),y=ty+22+(i*73)%(th-44);if(x>tx+30&&x<tx+tw-30&&y>ty+30&&y<ty+th-30)line([[x,y],[x+2,y+1]],'#b4d0dc10',.7)}
  const [cx,cy]=g.stock,[ix,iy]=g.indicator;
  // Chairs and actual three opponents distributed by seating, not in one line.
- seat(...g.top,2,land?1.03:1.04);seat(...g.left,3,land?.94:.86);seat(...g.right,1,land?.94:.86);
+ seat(...g.top,2,land?1.03:1.04);seat(...g.left,3,land?.94:.82);seat(...g.right,1,land?.94:.82);
  rivalRack(g.top[0],g.top[1]+(land?62:75),0,land?1.15:.85,2);
- if(land){rivalRack(g.left[0]+79,g.left[1],Math.PI/2,.94,3);rivalRack(g.right[0]-79,g.right[1],-Math.PI/2,.94,1)}else{rivalRack(g.left[0],g.left[1]+79,0,.78,3);rivalRack(g.right[0],g.right[1]+79,0,.78,1)}
+ if(land){rivalRack(g.left[0]+79,g.left[1],Math.PI/2,.94,3);rivalRack(g.right[0]-79,g.right[1],-Math.PI/2,.94,1)}else{rivalRack(g.left[0]+52,g.left[1]+69,Math.PI/2,.70,3);rivalRack(g.right[0]-52,g.right[1]+69,-Math.PI/2,.70,1)}
  for(const [x,y] of g.tea) tea(x,y,land?.9:.62);
  // Central pile faces the player, with physical draws and discards.
  if(!st.menu){for(let j=3;j>=0;j--)tile(cx+j*1.6,cy-j*2.5,'',0,land?37:35,land?52:51,0,true);

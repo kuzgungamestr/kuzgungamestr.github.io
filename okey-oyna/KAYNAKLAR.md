@@ -20,3 +20,8 @@
 - Kullanıcı 20:24–20:25: Diz gerçek perleri boşlukla ayırsın; telefonda taşlar ve dokunma alanı büyüsün.
 - Aynı 28 mantıksal yuva ve eski kayıt anahtarı korundu. Diz, tamamlanan perleri (ya da ileri çift elini) ayırır; görünüm portrede gereksiz boş uç yuvalarını gizler. 10–14 fiziksel sütun, dolu yuva asla gizlenmez. 390 piksel ölçümünde 35.7×51.0 taş (11 sütunlu ara aday 32.3×46.1), 430’da 39.6×56.5. Dokunmatik sürüklemede taş yukarı kalkar; masaüstünde gerçek sürükleme aynı kalır.
 - 1000 sıralanmış el, 20 tam model eli, 60 soldan alma, eski kayıt ve fiziksel kopya kuralları. Gerçek 390 tarayıcıda iki tam el, gerçek sürükle-bırak ve 320/390/430/740/1000 piksel yerleşim. Mevcut sesler, rakipler, oyun motoru kuralları ve paylaşım adresleri değişmedi. Fiziksel iPhone testi değildir.
+
+## V212 — yan oturma ve doğal bekleme tepkisi (26 Aralık 20:42)
+- Batuhan: dört kişilik masanın üç rakibi tam karşı, sol ve sağ olmalı; çok beklerse amcalar baloncukla konuşsun.
+- Portre sahne: Kuzgo üstte, Halil ve Rıza yan kenarlarda; ıstakaları dikey ve içe bakar, çayları aşağıda. Bilgisayar sahnesi aynı. 13 sn hareketsiz oyuncu sırası için Halil, 32 sn için Rıza; kısa dört saniye, gerçek taş çekme/atma aşamasına özgü, en fazla iki, ceza yok. Dokunma ve klavye, sıra geçişi, mola, sekme, hızlı mod ve hareket beklemeyi sıfırlar.
+- Gerçek 390 tarayıcıda Halil çekiş ve atış mesajları, Rıza ikinci mesajı, Diz ile kapanma, mola ile kapanma, 9 tur ve sonuç doğrulandı. 320/430 ve 1000 PC ölçüleri korundu. Motor, sesler ve kayıt anahtarları değişmedi.

@@ -363,3 +363,15 @@ header{background:linear-gradient(#192d3bd9,#192d3b00)}
 @media (orientation:landscape) and (max-height:460px) and (min-width:600px){
  #stage[data-view=play] #turn{top:56.5%}
 }
+
+/* V212: actual three directions around the table. Opposite Kuzgo, left Halil, right Rıza. */
+@media (orientation:portrait), (max-width:599px) {
+ #ayse {left:14.7%;top:40.2%}
+ #cem {left:85.3%;top:40.2%}
+ #thought[data-player="3"] {left:3%;top:27.2%;transform:none}
+ #thought[data-player="1"] {right:3%;top:27.2%;transform:none}
+ #thought[data-player="2"] {top:27.0%}
+ #thought[data-player="3"]:after,#thought[data-player="1"]:after{top:auto;bottom:-4px}
+ .rival-labels span{font-size:10px;padding:3px 5px}
+}
+#thought.wait-cue{background:#fff0cf;color:#342741;border-color:#d0a776}
