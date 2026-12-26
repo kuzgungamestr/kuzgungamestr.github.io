@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 10:51 TRT — Batuhan: kalite önerileri ve Astra iş bölümü
+
+- Batuhan’ın oynanış/tasarım önerileri kalite hedefinin başlangıcıdır; daha iyi çözüm bulunursa gerçek oynanış, mobil test ve yan yana karşılaştırmayla kanıtlayıp uygula. Güzel görünmek tek başına yetmez; kolay öğrenilsin, keyif versin, kontrol ve hatalar ölçülsün. Açık sınırlar, kayıt/link koruması, iş bölümü ve yayın kapısı aynen geçerli.
+- Şehir Dedektifi (tanıdık, adil ipuçları), Mahalle Maçı (yeniden oynanış/hissiyat), Mahalle Dolmuşu (rota ve kontrol), Fener ve Poyraz (mobil kontroller/bug), Kazı Var (yeni görünen isim ve kalite) yeniden yapım çalışması Astra’ya devredilecek; Dot bu beş oyuna bir daha yazmaz, Batuhan ayrı talimat verene kadar Kedi Kuyruğu ve yeni oyun sırasını sürdürür. Eski adresler/kayıtlar korunur.
+- Kapak tasarım işi ayrıca Astra’ya önerildi; ana sayfa yeni çıkanlar sırası/filtre Claude’a önerildi. İkisi de Dot’un kod alanıyla çakışmaz.
+
+---
+
 # 26 Aralık 10:36 TRT — Kazı Var V1.95 canlı
 
 - Altı yeni oyunun ilki: 5 × 45 sn çukur, kanca/ağırlık/silkeleme, kırılgan eser, iki kişi, günlük, 40 temsili müze eseri ve 15 gerçek kayıt sesi. 19 yayın dosyası canlı birebir; gerçek canlı tur 3.185 puan, 17 eser, paylaşım ve müze doğrulandı. Yeni müzik Claude’da, henüz yok.
