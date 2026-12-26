@@ -1,4 +1,11 @@
 {
-  "oyun": "kelime-bulmaca",
-  "adimlar": []
+  "oyun": "fener-ve-poyraz",
+  "adimlar": [
+    "Fener ve Poyraz: ışık, rüzgâr ve Kuzgo ile yeni sahne/motor.",
+    "Fener ve Poyraz: PC ve telefon tam turlar; Kutu görsel kapısı.",
+    "Kazı Var: baştan sahne, kanca ve fiziksel yük, PC/mobil.",
+    "Şehir Dedektifi ve Mahalle Dolmuşu: geniş ekran dünyaları.",
+    "Şekerci Dükkânı ve Salkım Saçak: native yatay oyun alanı.",
+    "Tavla ve Bilgi Merdiveni: masaüstü düzeltmesi ve sahiplik devri."
+  ]
 }
