@@ -24,7 +24,37 @@ function sling(c,x,y,t,fruit=3,pull=null){c.save();c.translate(x,y);el(c,0,23,34
 function bunch(c,x,y,balls,rot=0){c.save();c.translate(x,y);c.rotate(rot);curve(c,[0,-52,-5,-38,9,-27,0,-5],'#774639',7);leaf(c,-5,-45,-.7,.53,1);for(const b of balls)line(c,[[0,-35],[b.x*.5,b.y-15],[b.x,b.y]],'#8a5a49',4);for(const b of balls)grape(c,b.x,b.y,b.r||18,b.k||0,b.rot||0);c.restore()}
 const bigBunch=[{x:-36,y:-34,k:0},{x:2,y:-35,k:0},{x:39,y:-34,k:0},{x:-54,y:0,k:0},{x:-16,y:0,k:0},{x:22,y:0,k:0},{x:60,y:0,k:0},{x:-36,y:34,k:0},{x:2,y:34,k:0},{x:40,y:34,k:0},{x:-17,y:67,k:0},{x:21,y:67,k:0},{x:2,y:99,k:0}];
 const foliage=Array.from({length:28},(_,i)=>({x:(i*67%420)-15,y:8+i*29%100,a:(i%7-3)*.35,s:.82+(i%5)*.10,k:i%4}));
-function background(c,t){rr(c,0,0,W,H,0,C.sky);rr(c,0,0,W,130,0,'#3d3375');rr(c,0,130,W,142,0,'#5f4684');rr(c,0,272,W,95,0,'#8c5881');rr(c,0,367,W,96,0,'#d08979');el(c,305,219,51,51,'#ffc693');el(c,305,219,39,39,'#fff1bd');
+// The landscape wings extend the same courtyard, using the original game's
+// palette and objects; the interactive arbor remains in its exact 390×760 coordinates.
+function wideBackground(c,t,extent){
+ if(!extent)return;
+ const L=extent.left,R=extent.right;
+ for(const [y,h,col] of [[0,130,'#3d3375'],[130,142,'#5f4684'],[272,95,'#8c5881'],[367,96,'#d08979'],[463,36,'#825477'],[499,31,'#e4a47e'],[530,133,'#b77972'],[663,97,'#83526a']])rr(c,L,y,R-L,h,0,col);
+ for(let i=Math.floor(L/150)-1;i<=Math.ceil(R/150);i++){
+   let x=i*150;poly(c,[[x-18,280],[x+52,204+(i%3)*15],[x+134,280],[x+150,480],[x-18,480]],'#674775');
+   poly(c,[[x-15,315],[x+66,259+(i%2)*14],[x+145,315],[x+150,480],[x-15,480]],'#825477');
+ }
+ // The side buildings end behind the arbor posts and never compete with the grapes.
+ for(let i=Math.floor(L/132)-1;i<=Math.ceil(R/132);i++){
+   const x=i*132;if(x+132>0&&x<390)continue;
+   house(c,x+6,365+(Math.abs(i)%3)*18,118,160-(Math.abs(i)%3)*18,['#bd6974','#e6a06e','#c97871'][Math.abs(i)%3],['#a2475c','#b84d58','#a64558'][Math.abs(i)%3]);
+ }
+ for(let row=0;row<4;row++)for(let i=Math.floor(L/56)-1;i<=Math.ceil(R/56);i++){const x=i*56+(row%2)*28;rr(c,x+2,530+row*34,52,30,5,(i+row)%3?'#bc8176':'#cf9680')}
+ for(let i=Math.floor(L/55)-1;i<=Math.ceil(R/55);i++)rr(c,i*55,675,50,70,7,'#9a6171');
+ rr(c,L,47,R-L,26,6,C.beam);rr(c,L,48,R-L,10,4,'#a96b55');
+ for(let i=Math.floor(L/97)-1;i<=Math.ceil(R/97);i++)line(c,[[i*97,0],[i*97+43,49]],'#654050',16);
+ // Larger leaves trail from the side beams; quiet silhouettes above controls.
+ for(let i=Math.floor(L/84)-1;i<=Math.ceil(R/84);i++){let x=i*84;if(x>-38&&x<428)continue;curve(c,[x-43,55,x-25,74,x+18,50,x+40,68],'#694049',6);leaf(c,x,18+Math.sin(t*.9+i)*2,.3,.92,Math.abs(i)%4);leaf(c,x+38,78+Math.sin(t+i)*1.8,-.7,.74,(Math.abs(i)+1)%4)}
+ // Side courtyard furnishings, not artificial blank bars.
+ for(const [x,flip] of [[L+(0-L)*.48,-1],[390+(R-390)*.5,1]]){
+  plant(c,x-45*flip,527,.9);
+  rr(c,x-82,631,164,14,5,'#815047');rr(c,x-80,627,160,8,4,'#cb8a66');
+  for(const d of [-65,65])rr(c,x+d,643,15,70,4,'#614355');
+  if(flip<0){jar(c,x-48,583,31,46);jar(c,x-7,575,35,54);jar(c,x+35,585,29,44)}
+  else{basket(c,x-26,604,-.07,10);basket(c,x+35,582,.05,5)}
+ }
+}
+function background(c,t,extent){if(extent)wideBackground(c,t,extent);rr(c,0,0,W,H,0,C.sky);rr(c,0,0,W,130,0,'#3d3375');rr(c,0,130,W,142,0,'#5f4684');rr(c,0,272,W,95,0,'#8c5881');rr(c,0,367,W,96,0,'#d08979');el(c,305,219,51,51,'#ffc693');el(c,305,219,39,39,'#fff1bd');
  poly(c,[[0,278],[65,220],[140,275],[213,198],[282,260],[390,217],[390,480],[0,480]],'#674775');poly(c,[[0,314],[88,252],[175,319],[277,267],[390,304],[390,485],[0,485]],'#825477');
  house(c,-13,377,132,147,'#bd6974','#a2475c');house(c,120,408,117,117,'#e6a06e','#b84d58');house(c,248,354,146,171,'#c97871','#a64558');
  // Courtyard arch, warm windows and foreground terraces fill central area but are low contrast relative to fruit.
@@ -36,13 +66,13 @@ function background(c,t){rr(c,0,0,W,H,0,C.sky);rr(c,0,0,W,130,0,'#3d3375');rr(c,
 }
 function canopy(c,t,shift=0){curve(c,[-20,65+shift,55,85+shift,111,38+shift,195,68+shift],'#694049',9);curve(c,[168,65+shift,245,40+shift,278,83+shift,410,62+shift],'#694049',8);for(const v of foliage)leaf(c,v.x,v.y+shift+Math.sin(t*.9+v.x)*1.4,v.a,v.s,v.k)}
 function perch(c,mascot,x,y,sz=112){if(!mascot?.complete||!mascot.naturalWidth)return;const ww=sz*mascot.naturalWidth/mascot.naturalHeight;el(c,x,y+5,30,8,'#5c3b58');c.drawImage(mascot,x-ww/2,y-sz,ww,sz)}
-function draw(c,state={}){const t=state.t||0,q=Math.max(0,Math.min(1,state.phase??.65));c.clearRect(0,0,W,H);background(c,t);canopy(c,t);const layout=[[1,1,3,3,2,2,0,0,0],[1,1,3,3,2,2,0,0],[1,3,3,2,2,0,0,0,1],[1,1,3,2,null,0,null,1],[null,1,2,null,null,null,null,null,null]];for(let r=0;r<layout.length;r++)for(let j=0;j<layout[r].length;j++){const k=layout[r][j];if(k==null||(state.menuHero&&r<3&&j>=2&&j<=6))continue;grape(c,43+j*38+(r%2)*19,128+r*33,18,k)}
+function draw(c,state={}){const t=state.t||0,q=Math.max(0,Math.min(1,state.phase??.65));c.clearRect(0,0,W,H);background(c,t,state.extent);canopy(c,t);const layout=[[1,1,3,3,2,2,0,0,0],[1,1,3,3,2,2,0,0],[1,3,3,2,2,0,0,0,1],[1,1,3,2,null,0,null,1],[null,1,2,null,null,null,null,null,null]];for(let r=0;r<layout.length;r++)for(let j=0;j<layout[r].length;j++){const k=layout[r][j];if(k==null||(state.menuHero&&r<3&&j>=2&&j<=6))continue;grape(c,43+j*38+(r%2)*19,128+r*33,18,k)}
  // Bend the branch right at the bird, then separate the cut stem and visible intact cluster.
  curve(c,[320,66,315,91,305,134,329,166],'#70434a',10);if(!state.menuHero)perch(c,state.mascot,328,167,111);grape(c,319,172,19,0);line(c,[[211,180],[207,218],[217,243]],'#8b554b',7);line(c,[[208,242],[218,246]],'#f9e3b8',4);
  const bx=227-8*q,by=294+Math.pow(q,1.4)*180;line(c,[[211,188],[214,217],[207,244]],'#865344',7);line(c,[[205,243],[216,250]],'#f9e3b8',4);line(c,[[201,254],[190,264]],'#f9d099',4);line(c,[[220,253],[232,263]],'#f9d099',4);if(q<.96)bunch(c,bx,by,bigBunch,-.25+q*.4);for(let i=0;i<8;i++){let a=i*T/8;el(c,bx+Math.cos(a)*(29+q*31),by-21+Math.sin(a)*32,4,3,colors[0].light)}
  const men=!!state.menuHero;child(c,men?132:164,men?483:568,q,t,1,men?.25:1,q>=.96?8:0);if(men)perch(c,state.mascot,323,537,144);sling(c,195,704,t,3,{x:-6,y:10})
 }
-function drawGame(c,s,opt={}){const t=s.time||0,M=root.SalkimMotor; c.clearRect(0,0,W,H);background(c,t);canopy(c,t,s.offset*.25);for(const v of s.board.filter(v=>v.r===0)){const p=M.pos(v.r,v.c,s.offset);curve(c,[p.x,62,p.x-15,90,p.x+13,p.y-28,p.x,p.y-12],'#75454b',5)}
+function drawGame(c,s,opt={}){const t=s.time||0,M=root.SalkimMotor; c.clearRect(0,0,W,H);background(c,t,opt.extent);canopy(c,t,s.offset*.25);for(const v of s.board.filter(v=>v.r===0)){const p=M.pos(v.r,v.c,s.offset);curve(c,[p.x,62,p.x-15,90,p.x+13,p.y-28,p.x,p.y-12],'#75454b',5)}
  // Actual bounce surfaces align with the child-facing walls. No decorative board chrome.
  rr(c,M.LEFT-M.R-5,105,6,430,3,'#71445d');rr(c,M.RIGHT+M.R,105,6,430,3,'#71445d');
  for(const v of s.board){const p=M.pos(v.r,v.c,s.offset);grape(c,p.x,p.y,M.R,v.k)}
@@ -57,7 +87,7 @@ function drawGame(c,s,opt={}){const t=s.time||0,M=root.SalkimMotor; c.clearRect(
  if(s.caught>0&&t-s.lastCatch<.5){for(let i=0;i<9;i++){let a=i*P/8;el(c,s.basket+Math.cos(a)*49,600-Math.sin(a)*(30+(t-s.lastCatch)*12),4,3,'#fff2cf')}}
  sling(c,195,702,t,s.phase==='ready'?s.current:null,opt.pull||opt.draw||0);if(s.phase==='ready'){el(c,255,709,22,22,'#5f3e57');grape(c,255,709,14,s.next)}if(s.shot){let p=s.shot.points[s.shot.i];if(p)grape(c,p.x,p.y,M.R-1,s.shot.k)}
 }
-function menuWorld(c,t,mascot,jars=0){draw(c,{t,phase:.43+Math.sin(t*.85)*.025,mascot,menuHero:true});for(let i=0;i<Math.min(7,jars);i++)jar(c,22+i*17,611-(i%2)*8,15,31+(i%2)*8)}
-function resultWorld(c,t,mascot,stats={}){background(c,t);canopy(c,t);rr(c,28,441,334,27,8,'#6f414f');rr(c,28,435,334,12,6,'#ce996b');c.save();c.translate(168,326);const a=stats.bestBunch?.length?stats.bestBunch:bigBunch.slice(0,6);const extent=Math.max(42,...a.map(v=>Math.max(Math.abs(v.x),Math.abs(v.y))));c.scale(Math.min(1.48,82/extent),Math.min(1.48,82/extent));bunch(c,0,0,a,Math.sin(t*.8)*.06);c.restore();basket(c,79,411,-.08,stats.caught||0);perch(c,mascot,309,434,151);for(let i=0;i<3;i++)jar(c,134+i*39,388-(i%2)*12,35,54+(i%2)*12,stats.win?'#76365e':'#a56868');}
+function menuWorld(c,t,mascot,jars=0,extent=null){draw(c,{t,extent,phase:.43+Math.sin(t*.85)*.025,mascot,menuHero:true});for(let i=0;i<Math.min(7,jars);i++)jar(c,22+i*17,611-(i%2)*8,15,31+(i%2)*8)}
+function resultWorld(c,t,mascot,stats={},extent=null){background(c,t,extent);canopy(c,t);rr(c,28,441,334,27,8,'#6f414f');rr(c,28,435,334,12,6,'#ce996b');c.save();c.translate(168,326);const a=stats.bestBunch?.length?stats.bestBunch:bigBunch.slice(0,6);const bunchExtent=Math.max(42,...a.map(v=>Math.max(Math.abs(v.x),Math.abs(v.y))));c.scale(Math.min(1.48,82/bunchExtent),Math.min(1.48,82/bunchExtent));bunch(c,0,0,a,Math.sin(t*.8)*.06);c.restore();basket(c,79,411,-.08,stats.caught||0);perch(c,mascot,309,434,151);for(let i=0;i<3;i++)jar(c,134+i*39,388-(i%2)*12,35,54+(i%2)*12,stats.win?'#76365e':'#a56868');}
 function coverWorld(c,t,mascot,w=1200,h=630){c.clearRect(0,0,w,h);c.save();const scale=w/390;c.scale(scale,scale);c.translate(0,-118);draw(c,{t,phase:.52,mascot,menuHero:true});c.restore()}
 root.SalkimScene={W,H,colors,draw,drawGame,menuWorld,resultWorld,coverWorld,grape,bunch,child,basket,sling,background};})(globalThis);
