@@ -66,20 +66,54 @@ function bigOrderBox(c,x,y,w,h,filled,closed=false){
  path(c,[[4,25],[w-4,25],[w-10,h],[10,h]],'#f8cb83');
  rr(c,w*.18,30,w*.64,13,5,'#fff0cd');rr(c,w*.46,25,w*.1,h-25,4,'#e17b73');c.restore()
 }
+const xy=i=>({x:OX+(i%N+N)%N*C+(C-3)/2,y:OY+Math.floor(i/N)*C+(C-3)/2});
+const ease=t=>1-(1-t)*(1-t),smooth=t=>t*t*(3-2*t);
+function paintMoving(c,v,x,y,sc=.98,rot=0){if(v==null)return;const t=typeof v==='number'?v:v.type,sp=typeof v==='number'?'':v.special;candy(c,x,y,t,sc,rot,sp)}
 function draw(c,tiles,opts={}){
  c.clearRect(0,0,W,H);shop(c,opts.t||0);
+ const anim=opts.anim,p=Math.max(0,Math.min(1,opts.p??0)),v=ease(p);
  // customers and existing Kuzgo stand in front of jars, not inside interface cards.
  customer(c,63,160,0,1.28);customer(c,126,169,1,.9);
- bigOrderBox(c,147,205,126,48,opts.filled||[0,4],!!opts.closed);
+ if(anim?.type==='order'){
+   bigOrderBox(c,147-v*92,205-v*20,126,48,opts.filled||[],true);
+   if(p>.65)bigOrderBox(c,147,205,126,48,[],false);
+ }else bigOrderBox(c,147,205,126,48,opts.filled||[],!!opts.closed);
  (opts.goalTypes||[0,4,2]).slice(0,3).forEach((k,i)=>candy(c,171+i*28,705,k,.47,0));
- raven(c,opts.mascot,323,235,146,opts.bird?.type??(opts.sample?0:null));
+ const fly=anim?.type==='birdMiss'||anim?.type==='birdPerch';
+ if(fly&&root.Kuzgo?.ciz){let a=anim.type==='birdMiss'?p:1-p;root.Kuzgo.ciz(c,323+a*170,153-Math.sin(Math.PI*a)*38,116*(1-.35*a),opts.t||p,{yon:anim.type==='birdMiss'?1:-1})}
+ else raven(c,opts.mascot,323,235,146,opts.bird?.type??(opts.sample?0:null));
  for(let r=0;r<N;r++)for(let col=0;col<N;col++){
-   const p=r*N+col,v=tiles[p];if(v==null)continue;
-   const x=OX+col*C+(C-3)/2,y=OY+r*C+(C-3)/2,t=typeof v==='number'?v:v.type,special=typeof v==='number'?'':v.special;
-   if(opts.selected===p)rr(c,x-21,y-21,42,42,9,'#bd7b6a','#fff2c1',3);
+   const id=r*N+col,tile=tiles[id];if(tile==null)continue;if(anim?.type==='swap'&&(id===anim.a||id===anim.b))continue;if(anim?.type==='drop'&&anim.moves.some(m=>m.to===id))continue;
+   const x=OX+col*C+(C-3)/2,y=OY+r*C+(C-3)/2,t=typeof tile==='number'?tile:tile.type,special=typeof tile==='number'?'':tile.special;
+   if(opts.selected===id)rr(c,x-21,y-21,42,42,9,'#bd7b6a','#fff2c1',3);
    candy(c,x,y,t,.98,0,special);
-   if((opts.bird?.at??(opts.sample?17:-1))===p){c.beginPath();c.arc(x,y,21,0,TAU);c.strokeStyle='#fff3cd';c.lineWidth=3;c.stroke();for(let j=0;j<(opts.bird?.left??3);j++)e(c,x-8+j*8,y+23,3.5,3.5,'#fff3cd')}
+   if((opts.bird?.at??(opts.sample?17:-1))===id){c.beginPath();c.arc(x,y,21,0,TAU);c.strokeStyle='#fff3cd';c.lineWidth=3;c.stroke();for(let j=0;j<(opts.bird?.left??3);j++)e(c,x-8+j*8,y+23,3.5,3.5,'#fff3cd')}
  }
+ if(anim?.type==='swap'){
+   const a=xy(anim.a),b=xy(anim.b),q=smooth(p);
+   paintMoving(c,tiles[anim.a],a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,1+.05*Math.sin(p*Math.PI),.12*Math.sin(p*Math.PI));
+   paintMoving(c,tiles[anim.b],b.x+(a.x-b.x)*q,b.y+(a.y-b.y)*q,1+.05*Math.sin(p*Math.PI),-.12*Math.sin(p*Math.PI));
+ }
+ if(anim?.type==='match'){
+   for(const [j,m] of anim.removed.slice(0,20).entries()){
+     let a=xy(m.at),need=(opts.goalTypes||[]).includes(m.type),dx=need?208:74,dy=need?218:691;
+     let q=Math.max(0,Math.min(1,p*1.08-j*.008)),z=ease(q);
+     let x=a.x+(dx-a.x)*z,y=a.y+(dy-a.y)*z-Math.sin(Math.PI*q)*35;
+     c.save();c.globalAlpha=1-.22*q;e(c,x-9,y+10,7*(1-q)+3,3,'#fff0cd');
+     candy(c,x,y,m.type,1.03-.47*q,(j%2?.5:-.5)*q);c.restore();
+   }
+ }
+ if(anim?.type==='drop'){
+   c.save();c.beginPath();c.rect(OX-5,OY-3,N*C+5,N*C+5);c.clip();
+   // gravity-like arrival followed by a small landing bounce. Both curves are original.
+   let q=opts.curve==='linear'?p:p<.82?Math.pow(p/.82,2):1-.055*Math.sin((p-.82)/.18*Math.PI);
+   for(const m of anim.moves){let a=xy(m.from),b=xy(m.to);paintMoving(c,{type:m.type,special:m.special},a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,1-.08*Math.sin(Math.PI*p));}
+   c.restore();
+ }
+ if(anim?.type==='birdGift'){
+   let x=349+(210-349)*v,y=141+(218-141)*v-Math.sin(Math.PI*p)*24;candy(c,x,y,anim.kind,.74-p*.2,.4*p);
+ }
+ if(opts.hint?.length===2){const a=xy(opts.hint[0]),b=xy(opts.hint[1]),pulse=1+.035*Math.sin((opts.t||0)*6);for(const k of [a,b]){c.beginPath();c.roundRect(k.x-22*pulse,k.y-22*pulse,44*pulse,44*pulse,10);c.strokeStyle='#fff6d1';c.lineWidth=2.5;c.stroke()}c.beginPath();c.moveTo(a.x,a.y-23);c.lineTo(b.x,b.y-23);c.strokeStyle='#fff6d1';c.lineWidth=3;c.stroke();}
  if(opts.sample){
    // The exact wordless exciting moment: three candies physically flying to the box.
    [ [205,213,0,.62,-.24],[183,260,0,.72,-.28],[202,299,0,.84,.05],[220,335,0,.97,.25] ].forEach(([x,y,k,z,a])=>{e(c,x-12,y+12,8,3,'#f8ccaf');candy(c,x,y,k,z,a)});
@@ -88,5 +122,5 @@ function draw(c,tiles,opts={}){
 }
 const demo=[0,1,2,3,4,5,0, 1,2,3,5,0,1,2, 4,3,0,1,2,5,3, 0,2,4,3,5,1,0, 2,4,1,5,0,3,4, 3,5,2,0,4,5,1, 5,0,3,2,1,4,2];
 demo[17]={type:0,special:'row'};demo[29]={type:4,special:'parcel'};demo[16]=null;demo[18]=null;demo[25]=null;
-root.SekerSahne={W,H,N,C,OX,OY,types,candy,box,bigOrderBox,raven,shop,draw,demo};if(typeof module!=='undefined')module.exports=root.SekerSahne;
+root.SekerSahne={W,H,N,C,OX,OY,types,candy,box,bigOrderBox,raven,shop,draw,xy,ease,smooth,demo};if(typeof module!=='undefined')module.exports=root.SekerSahne;
 })(typeof window==='undefined'?globalThis:window);
