@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="salkim">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#39253d"><meta name="color-scheme" content="dark">
+<title>Balon Patlatma Oyunu – Salkım Saçak | Kuzgun Oyun</title>
+<meta name="description" content="Çardağın altında sapanla üzüm patlat, büyük salkımları kopar ve sepete yakala. Her gün yeni bir çardak; ücretsiz, telefonda hemen oyna.">
+<link rel="canonical" href="https://kuzgungames.com.tr/salkim-sacak/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:title" content="Salkım Saçak | Kuzgun Oyun"><meta property="og:description" content="Sapanı çek, üç üzümü eşle, kopan salkımı sepete yetiştir.">
+<meta property="og:url" content="https://kuzgungames.com.tr/salkim-sacak/"><meta property="og:image" content="https://kuzgungames.com.tr/salkim-sacak/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Salkım Saçak oyununda çardaktan büyük bir üzüm salkımı sepete düşüyor">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kuzgungames.com.tr/salkim-sacak/paylasim.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Salkım Saçak","url":"https://kuzgungames.com.tr/salkim-sacak/","applicationCategory":"GameApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<main id="game">
+<canvas id="world" tabindex="0" width="780" height="1520" aria-label="Eylül akşamı üzüm çardağı, sapan ve sepetli çocuk"></canvas>
+<section id="menu" class="screen menu">
+<header class="top"><a href="/" class="circle" aria-label="Oyun salonu">‹</a><span class="eyebrow">Eylül akşamı</span><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
+<div class="wordmark"><h1>Salkım<br><em>Saçak</em></h1><p>Bir tane at. Koca salkımı yakala.</p></div>
+<div class="bottom"><button class="primary" id="daily">Sapanı al<span id="dailySub">Bugünün çardağı</span></button>
+<div class="two"><button class="minor" id="practice">Serbest atış</button><button class="minor" id="shelfBtn">Pekmez rafım <small id="jarCount">0/7</small></button></div>
+<div class="links" data-imza><button id="archiveBtn">Geçmiş çardaklar</button><button id="helpBtn">Nasıl oynanır?</button><span id="bestMenu">Rekor 0</span></div></div>
+</section>
+<section id="play" class="screen play" hidden>
+<header class="top"><button class="circle" id="pauseBtn" aria-label="Mola">Ⅱ</button><div class="hud"><span><small>SÜRE</small><b id="timer">150</b></span><span><small>PUAN</small><b id="score">0</b></span><span><small>ATIŞ</small><b id="shots">0</b></span></div><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
+<div class="tally"><span><i class="grapeDot"></i><b id="remaining">0</b> tane</span><span id="misses" class="misses" aria-label="Iskalar"><i></i><i></i><i></i></span></div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="basketHelp" class="basket-help"><span>←</span> Sepeti sürükle <span>→</span></div>
+<button id="swap" class="swap" aria-label="Sıradaki taneyle değiştir" title="Tane değiştir">↻<small>DEĞİŞ</small></button>
+<div class="bottomHint" id="hint">Sapanı geri çek, bırak.</div>
+</section>
+<section id="result" class="screen result" hidden>
+<header class="top"><button class="circle" id="goMenu" aria-label="Menü">‹</button><span class="eyebrow">Mahallenin çardağı</span><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
+<div class="result-head"><h2 id="resultTitle">Hasat bitti!</h2><p id="resultLead">Mahallenin kavanozları hazır.</p></div>
+<div class="bottom result-bottom"><div class="scorecard"><div class="bigStat"><small>HASAT PUANI</small><strong id="finalScore">0</strong><span id="stamp">Bugünün ilk sonucu</span></div><div class="statstack"><span><b id="finalDrop">0</b> en iri salkım</span><span><b id="finalCatch">0</b> sepette</span><span><b id="finalShots">0</b> atış</span></div></div>
+<button class="primary" id="again">Bir hasat daha</button><div class="two"><button class="minor" id="share">Meydan oku</button><button class="minor" id="endShelf">Pekmez rafım</button></div><p id="shareStatus" class="message" aria-live="polite"></p></div>
+</section>
+<div id="pause" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Bir soluklan.</h2><p>Üzümler seni bekliyor.</p><button id="resume" class="primary">Devam et</button><button id="restart" class="minor wide">Yeniden başla</button><button id="exit" class="minor wide">Menüye dön</button></div></div>
+<div id="shelf" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="shelfTitle"><h2 id="shelfTitle">Pekmez rafım</h2><p>Her gün ilk hasatla bir kavanoz; yedi ayrı gün bir raf.</p><p id="shelfSummary"></p><div id="shelfGrid" class="shelves"></div><button id="shelfClose" class="minor wide">Kapat</button></div></div>
+<div id="archive" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="archiveTitle"><h2 id="archiveTitle">Geçmiş çardaklar</h2><p>Son 30 günün çardağını yeniden dene. Bugünün kavanozu yalnız bugünkü hasattan gelir.</p><div id="archiveGrid" class="archive"></div><button id="archiveClose" class="minor wide">Kapat</button></div></div>
+<div id="help" class="modal" hidden><article class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Salkım Saçak nasıl oynanır?</h2>
+<p>Bu balon patlatma oyununda Eylül akşamı asma çardağının altında sapanla üzüm atarsın. Sapanın üzerindeki taneyi parmağınla geri çek; ekrandaki noktalı hattı takip ederek bırak. Dilersen çardağın bir noktasına dokunarak doğrudan da nişan alabilirsin. Hat duvardan iki sekmeye kadar yönünü gösterir. Üç aynı renk ve desendeki tane yan yana gelince patlar. Sıradaki taneye dokunup eldekiyle bir kez yer değiştirebilirsin.</p>
+<p>Bir dal çardaktan koparsa salkım bütün hâlinde aşağı düşer. Sepetli çocuğu sağa sola sürükleyerek salkımı yakala; sepete düşen taneler masaya düşenlerin iki katı puan verir. Kuzgo'nun konduğu renk iki taneyle kopabilir. Onu yanından geçen atışla başka dala da gönderebilirsin. Üç boş atışta çardak aşağı iner; taneler masaya kadar gelirse tur biter.</p>
+<p>Bir hasat 150 saniye sürer. Her gün herkes aynı çardaktan başlar. En iri kopan salkımı, atış sayını ve ilk günlük puanını sonuçta görürsün. Yedi farklı gün hasat yap, pekmez rafını doldur. Bilgisayarda sol ve sağ ok nişanı, boşluk atışı, A ve D sepeti, X tane değişimini yönetir. Arkadaşına bağlantıyı göndererek aynı çardakta yarışabilirsin.</p>
+<p>Bunları da dene: <a href="/kazi-var/">Kazı Var</a>, <a href="/kedi-kuyrugu/">Kedi Kuyruğu</a>, <a href="/kelime-bulmaca/">Kelime Rotası</a>. <a href="/#muzikler">Müzik ve ses kaynakları</a>.</p><button id="helpClose" class="minor wide">Kapat</button></article></div>
+</main>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=17"></script>
+<script src="motor.js?v=1"></script><script src="sahne.js?v=5"></script><script src="kayit.js?v=1"></script><script src="oyun.js?v=1"></script>
+<script src="/portal/sayac.js?v=2" defer></script>
+</body></html>

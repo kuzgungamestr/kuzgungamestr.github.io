@@ -22,7 +22,7 @@ function build(seed,level=1){const r=rng(seed),n=clamp(4+Math.floor((level-1)/3)
 }
 function pick(s){if(!s.board.length)return 0;let pool=[...new Set(s.board.map(v=>v.k))].sort((a,b)=>a-b);return pool[Math.floor(s.rng()*pool.length)]}
 function birdPick(s){if(!s.board.length){s.bird=null;return}const a=s.board.filter(x=>x.r>=1),p=(a.length?a:s.board)[Math.floor(s.rng()*(a.length||s.board.length))];s.bird={r:p.r,c:p.c,shots:3}}
-function create({seed=1,day=dayKey(),level=1}={}){const s={seed:seed>>>0,day,level,rng:rng((seed^0x6723a9)>>>0),board:build(seed,level),offset:0,time:0,phase:'ready',shot:null,drops:[],particles:[],basket:195,basketTarget:195,score:0,shots:0,misses:0,streak:0,popped:0,fallen:0,caught:0,bestDrop:0,events:[],bird:null,swapped:false,paused:false,done:false,win:false,notice:'',noticeAt:0,lastCatch:0,firstClear:0,clearBonus:0};s.current=pick(s);s.next=pick(s);birdPick(s);return s}
+function create({seed=1,day=dayKey(),level=1}={}){const s={seed:seed>>>0,day,level,rng:rng((seed^0x6723a9)>>>0),board:build(seed,level),offset:0,time:0,phase:'ready',shot:null,drops:[],particles:[],basket:195,basketTarget:195,score:0,shots:0,misses:0,streak:0,popped:0,fallen:0,caught:0,bestDrop:0,bestBunch:[],events:[],bird:null,swapped:false,paused:false,done:false,win:false,notice:'',noticeAt:0,lastCatch:0,firstClear:0,clearBonus:0};s.current=pick(s);s.next=pick(s);birdPick(s);return s}
 function aimAngle(dx,dy){let a=Math.atan2(dy,dx);if(a>=0)a=dx>=0?-.18:-Math.PI+.18;return clamp(a,-Math.PI+.18,-.18)}
 function slot(board,offset,x,y,hit){const map=mapOf(board),allowed=new Map();const add=(r,c)=>{if(valid(r,c)&&!map.has(key(r,c)))allowed.set(key(r,c),{r,c,...pos(r,c,offset)})};
  if(hit)for(const [r,c] of near(hit.r,hit.c))add(r,c);
@@ -50,7 +50,7 @@ function createDrop(s,group){const points=group.map(v=>({...v,...pos(v.r,v.c,s.o
  const balls=points.map(v=>({x:v.x-cx,y:v.y-cy,k:v.k,r:R}));
  return {x:cx,y:cy,balls,n:balls.length,vy:0,age:0,rot:0,spin:(s.rng()-.5)*1.05,extent:Math.max(...balls.map(v=>v.y))+R}
 }
-function launchDrops(s,falling){for(const group of components(falling)){const d=createDrop(s,group);s.drops.push(d);s.bestDrop=Math.max(s.bestDrop,d.n);s.fallen+=d.n;emit(s,'kop',d.n)}}
+function launchDrops(s,falling){for(const group of components(falling)){const d=createDrop(s,group);s.drops.push(d);if(d.n>s.bestDrop){s.bestDrop=d.n;s.bestBunch=d.balls.map(b=>({...b}));}s.fallen+=d.n;emit(s,'kop',d.n)}}
 function resolve(s){const z=s.shot;s.shot=null;const placed={r:z.snap.r,c:z.snap.c,k:z.k},r=evaluate(s.board,placed,s.bird);s.board=r.remain;emit(s,'deg',1);
  if(r.removed.length){s.popped+=r.removed.length;s.score+=r.removed.length*10;s.streak++;s.misses=0;emit(s,'pat',r.removed.length);for(const v of r.removed){const p=pos(v.r,v.c,s.offset);s.particles.push({...p,k:v.k,age:0})}}
  else {s.streak=0;s.misses++;if(s.misses>=3){s.offset+=16;s.misses=0;emit(s,'cardak');say(s,'Çardak biraz indi!')}}

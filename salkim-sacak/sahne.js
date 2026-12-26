@@ -41,7 +41,7 @@ function basket(c,x,y,tilt=0){c.save();c.translate(x,y);c.rotate(tilt);ellipse(c
  c.beginPath();c.moveTo(-44,-4);c.quadraticCurveTo(-40,24,-27,30);c.quadraticCurveTo(0,38,27,30);c.quadraticCurveTo(40,23,44,-4);c.closePath();c.fillStyle='#be8e48';c.fill();c.strokeStyle='#775331';c.lineWidth=2;c.stroke();
  c.save();c.clip();for(let a=-40;a<=40;a+=9){line(c,[[a,-3],[a-4,31]],'#8f633b',3);line(c,[[a+4,-3],[a,31]],'#ddb576',2)}for(let j=2;j<34;j+=6)line(c,[[-45,j],[45,j]],j%12?'#9e703f':'#eed0a0',2);c.restore();
  ellipse(c,0,-5,45,11,'#d4aa64','#795633',2);ellipse(c,0,-5,37,7,'#714b36');line(c,[[-39,-5],[39,-5]],'#e8c889',1.4);c.restore()}
-function child(c,x,y,phase,t,flip=1){c.save();c.translate(x,y);c.scale(1.22*flip,1.22);const bob=Math.sin(t*11)*2,run=Math.sin(t*13)*8;
+function child(c,x,y,phase,t,flip=1,speed=1){c.save();c.translate(x,y);c.scale(1.22*flip,1.22);const bob=Math.sin(t*11)*2*speed,run=Math.sin(t*13)*8*speed;
  ellipse(c,0,52,30,7,'#67423842');c.translate(0,bob);
  // leg and shoe, running stance
  for(const [dx,step] of [[-10,run],[10,-run]]){line(c,[[dx,19],[dx+step*.6,32],[dx+step,47]],'#5c5166',8);rr(c,dx+step-8,43,17,9,4,'#40343d');rr(c,dx+step-7,50,15,3,1,'#ead0af')}
@@ -50,7 +50,10 @@ function child(c,x,y,phase,t,flip=1){c.save();c.translate(x,y);c.scale(1.22*flip
  ellipse(c,0,-18,19,21,'#dcaa7c','#8c5e46',1.8);ellipse(c,-18,-16,5,6,'#d8a377');ellipse(c,18,-16,5,6,'#d8a377');
  poly(c,[[-18,-22],[-15,-37],[-5,-43],[9,-40],[18,-31],[17,-22],[9,-29],[2,-25],[-9,-29],[-15,-18]],'#543b39','#4c302f',1.5);ellipse(c,-6,-19,2,3,'#49373a');ellipse(c,7,-19,2,3,'#49373a');line(c,[[-4,-10],[1,-8],[5,-11]],'#9a6047',1.6);ellipse(c,-11,-12,3,2,'#bc7767');ellipse(c,12,-12,3,2,'#bc7767');
  basket(c,37,19,Math.sin(t*5)*.025);ellipse(c,12,13,5,4,'#dfac7d');ellipse(c,65,13,5,4,'#dfac7d');c.restore()}
-function sling(c,x,y,t,fruit=3,draw=0){c.save();c.translate(x,y);ellipse(c,2,23,30,8,'#4c3b3c44');line(c,[[1,23],[-1,-6],[-25,-32]],'#694532',13);line(c,[[0,-6],[24,-32]],'#694532',13);line(c,[[-3,23],[-3,-6],[-26,-32]],'#cb9158',7);line(c,[[0,-6],[23,-32]],'#cb9158',7);line(c,[[-24,-32],[-23,-28],[0,-8+draw],[23,-28],[24,-32]],'#a24a3d',4);if(fruit!==null)grape(c,0,-8+draw,12,fruit);c.restore()}
+function sling(c,x,y,t,fruit=3,pull=null){c.save();c.translate(x,y);ellipse(c,2,23,30,8,'#4c3b3c44');line(c,[[1,23],[-1,-6],[-25,-32]],'#694532',13);line(c,[[0,-6],[24,-32]],'#694532',13);line(c,[[-3,23],[-3,-6],[-26,-32]],'#e7b879',7);line(c,[[0,-6],[23,-32]],'#e7b879',7);
+ const dx=typeof pull==='number'?0:pull?.x||0,dy=typeof pull==='number'?pull:pull?.y||0,px=dx,py=-8+dy;
+ line(c,[[-24,-32],[-23,-28],[px,py],[23,-28],[24,-32]],'#60362f',6);line(c,[[-23,-30],[px,py-1],[23,-30]],'#d98e65',2);
+ if(fruit!==null){ellipse(c,px,py+5,16,8,'#7f4435');grape(c,px,py,12,fruit)}c.restore()}
 const leafPoints=Array.from({length:32},(_,i)=>({x:(i*83%414)-12,y:12+(i*29%100),ang:(i%7-3)*.35,s:.72+(i%5)*.14,k:i%4}));
 const cols=9,radius=19,spacing=38;
 function fixedFruit(c,x,y,r,k){grape(c,x,y,r,k,.05*(x%3));}
@@ -95,8 +98,9 @@ function draw(c,state={}){let t=state.t||0,mascot=state.mascot,phase=state.phase
  if(progress<.97)bunch(c,bx,by,bigBunch,rotation);
  // bird fixed in world, actual asset (not replacement)
  if(mascot?.complete&&mascot.naturalWidth){ellipse(c,330,104,26,5,'#44393060');c.drawImage(mascot,302,49,58,58)}
- const cx=154+38*progress;
- child(c,cx,581,progress,t);
+ const isMenu=!!state.menuHero,cx=isMenu?164:154+38*progress,cy=isMenu?468:581;
+ if(isMenu){poly(c,[[20,513],[370,513],[390,560],[0,560]],'#b17f57');line(c,[[20,513],[370,513]],'#ddaf71',5);ellipse(c,170,531,55,12,'#63453438');}
+ child(c,cx,cy,progress,t,1,isMenu?.45:1);
  if(progress>=.97){for(let i=0;i<9;i++)grape(c,cx+23+i%5*11,592+Math.floor(i/5)*9,7.7,0,i%4*.2);for(let i=0;i<7;i++){const a=i*PI/6;ellipse(c,cx+45+Math.cos(a)*48,590-Math.sin(a)*24,3,2,'#aa83c3')}}
  sling(c,195,722,t,3,0);
 }
@@ -107,17 +111,50 @@ function drawGame(c,s,opt={}){
  for(const v of leafPoints)leaf(c,v.x,v.y+yShift+Math.sin(t*.8+v.x)*1.6,v.ang,v.s,v.k);
  const top=s.board.filter(v=>v.r===0);
  for(const v of top){const p=M.pos(v.r,v.c,s.offset);curve(c,[p.x,63+yShift,p.x-17,95,p.x+14,p.y-36,p.x,p.y-13],'#7f6442',3)}
+ // The courtyard walls and faint side rails make reflection readable.
+ for(const px of [M.LEFT-M.R,M.RIGHT+M.R]){line(c,[[px,91],[px,548]],'#452f34a0',3);line(c,[[px+2,91],[px+2,548]],'#ffe3a56c',1.3)}
+ line(c,[[22,536],[368,536]],'#79433c80',2);
+ for(let x=26;x<370;x+=15)line(c,[[x,536],[x+7,532]],'#e9bc7770',1.4)
  for(const v of s.board){const p=M.pos(v.r,v.c,s.offset);grape(c,p.x,p.y,M.R,v.k)}
  if(s.bird){const p=M.pos(s.bird.r,s.bird.c,s.offset);c.save();c.globalAlpha=.8;ellipse(c,p.x,p.y+2,21,22,'#ffd85340','#f9ce53',3);c.restore();if(mascot?.complete&&mascot.naturalWidth)c.drawImage(mascot,p.x-22,p.y-49,44,44);}
- if(opt.preview){const pts=opt.preview.points.filter((p,i)=>p.bounces<=2&&i%6===0);for(const p of pts){ellipse(c,p.x,p.y,2.8,2.8,'#fff5c9','#6d4935',.7)}if(opt.preview.snap){const q=opt.preview.snap;ellipse(c,q.x,q.y,17,17,'#f9dfad30','#fff2b9',2)}}
+ if(opt.preview){const pts=opt.preview.points.filter((p,i)=>p.bounces<=2&&i%6===0);for(const p of pts){ellipse(c,p.x,p.y,4.1,4.1,'#fff7d9','#4e3436',1.2)}if(opt.preview.snap){const q=opt.preview.snap;ellipse(c,q.x,q.y,17,17,'#f9dfad30','#fff2b9',2)}}
  for(const p of s.particles){const q=p.age/.45;c.save();c.globalAlpha=1-q;for(let i=0;i<6;i++){const a=i*TAU/6+p.age;ellipse(c,p.x+Math.cos(a)*q*25,p.y+Math.sin(a)*q*25,3*(1-q)+1,2,colors[p.k].light)}c.restore()}
- for(const d of s.drops)bunch(c,d.x,d.y,d.balls,d.rot);
+ for(const d of s.drops){
+   const nudge=d.age<.18?Math.sin(d.age/.18*PI)*4:0;const dx=d.x+nudge,dy=d.y;
+   if(d.age<.18){line(c,[[dx-8,dy-34],[dx-2,dy-62]],'#fff0b6',3);line(c,[[dx+4,dy-37],[dx+14,dy-53]],'#fff0b6',2)}
+   if(d.vy>80){for(let i=0;i<Math.min(d.n,7);i++)line(c,[[dx+(i-3)*8,dy-18-(i%3)*10],[dx+(i-3)*8,dy-43-(i%3)*10]],'#ffe3a35e',2)}
+   bunch(c,dx,dy,d.balls,d.rot);
+ }
  const flip=s.basket<105?-1:1,cx=s.basket-flip*45;
- child(c,cx,581,0,t,flip);
- if(s.lastCatch>0&&t-s.lastCatch<.75){for(let i=0;i<8;i++)grape(c,s.basket-20+i%4*13,593+Math.floor(i/4)*7,7,0);}
- sling(c,195,702,t,s.phase==='ready'?s.current:null,opt.draw||0);
- if(s.phase==='ready')grape(c,249,710,12,s.next);
+ child(c,cx,581,0,t,flip, Math.min(1,Math.abs(s.basket-s.basketTarget)/12));
+ if(s.caught>0){for(let i=0;i<Math.min(12,s.caught);i++)grape(c,s.basket-30+i%6*12,594+Math.floor(i/6)*7,7,i%4);if(t-s.lastCatch<.55)for(let i=0;i<7;i++){const a=i*PI/6;ellipse(c,s.basket+Math.cos(a)*43,594-Math.sin(a)*(34+(t-s.lastCatch)*10),3,2,'#ffe0a2')}}if(s.fallen>0)cauldron(c,336,637,Math.min(1,.45+s.fallen/32));
+ sling(c,195,702,t,s.phase==='ready'?s.current:null,opt.pull||opt.draw||0);
+ if(s.phase==='ready'){ellipse(c,249,710,21,21,'#533c3c65','#f2d6a6',1.8);grape(c,249,710,12,s.next);}
  if(s.shot){let p=s.shot.points[s.shot.i];if(p)grape(c,p.x,p.y,M.R-1,s.shot.k);}
 }
-root.SalkimScene={W,H,colors,draw,drawGame,grape,bunch,child,basket,sling,background};
+function menuWorld(c,t,mascot,jarCount=0){draw(c,{t,phase:.27+Math.sin(t*.8)*.028,mascot,menuHero:true});
+ // Early evening, warm lamps. Cover is the actual animated scenery.
+ for(let i=0;i<Math.min(7,jarCount);i++){const x=34+i*15;jar(c,x,608-(i%2)*10,13,25+(i%2)*10,'#673a62')}
+}
+function resultWorld(c,t,mascot,stats,best){
+ background(c,t);c.save();for(const v of leafPoints)leaf(c,v.x,v.y,v.ang,v.s,v.k);
+ // The largest real detached group is shown exactly, with a fitted scale.
+ if(best?.length){const bound=Math.max(35,...best.map(v=>Math.max(Math.abs(v.x),Math.abs(v.y))));const z=Math.min(1.75,101/bound);
+   c.save();c.translate(192,231);c.scale(z,z);bunch(c,0,0,best,.045*Math.sin(t*1.7));c.restore();
+ }else{for(let i=0;i<4;i++)grape(c,143+i*35,225+(i%2)*14,19,i)}
+ // Big glass jars and their cloth labels on a front-facing wooden harvest table.
+ const y=423;poly(c,[[20,y-6],[370,y-6],[383,y+11],[7,y+11]],'#d2a06b','#7c543d',2);
+ rr(c,7,y+11,376,18,3,'#81543f','#633c36',2);rr(c,28,y+29,16,84,3,'#6c493a');rr(c,345,y+29,16,84,3,'#6c493a');
+ const jars=Math.max(1,Math.min(3,Math.ceil((stats?.fallen||1)/5)));
+ const locs=jars===1?[164]:jars===2?[122,188]:[96,157,224];
+ for(let i=0;i<locs.length;i++){
+   const x=locs[i],h=89+(i%2)*16;jar(c,x,y-h,54,h,stats?.score?'#69394e':'#a59279');
+   rr(c,x+6,y-h+22,42,32,7,'#f3d8a0','#bd9962',1);ellipse(c,x+16,y-h+35,5,5,'#8b516c');ellipse(c,x+24,y-h+35,5,5,'#8b516c');ellipse(c,x+20,y-h+42,5,5,'#8b516c');line(c,[[x+30,y-h+34],[x+41,y-h+34]],'#7a553e',2);line(c,[[x+30,y-h+41],[x+41,y-h+41]],'#7a553e',2);
+ }
+ basket(c,64,410,-.05);for(let i=0;i<Math.min(13,stats?.caught||0);i++)grape(c,38+i%6*10,404+Math.floor(i/6)*6,7,i%4);
+ if(mascot?.complete&&mascot.naturalWidth){ellipse(c,312,421,32,6,'#6b423650');c.drawImage(mascot,268,331+Math.sin(t*2)*2,87,87)}
+ if(stats?.win)for(let i=0;i<13;i++){const a=i*2.4,px=200+Math.cos(a)*114,py=320+Math.sin(a)*67+Math.sin(t*1.4+i)*5;ellipse(c,px,py,2.5,3,['#ffcf72','#e2ac62','#b99856'][i%3])}
+ c.restore()
+}
+root.SalkimScene={W,H,colors,draw,drawGame,menuWorld,resultWorld,grape,bunch,child,basket,sling,background};
 })(globalThis);
