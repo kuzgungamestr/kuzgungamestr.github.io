@@ -5,3 +5,8 @@
 - GameGene, Into the Breach (yapımcı açıklaması), önceden görülebilen ve değiştirilebilen tehdit: https://gamegene.app/library/records/claims/98952372-772d-4323-8b64-3613851a3bae — Kuzgo gerçek/yanıltıcı sinyal verir, oyuncu taşını tutabilir.
 - Gerçek ses paketi: SESLER.md, portal/tools/sesler/okey.json; mevcut kayıtlar ve tek tek doğrulanmış CC0 Kenney Impact Sounds, Ittaisha Waves bouncing on port #399652.
 - Eski kayıt ve paylaşım bağlantıları için eski.html ve değişmeyen engine.js/game.js/puzzles.js/puzzle-ui.js/style.css.
+
+## Okey taşlarının fiziksel tasarımı (26 Aralık 2026)
+- Star Oyun Gold: https://www.staroyun.com.tr/urun_detay/472141020141001/star_gold_plastik_okey_takimi/ — kalın ve büyük rakamlı melamin taş.
+- Helena Wood Art Classic Oval: https://helenawoodart.com.tr/products/classic-oval-okey-takimi — melamin taş ile masif ahşap ıstaka.
+- Standart taşın 2,5×4 cm oranına yaklaşan özgün 5:8 çizim; ürün görseli, markası veya deseni kopyalanmadı. Fildişi yüzey, nötr kalın kenar, ayrı renkli rakam, özgün sekiz yapraklı sahte okey işareti. Renk işaretleri ayardan isteğe bağlı; ekran okuyucu her taşın rengini ve değerini okumaya devam eder. Gösterge, gelen taş, uçuş ve sonuç aynı yüzeyi kullanır.
