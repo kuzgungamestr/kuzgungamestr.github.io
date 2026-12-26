@@ -1,10 +1,10 @@
 'use strict';
-/* Durumlar bu dosyada degil, uc kucuk dosyada durur. Herkes yalniz kendi dosyasini yazar:
-   portal/claude-oyunlar.json (Claude), portal/dot-oyunlar.json ve portal/dot-simdi.json (Dot).
+/* Durumlar bu dosyada degil, bes kucuk dosyada durur. Herkes yalniz kendi dosyasini yazar:
+   portal/claude-oyunlar.json ve portal/gorevler.json (Claude); portal/dot-oyunlar.json, portal/dot-simdi.json ve portal/dot-gorev-durumu.json (Dot).
    Bozuk ya da yarim dosya panoyu bosaltmaz: okunabilen satirlar alinir, kalani son saglam halinde kalir. */
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const G=[['yapim','Yapımda'],['yeni','Yenilendi'],['sira','Sırada']],AY='Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'.split(' ');
+const G=[['yapim','Yapımda'],['gorev','Dot’un görevleri'],['yeni','Yenilendi'],['sira','Sırada']],AY='Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'.split(' ');
 /* Sabit bilgiler ve hicbir dosya okunamazsa gorunecek ilk hal (26 Aralik 2026) */
 const TEMEL={
   'gunun-nobeti':{ad:'Günün Nöbeti',sira:10,kim:'Claude',puan:'4,5',odak:'15%',durum:'yeni'},
@@ -23,8 +23,8 @@ const TEMEL={
   'fener-ve-poyraz':{ad:'Fener ve Poyraz',sira:140,kim:'Dot',puan:'7',odak:'8%',durum:'sira'},
   'tavla-oyna':{ad:'Klasik Tavla',sira:150,kim:'Dot',puan:'7,5',durum:'sira'}};
 const DEPO='kuzgungamestr/kuzgungamestr.github.io';
-const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json'};
-const YOL=/^[a-z0-9-]{2,40}$/,DURUM=['yeni','yapim','sira'];
+const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json',gorev:'portal/gorevler.json',gdurum:'portal/dot-gorev-durumu.json'},EK=['gorev','gdurum'];
+const YOL=/^[a-z0-9-]{2,40}$/,DURUM=['yeni','yapim','sira'],GD={alindi:'Sırada, Dot gördü',yapiliyor:'Dot yapıyor',bitti:'Bitti',takildim:'Dot takıldı'};
 const zam=t=>typeof t==='string'?Date.parse(t)||0:0,ms=a=>zam(a.zaman),metin=x=>typeof x==='string'&&x.length<=300;
 
 /* ---------- okuma: her satir ayri sinanir ---------- */
@@ -46,15 +46,32 @@ const oyunOku=t=>{
   return {oyunlar,adimlar,saglam}};
 const simdiOku=t=>{const j=coz(t);return j&&YOL.test(j.oyun)&&metin(j.is)&&zam(j.basladi)>0&&['yapimda','bitti','bosta'].includes(j.durum)?j:null};
 
+/* gorevler: Claude'un listesi; gdurum: Dot'un her gorev icin tek satiri. Bozuksa okunan satirlar alinir. */
+const satirGorev=k=>k&&typeof k==='object'&&YOL.test(k.id)&&metin(k.baslik)&&metin(k.ozet)&&typeof k.yap==='string';
+const gorevOku=t=>{const j=coz(t);let l=j&&Array.isArray(j.gorevler)?j.gorevler:null,saglam=!!l;
+  if(!l)l=String(t).split('\n').map(s=>/^\s*\{.*\}\s*,?\s*$/.test(s)?coz(s.trim().replace(/,$/,'')):null);
+  const x=l.filter(satirGorev);return {liste:x,saglam:saglam&&x.length===l.length}};
+const satirGd=k=>k&&typeof k==='object'&&GD[k.durum];
+const gdOku=t=>{const j=coz(t),d={};let saglam=!!j&&typeof j==='object'&&!Array.isArray(j);
+  const al=(y,k)=>{if(YOL.test(y)&&satirGd(k))d[y]={durum:k.durum,not:metin(k.not)?k.not:'',zaman:k.zaman};else saglam=false};
+  if(saglam)for(const [y,k] of Object.entries(j))al(y,k);
+  else for(const s of String(t).split('\n')){const m=s.match(/^\s*"([a-z0-9-]+)"\s*:\s*(\{.*\})\s*,?\s*$/);if(m)al(m[1],coz(m[2]))}
+  return {d,saglam}};
+
 /* ---------- eldeki son saglam hal ---------- */
-let bilgi={claude:{},dot:{},adimlar:[],simdi:null},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
+let bilgi={claude:{},dot:{},adimlar:[],simdi:null,gorevler:[],gd:{},yeniOyun:{}},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
 const isle=m=>{
   bozuk=[];
   const c=oyunOku(m.claude),d=oyunOku(m.dot),s=simdiOku(m.simdi);
   Object.assign(bilgi.claude,c.oyunlar);Object.assign(bilgi.dot,d.oyunlar);
   if(c.saglam||c.adimlar.length>=bilgi.adimlar.length)bilgi.adimlar=c.adimlar;
   if(s)bilgi.simdi=s;
-  if(!c.saglam)bozuk.push('Claude');if(!d.saglam||!s)bozuk.push('Dot')};
+  const cj=coz(m.claude),y=cj&&cj.yeniOyunlar;if(cj)bilgi.yeniOyun={};
+  if(y&&typeof y==='object')for(const [i,k] of Object.entries(y))if(YOL.test(i)&&k&&metin(k.ad)&&metin(k.not))bilgi.yeniOyun[i]={ad:k.ad,not:k.not,sira:+k.sira||999};
+  let cs=c.saglam,ds=d.saglam&&!!s;
+  if(m.gorev!=null){const x=gorevOku(m.gorev);if(x.saglam||x.liste.length>=bilgi.gorevler.length)bilgi.gorevler=x.liste;if(!x.saglam)cs=false}
+  if(m.gdurum!=null){const x=gdOku(m.gdurum);if(x.saglam)bilgi.gd=x.d;else{Object.assign(bilgi.gd,x.d);ds=false}}
+  if(!cs)bozuk.push('Claude');if(!ds)bozuk.push('Dot')};
 const kur=()=>{
   const hepsi={};
   for(const y in TEMEL)hepsi[y]={...TEMEL[y],yol:y};
@@ -62,6 +79,8 @@ const kur=()=>{
   for(const [kim,k] of [['Claude',bilgi.claude],['Dot',bilgi.dot]])for(const y in k){
     const t=TEMEL[y];if(t?t.kim!==kim:hepsi[y]||!k[y].ad)continue;
     hepsi[y]={sira:999,...t,...k[y],kim,yol:y}}
+  /* Sitede daha olmayan, Dot'un sonra yapacagi oyunlar */
+  for(const y in bilgi.yeniOyun)if(!hepsi[y])hepsi[y]={...bilgi.yeniOyun[y],yol:y,kim:'Dot',durum:'sira',gelecek:true};
   oyunlar=Object.values(hepsi);
   const gun=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'});
   for(const o of oyunlar)if(zam(o.zaman))o.tarih=gun(zam(o.zaman));
@@ -79,20 +98,27 @@ const kur=()=>{
 const once=t=>{const d=Math.max(0,Date.now()-t)/6e4,x=new Date(t);return d<1?'az önce':d<60?Math.floor(d)+' dk önce':d<360?Math.floor(d/60)+' saat önce':`${x.getDate()} ${AY[x.getMonth()]} ${String(x.getHours()).padStart(2,0)}.${String(x.getMinutes()).padStart(2,0)}`};
 const zaman=t=>`<span data-z="${t}">${once(t)}</span>`;
 const yaz=(id,k)=>{const x=$(id);if(x._k!==k){x._k=k;x.innerHTML=k}};
-const al=d=>oyunlar.filter(o=>o.durum===d);
+const al=d=>oyunlar.filter(o=>o.durum===d),say=d=>al(d).filter(o=>d!=='sira'||!o.gelecek).length;
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
 const adimi=o=>{const a=adimlar.find(a=>a.yol===o.yol);return a?`<p class="adim${!ilk&&Date.now()-ms(a)<18e4?' taze':''}">${e(a.adim)}<small>${zaman(ms(a))} yazıldı</small></p>`:''};
 const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
+const yeniKart=o=>`<li><b>${e(o.ad)}</b><span>${e(o.not)}</span></li>`;
+const gorevKart=(k,i)=>{
+  const d=bilgi.gd[k.id],b=d&&d.durum==='bitti',t=d&&zam(d.zaman),h=k.hazir===false?'Tarif hazırlanıyor':d?GD[d.durum]:'Dot henüz görmedi';
+  const c=k.hazir===false?'bos':!d?'yok':d.durum,s=d&&!b&&t&&zam(k.zaman)>t+6e4&&k.hazir!==false;
+  return `<li class="is ${c}"><span class="no" aria-hidden="true">${b?'✓':i+1}</span><div><h3>${e(k.baslik)}</h3><p>${e(k.ozet)}</p><p class="hal"><b>${h}</b>${k.hazir!==false&&d&&d.not?` <span>${e(d.not)}</span>`:''}</p><p class="alt">${[!b&&k.nezaman?'Ne zaman: '+e(k.nezaman):'',t&&k.hazir!==false?`${zaman(t)} yazdı`:'',s?'Görev sonra güncellendi, Dot yeniden bakacak':''].filter(Boolean).join(' · ')}</p><details><summary>Dot’a yazılan</summary><p>${e(k.yap)}</p></details></div></li>`};
+const gorevler=()=>{const l=bilgi.gorevler.filter(k=>!k.iptal).sort((a,b)=>(a.sira||0)-(b.sira||0)),bt=k=>bilgi.gd[k.id]?.durum==='bitti';
+  return [...l.filter(k=>!bt(k)),...l.filter(bt).slice(-3).reverse()]};
 const kart=o=>{
   const site=`/${e(o.yol)}/`,b=bekler(o),alt=[`<b>${e(o.kim)}</b>`,o.puan&&o.durum!=='yeni'?e(o.puan)+' puan':'',e(o.tarih)].filter(Boolean).join(' · ');
-  return `<article class="oyun${b?' bekler':''}"><img src="${e(resim(o))}" data-yedek="${TEMEL[o.yol]?`img/${e(o.yol)}.jpg`:'img/simge.png'}" alt="" style="object-position:${e(/^\d{1,3}%$/.test(o.odak)?o.odak:'50%')} 50%"><div>${b?'<span class="et">Onayını bekliyor</span>':''}<a class="ad" href="${b?e(o.taslak):site}">${e(o.ad)}</a><p class="not">${e(o.not)}</p>${o.durum==='yapim'&&!b?adimi(o):''}<p class="alt">${alt}</p>${b?`<a class="eski" href="${site}">Sitedeki eski hali</a>`:''}</div></article>`};
+  return `<article class="oyun${b?' bekler':''}"><img src="${e(resim(o))}" data-yedek="${TEMEL[o.yol]?`img/${e(o.yol)}.jpg`:'img/simge.png'}" alt="" style="object-position:${e(/^\d{1,3}%$/.test(o.odak)?o.odak:'50%')} 50%"><div>${b?'<span class="et">Onayını bekliyor</span>':''}${o.gelecek?`<span class="ad">${e(o.ad)}</span>`:`<a class="ad" href="${b?e(o.taslak):site}">${e(o.ad)}</a>`}<p class="not">${e(o.not)}</p>${o.durum==='yapim'&&!b?adimi(o):''}<p class="alt">${alt}</p>${b?`<a class="eski" href="${site}">Sitedeki eski hali</a>`:''}</div></article>`};
 const liste=a=>`<div class="liste${a.length===2||a.length===4?' iki':''}">${a.map(kart).join('')}</div>`;
 const haber=t=>`<p class="haber">${t}</p>`;
 const dotSoz=()=>{const s=bilgi.simdi,o=s&&oyunlar.find(o=>o.yol===s.oyun);return !s?haber('Henüz haber vermedi. Bir oyuna başlayınca burada görünecek.'):s.durum!=='bosta'&&o?haber(`${e(o.ad)} işini ${zaman(Math.max(zam(s.basladi),zam(o.zaman)))} bitirdi, yenisine başlamadı.`):haber('Şu an bir oyunla uğraşmıyor.')};
 const kisi=k=>{const x=al('yapim').filter(o=>o.kim===k).sort((a,b)=>bekler(a)-bekler(b));return `<div class="kisi${x.length?'':' bos'}"><h3>${k} şu an</h3>${x.length?x.map(kart).join(''):k==='Dot'?dotSoz():haber('Şu an yapımda oyun yok.')}</div>`};
 const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.slice(0,5).map(a=>{const o=oyunlar.find(o=>o.yol===a.yol);return `<li>${o?`<b>${e(o.ad)}:</b> `:''}${e(a.adim)}<small>${e(a.kim)} · ${zaman(ms(a))}</small></li>`}).join('')}</ul>`:'';
-const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,yeni:()=>liste(al('yeni')),
-  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')};
+const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
+  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek))};
 const renk=['#ef6a50','#1fa79a','#ffc93c','#2c6fd6','#6a4bc4','#2f7d4f'],boy=[74,100,82,64,92,70,86,60,78,66,88,72,58,80,68];
 $('ana').innerHTML=G.map(([d])=>`<section class="${d}" id="${d}"></section>`).join('');
 /* Kapak acilmazsa eski kapaga don */
@@ -104,11 +130,11 @@ const ust=()=>{
   document.querySelectorAll('[data-z]').forEach(z=>{z.textContent=once(+z.dataset.z)})};
 const ciz=()=>{
   kur();
-  yaz('say',G.map(([d,t])=>`<a class="${d}" href="#${d}"><b>${hal==='bekle'&&!elde?'–':al(d).length}</b>${t}</a>`).join(''));
-  yaz('sokak',['yeni','yapim','sira'].flatMap(al).map((o,i)=>`<span class="ev ${o.durum}" style="height:${boy[i%15]}%;background:${renk[i%6]}"><i style="--t:14%"></i><i style="--t:44%"></i><i style="--t:74%"></i></span>`).join(''));
+  yaz('say',G.filter(g=>g[0]!=='gorev').map(([d,t])=>`<a class="${d}" href="#${d}"><b>${hal==='bekle'&&!elde?'–':say(d)}</b>${t}</a>`).join(''));
+  yaz('sokak',['yeni','yapim','sira'].flatMap(al).filter(o=>!o.gelecek).map((o,i)=>`<span class="ev ${o.durum}" style="height:${boy[i%15]}%;background:${renk[i%6]}"><i style="--t:14%"></i><i style="--t:44%"></i><i style="--t:74%"></i></span>`).join(''));
   const b=al('yapim').filter(bekler);$('onay').hidden=!b.length;
   yaz('onay',b.map(o=>`<div class="ic"><div><h2>${e(o.ad)} onayını bekliyor</h2><p>Taslağı oyna. Beğenirsen sohbette “${e(o.ad)}: siteye koy” yaz.</p></div><a class="dugme" href="${e(o.taslak)}">Taslağı oyna</a></div>`).join(''));
-  if(hal!=='bekle'||elde)for(const [d,t] of G)yaz(d,`<h2>${t} <span>${al(d).length}</span></h2>${icerik[d]()}`);
+  if(hal!=='bekle'||elde)for(const [d,t] of G)yaz(d,`<h2>${t} <span>${d==='gorev'?gorevler().filter(k=>bilgi.gd[k.id]?.durum!=='bitti').length:say(d)}</span></h2>${icerik[d]()}`);
   ust()};
 
 /* ---------- cekme ----------
@@ -116,7 +142,7 @@ const ciz=()=>{
    dosyalar o numarayla alinir: boylece hic eski kopya gelmez. Olmazsa sitedeki dosyalar okunur. */
 let sha='',ghBekle=0,ghSon=0,surer=false,sonIstek=0;
 const cek=async(u,o={})=>{const k=new AbortController(),z=setTimeout(()=>k.abort(),12000);try{const r=await fetch(u,{cache:'no-store',credentials:'omit',signal:k.signal,...o});if(!r.ok)throw Object.assign(Error(r.status),{r});return await r.text()}finally{clearTimeout(z)}};
-const ucu=async f=>{const a=Object.keys(DOSYA),t=await Promise.all(a.map(k=>cek(f(DOSYA[k]))));return Object.fromEntries(a.map((k,i)=>[k,t[i]]))};
+const ucu=async f=>{const a=Object.keys(DOSYA),t=await Promise.all(a.map(k=>EK.includes(k)?cek(f(DOSYA[k])).catch(()=>null):cek(f(DOSYA[k]))));return Object.fromEntries(a.map((k,i)=>[k,t[i]]))};
 const bak=async()=>{
   if(surer||Date.now()-sonIstek<8000)return;surer=true;sonIstek=Date.now();
   let m=null,tamam=false;
@@ -131,7 +157,7 @@ const bak=async()=>{
   if(m){isle(m);try{localStorage.setItem('oyun-panosu',JSON.stringify(bilgi))}catch{}}
   hal=tamam?'canli':'yok';ciz();surer=false;if(tamam)setTimeout(()=>{ilk=false},3000)};
 
-try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null};elde=!!(k&&k.simdi)}catch{}
+try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null,gorevler:Array.isArray(k.gorevler)?k.gorevler.filter(satirGorev):[],gd:k.gd||{},yeniOyun:k.yeniOyun||{}};elde=!!(k&&k.simdi)}catch{}
 ciz();bak();
 setInterval(ust,20000);setInterval(()=>{if(!document.hidden)bak()},70000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',bak);addEventListener('online',bak);
