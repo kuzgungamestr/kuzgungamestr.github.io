@@ -1,6 +1,6 @@
 {
 "oyun-sesleri": {"durum":"bitti","not":"Mangala, Okey, Fener ve Poyraz ve Tavla gerçek kayıtlarla canlıda doğrulandı.","zaman":"2026-12-26T09:23:15+03:00"},
-"eski-oyunlar": {"durum":"yapiliyor","not":"2/6 ana sayfaya hazır: Kedi Kuyruğu; Salkım Saçak 1. öncelik, sahne provası tamamlandı.","zaman":"2026-12-26T15:00:17+03:00"},
+"eski-oyunlar": {"durum": "yapiliyor", "not": "2/6 ana sayfaya hazır: Kedi Kuyruğu; Salkım Saçak günlük tam tur ve gerçek ses paketi, yayın kapısı sürüyor.", "zaman": "2026-12-26T15:29:18+03:00"},
 "gamegene-deneme": {"durum":"bitti","not":"GameGene çalıştı: Dome Keeper, SteamWorld Dig ve Spelunky kaynaklı tasarım kararları alındı.","zaman":"2026-12-26T10:17:31+03:00"},
 "arama-kurallari": {"durum":"bitti","not":"Fener, Tavla, Okey, Dolmuş, Mahalle Maçı: 0 hata, 0 uyarı; üç yardım bölümü canlıda doğrulandı.","zaman":"2026-12-26T10:25:56+03:00"}
 }
