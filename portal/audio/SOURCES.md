@@ -1029,6 +1029,16 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Sitenin kendi kaydi: profil:mangala/win (kaynagi bu dosyadaki mangala listesinde)
 - Yoyodaman234, dirt/gravel footstep 3, https://freesound.org/people/Yoyodaman234/sounds/223154/
 
+## Okey çay bahçesi gerçek ses paketi V1
+- Kenney Impact Sounds: impactGlass_light_000, https://kenney.nl/assets/impact-sounds
+- Kenney Impact Sounds: impactGlass_light_001, https://kenney.nl/assets/impact-sounds
+- Kenney Impact Sounds: impactGlass_light_002, https://kenney.nl/assets/impact-sounds
+- Sitenin kendi kaydi: profil:okey/card (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/pickup (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/win (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/wrong (kaynagi bu dosyadaki okey listesinde)
+- Waves bouncing on port — Ittaisha, 399652, https://freesound.org/people/Ittaisha/sounds/399652/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

@@ -1,0 +1,600 @@
+{
+  "ad": "okey",
+  "klasor": "okey-oyna",
+  "baslik": "Okey çay bahçesi gerçek ses paketi V1",
+  "surum": 1,
+  "olaylar": {
+    "dokun": {
+      "duzey": -25,
+      "enuzun": 0.18,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.15,
+            "incekes": 4000
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.15,
+            "incekes": 4000
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.15,
+            "incekes": 4000
+          }
+        ]
+      ]
+    },
+    "basla": {
+      "duzey": -20,
+      "enuzun": 0.52,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.2
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.2,
+            "gecik": 0.17,
+            "db": -4
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.2
+          },
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.2,
+            "gecik": 0.17,
+            "db": -4
+          }
+        ]
+      ]
+    },
+    "surukle": {
+      "duzey": -24,
+      "enuzun": 0.23,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/pickup#1",
+            "sure": 0.2,
+            "incekes": 3200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/pickup#2",
+            "sure": 0.2,
+            "incekes": 3200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/pickup#3",
+            "sure": 0.2,
+            "incekes": 3200
+          }
+        ]
+      ]
+    },
+    "diz": {
+      "duzey": -21,
+      "enuzun": 0.48,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.18
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.18,
+            "gecik": 0.13,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.18,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.18
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.18,
+            "gecik": 0.13,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.18,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.18
+          },
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.18,
+            "gecik": 0.13,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.18,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ]
+      ]
+    },
+    "cek": {
+      "duzey": -23,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/pickup#1",
+            "sure": 0.22,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/pickup#2",
+            "sure": 0.22,
+            "incekes": 4200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/pickup#3",
+            "sure": 0.22,
+            "incekes": 4200
+          }
+        ]
+      ]
+    },
+    "al": {
+      "duzey": -22,
+      "enuzun": 0.26,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.21,
+            "incekes": 3500
+          },
+          {
+            "kayit": "profil:okey/pickup#2",
+            "sure": 0.13,
+            "gecik": 0.08,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.21,
+            "incekes": 3500
+          },
+          {
+            "kayit": "profil:okey/pickup#3",
+            "sure": 0.13,
+            "gecik": 0.08,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.21,
+            "incekes": 3500
+          },
+          {
+            "kayit": "profil:okey/pickup#1",
+            "sure": 0.13,
+            "gecik": 0.08,
+            "db": -8
+          }
+        ]
+      ]
+    },
+    "at": {
+      "duzey": -19,
+      "enuzun": 0.32,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.24,
+            "perde": -2
+          },
+          {
+            "kayit": "profil:okey/pickup#2",
+            "sure": 0.18,
+            "gecik": 0.05,
+            "db": -9,
+            "incekes": 1700
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.24,
+            "perde": -2
+          },
+          {
+            "kayit": "profil:okey/pickup#3",
+            "sure": 0.18,
+            "gecik": 0.05,
+            "db": -9,
+            "incekes": 1700
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.24,
+            "perde": -2
+          },
+          {
+            "kayit": "profil:okey/pickup#1",
+            "sure": 0.18,
+            "gecik": 0.05,
+            "db": -9,
+            "incekes": 1700
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.24,
+            "perde": -2
+          },
+          {
+            "kayit": "profil:okey/pickup#2",
+            "sure": 0.18,
+            "gecik": 0.05,
+            "db": -9,
+            "incekes": 1700
+          }
+        ]
+      ]
+    },
+    "rakipat": {
+      "duzey": -23,
+      "enuzun": 0.25,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.2,
+            "incekes": 3000,
+            "perde": -1
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.2,
+            "incekes": 3000,
+            "perde": -1
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.2,
+            "incekes": 3000,
+            "perde": -1
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.2,
+            "incekes": 3000,
+            "perde": -1
+          }
+        ]
+      ]
+    },
+    "gosterge": {
+      "duzey": -18,
+      "enuzun": 0.48,
+      "cesit": [
+        [
+          {
+            "kayit": "cam0",
+            "sure": 0.3,
+            "incekes": 5200
+          },
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.18,
+            "gecik": 0.12,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "cam1",
+            "sure": 0.3,
+            "incekes": 5200
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.18,
+            "gecik": 0.12,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "cam2",
+            "sure": 0.3,
+            "incekes": 5200
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.18,
+            "gecik": 0.12,
+            "db": -7
+          }
+        ]
+      ]
+    },
+    "yanlis": {
+      "duzey": -23,
+      "enuzun": 0.22,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/wrong#1",
+            "sure": 0.18,
+            "incekes": 3000
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/wrong#2",
+            "sure": 0.18,
+            "incekes": 3000
+          }
+        ]
+      ]
+    },
+    "seker": {
+      "duzey": -20,
+      "enuzun": 0.58,
+      "cesit": [
+        [
+          {
+            "kayit": "cam0",
+            "sure": 0.35,
+            "incekes": 5000
+          },
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.19,
+            "gecik": 0.12,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.19,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "cam1",
+            "sure": 0.35,
+            "incekes": 5000
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.19,
+            "gecik": 0.12,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.19,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "cam2",
+            "sure": 0.35,
+            "incekes": 5000
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.19,
+            "gecik": 0.12,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.19,
+            "gecik": 0.26,
+            "db": -7
+          }
+        ]
+      ]
+    },
+    "per": {
+      "duzey": -23,
+      "enuzun": 0.3,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.15
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.13,
+            "gecik": 0.1,
+            "db": -4
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.15
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.13,
+            "gecik": 0.1,
+            "db": -4
+          }
+        ],
+        [
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.15
+          },
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.13,
+            "gecik": 0.1,
+            "db": -4
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 2.1,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/card#1",
+            "sure": 0.26
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.26,
+            "gecik": 0.21,
+            "db": -4
+          },
+          {
+            "kayit": "profil:okey/card#3",
+            "sure": 0.26,
+            "gecik": 0.42,
+            "db": -5
+          },
+          {
+            "kayit": "cam1",
+            "sure": 0.34,
+            "gecik": 0.61,
+            "db": -2
+          },
+          {
+            "kayit": "cam2",
+            "sure": 0.34,
+            "gecik": 0.85,
+            "db": -4
+          },
+          {
+            "kayit": "profil:okey/win",
+            "sure": 1.05,
+            "gecik": 1.03,
+            "db": -5
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -14,
+      "enuzun": 0.75,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:okey/wrong#2",
+            "sure": 0.3,
+            "incekes": 4000
+          },
+          {
+            "kayit": "profil:okey/card#2",
+            "sure": 0.25,
+            "gecik": 0.2,
+            "db": -5
+          },
+          {
+            "kayit": "profil:okey/card#4",
+            "sure": 0.23,
+            "gecik": 0.43,
+            "db": -7
+          }
+        ]
+      ]
+    }
+  },
+  "kayitlar": {
+    "cam0": {
+      "ad": "Kenney Impact Sounds: impactGlass_light_000",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_light_000.ogg"
+    },
+    "cam1": {
+      "ad": "Kenney Impact Sounds: impactGlass_light_001",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_light_001.ogg"
+    },
+    "cam2": {
+      "ad": "Kenney Impact Sounds: impactGlass_light_002",
+      "sayfa": "https://kenney.nl/assets/impact-sounds",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_light_002.ogg"
+    },
+    "liman": {
+      "ad": "Waves bouncing on port — Ittaisha, 399652",
+      "sayfa": "https://freesound.org/people/Ittaisha/sounds/399652/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/waves-bouncing-on-port-399652.ogg"
+    }
+  },
+  "donguler": {
+    "deniz": {
+      "duzey": -31,
+      "sure": 6,
+      "kayit": {
+        "kayit": "liman",
+        "bas": 5.2,
+        "sure": 7.0,
+        "incekes": 2600,
+        "kalinkes": 70
+      }
+    }
+  }
+}
