@@ -109,8 +109,8 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
 - rubberduck (100-CC0-wood-metal-SFX): metal_sheet_03
 - rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_rock_hit_01
-- site arsivi portal/sfx/ball-kick1.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
-- site arsivi portal/sfx/ball-kick2.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
 
 ## Plaka Kapışması
 - Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
@@ -298,9 +298,9 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Kenney, RPG Audio: clothBelt
 - Kenney, RPG Audio: clothBelt2
 - Versilian Community Sample Library: Main_BallWhistle_Long-001
-- site arsivi portal/sfx/ball-kick1.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
-- site arsivi portal/sfx/ball-kick2.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
-- site arsivi portal/sfx/ball-kick3.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick3.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
 
 ## Kelime Rotası
 - Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
@@ -990,9 +990,9 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Versilian Community Sample Library: Main_BallWhistle_Long-001
 - Wings2 (Godowan), https://freesound.org/s/240469/
 - rubberduck (100-CC0-SFX): switch_01
-- site arsivi portal/sfx/ball-kick1.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
-- site arsivi portal/sfx/ball-kick2.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
-- site arsivi portal/sfx/ball-kick3.mp3 (Ben Burnes / Kenney, bkz. portal/sfx/SOURCES.md)
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick3.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
 
 ## Mahalle Dolmuşu yeni sürüm
 - Ben Burnes (BB_Retail Therapy Sample Pack): Crinkle Plastic 1
