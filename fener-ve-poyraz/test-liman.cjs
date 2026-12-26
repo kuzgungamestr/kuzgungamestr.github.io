@@ -35,3 +35,19 @@ s=M.make(1);walk(1,213);face(1,-1);tick(1,{wind:true},100);assert(!s.platforms[1
 s=M.make(4);walk(0,215);assert(!s.bird.stage,'light is directional and range limited');assert(!s.rare);assert(!s.open);
 s=M.make(0);walk(0,227);wait(45);walk(0,625);const old=s.t,base=JSON.parse(JSON.stringify(s));tick(0,{right:true},25);tick(0,{},55);assert(s.players[0].on===4,'optional lower stone can catch safe route');assert(cross(0,3),'safe stepping route reaches upper platform');const safeTime=s.t-old; s=base;assert(cross(0,3),'direct leap reaches same upper platform');const fastTime=s.t-old;console.log('Choice: safe stepping route '+safeTime.toFixed(2)+'s vs direct leap '+fastTime.toFixed(2)+'s; rare reaction '+rare+' chambers, absent in ordinary rooms.');
 
+
+// Real collision with broken metal below room 13's gap and the fourth-fall downgrade.
+s=M.make(12);
+s.players[0].x=475;s.players[0].y=516;s.players[0].vy=220;s.players[0].ground=false;s.players[0].on=null;
+let seen=false;for(let k=0;k<35;k++){tick(0,{});if(s.events.includes('diken')){seen=true;break}}
+assert(seen);assert.equal(s.falls,1);assert(s.players[0].ground);
+s.falls=3;s.players[0].x=475;s.players[0].y=519;s.players[0].vy=300;s.players[0].ground=false;s.players[0].on=null;
+let lost=false;for(let k=0;k<35;k++){tick(0,{});if(s.events.includes('kaybet')){lost=true;break}}
+assert(lost);assert.equal(s.falls,4);assert.equal(s.phase,'playing');
+console.log('Hazard and actual 2-star loss: PASS');
+
+s=M.make(12);s.platforms[1].live=true;s.players[0].safe={x:442,y:508};s.players[0].x=475;s.players[0].y=523;s.players[0].vy=300;s.players[0].ground=false;s.players[0].on=null;
+for(let k=0;k<240;k++)tick(0,{right:true});
+assert.equal(s.falls,1,'held direction must not repeatedly punish the same mistake');
+tick(0,{},1);assert(!s.players[0].respawnLock);
+console.log('Held-input fall recovery: PASS');

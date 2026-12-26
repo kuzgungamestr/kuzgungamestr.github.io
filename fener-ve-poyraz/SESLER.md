@@ -14,10 +14,12 @@ Yeni düzen yalnız önceden kabul edilmiş, gerçek kayıtlı `fener-v1` ve ort
 | yelken | Yelkenli taşın gerçek yer değiştirmeye başlaması |
 | levha | Karakterin kendi levhasını etkinleştirmesi |
 | cark | Rüzgârla çark döndüğü an |
-| suya | Düşüş ve güvenli taşına dönüş |
+| suya | Suya düşüş ve güvenli taşına dönüş |
+| diken | 13. odada iki taş arasındaki kırık sivri demire çarpıp güvenli taşa dönme |
+| kaybet | Dördüncü düşüşle iki yıldız hedefinin kaybı, tur devam eder |
 | kazan | İki arkadaş birlikte çıkışta |
 | damla | Sarnıçta, yalnız oyun sırasında akan gerçek kayıt döngüsü |
 | gakMerak / kanat | Kuzgo ışığa tepki verip tünek değiştirdiğinde |
 | gakSevin | Yalnız Kuzgo anahtarlı odada düşmeden bitirince; puanı değiştirmez |
 
-Eski sarnıç sayfalarının `diken`, `kaybet` olayları eski motorla çalışmaya devam eder, yeni motorda kullanılmaz. Yeni efekt ve yapay ses üretilmedi. Ses kaydı fiziksel cihazda dinlenmedi; gerçek tarayıcının ses aç/kapatı ve döngünün görünür oyunla sınırı ayrıca yayın kapısında doğrulanmalı.
+Eski sarnıç sayfaları kendi olaylarıyla çalışmaya devam eder. Yeni efekt ve yapay ses üretilmedi. Ses kaydı fiziksel cihazda dinlenmedi; gerçek tarayıcının ses aç/kapatı ve döngünün görünür oyunla sınırı ayrıca yayın kapısında doğrulanmalı.

@@ -29,13 +29,13 @@ const close=(x,y,X,Y,dx=35,dy=42)=>Math.abs(x-X)<dx&&Math.abs(y-Y)<dy,clamp=(x,a
 function make(i){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=levels[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
 if(i===0)ps.push({...P(650,519,49,'stone'),id:ps.length,live:true,optional:true,fromX:650,fromY:519});
 return {room:i,name:l.name,theme:l.theme,phase:'playing',t:0,falls:0,water:555,waterRise:l.waterRise||0,platforms:ps,
-players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground:true,on:0,safe:{x:role===0?62:116,y:start},coyote:.1,jbuffer:0,lastJ:false,squash:0,windWait:0})),
+players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground:true,on:0,safe:{x:role===0?62:116,y:start},coyote:.1,jbuffer:0,lastJ:false,squash:0,windWait:0,respawnLock:false})),
 jewels:l.j.map((j,role)=>({role,x:j[0],y:j[1],got:false})),
-plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:1008,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
+plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],spikes:i===12?[{x:445,y:535,w:62}]:[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:1008,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
 function evt(s,x){s.events.push(x)}
 function cone(p,x,y,limit=218,height=100){return ((x-p.x)*p.face>=-18)&&((x-p.x)*p.face<limit)&&Math.abs(y-(p.y-37))<height}
 function checkpoint(p,plat){if(plat.type!=='sail'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
-function resetPlayer(s,p){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0; s.falls++;evt(s,'suya')}
+function resetPlayer(s,p,reason='suya'){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0;p.respawnLock=true; s.falls++;evt(s,reason);if(s.falls===4)evt(s,'kaybet')}
 function wind(s,p){evt(s,'ufle');p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
 for(const a of s.wind){const pl=s.platforms[a.p];if(!pl.moved&&cone(p,pl.x+pl.w/2,pl.y-45,240,118)){pl.moved=true;evt(s,'yelken')}}
 for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.charge+.5);w.angle+=1.4;evt(s,'cark');if(w.charge>=1){w.on=true;s.water=Math.min(555,s.water+36)}}
@@ -43,12 +43,13 @@ let b=s.bird;if(b&&b.stage===1&&cone(p,b.x,b.y,220,126)){b.stage=2;b.flight=true
 }
 function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(480,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
 for(const a of s.platforms){if(a.type==='sail'&&a.moved){let px=a.x,py=a.y;a.x+=clamp((a.tx-a.x)*dt*3,-220*dt,220*dt);a.y+=clamp((a.ty-a.y)*dt*3,-165*dt,165*dt);if(Math.abs(a.tx-a.x)<.3)a.x=a.tx;if(Math.abs(a.ty-a.y)<.3)a.y=a.ty;for(const p of s.players)if(p.ground&&p.on===a.id){p.x+=a.x-px;p.y+=a.y-py}}}
-for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(dir)p.face=dir;
+for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(p.respawnLock){if(!dir||a.jump)p.respawnLock=false;else dir=0}if(dir)p.face=dir;
 let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,W-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
 if(a.jump&&!p.lastJ)p.jbuffer=.145;p.lastJ=!!a.jump;if(p.ground)p.coyote=.11;else p.coyote-=dt;
 if(p.jbuffer>0&&p.coyote>0){p.vy=role?-530:-495;p.ground=false;p.on=null;p.coyote=0;p.jbuffer=0;p.squash=-.14;evt(s,'zipla')}else p.jbuffer=Math.max(0,p.jbuffer-dt);
 let prev=p.y;p.vy+=G*dt;p.y+=p.vy*dt;let landed=null;if(p.vy>=0){for(const pl of s.platforms){if(pl.live&&p.x>pl.x-8&&p.x<pl.x+pl.w+8&&prev<=pl.y+.6&&p.y>=pl.y&&(!landed||pl.y<landed.y))landed=pl}}
 if(landed){if(!p.ground){p.squash=.18;if(p.vy>120)evt(s,'in')}p.y=landed.y;p.vy=0;p.ground=true;p.on=landed.id;checkpoint(p,landed)}else{p.ground=false;p.on=null}
+if(s.spikes.some(z=>p.x>z.x-8&&p.x<z.x+z.w+8&&p.y>=z.y-11&&p.y<=z.y+22&&!p.ground)){resetPlayer(s,p,'diken');continue}
 if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>H+25){resetPlayer(s,p);continue}
 if(role===1&&a.wind&&p.windWait<=0)wind(s,p);
 }
