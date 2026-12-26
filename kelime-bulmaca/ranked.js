@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),E=KROTA,C=RotaCizim,ENDPOINT='https://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-word-v1',KEY='kuzgun-online-guest-v1';
+const $=id=>document.getElementById(id),E=KROTA,C=RotaCizim,ENDPOINT='https://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-word-v1',KEY='kuzgun-online-guest-v1',PUBLIC_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsenhxZm92d3ltaWhyYXVreXVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjIzMjYsImV4cCI6MjExMzYzODMyNn0.Om3-FGfuFfOxCwUJtlSh3GG2MPyi8RmcpM9WUeiZ8xE"; // Supabase public legacy anon JWT; not a service key.
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fmt=n=>Number(n).toLocaleString('tr-TR'),now=()=>performance.now();
 const sound=n=>window.Ses?.cal(n),read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}},save=v=>{try{if(v===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 let guest=read(),screen='menu',run=null,mode='normal',pendingMode='normal',period='day',listMode='normal',busy=false,nav=0,raf=0,finishTimer=0;
@@ -10,7 +10,7 @@ function cleanGuest(){guest=null;save(null);try{localStorage.removeItem('kuzgun-
 async function api(action,params={},retryAnon=false){
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),10000);
  try{
-  const headers={'content-type':'application/json'};if(guest?.token)headers['x-kuzgun-guest']=guest.token;
+  const headers={'content-type':'application/json','apikey':PUBLIC_ANON,'authorization':'Bearer '+PUBLIC_ANON};if(guest?.token)headers['x-kuzgun-guest']=guest.token;
   const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({action,...params}),headers,signal:ctrl.signal});const data=await r.json();
   if(!r.ok){if(r.status===401){cleanGuest();if(retryAnon)return api(action,params,false)}const e=new Error(data.error||'Bağlantı kurulamadı.');e.status=r.status;throw e}return data;
  }catch(e){if(e.name==='AbortError')throw Error('Bağlantı gecikti.');throw e}finally{clearTimeout(timeout)}

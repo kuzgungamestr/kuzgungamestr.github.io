@@ -19,7 +19,7 @@ const period=p=>['day','week','all'].includes(p);
 const projection=(r,event=null)=>({id:r.id,day:r.day,mode:r.mode,revision:r.revision,expiresAt:r.expiresAt,game:view(r.board,r.state),event});
 export function makeHandler({rpc,secret,enabled=false}){
  return async req=>{
- const cors={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'content-type,x-kuzgun-guest','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff'};
+ const cors={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'authorization,apikey,content-type,x-kuzgun-guest','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff'};
  const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers:cors});
  const origin=req.headers.get('origin');if(origin&&origin!==ORIGIN)return reply(403,{error:'Bu kaynak kullanılamaz.'});
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
