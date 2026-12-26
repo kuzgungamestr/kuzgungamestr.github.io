@@ -1,4 +1,5 @@
 'use strict';
+require('./rehber.cjs');
 // Oyun durum dosyalari: bozuk ya da yarim yazilirsa yayindan once yakala
 const assert=require('assert'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'..'),K=path.join(P,'..');
 const oku=f=>JSON.parse(fs.readFileSync(path.join(P,f),'utf8')),YOL=/^[a-z0-9-]{2,40}$/;

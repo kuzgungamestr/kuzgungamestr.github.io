@@ -1,5 +1,7 @@
 # Kuzgun Oyun — Facebook Nostaljisi
 
+Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
+
 **Batuhan'ın 26 Aralık 2026 kararı:** eski Facebook dönemindeki tanıdık oynanış hissini Kuzgun dünyasına taşımak. Eski oyun kopyalama veya eski dosyaları yeniden yayımlama projesi değildir. Özgün kod, ad, sanat, karakter, seviye, metin, müzik ve efekt. Mevcut oyun sırası bölünmez; sonra tek tek yapılır. Adlar çalışma önerisi, her yeni oyun başlamadan kaynak ve özgünlük kontrolü yapılır.
 
 ## Site bölümü ve kalite

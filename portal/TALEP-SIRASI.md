@@ -1,5 +1,7 @@
 # Talebe göre oyun yapım sırası — 26 Aralık 2026
 
+Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
+
 Kedi Kuyruğu tamamlandı. Bu sıra yalnız Dot'a ait bekleyen 48 özgün fikirdir. Claude/Astra işleri dışarıda. Önce en yüksek, bir oyun yayına girip canlı test ve karşılaştırma gönderilmeden diğerine başlanmaz.
 
 ## Ölçüm ve sınırlar

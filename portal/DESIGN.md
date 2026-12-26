@@ -1,5 +1,7 @@
 # Kuzgun Oyun — tasarım sistemi (taslak v1.1)
 
+Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
+
 Batuhan 24 Aralık'ta siteyi AI slop hissinden kurtarmayı, Adobe ya da özgün uygulama ile daha karakterli yapmayı istedi. KralOyun keşif mantığını al, görsel kimliğini kopyalama.
 
 - Yön: retro oyun salonu / basılı oyun bileti; keskin, karakter sahibi, işlevsel. Koyu ink zemin, sıcak altın vurgu, krem yazı ve net sınırlar; yuvarlak dev paneller, gereksiz degrade/parıltı/soyut süsler yok.

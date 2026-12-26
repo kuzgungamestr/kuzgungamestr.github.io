@@ -188,6 +188,8 @@ Yeni puan eskisiyle karşılaştırılamaz: yeni anahtar aç, eskisini okuyup se
 
 ## 5. Yayın kapısı
 
+Önce [yedi tasarım başlığını ve test yöntemini](OYUN-KALITE-STANDARDI.md) değerlendir. İlk yedi ölçütün tamamını koru.
+
 Testlerden önce bu. Biri "hayır" ise yayınlama.
 
 - [ ] Üç ekranım Kutu Kapışması'nın üç ekranıyla **tek resimde yan yana**. İkisi aynı sitenin oyunu gibi duruyor mu?
@@ -197,6 +199,7 @@ Testlerden önce bu. Biri "hayır" ise yayınlama.
 - [ ] İlk 10 saniyede, hiçbir şey okumadan ilk doğru hareketi yapabildim mi?
 - [ ] Bitince canım bir tur daha istedi mi?
 - [ ] iPhone koyu moddayken okunuyor mu? (aşağıda)
+- [ ] Yeni bir ödül, seri veya rozet vermeden oyuncu kendi isteğiyle tekrar oynuyor mu? Gözlemi ve tekrar seçtiği hamleyi kaydet. Gerçek oyuncu denemesi yoksa doğrulanmadı yaz.
 
 **Bizimkinin yanında zayıf duruyorsa düzeltme, baştan yap.** Yama yapılan sayfa yine sayfa kalır.
 

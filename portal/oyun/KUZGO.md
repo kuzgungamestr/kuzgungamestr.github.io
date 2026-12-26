@@ -39,3 +39,16 @@ Etki kurallı ve adil olsun: oyuncu Kuzgo'nun ne yaptığını anlasın, ona kar
 
 ## Sesler (gerçek karga kayıtları, `ses.js` içinde)
 `Ses.cal('gak')` düz, `gakMerak` meraklı, `gakSevin` sevinçli, `gakKiz` kızgın, `gakKisa` kısa ve alçak, `kanat` kanat çırpma. Her oyunda hazırdır. `soyle(..., {hal, ses:true})` hâle uygun olanı kendi seçer.
+
+## Olaylara göre tepkiler
+
+| Olay | Beden dili | Sınır |
+| --- | --- | --- |
+| Üst üste iki hata | Başını yana eğip oyuncuya bakar | Yardım isterse ipucu verir |
+| Rekora yaklaşma | Kanatlarını açar | Hedefi örtmez |
+| Yeni rekor | Bir kez havalanıp konar | Tekrar düğmesini bekletmez |
+| Hareketsizlik | Gözleri kapanır | İlk girdide uyanır |
+| Beklenmedik başarı | Gagası açılır | Ana ödül hareketinden sonra |
+| Kıl payı kayıp | Başını kanadına gömer | Oyuncuyla alay etmez |
+
+Birden fazla olay çakışırsa önce oyun kuralı, ardından sonuç, en son ortam tepkisi gelir. Azaltılmış harekette tek poz kullan. [Kalite standardı](../OYUN-KALITE-STANDARDI.md) geçerlidir.
