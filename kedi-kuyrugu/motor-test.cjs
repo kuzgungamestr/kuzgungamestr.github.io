@@ -13,3 +13,10 @@ for(let n=0;n<400&&ring.bird!=='returned';n++){let a=Math.atan2(ring.player.y-ce
 assert.equal(ring.bird,'returned');assert.equal(ring.tail.length,14);assert(ring.events.some(e=>e.type==='balik'));
 const dog=M.create({seed:77});dog.player={x:D.DOG.x+20,y:D.DOG.y+15,a:0};dog.trace=[{...dog.player,d:0}];for(let i=0;i<10;i++)M.gather(dog,dog.cats[i]);M.step(dog);assert(dog.dogAwake);assert.equal(dog.tail.length,5);assert.equal(dog.events.filter(e=>e.type==='hav').length,1);M.step(dog);assert.equal(dog.events.filter(e=>e.type==='hav').length,1);
 console.log('Closed-loop bird recovery, dog scattering and no duplicate bark PASS');
+// Do not automatically steer away when a direct wall hit blocks the child.
+for(let seed=0;seed<100;seed++){
+ const idle=M.create({seed});for(let i=0;i<5400;i++){M.step(idle);assert.equal(idle.target,-Math.PI/2)}
+ assert.equal(idle.score,0,'never award a player for doing nothing');assert(idle.done)
+}
+const wall=M.create({seed:2});wall.player={x:14.1,y:400,a:Math.PI};wall.target=Math.PI;for(let n=0;n<60;n++)M.step(wall);assert(Math.abs(wall.player.x-14.1)<1);assert.equal(wall.target,Math.PI);M.steer(wall,0,-1);for(let n=0;n<60;n++)M.step(wall);assert(wall.player.y<380);
+console.log('100 idle rounds score zero; blocked direction stays controlled and re-steer recovers PASS');

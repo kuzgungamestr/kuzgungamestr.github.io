@@ -27,7 +27,16 @@ function steer(s,x,y){if(Math.hypot(x,y)>0.001)s.target=Math.atan2(y,x)}
 function step(s,dt=1/60){if(s.paused||s.done)return s;dt=Math.max(0,Math.min(.05,dt));s.t+=dt;if(s.t>=90-1e-8){s.t=90;if(D.ds(s.player,D.COURT)<D.COURT.r)deposit(s);s.done=true;emit(s,s.score>0?'kazan':'kaybet');return s}
 if(s.notice&&s.t>s.noticeAt)s.notice='';
 const p=s.player,turn=Math.min(Math.abs(norm(s.target-p.a)),dt*13);p.a=norm(p.a+Math.sign(norm(s.target-p.a))*turn);let x=p.x+Math.cos(p.a)*SPEED*dt,y=p.y+Math.sin(p.a)*SPEED*dt;
-if(!D.walk(x,y)){const options=[p.a+Math.PI/2,p.a-Math.PI/2,p.a+Math.PI];let a=options.find(a=>D.walk(p.x+Math.cos(a)*SPEED*dt,p.y+Math.sin(a)*SPEED*dt));if(a!==undefined){p.a=a;s.target=a;x=p.x+Math.cos(a)*SPEED*dt;y=p.y+Math.sin(a)*SPEED*dt}else{x=p.x;y=p.y}}
+if(!D.walk(x,y)){
+ // On a corner keep the player's intended bearing, not an automatic
+ // perpendicular U-turn. Slide along the component that remains open;
+ // a direct wall hit waits for another steering gesture.
+ let dx=x-p.x,dy=y-p.y;
+ const canX=Math.abs(dx)>.13&&D.walk(p.x+dx,p.y),canY=Math.abs(dy)>.13&&D.walk(p.x,p.y+dy);
+ if(canX&&(!canY||Math.abs(dx)>=Math.abs(dy)))y=p.y;
+ else if(canY)x=p.x;
+ else{x=p.x;y=p.y}
+}
 const v=Math.hypot(x-p.x,y-p.y);p.x=x;p.y=y;s.distance+=v;s.walked+=v;const end=s.trace[s.trace.length-1];if(s.distance-end.d>=4)s.trace.push({x,y,a:p.a,d:s.distance});
 const cutoff=s.distance-GAP*48-120;while(s.trace.length>2&&s.trace[1].d<cutoff)s.trace.shift();
 for(let i=0;i<s.tail.length;i++){let k=s.tail[i],target=pathAt(s,s.distance-(i+1)*GAP),a=target.a;k.a=a;let f=Math.min(1,dt*(k.kind===3?10:18));k.x+=(target.x-k.x)*f;k.y+=(target.y-k.y)*f}

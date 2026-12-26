@@ -39,3 +39,25 @@
 .hud .points{border-left:1px solid #ffffff36;padding-left:7px;font-size:12px}.hud{gap:7px;padding:10px 12px}.hud .tail{font-size:13px}@media(max-width:350px){.top{padding-inline:8px;gap:5px}.hud{padding:9px 10px;gap:5px;font-size:13px}.hud b{font-size:19px}.hud .points{padding-left:5px}.hud .tail{font-size:12px}}
 
 button[data-ses][aria-pressed="false"]{text-decoration:line-through;opacity:.8}
+
+/* Gerçek 740x390 turunda sonuç düğmeleri taşmıştı: sonuç paneli artık
+   başlıktan bağımsız sabitlenir, paylaşım alanı boşken yer kaplamaz. */
+#shareStatus:empty{display:none}
+.footer a,.footer button{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:351px){.footer{font-size:14px}}
+@media(orientation:landscape) and (max-height:490px){
+  .menu-gradient .sheet,.result-sheet{position:absolute;right:12px;bottom:10px;max-width:330px;width:44%;margin:0;padding:10px;box-shadow:0 -4px #244e4d80}
+  .result-title{position:absolute;left:12px;top:64px;width:44%;margin:0;font-size:clamp(24px,4.2vw,36px);text-wrap:balance}
+  .result-sheet .ledger{padding:7px;margin:4px 0;gap:4px}
+  .result-sheet .ledger strong{font-size:28px}.result-sheet .ledger small{font-size:13px}
+  .result-sheet .stamp{font-size:14px;min-height:18px;margin:5px 0}
+  .result-sheet .action{min-height:48px;font-size:21px;box-shadow:0 4px #b68a25}
+  .result-sheet .secondary{font-size:14px;min-height:44px}
+  .result-sheet #shareStatus:not(:empty){font-size:11px;min-height:0;margin:4px 0}
+  .footer{font-size:12px;gap:3px;margin-top:0}
+}
+
+@font-face{font-family:Rubik;src:url('/portal/fonts/rubik-latin-ext-600-normal.woff2') format('woff2');font-weight:600;unicode-range:U+0100-024F;font-display:swap}
+.footer [data-hrafel]{font-size:12px!important;text-align:right}
+
+@media(min-height:491px){.ledger>div:first-child strong{font-size:48px;line-height:1}.ledger>div:nth-child(2) strong{font-size:36px}.ledger>div:first-child{border-right:1px solid #c9bfa6}}
