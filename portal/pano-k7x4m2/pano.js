@@ -23,7 +23,7 @@ const TEMEL={
   'fener-ve-poyraz':{ad:'Fener ve Poyraz',sira:140,kim:'Dot',puan:'7',odak:'8%',durum:'sira'},
   'tavla-oyna':{ad:'Klasik Tavla',sira:150,kim:'Dot',puan:'7,5',durum:'sira'}};
 const DEPO='kuzgungamestr/kuzgungamestr.github.io';
-const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json',gorev:'portal/gorevler.json',gdurum:'portal/dot-gorev-durumu.json',nostalji:'portal/dot-facebook-nostalji.json',oncelik:'portal/dot-oncelik.json'},EK=['gorev','gdurum','nostalji','oncelik'];
+const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json',gorev:'portal/gorevler.json',gdurum:'portal/dot-gorev-durumu.json',nostalji:'portal/dot-facebook-nostalji.json',oncelik:'portal/dot-oncelik.json',sonraki:'portal/dot-sonraki.json'},EK=['gorev','gdurum','nostalji','oncelik','sonraki'];
 const YOL=/^[a-z0-9-]{2,40}$/,DURUM=['yeni','yapim','sira'],GD={alindi:'Sırada, Dot gördü',yapiliyor:'Dot yapıyor',bitti:'Bitti',takildim:'Dot takıldı'};
 const zam=t=>typeof t==='string'?Date.parse(t)||0:0,ms=a=>zam(a.zaman),metin=x=>typeof x==='string'&&x.length<=300;
 
@@ -59,7 +59,7 @@ const gdOku=t=>{const j=coz(t),d={};let saglam=!!j&&typeof j==='object'&&!Array.
   return {d,saglam}};
 
 /* ---------- eldeki son saglam hal ---------- */
-let bilgi={claude:{},dot:{},adimlar:[],simdi:null,gorevler:[],gd:{},yeniOyun:{},nostalji:{},oncelik:{}},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
+let bilgi={claude:{},dot:{},adimlar:[],simdi:null,gorevler:[],gd:{},yeniOyun:{},nostalji:{},oncelik:{},sonraki:null},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
 const isle=m=>{
   bozuk=[];
   const c=oyunOku(m.claude),d=oyunOku(m.dot),s=simdiOku(m.simdi);
@@ -70,6 +70,7 @@ const isle=m=>{
   if(y&&typeof y==='object')for(const [i,k] of Object.entries(y))if(YOL.test(i)&&k&&metin(k.ad)&&metin(k.not))bilgi.yeniOyun[i]={ad:k.ad,not:k.not,sira:+k.sira||999};
   if(m.nostalji!=null){const j=coz(m.nostalji),l=j?.oyunlar;if(Array.isArray(l)&&l.every(k=>k&&YOL.test(k.id)&&metin(k.ad)&&metin(k.not)&&metin(k.dal)&&Array.isArray(k.esin)&&k.esin.every(metin))){bilgi.nostalji=Object.fromEntries(l.map(k=>[k.id,{ad:k.ad,not:k.not,dal:k.dal,esin:k.esin,sira:+k.sira||9999}]))}}
   if(m.oncelik!=null){const j=coz(m.oncelik),l=j?.sira;if(Array.isArray(l)&&l.length&&new Set(l.map(k=>k?.id)).size===l.length&&new Set(l.map(k=>k?.sira)).size===l.length&&l.every(k=>k&&YOL.test(k.id)&&Number.isInteger(k.sira)&&k.sira>0&&metin(k.not))){bilgi.oncelik=Object.fromEntries(l.map(k=>[k.id,{sira:k.sira,not:k.not}]))}}
+  if(m.sonraki!=null){const p=coz(m.sonraki);bilgi.sonraki=p&&YOL.test(p.oyun)&&Array.isArray(p.adimlar)&&p.adimlar.length<=6&&p.adimlar.every(x=>metin(x)&&x.trim())?p:null}
   let cs=c.saglam,ds=d.saglam&&!!s;
   if(m.gorev!=null){const x=gorevOku(m.gorev);if(x.saglam||x.liste.length>=bilgi.gorevler.length)bilgi.gorevler=x.liste;if(!x.saglam)cs=false}
   if(m.gdurum!=null){const x=gdOku(m.gdurum);if(x.saglam)bilgi.gd=x.d;else{Object.assign(bilgi.gd,x.d);ds=false}}
@@ -128,11 +129,16 @@ const haber=t=>`<p class="haber">${t}</p>`;
 const dotSoz=()=>{const s=bilgi.simdi,o=s&&oyunlar.find(o=>o.yol===s.oyun);return !s?haber('Henüz haber vermedi. Bir oyuna başlayınca burada görünecek.'):s.durum!=='bosta'&&o?haber(`${e(o.ad)} işini ${zaman(Math.max(zam(s.basladi),zam(o.zaman)))} bitirdi, yenisine başlamadı.`):haber('Şu an bir oyunla uğraşmıyor.')};
 const kisi=k=>{const x=al('yapim').filter(o=>o.kim===k).sort((a,b)=>bekler(a)-bekler(b));return `<div class="kisi${x.length?'':' bos'}"><h3>${k} şu an</h3>${x.length?x.map(kart).join(''):k==='Dot'?dotSoz():haber('Şu an yapımda oyun yok.')}</div>`};
 const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.slice(0,5).map(a=>{const o=oyunlar.find(o=>o.yol===a.yol);return `<li>${o?`<b>${e(o.ad)}:</b> `:''}${e(a.adim)}<small>${e(a.kim)} · ${zaman(ms(a))}</small></li>`}).join('')}</ul>`:'';
+const sonraki=()=>{
+  const s=bilgi.simdi,o=s&&oyunlar.find(x=>x.yol===s.oyun),p=bilgi.sonraki;
+  const aktif=dotAktif&&o&&p?.oyun===o.yol?p.adimlar:[];
+  const kuyruk=al('sira').filter(x=>x.kim==='Dot'&&siradaOnayli(x)&&x.yol!==s?.oyun).slice(0,3);
+  return `<div class="sonraki" id="sonraki"><h3>Sonraki adımlar</h3>${aktif.length?`<p class="sonraki-baslik">${e(o.ad)} · tamamlanacak işler</p><ol class="sonraki-liste">${aktif.map(a=>`<li>${e(a)}</li>`).join('')}</ol>`:dotAktif?`<p class="haber">Bu oyunun sonraki adımları henüz yazılmadı.</p>`:''}${kuyruk.length?`<p class="sonraki-baslik">Bu işten sonra · talep sırası</p><ol class="sonraki-liste">${kuyruk.map(x=>`<li><b>${e(x.ad)}</b></li>`).join('')}</ol><a class="sonraki-link" href="#sira">Tüm sırayı gör ↓</a>`:''}</div>`};
 const nostaljiListe=()=>{const all=al('sira').filter(o=>o.nostalji),groups=[...new Set(all.map(o=>o.dal))];return all.length?`<h3 id="facebook-nostaljisi">Facebook Nostaljisi · ${all.length} oyun fikri</h3><p class="haber">Mevcut oyunlar bittikten sonra, sıra ile. Henüz yayında değiller. <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar ve araştırma dosyası</a></p>${groups.map((g,i)=>`<details class="nostalji-grup"${i===0?' open':''}><summary>${e(g)} · ${all.filter(o=>o.dal===g).length}</summary><ul class="gelecek">${all.filter(o=>o.dal===g).map(yeniKart).join('')}</ul></details>`).join('')}`:''};
 const talepSirasi=()=>{const all=al('sira').filter(o=>o.gelecek&&siradaOnayli(o));if(!all.length||!all.some(o=>o.oncelik))return null;
  const sorted=[...all].sort((a,b)=>(a.oncelik?.sira??9999)-(b.oncelik?.sira??9999)),n=all.filter(o=>o.nostalji).length;
  return `<h3>Dot’un sırası · Yeni oyunlar · Talebe göre</h3><p class="haber">Türkiye'deki arama ilgisi ve tarihsel oyuncu kanıtıyla belirlenen geliştirme sırası. Bunlar bizim oyuncu sayımız değil. <a href="/portal/TALEP-SIRASI.md">Araştırma ve ölçümler</a> · <span id="facebook-nostaljisi">Facebook Nostaljisi · ${n} oyun fikri</span> · <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar</a></p><ul class="gelecek">${sorted.map(yeniKart).join('')}</ul>`};
-const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
+const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}${sonraki()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
   sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(talepSirasi()??((x=>x.length?`<h3>Dot’un sırası · Yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!o.nostalji&&siradaOnayli(o)))+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!siradaOnayli(o)))+nostaljiListe()))};
 const renk=['#ef6a50','#1fa79a','#ffc93c','#2c6fd6','#6a4bc4','#2f7d4f'],boy=[74,100,82,64,92,70,86,60,78,66,88,72,58,80,68];
 $('ana').innerHTML=G.map(([d])=>`<section class="${d}" id="${d}"></section>`).join('');
@@ -181,7 +187,7 @@ const bak=async()=>{
   if(m){isle(m);try{localStorage.setItem('oyun-panosu',JSON.stringify(bilgi))}catch{}}
   hal=tamam?'canli':'yok';ciz();surer=false;if(tamam)setTimeout(()=>{ilk=false},3000)};
 
-try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null,gorevler:Array.isArray(k.gorevler)?k.gorevler.filter(satirGorev):[],gd:k.gd||{},yeniOyun:k.yeniOyun||{},nostalji:k.nostalji||{},oncelik:k.oncelik||{}};elde=!!(k&&k.simdi)}catch{}
+try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null,gorevler:Array.isArray(k.gorevler)?k.gorevler.filter(satirGorev):[],gd:k.gd||{},yeniOyun:k.yeniOyun||{},nostalji:k.nostalji||{},oncelik:k.oncelik||{},sonraki:k.sonraki||null};elde=!!(k&&k.simdi)}catch{}
 ciz();bak();
 setInterval(ust,20000);setInterval(()=>{if(!document.hidden)bak()},70000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',bak);addEventListener('online',bak);

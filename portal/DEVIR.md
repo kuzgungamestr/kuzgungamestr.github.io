@@ -10,6 +10,8 @@
 - **Yalnız yetki/ses istisnaları:** daha yeni `portal/SES-REHBERI.md` geçerli; Dot kendi oyunlarına doğrulanmış CC0 gerçek kayıt efektleri koyar, müzik Claude'un, ikisi de ilk dokunuşta açılır (kod/yapay ses yasak). Plaka/Kazı Var ve diğer devredilmiş oyunlara dokunma. Batuhan'ın 15:43 yeni oyun katalog yetkisi yalnız Dot'un kendi yeni oyunu için geçerli.
 - 16:02 Batuhan Kazı Var ve sonrakilerin rehberden koptuğunu bildirdi, denetimi ve düzeltmeyi onayladı. Şekerci Dükkânı sahne görüldü ama yayın yok; dalda kaydedildi. Önce **Kedi Kuyruğu** yeniden görsel/oynanış kapısı, sonra **Salkım Saçak**; Kazı Var Astra işi, bulgular ayrı devredilir. Eski kayıt/bağlantı korunur. Sonra Şekerci'ye dön.
 
+**Pano sonraki adımlar (Batuhan 16:55):** Her anlamlı adım değişiminde `portal/dot-sonraki.json` dosyasına yalnız aktif Dot oyununun `oyun` ve tamamlanmamış en çok altı kısa `adimlar` dizisini yaz. `dot-simdi.json` dört alan kuralı aynen. Pano eski oyunun planını yeni oyunda göstermez; sonraki üç oyunu mevcut talep sırasından kendisi çeker. Biten adımı listeden kaldır. Claude/Astra dosyalarına ve sırasına dokunma.
+
 ---
 
 **Dot, her çalışmanın başında önce `portal/gorevler.json` dosyasını oku.** Claude'un sana vereceği bütün işler artık orada. (Batuhan'ın isteği, 26 Aralık 2026)

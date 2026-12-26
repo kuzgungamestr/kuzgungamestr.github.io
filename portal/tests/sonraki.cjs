@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),j=p=>JSON.parse(read(p));
+const priority=j('portal/dot-oncelik.json').sira,dot=j('portal/dot-oyunlar.json'),claude=j('portal/claude-oyunlar.json'),nost=j('portal/dot-facebook-nostalji.json').oyunlar;
+const pending=priority.filter(x=>!dot[x.id]&&!claude.oyunlar[x.id]);
+async function render(active=false,corrupt=false,stale=false){
+ const els=new Map(),get=id=>{if(!els.has(id))els.set(id,{innerHTML:'',lastChild:{textContent:''},hidden:false,addEventListener(){}});return els.get(id)};
+ const ctx={console,Date,Math,Promise,AbortController,setTimeout(){return 1},clearTimeout(){},setInterval(){},localStorage:{getItem(){return null},setItem(){}},document:{hidden:false,getElementById:get,querySelectorAll(){return[]},addEventListener(){}},addEventListener(){},fetch:async url=>{let m=String(url).match(/\/([0-9a-f]{40})\/(portal\/[^?]+)/),p=m?m[2]:String(url).split('?')[0].replace(/^\//,'');let out;if(String(url).includes('/commits/main'))out='a'.repeat(40);else if(p==='portal/dot-simdi.json'&&active)out=JSON.stringify({oyun:pending[0].id,is:'Sahne kuruldu',basladi:new Date().toISOString(),durum:'yapimda'});else if(p==='portal/dot-sonraki.json'&&stale)out=JSON.stringify({oyun:'yanlis-oyun',adimlar:['ESKI PLAN']});else if(p==='portal/dot-oncelik.json'&&corrupt)out='{"sira":[{"id":"x","sira":1}]}';else out=read(p);return{ok:true,text:async()=>out}}};
+ vm.runInNewContext(read('portal/pano-k7x4m2/pano.js'),ctx);await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));return {s:get('sira').innerHTML,y:get('yapim').innerHTML,count:get('say').innerHTML};
+}
+
+(async()=>{const a=await render();const p=j('portal/dot-sonraki.json'),s=j('portal/dot-simdi.json');assert(a.y.includes('Sonraki adımlar'));assert(a.y.indexOf('Son adımlar')<a.y.indexOf('Sonraki adımlar'));assert(a.y.includes('Tüm sırayı gör'));if(s.durum==='yapimda'&&p.oyun===s.oyun)for(const step of p.adimlar)assert(a.y.includes(step));const b=await render(false,false,true);assert(!b.y.includes('ESKI PLAN'));const c=await render(true);assert(!c.y.includes(p.adimlar[0]));assert(c.y.includes('Sonraki adımlar'));console.log('Sonraki adımlar: active-only plan and dynamic queue PASS')})().catch(e=>{console.error(e);process.exitCode=1});
