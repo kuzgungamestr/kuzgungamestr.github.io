@@ -12,6 +12,7 @@
     a.dataset.hrafel = '';
     a.textContent = 'Hrafel Studio yapımı';
     if (yer.classList.contains('alt-dugmeler')) { a.className = 'duz'; a.style.cssText = 'display:inline-flex;align-items:center'; }
+    else if (yer.classList.contains('world-links')) a.style.cssText = 'display:inline-flex;align-items:center';
     else if (yer.lastElementChild) a.style.fontSize = getComputedStyle(yer.lastElementChild).fontSize;
     yer.style.flexWrap = 'wrap';
     yer.append(a);

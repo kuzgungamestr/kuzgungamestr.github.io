@@ -5,7 +5,7 @@
 (() => {
   // Oyun menulerindeki Hrafel Studio imzasi (portal/imza.js) her sayfada zaten olan bu dosyadan gelir.
   const imza = document.createElement('script');
-  imza.src = '/portal/imza.js?v=1';
+  imza.src = '/portal/imza.js?v=2';
   document.head.append(imza);
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
   const ADLAR = {
