@@ -1,6 +1,6 @@
 (()=>{'use strict';
-const M=SekerMotor,L=SekerBolumler,S=SekerSahne,K=SekerKayit,$=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),boardEl=$('board'),goalEl=$('goals'),mascot=new Image();
-mascot.src='/img/kuzgo.webp';
+const M=SekerMotor,L=SekerBolumler,S=SekerSahne,K=SekerKayit,$=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),off=document.createElement('canvas'),offCtx=off.getContext('2d'),boardEl=$('board'),goalEl=$('goals'),mascot=new Image();
+mascot.src='/img/kuzgo.webp';off.width=390;off.height=760;
 const clone=x=>JSON.parse(JSON.stringify(x)),levelBy=id=>L[id-1],prefKey='kuzgun-portal-preferences-v1',activeKey=K.KEY+'-active',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let records=K.load(localStorage),view='menu',mode='level',day='',target=null,level=levelBy(K.next(records)),game=null,visual=null,selected=-1,anim=null,queue=[],lastInput=performance.now(),hint=[],pointer=null,ended=false,preview=null,dirty=true,lastFrame=0,dialogReturn='menu';
 const sound=n=>window.Ses?.cal(n);
@@ -24,7 +24,7 @@ function updateMenu(){const a=safeActive(read(activeKey,null)),c=K.parse(locatio
  else{level=levelBy(K.next(records));$('start').firstChild.nodeValue='Siparişi hazırla';$('startDetail').textContent=level.name+' · Bölüm '+level.id}
  $('levelsDetail').textContent=Object.keys(records.levels).length+' / 30';const d=records.days[K.day()];$('dailyDetail').textContent=d?'Bugün: '+d.score+' puan':'Her gün yeni sipariş';fav();preview=null;dirty=true}
 function show(v){view=v;$('stage').dataset.view=v;for(const name of ['menu','play','result'])$(name).hidden=v!==name;for(const name of ['levelPicker','pause','help'])$(name).hidden=true;
- $('back').setAttribute('aria-label',v==='play'?'Mola ver':v==='result'?'Menüye dön':'Oyun salonuna dön');$('hudMode').textContent=v==='menu'?'MAHALLE ŞEKERCİSİ':level?.name||'ŞEKERCİ';$('hudScore').hidden=v==='menu';if(v==='menu')updateMenu();if(v==='play')drawUI();window.KuzgunMusic?.setActive(v!=='result'&&!document.hidden);dirty=true}
+ $('back').setAttribute('aria-label',v==='play'?'Mola ver':v==='result'?'Menüye dön':'Oyun salonuna dön');$('hudMode').textContent=v==='menu'?'MAHALLE ŞEKERCİSİ':level?.name||'ŞEKERCİ';$('hudScore').hidden=v!=='play';if(v==='result')$('hudMode').textContent='SİPARİŞ SONU';if(v==='menu')updateMenu();if(v==='play')drawUI();window.KuzgunMusic?.setActive(v!=='result'&&!document.hidden);dirty=true}
 function overlay(name){dialogReturn=view;$(name).hidden=false;dirty=true;if(name==='pause'){window.KuzgunMusic?.setActive(false);window.Ses?.dongu(null)}}
 function closeOverlay(name){$(name).hidden=true;window.KuzgunMusic?.setActive(view!=='result'&&!document.hidden);dirty=true}
 function start(l,m='level',d='',resume=null,c=null){
@@ -96,8 +96,15 @@ function menuPreview(t){if(!preview||preview.id!==level.id){const s=M.state(leve
 function frame(t){
  if(anim&&view==='play'&&t>=anim.start+anim.duration)beginNext(t);
  if(view==='play'&&!anim&&!queue.length&&game?.status==='play'&&!hint.length&&selected<0&&t-lastInput>6500){hint=M.swaps(game.board)[0]||[];dirty=true}
- if(t-lastFrame>35||dirty||anim){lastFrame=t;dirty=false;ctx.setTransform(1,0,0,1,0,0);if(view==='menu'){let pr=menuPreview(t);S.drawMenu(ctx,pr.anim?.board||pr.s.board,{mascot,t:t/1000,anim:pr.anim,p:Math.max(0,Math.min(1,pr.p)),bird:pr.s.bird,goalTypes:pr.s.goals.map(x=>x.type),filled:[],sample:false})}
- else if(game){const s=visual||game,e=anim?.event,p=e?(t-anim.start)/Math.max(1,anim.duration):0,b=e?.type==='match'||e?.type==='drop'?e.board:s.board;if(view==='result')S.drawResult(ctx,{mascot,t:t/1000,win:game.status==='win',bird:game.bird,filled:filledFor(game)});else S.draw(ctx,b,{mascot,t:t/1000,anim:e,p,bird:s.bird,selected,hint,goals:s.goals,counts:s.counts,goalTypes:s.goals.map(g=>g.type),filled:filledFor(s)})}}
+ if(t-lastFrame>35||dirty||anim){lastFrame=t;dirty=false;
+  const land=matchMedia('(orientation:landscape) and (min-width:600px) and (max-height:520px)').matches;
+  const w=land?Math.max(1,canvas.clientWidth):390,h=land?Math.max(1,canvas.clientHeight):760;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const dc=land?offCtx:ctx;dc.setTransform(1,0,0,1,0,0);
+  if(view==='menu'){let pr=menuPreview(t);S.drawMenu(dc,pr.anim?.board||pr.s.board,{mascot,t:t/1000,anim:pr.anim,p:Math.max(0,Math.min(1,pr.p)),bird:pr.s.bird,goalTypes:pr.s.goals.map(x=>x.type),filled:[],sample:false})}
+  else if(game){const s=visual||game,e=anim?.event,p=e?(t-anim.start)/Math.max(1,anim.duration):0,b=e?.type==='match'||e?.type==='drop'?e.board:s.board;if(view==='result')S.drawResult(dc,{mascot,t:t/1000,win:game.status==='win',stars:K.stars(game),bird:game.bird,filled:filledFor(game)});else S.draw(dc,b,{mascot,t:t/1000,anim:e,p,bird:s.bird,selected,hint,goals:s.goals,counts:s.counts,goalTypes:s.goals.map(g=>g.type),filled:filledFor(s)})}
+  if(land){ctx.fillStyle='#1b1846';ctx.fillRect(0,0,w,h);if(view==='play'){ctx.drawImage(off,0,0,390,272,0,0,w*.42,h*.65);ctx.drawImage(off,0,625,390,135,0,h*.65,w*.42,h*.35);ctx.drawImage(off,8,257,374,360,w*.44,h*.07,w*.52,h*.86)}else if(view==='menu')ctx.drawImage(off,0,141,390,474,0,44,w*.48,h-44);else ctx.drawImage(off,0,130,390,358,0,44,w*.48,h-44)}
+ }
  requestAnimationFrame(frame);
 }
 function result(){

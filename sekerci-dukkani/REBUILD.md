@@ -23,3 +23,11 @@ Batuhan yeni çıkan oyunların rehberden saptığını bildirdi ve önce rehber
 - Menü, 49 erişilebilir düğme, dokunma ve sürükleme, motorun gerçek olaylarından kısa/atlanan animasyon, kutu hedefi, günlük/30 bölüm, sonuç ve kayıt. Geçersiz 0↔1 swap 14 hamleyi korudu. Gerçek oyuncu girişi ile 21↔22 ilk üç zincir: 117 puan, kutuya 6 lokum +3 nane; beş hamlede 709 puan, 9 hamle kaldı, 3 yıldız. Tur 1 menü/oyun/sonuç Kutu ile aynı boyutta tek resimde görüldü.
 - En kötü üç görsel: (1) menü başlığı tentede ve karakterin üstünde, (2) Kuzgo'nun söz balonu yüzünü gizliyor, (3) bitişte küçük kapanan kutu ve rastgele eski tepsi görünüyor. Düzeltme: üst koyu dükkân tabelası ve yeniden kadraj, balon rafın boş bölümünde, bitişte ön tezgahta fiziksel büyük kutu ve şekerler. Oyun hedef kağıdı altındaki sahte/çakışan dekor da temizlendi.
 - Gerçek motor birdPerch olayının sayı type alanıyla ezilmesi saptandı; kind olarak ayrı alan, davranış/tohum değişmedi.
+
+### 18:26 — İkinci görsel tur, fiziksel Kuzgo hediyesi
+- Gerçek Okul çıkışı: sekiz hamlede 1543 puan, 7 hamle artı, 3 yıldız. Eski 1/30 ilerleme menüde korundu. İlk 5 hamleden sonra 854 puan ve 6 akide kaldı; 6. hamlede halkalı akide ile Kuzgo gerçek +1 şeker ve +25 puan verdi, 909 puan/2 akide kaldı, son hamlede ikinci hediye. Before/impact/after ekranları gerçek 390, ses kapalı. Yeni menü temiz tabela, Kuzgo yüzü açık, bitiş büyük kutu; ikinci yan yana fotoğraf incelendi.
+- En kötü üç yeni görsel: bitiş alt başlığı tente çizgisine değiyor ve HUD skoru tekrarlıyor; büyük kutu düz karton gibi; oyunda küçük hedef ikon ve sayaçları uzak. Düzeltme: sakin başlık zemini/tek esas skor, üç boyutlu kurdeleli paket, daha iri hedef şekilleri/metin. Ayrıca yatay telefonda ayrı dükkân ve tam boy erişilebilir tepsi.
+
+### 18:28 — Üçüncü görsel tur
+- Gerçek 390×760: ilk hareket doğrudan sürükleme, 117 puan; beş hamle sonunda 709, üç yıldız. İkinci bölümün 1543 rekoru ve 2/30 ilerleme menüde kaldı; gerçek paylaşım düğmesi kopya bildirimi. Üçüncü Kutu karşılaştırması tek görselde incelendi.
+- Son üç kusur: menü tepsisinin son sıra kesiliyor; ipucu dokunma alanı çok küçük; fiziksel kutunun yıldız derecesi yalnız sonuç metninde. Sonraki adayda menü tepsisi tamamen görünür, ipucu parmak alanı büyüdü, teslim edilen pakette gerçek yıldız damgası.

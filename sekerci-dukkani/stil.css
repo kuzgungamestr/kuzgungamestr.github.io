@@ -6,3 +6,24 @@
 .bird-msg::after{content:"";position:absolute;right:-6px;top:12px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:7px solid #fff0cd}
 .result-top{top:8.8%;left:6%;right:6%;text-shadow:0 3px #4c3768}.result-top h2{font-size:clamp(29px,9vw,46px);margin-bottom:3px}.result-top span{font-size:13px}
 @media(max-height:700px){.name h1{font-size:35px}.result-top h2{font-size:32px}.bird-msg{font-size:10px}}
+
+/* Tur 2: full physical gift, one essential result, larger order tokens and landscape split. */
+.hud #hudScore{color:#fff0cd}.goals span{font-size:13px}.goals b{font-size:16px}.hintline{font-size:11px}.result-top span{font-size:14px}.result-top h2{margin-bottom:4px}
+@media(max-width:340px){.goals span{font-size:11px}.goals b{font-size:14px}.hintline{font-size:10px}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:520px){
+ #stage{width:min(100%,860px)}.hud{right:58%;height:12%;min-height:44px;padding:3px 6px;gap:5px}.hud button{width:36px;height:36px;min-width:36px;min-height:36px;font-size:22px}.hud #back{font-size:32px}.hud #hudMode{font-size:10px}.hud #hudScore{font-size:13px}
+ .board{left:47.0588%;top:10.5833%;width:45.7433%;height:78.5944%}.bird-msg{left:14.3%;right:73.1%;top:24.35%;font-size:9px;line-height:1.05;padding:4px}.bird-msg::after{right:-4px;border-left-width:5px}
+ .goals{left:2.154%;top:80.25%;width:37.692%;height:8.1%}.goals span{font-size:10px}.goals b{font-size:13px}.hintline{left:1%;right:59%;height:8%;min-height:25px;font-size:9px}
+ #stage[data-view=menu] .hud,#stage[data-view=result] .hud{right:52%}.name{left:0;right:52%;top:7.8%}.name h1{font-size:clamp(19px,5.4vh,25px)}.menu-bottom{left:49%;right:2%;bottom:8%;background:transparent;box-shadow:none;padding:8px;gap:12px}.menu-bottom .primary{min-height:54px}
+ .result-top{left:0;right:52%;top:8.8%}.result-top h2{font-size:clamp(20px,6vh,29px);margin:0}.result-top span{font-size:10px}.result-bottom{left:49%;right:2%;bottom:3%;background:transparent;padding:8px;gap:8px}.score-card strong{font-size:37px}.score-card #stars{font-size:20px}.sheet{left:30%;right:10%;inset-block:5%}
+}
+
+/* Tur 3: uncut menu tray, thumb-sized hint, physical quality stamp on delivery. */
+.goals{top:89.45%;height:3.65%}.hintline{height:5.8%;min-height:34px;font-size:11px;gap:8px}.hintline button{min-height:38px;min-width:62px;font-size:12px;padding:4px 10px}.hintline span{font-size:12px}
+@media(max-height:700px){.hintline button{min-height:32px;font-size:11px;min-width:57px}.hintline span{font-size:11px}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:520px){.goals{top:79%;height:7.5%}.hintline{height:9%;font-size:10px}.hintline button{min-width:42px;min-height:28px;font-size:10px;padding:3px 6px}.hintline span{font-size:9px}}
+
+@media(orientation:landscape) and (min-width:600px) and (max-height:520px){
+ .name{left:49%;right:2%;top:12%}.name h1{font-size:clamp(28px,7.5vh,36px)}
+ .result-top{left:49%;right:2%;top:7%}.result-top h2{font-size:clamp(23px,6.4vh,30px)}.result-top span{font-size:11px}
+}
