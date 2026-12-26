@@ -1080,6 +1080,19 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - mikewest — Freesound 394222, https://freesound.org/people/mikewest/sounds/394222/
 - peridactyloptrix — Applause enthusiastic short 196091, https://freesound.org/people/peridactyloptrix/sounds/196091/
 
+## Kedi Kuyruğu özgün gerçek mahalle sesleri
+- Dinoroki, Cat Growling and Hissing, https://freesound.org/people/dinoroki/sounds/679954/
+- Ghostlung, Cat Meow, https://freesound.org/people/ghostlung/sounds/381783/
+- Hinzebeat, Plate with cutlery, https://freesound.org/people/hinzebeat/sounds/275585/
+- Iccleste, Throaty dog bark, https://freesound.org/people/iccleste/sounds/260773/
+- Launemax, Walking fast on stones, https://freesound.org/people/launemax/sounds/249922/
+- Lolamadeus, Kitten Meowing, https://freesound.org/people/lolamadeus/sounds/196251/
+- Nigelcoop, Seagull trill and whine, https://freesound.org/people/nigelcoop/sounds/75195/
+- Sitenin kendi kaydi: paket:fener/suya (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Skymary, Cat meow short, https://freesound.org/people/skymary/sounds/412017/
+- Veridiansunrise, Cat Purr, https://freesound.org/people/Veridiansunrise/sounds/337200/
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

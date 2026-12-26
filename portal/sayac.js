@@ -25,6 +25,7 @@
     '/iki-kisilik-futbol/': 'Mahalle Maçı',
     '/isiklari-sondur/': 'Işıkları Söndür',
     '/kazi-var/': 'Kazı Var',
+    '/kedi-kuyrugu/': 'Kedi Kuyruğu',
     '/kelime-bulmaca/': 'Kelime Rotası',
     '/kutu-yarismasi/': 'Kutu Kapışması',
     '/mangala-oyna/': 'Mangala',

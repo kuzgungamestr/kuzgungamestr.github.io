@@ -1,0 +1,29 @@
+const assert=require('node:assert/strict'),M=require('../../kedi-kuyrugu/motor.js'),D=require('../../kedi-kuyrugu/dunya.js');
+for(let seed=0;seed<500;seed++){const s=M.create({seed});assert.equal(s.cats.length,44);assert.equal(s.cats.filter(c=>c.special!==null).length,1);assert(s.cats.every(c=>D.walk(c.x,c.y,14)));assert.equal(new Set(s.cats.map(c=>c.id)).size,44);assert.deepEqual(s.cats,M.create({seed}).cats)}
+assert.equal(new Set(Array.from({length:24},(_,i)=>M.dailyCat(new Date(Date.UTC(2026,11,1+i)).toISOString().slice(0,10)))).size,24);
+function stepToward(s,x,y,seconds){for(let i=0;i<Math.round(seconds*60);i++){M.steer(s,x-s.player.x,y-s.player.y);M.step(s)}}
+let s=M.create({seed:42});stepToward(s,391,650,1.85);assert(s.tail.length>=3);assert.equal(s.score,0);stepToward(s,391,925,2.2);assert(s.score>0);assert(s.trips>=1);assert(s.savedCats>=3);assert(s.longest>=3);
+let total=0,positive=0,max=0;
+for(let seed=0;seed<200;seed++){const s=M.create({seed}),r=D.rng(seed+45);for(let i=0;i<5400;i++){if(i%120===0){let a=r()*Math.PI*2;M.steer(s,Math.cos(a),Math.sin(a))}M.step(s);assert(D.walk(s.player.x,s.player.y,13));}assert(s.done);assert.equal(s.t,90);assert.equal(s.savedCats,s.cats.filter(c=>c.saved).length);assert(s.cats.filter(c=>c.follow).length===s.tail.length);assert(s.score>=s.savedCats);total+=s.score;positive+=s.score>0;max=Math.max(max,s.score)}
+console.log('500 deterministic maps; 200 full simulated random rounds; real steering route',s.score,s.savedCats,s.trips,'random',positive,total/200,max)
+const ring=M.create({seed:42});const center=D.ROOF,rad=49;
+ring.player={x:center.x+rad,y:center.y,a:Math.PI/2};ring.target=Math.PI/2;ring.trace=[{...ring.player,d:0}];
+for(let i=0;i<14;i++)M.gather(ring,ring.cats[i]);ring.bird='stolen';ring.dropAt=100;
+for(let n=0;n<400&&ring.bird!=='returned';n++){let a=Math.atan2(ring.player.y-center.y,ring.player.x-center.x)+.24;M.steer(ring,center.x+Math.cos(a)*rad-ring.player.x,center.y+Math.sin(a)*rad-ring.player.y);M.step(ring)}
+assert.equal(ring.bird,'returned');assert.equal(ring.tail.length,14);assert(ring.events.some(e=>e.type==='balik'));
+const dog=M.create({seed:77});dog.player={x:D.DOG.x+20,y:D.DOG.y+15,a:0};dog.trace=[{...dog.player,d:0}];for(let i=0;i<10;i++)M.gather(dog,dog.cats[i]);M.step(dog);assert(dog.dogAwake);assert.equal(dog.tail.length,5);assert.equal(dog.events.filter(e=>e.type==='hav').length,1);M.step(dog);assert.equal(dog.events.filter(e=>e.type==='hav').length,1);
+console.log('Closed-loop bird recovery, dog scattering and no duplicate bark PASS');
+// Do not automatically steer away when a direct wall hit blocks the child.
+for(let seed=0;seed<100;seed++){
+ const idle=M.create({seed});for(let i=0;i<5400;i++){M.step(idle);assert.equal(idle.target,-Math.PI/2)}
+ assert.equal(idle.score,0,'never award a player for doing nothing');assert(idle.done)
+}
+const wall=M.create({seed:2});wall.player={x:14.1,y:400,a:Math.PI};wall.target=Math.PI;for(let n=0;n<60;n++)M.step(wall);assert(Math.abs(wall.player.x-14.1)<1);assert.equal(wall.target,Math.PI);M.steer(wall,0,-1);for(let n=0;n<60;n++)M.step(wall);assert(wall.player.y<380);
+console.log('100 idle rounds score zero; blocked direction stays controlled and re-steer recovers PASS');
+const K=require('../../kedi-kuyrugu/kayit.js'),fs=require('node:fs'),path=require('node:path');
+let mem=new Map(),store={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};
+let a=K.blank(),s1={score:77,trips:2,savedCats:9,day:'2026-12-26',specials:[12]};K.save(store,K.finish(a,s1,'daily'));
+let b=K.finish(K.load(store),{...s1,score:15,trips:1,savedCats:3,specials:[3]},'daily');K.save(store,b);assert.equal(K.load(store).best,77);assert.equal(b.days[s1.day],77);assert.deepEqual(b.album,[12,3]);assert.equal(b.totalTrips,3);assert.equal(b.totalCats,12);
+let c=K.finish(b,{...s1,score:99,specials:[1]},'practice');assert.equal(c.best,99);assert.deepEqual(c.album,[12,3]);assert.equal(c.days[s1.day],77);assert.deepEqual(K.parse(K.challenge(42,77,s1.day)),{seed:42,score:77,day:s1.day});assert.equal(K.parse('#kedi=4294967296.1.2026-12-26'),null);
+const root=path.resolve(__dirname,'../..');const html=fs.readFileSync(path.join(root,'kedi-kuyrugu/index.html'),'utf8');assert(html.includes('data-sound-profile="kedi"'));assert(html.includes('data-imza'));assert(html.includes('/portal/sayac.js'));assert(fs.existsSync(path.join(root,'kedi-kuyrugu/paylasim.jpg')));
+console.log('Daily first result, record/album accumulation, challenge links and game entry PASS');
