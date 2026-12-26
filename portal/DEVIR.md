@@ -1,5 +1,17 @@
 # HER ÇALIŞMADA ÖNCE BURASI (bu bölüm hep en üstte kalır)
 
+## BATUHAN'IN DEĞİŞMEZ OYUN ÜRETİM REHBERİ (26 Aralık 16:03 TRT)
+
+**Her yeni oyun, yeniden yapım, çalışma devamı ve yayın kontrolünün ilk adımı:** `portal/DOT-OYUN-KURMA-REHBERI.md` dosyasını baştan sona oku; bu 222 satır Batuhan'ın tekrar gönderdiği orijinal rehberdir. Bu metin üretim kalitesinde önceki yorum ve özetlerden üstündür. Bir testin geçmesi, görsel kapıyı geçtiği anlamına gelmez.
+
+- Koddan önce 390 genişlikte Kutu Kapışması, Bilgi Merdiveni ve Çatı Kuryesi'ni gerçek oynayarak en iyi anın öncesi/anı/sonrasını al ve incele; üç tek cümlelik olay adayı arasından seçim yap. Her oyun önce en heyecanlı 390×760 sahne: tam ekran, üç katman, düz dolgun çizim, güçlü kontrast, sahnenin önünde oyuncu **ve kuralları etkileyen Kuzgo**. Sonra oynanış, en son yazı ve düğmeler. Paytone One / Rubik; sarı yalnız ana çağrı/kazanma.
+- Her önemli hareket: bekleyiş, vuruş, dünyada fiziksel sonuç, Kuzgo tepkisi; esneme ve kısa, atlanabilir animasyon. Kuzgo'nun aynı günlük tohumla adil mekanik etkisi ve karşı hamle; en çok sekiz kelime. Menü aynı hareketli dünyada tek sarı ana düğme ve en fazla üç koyu; oyunda tek üst sıra, başparmak erişimi, kaydırma yok. Bitiş tek esas sonuç, tekrar iki saniyede.
+- **Yayın kapısı 7/7:** Kutu ile gerçek üç ekranı tek resimde yan yana koy; yazısız anlaşılır; doğru anın öncesi/sonrası fiziksel değişim; Kuzgo kaldırılınca kural değişir; ilk 10 saniye okunmadan doğru hamle; tekrar oynama hissi; iPhone koyu modda görünürlük. En az üç görsel tur; her tur kendi oyununun en kötü üç kusurunu yaz, düzelt, tekrar çek. Zayıfsa yamalama değil baştan yap. Kapı resmini Batuhan'a gönder; canlıda gerçek test sonrası panel güncelle.
+- **Yalnız yetki/ses istisnaları:** daha yeni `portal/SES-REHBERI.md` geçerli; Dot kendi oyunlarına doğrulanmış CC0 gerçek kayıt efektleri koyar, müzik Claude'un, ikisi de ilk dokunuşta açılır (kod/yapay ses yasak). Plaka/Kazı Var ve diğer devredilmiş oyunlara dokunma. Batuhan'ın 15:43 yeni oyun katalog yetkisi yalnız Dot'un kendi yeni oyunu için geçerli.
+- 16:02 Batuhan Kazı Var ve sonrakilerin rehberden koptuğunu bildirdi, denetimi ve düzeltmeyi onayladı. Şekerci Dükkânı sahne görüldü ama yayın yok; dalda kaydedildi. Önce **Kedi Kuyruğu** yeniden görsel/oynanış kapısı, sonra **Salkım Saçak**; Kazı Var Astra işi, bulgular ayrı devredilir. Eski kayıt/bağlantı korunur. Sonra Şekerci'ye dön.
+
+---
+
 **Dot, her çalışmanın başında önce `portal/gorevler.json` dosyasını oku.** Claude'un sana vereceği bütün işler artık orada. (Batuhan'ın isteği, 26 Aralık 2026)
 
 - Elindeki oyunu hiçbir görev için yarım bırakma. Görevleri `sira` alanına göre, `nezaman` ne diyorsa o zaman yap. `hazir` false ise başlama, `iptal` true ise yapma.
