@@ -27,3 +27,19 @@ let b=K.finish(K.load(store),{...s1,score:15,trips:1,savedCats:3,specials:[3]},'
 let c=K.finish(b,{...s1,score:99,specials:[1]},'practice');assert.equal(c.best,99);assert.deepEqual(c.album,[12,3]);assert.equal(c.days[s1.day],77);assert.deepEqual(K.parse(K.challenge(42,77,s1.day)),{seed:42,score:77,day:s1.day});assert.equal(K.parse('#kedi=4294967296.1.2026-12-26'),null);
 const root=path.resolve(__dirname,'../..');const html=fs.readFileSync(path.join(root,'kedi-kuyrugu/index.html'),'utf8');assert(html.includes('data-sound-profile="kedi"'));assert(html.includes('data-imza'));assert(html.includes('/portal/sayac.js'));assert(fs.existsSync(path.join(root,'kedi-kuyrugu/paylasim.jpg')));
 console.log('Daily first result, record/album accumulation, challenge links and game entry PASS');
+// The rebuilt roof has a visibly passable ring for 8, 10 and 12 cats.
+for(const [count,rad] of [[8,43],[10,55],[12,65],[17,75]]){
+ const s=M.create({seed:42}),center=D.ROOF;
+ s.player={x:center.x+rad,y:center.y,a:Math.PI/2};s.target=Math.PI/2;s.trace=[{...s.player,d:0}];
+ for(let i=0;i<count;i++)M.gather(s,s.cats[i]);s.bird='stolen';s.dropAt=100;
+ for(let i=0;i<500&&s.bird!=='returned';i++){let a=Math.atan2(s.player.y-center.y,s.player.x-center.x)+.24;M.steer(s,center.x+Math.cos(a)*rad-s.player.x,center.y+Math.sin(a)*rad-s.player.y);M.step(s)}
+ assert.equal(s.bird,'returned',`counterplay with ${count} cats`);assert(s.fishReturn);assert.equal(s.events.filter(e=>e.type==='balik').length,1);assert(s.tail.length>=count);
+}
+let w=M.create({seed:22});for(let i=0;i<8;i++)M.gather(w,w.cats[i]);w.birdAt=0;w.player={x:391,y:560,a:0};w.target=0;w.trace=[{...w.player,d:0}];M.step(w);assert(w.birdWarn>=0);assert.equal(w.bird,'waiting');assert(w.events.some(e=>e.type==='kanat'));
+for(let i=0;i<45;i++)M.step(w);assert.equal(w.bird,'stolen');assert(w.birdFlight&&w.birdFlight.start>=w.birdWarn+.71);assert.equal(w.events.filter(e=>e.type==='gakKiz').length,1);
+const d=M.create({seed:55});for(let i=0;i<6;i++)M.gather(d,d.cats[i]);const original=d.tail.map(k=>k.id);M.deposit(d);assert.equal(d.score,36);assert.equal(d.savedCats,6);assert.deepEqual(d.depositFlight.cats.map(k=>k.id),original);assert.equal(d.tail.length,0);assert.equal(d.depositFlight.savedBefore,0);
+console.log('Rebuilt: 8/10/12/17-cat counterplay, warning/flight chronology, physical deposit snapshot PASS');
+
+const stranded=M.create({seed:12});stranded.player={x:391,y:550,a:0};stranded.target=0;for(let i=0;i<9;i++)M.gather(stranded,stranded.cats[i]);stranded.bird='stolen';stranded.birdFlight={start:0,from:{...stranded.player}};stranded.t=2;stranded.dropAt=0;M.step(stranded);assert.equal(stranded.tail.length,8);assert.equal(stranded.bird,'stolen');M.release(stranded,5);M.step(stranded);assert.equal(stranded.bird,'returned');assert(stranded.fishReturn.forced);assert(M.gather(stranded,stranded.cats[20]));console.log('Stolen fish cannot strand a too-short tail: recorded return, gathering resumes PASS');
+
+{const guide=M.create({seed:42});const rc=D.ROOF,rad=44;guide.player={x:rc.x+rad,y:rc.y,a:Math.PI/2};guide.target=Math.PI/2;guide.trace=[{...guide.player,d:0}];for(let i=0;i<8;i++)M.gather(guide,guide.cats[i]);guide.bird='stolen';guide.birdFlight={start:0,from:{...guide.player}};guide.dropAt=100;let observed=false;for(let i=0;i<600&&guide.bird!=='returned';i++){let a=Math.atan2(guide.player.y-rc.y,guide.player.x-rc.x)+.23;M.steer(guide,rc.x+Math.cos(a)*rad-guide.player.x,rc.y+Math.sin(a)*rad-guide.player.y);M.step(guide);observed ||= Math.abs(guide.ringArc)>1}assert(observed);assert.equal(guide.bird,'returned');assert(!guide.fishReturn.forced);console.log('Eight-cat guided ring fills and returns fish without pixel-perfect crossing PASS');}

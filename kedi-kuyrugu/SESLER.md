@@ -32,3 +32,6 @@
 
 ## Tarayıcı ses doğrulaması
 Gerçek Kedi 16,31 s ve Kuzgo 13,03 s paketleri çözüldü. Başlatma, yürüme, mırıltı döngüsü, susturma, yeniden açma, mola ve tur sonunda kesilme gerçek WebAudio kaynaklarıyla doğrulandı. Fiziksel cihazda kulakla dinleme yapılmadı. Müzik Claude tarafından eklenecek.
+
+## 16:28 sahne yeniden yapımı
+Eski kayıtlı ses paketi korunuyor. `kanat` hazır gerçek Kuzgo kaydı uyarı anında, `gakKiz` balığın kapıldığı karede, `gakSevin` gerçek çevreleme sonucu, `gakKisa` kuyruk artık halka kuramayacak kadar kısalınca balığı iade etme anında, `balik` balığın uçuşuna eşlik eder. Yeni ses veya müzik üretilmedi; müzik Claude. Yeni sahnenin sesli canlı turu yayın öncesi yeniden kontrol edilecek.
