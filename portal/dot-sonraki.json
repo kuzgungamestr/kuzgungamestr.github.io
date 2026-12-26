@@ -1,1 +1,8 @@
-{"oyun":"okey-oyna","adimlar":["Tek çuha masa ve öndeki ıstaka üzerinde gerçek taş alıp atmayı bağla.","Menü ve bitişi aynı masada kur.","Telefon ve PC ekranlarında gerçek tam elleri, kayıtları ve karşılaştırmayı doğrula.","Yedi yayın kapısı tamamlanırsa canlıya al ve yeniden oyna.","Klasik Tavla masaüstü düzeni ve ardından Şekerci Dükkânı."]}
+{
+  "oyun": "okey-oyna",
+  "adimlar": [
+    "Canlı tek masa sürümünü PC ve telefonda aç, hamleyi ve kaydı doğrula.",
+    "Klasik Tavla masaüstü düzenine geç.",
+    "Şekerci Dükkânı ses ve yayın kapısına dön."
+  ]
+}

@@ -16,3 +16,6 @@ Canlı kuzgungames.com.tr'deki 18 katalog oyunu gerçek Chromium 1363×936 boyut
 
 ## Okey gerçekçi taş + PC adayı (18:45 TRT)
 Kullanıcı ayrıca fiziksel taş görünümünü istedi. 5:8 fildişi melamin, özgün sekiz yapraklı sahte simgesi; mavi/siyah/kırmızı/altın okunaklı. Renk erişilebilirliği isteğe bağlı, seslendirme adları kalıcı. Gerçek 320×640, 390×760, 430×850, 740×390, 1000×600 ve 1280×720: kaydırma yok, kontroller görünür, iki sıra taş doğru oranlı. 390×760 soldan Kırmızı 10 slot 18'e sürüklendi, aynı taş atılamadı, diğer taş atıldı. PC'de el 4 ve mobilde el 5 gerçek bitiş; eski el/şekerler korunup bir sonraki el açıldı. Üç gerçek 390 görüntüsü önceki gerçek Kutu görüntüleriyle karşılaştırıldı; masa, oyuncular, rakip Kuzgo, fiziksel taşlar ve etkileşim korundu. Son düzeltmeler: PC menüde çarpılma, bitişte küçük taşlar, yatay ıstakada uzama giderildi. Yayın kontrolü ayrı olarak canlıda yapılır.
+
+### Yeni kullanıcı düzeltmesi, 18:50 — Okey tek masa
+V206 fiziksel taşları iyileştirdi fakat kullanıcı yan yana ayrılmış masa/ıstaka istemedi. V207 için 101 Okey'in gerçek oyun yerleşiminden esinlenerek yeni tek masa çizildi; önceki PC bölünmüş düzeni kaldırıldı. PC/mobil aynı sahne, karşıda Kuzgo, iki yanda rakipler ve ıstaka ön kenarda. Gerçek hareket, eski el ve skor korunmuş; V207 canlı deneyimi ayrı doğrulanır. Klasik Tavla bundan sonra sırada.

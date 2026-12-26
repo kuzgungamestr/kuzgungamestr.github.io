@@ -98,3 +98,123 @@ header button[data-sound-toggle],header button[data-music-toggle]{width:auto;max
   .rack .tile{font-size:clamp(17px,2.7vw,26px)}
   .controls button{min-height:42px}
 }
+
+/* V207: single continuous table. DOM controls sit on the canvas furniture, never in a side panel. */
+#stage[data-view]{width:min(100%,540px);max-width:none;container-type:inline-size;background:#172833}
+#stage[data-view]::before,#stage[data-view=play]::before{display:none!important}
+#stage[data-view] .world,#stage[data-view=play] .world,#stage[data-view=menu] .world{position:absolute;inset:0;width:100%;height:100%}
+#scene{display:block;width:100%;height:100%}
+#stage[data-view=menu] #menu{width:100%;inset:0}
+header{background:linear-gradient(#192d3bd9,#192d3b00)}
+.rival-labels{position:absolute;inset:0;display:block;pointer-events:none}
+.rival-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;min-width:0;padding:4px 7px;font-size:11px;background:#153b37;color:#fff0ce;box-shadow:0 2px #0f2928}
+#ayse{left:11.5%;top:39%}#kuzgo{left:50%;top:21.5%}#cem{left:88.5%;top:39%}
+#stock{left:32.5%;top:43.9%;width:15%;height:8.8%;background:transparent;border:1px solid #b9a57a55;box-shadow:none;color:#594629;text-shadow:0 1px #fff0d5}
+#stock:not(:disabled){border-color:#ffd23f;outline:2px solid #ffd23f66}
+#stock:disabled{opacity:.68}
+#indicatorLabel{left:59.75%;top:44.5%;transform:translate(-50%,-100%);font-size:10px;white-space:nowrap}
+#incoming{left:4%;top:59%;width:32%;height:8.5%;background:#123e35d9;box-shadow:none;border:1px solid #b7c6a988}
+#incoming.can-take{border-color:#ffd23f;outline:1.5px solid #ffd23f}
+#throwZone{left:76%;top:58.8%;width:18%;height:9.4%;display:flex;align-items:flex-end;justify-content:center;background:#204d3e44;border:1.5px dashed #e2c992;color:#f8e7bf;padding-bottom:3px;box-shadow:none}
+#throwZone:disabled{opacity:.36}
+#tell{top:26%;left:25%;right:25%;max-width:none;pointer-events:none}
+#indicatorNotice{top:29%;left:20%;right:20%}
+#turn{position:absolute;top:67.2%;left:20%;width:60%;right:auto;max-width:none;font-size:12px;background:#133b38d9;color:#fff1d8;line-height:1.18;padding:6px;border-radius:7px}
+.rack-area{left:2.8%;right:2.8%;top:72.6%;bottom:1%;transform:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;grid-template-rows:minmax(0,1fr) 44px;gap:5px}
+.rack{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));padding:4px 5px 5px;gap:9px 2.5px;min-height:0;align-content:stretch;}
+.rack .slot{aspect-ratio:auto;min-height:0;height:auto}
+.rack .tile{height:100%;width:100%;font-size:clamp(20px,6vw,31px)}
+.controls{gap:5px;padding:0 4px;background:none}
+.controls button{font-size:14px;min-height:42px}
+#flight{position:absolute;left:50%;top:50%;width:35px;height:54px;z-index:8}
+#stage[data-view=result] #result{inset:0;align-items:flex-end;background:linear-gradient(#142b3544,#132e39b0);padding:10px}
+#stage[data-view=result] .result-sheet{max-width:580px;max-height:81%}
+#stage[data-view=menu] .menu-title{top:6%;left:0;right:0}
+#stage[data-view=menu] .menu-bottom{top:auto;bottom:0;left:0;right:0;max-width:none;border-radius:0;padding:22px 15px 10px;background:linear-gradient(transparent,#152e38 22%)}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view]{width:min(100%,180dvh,1600px)}
+ #ayse{left:10.3%;top:56%}#kuzgo{left:50%;top:24%}#cem{left:89.7%;top:56%}
+ .rival-labels span{font-size:clamp(10px,1.2vw,14px)}
+ #stock{left:43.1%;top:38.1%;width:6.8%;height:12%;font-size:13px}
+ #indicatorLabel{left:53.5%;top:39.8%;font-size:11px}
+ #incoming{left:16.5%;top:54%;width:15%;height:11%;font-size:12px}
+ #incoming .tile{width:clamp(24px,3.1vw,42px);flex-basis:clamp(24px,3.1vw,42px);max-height:63px}
+ #throwZone{left:73.7%;top:53.2%;width:7%;height:12.8%}
+ #tell{top:29%;left:36%;right:36%}
+ #indicatorNotice{top:31%;left:33%;right:33%}
+ #turn{top:58.5%;left:35%;width:30%;font-size:clamp(11px,1.2vw,16px);padding:5px}
+ .rack-area{left:22.4%;right:22.4%;top:67.35%;bottom:1.8%;grid-template-rows:minmax(0,1fr) clamp(34px,6.3dvh,48px);gap:3px}
+ .rack{grid-template-rows:repeat(2,minmax(0,1fr));padding:4px 5px 6px;gap:8px 3px}
+ .rack .tile{font-size:clamp(19px,2.65vw,38px)}
+ .controls button{font-size:clamp(11px,1.4vw,14px);min-height:0}
+ #stage[data-view=menu] .menu-title{top:17%;left:20%;right:20%}
+ #stage[data-view=menu] .menu-bottom{top:auto;bottom:4%;left:28%;right:28%;max-width:none;padding:10px 14px;background:#173934e8;border-radius:12px}
+ #stage[data-view=menu] .menu-bottom .primary{min-height:53px}
+ #stage[data-view=result] #result{align-items:center;padding:12px}
+ #stage[data-view=result] .result-sheet{max-width:min(700px,78%);max-height:95%}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #stage[data-view] .world{width:100%;right:auto}
+ #turn{font-size:10px;padding:3px}
+ .rack-area{top:67.4%;bottom:1%;grid-template-rows:minmax(0,1fr) 31px}
+ .rack{padding:2px 3px 3px;gap:4px 2px}
+ .rack .tile{font-size:clamp(13px,2vw,20px)}
+ .controls button{min-height:30px;font-size:11px}
+ #incoming{min-height:32px;padding:3px}
+ #incoming .tile{width:25px;flex-basis:25px;font-size:17px}
+ #stock,#throwZone{min-height:30px}
+ #stock b{font-size:12px}
+ #stage[data-view=menu] .menu-title{top:12%}
+ #stage[data-view=menu] .menu-title h1{font-size:53px}
+ #stage[data-view=menu] .menu-bottom{bottom:2%;left:24%;right:24%;gap:4px;padding:5px 10px}
+ #stage[data-view=menu] .levels button{min-height:34px;padding:2px}
+ #stage[data-view=menu] .menu-bottom .primary{min-height:42px;font-size:18px}
+ #stage[data-view=menu] .menu-links button,#stage[data-view=menu] .menu-links a{min-height:28px;padding:3px}
+}
+#stage[data-view=play] .rack-area{top:auto;bottom:1.2%;grid-template-rows:auto 44px;gap:6px}
+#stage[data-view=play] .rack{position:relative;grid-template-rows:repeat(2,auto);gap:7px 2.5px;padding:5px 5px 7px;border:3px solid #c79b63;border-radius:9px;background:linear-gradient(#805437 0%,#805437 46%,#c99b61 47%,#c99b61 51%,#805437 52%,#805437 97%,#ce9c61 98%);box-shadow:0 4px #4d3022,0 9px 12px #11292055}
+#stage[data-view=play] .rack .slot{aspect-ratio:.625;min-height:0;height:auto}
+#stage[data-view=play] .rack .tile{height:100%;width:100%}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view=play] .rack-area{left:25.5%;right:25.5%;top:auto;bottom:1.8%;grid-template-rows:auto clamp(34px,6.3dvh,48px)}
+ #stage[data-view=play] .rack{padding:6px 7px 8px;gap:8px 3px}
+ #stage[data-view=play] .rack .slot{aspect-ratio:.625}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #stage[data-view=play] .rack-area{left:25.5%;right:25.5%;bottom:1%;grid-template-rows:auto 31px;gap:3px}
+ #stage[data-view=play] .rack{padding:3px 4px 4px;gap:5px 2px;border-width:2px}
+}
+#kuzgo{left:67.5%;top:16.6%}
+@media(orientation:landscape) and (min-width:600px){
+ #kuzgo{left:57.8%;top:13.5%}
+ #incoming{left:16.5%;top:47.8%;height:9.7%;width:15%}
+ #throwZone{left:73.7%;top:47.6%;height:10%;width:7%}
+ #turn{top:52%;left:35%;width:30%;z-index:2}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #incoming{top:47.5%;height:9.7%}
+ #throwZone{top:47.5%;height:9.7%}
+ #turn{top:51.8%}
+}
+#stage[data-view=menu] .menu-title{top:34%;left:21%;right:21%;text-shadow:0 3px #123b33}
+#stage[data-view=menu] .menu-title h1{font-size:clamp(62px,17vw,92px);letter-spacing:-3px}
+#stage[data-view=menu] .menu-title small{font-size:10px;letter-spacing:1.2px}
+#stage[data-view=menu] .menu-bottom{left:3%;right:3%;bottom:3%;padding:12px;background:#193a35f5;border:1px solid #b88d58;border-radius:12px}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view=menu] .menu-title{top:31%;left:27%;right:27%}
+ #stage[data-view=menu] .menu-title h1{font-size:clamp(64px,8vw,102px)}
+ #stage[data-view=menu] .menu-title small{font-size:13px}
+ #stage[data-view=menu] .menu-bottom{left:25.5%;right:25.5%;bottom:4%;padding:17px 16px;background:#193a35f5}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #stage[data-view=menu] .menu-title{top:30%}
+ #stage[data-view=menu] .menu-title h1{font-size:46px}
+ #stage[data-view=menu] .menu-title small{font-size:9px}
+ #stage[data-view=menu] .menu-bottom{bottom:2%;padding:7px 9px}
+}
+#throwZone{font-size:11px}
+#throwZone:not(:disabled){border-color:#ffd23f;background:#14524155}
+@media(orientation:landscape) and (min-width:600px){
+ header span{text-align:left;padding-left:12px}
+ #incoming{left:20.2%;width:13%;top:47.8%}
+}
