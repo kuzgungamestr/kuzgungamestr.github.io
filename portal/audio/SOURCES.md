@@ -913,6 +913,53 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
 - Wings2 (Godowan), https://freesound.org/s/240469/
 
+## Şehir Dedektifi yeni sürüm
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 2
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Page Turn 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Kenney, Casino Audio: cardOpenPackage1
+- Kenney, Casino Audio: cardOpenPackage2
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace2
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: cardSlide6
+- Kenney, Impact Sounds: impactMetal_light_000
+- Kenney, Impact Sounds: impactMetal_light_001
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_003
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: handleSmallLeather
+- Kenney, RPG Audio: metalClick
+- Kenney, RPG Audio: metalLatch
+- String pluck ukulele (Dalesome), https://freesound.org/s/352929/
+- rubberduck (100-CC0-SFX): paper_01
+- rubberduck (100-CC0-SFX): paper_02
+- rubberduck (100-CC0-SFX): paper_04
+- rubberduck (100-CC0-wood-metal-SFX): lock_open_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_cracking_01
+- rubberduck (80-CC0-RPG-SFX): book_01
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/

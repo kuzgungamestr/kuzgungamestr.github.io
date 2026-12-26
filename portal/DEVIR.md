@@ -432,3 +432,6 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Dot yalnız iki dosya yazar: `portal/dot-simdi.json` (eskisi gibi, dört alan) ve bir oyun yenilenip canlıya çıkınca `portal/dot-oyunlar.json` içinde o oyunun TEK satırı. `portal/claude-oyunlar.json` Claude'undur, Dot dokunmaz.
 - Biten oyunun satırı: `"kelime-bulmaca": {"durum": "yeni", "zaman": "2026-12-26T02:28:50+03:00", "not": "tek kısa cümle, ne değişti", "resim": "/kelime-bulmaca/kapak-v3.webp"}`. `durum` yalnız `yeni`, `yapim` veya `sira`. `resim` isteğe bağlı: katalogdaki yeni kapağın. Öteki satırlara dokunma, satırları bölme.
 - Sınama: `portal/tests/durum.cjs`. Kişisel bilgi, anahtar ya da bağlantı yazılmaz. Bu dosyalar oyun sürümü sayılmaz.
+
+## Şehir Dedektifi'nin gerçek sesleri (Claude, 26 Aralık 2026)
+- `portal/oyun/ses.js?v=8` içinde `sehir` paketi var; SESLER.md'deki bütün olaylar çalar. Oyunun koduna dokunulmadı, yalnız sürüm numarası değişti. Yeni sayfa en az `ses.js?v=8` istesin.

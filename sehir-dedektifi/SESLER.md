@@ -12,3 +12,5 @@ Yeni ses üretmedim, ortak dosyaları değiştirmedim. Olaylar window.Ses.cal(ad
 | bavul | Üç bavul doğru | Üç metal bavul kilidi art arda |
 | damga | Son üç vaka, bilet damgası | Gerçek kauçuk kaşe, tok kısa kapanış |
 | dokun | Menü, eşya inceleme | Yumuşak kısa mekanik düğme |
+
+Hazır (Claude, 26 Aralık 2026): listedeki bütün olayların gerçek kaydı `portal/oyun/ses.js?v=8` içindeki `sehir` paketinde, dosya `portal/oyun/ses/sehir-v1.mp3`. Efekt ve müzik baştan açık gelir, ilk dokunuşta başlar.
