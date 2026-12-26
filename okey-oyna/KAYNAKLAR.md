@@ -15,3 +15,8 @@
 - [Okey Evi – Oyun Kuralları](https://okeyevi.com.tr/OyunKurallari.aspx): 106 fiziksel taş; aynı renk ardışık seri, farklı renk aynı sayı per, yedi çift, gerçek ve sahte okey. Mevcut motorun fiziksel kimlikleri ve per çözümü ayrı regresyon testleriyle doğrulandı.
 - Halil Usta ve Rıza Dayı, Kuzgun için ayrı üretilmiş özgün kurgusal çizimlerdir; gerçek kişi veya başka oyunun görseli kullanılmadı.
 - V209 Halil Usta ve Rıza Dayı: önceki portreler yerine Kuzgo'nun sağlanan özgün çiziminden stil referansıyla yeni özgün 2B animasyon çizimleri; OpenAI ImageGen ile iki büstlük sayfa, saydam kesit ve WebP küçültme. Gerçek kişi yok; Kuzgo aynı orijinal dosyadan omuz/bel üstü kadrajlandı. 
+
+## V211 — per boşlukları ve mobil ıstaka (26 Aralık)
+- Kullanıcı 20:24–20:25: Diz gerçek perleri boşlukla ayırsın; telefonda taşlar ve dokunma alanı büyüsün.
+- Aynı 28 mantıksal yuva ve eski kayıt anahtarı korundu. Diz, tamamlanan perleri (ya da ileri çift elini) ayırır; görünüm portrede gereksiz boş uç yuvalarını gizler. 10–14 fiziksel sütun, dolu yuva asla gizlenmez. 390 piksel ölçümünde 35.7×51.0 taş (11 sütunlu ara aday 32.3×46.1), 430’da 39.6×56.5. Dokunmatik sürüklemede taş yukarı kalkar; masaüstünde gerçek sürükleme aynı kalır.
+- 1000 sıralanmış el, 20 tam model eli, 60 soldan alma, eski kayıt ve fiziksel kopya kuralları. Gerçek 390 tarayıcıda iki tam el, gerçek sürükle-bırak ve 320/390/430/740/1000 piksel yerleşim. Mevcut sesler, rakipler, oyun motoru kuralları ve paylaşım adresleri değişmedi. Fiziksel iPhone testi değildir.

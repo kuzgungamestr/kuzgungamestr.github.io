@@ -2,8 +2,29 @@
 'use strict';
 const NAMES=['Sen','Rıza Dayı','Kuzgo','Halil Usta'],levels=['easy','normal','hard'],slotCount=28;
 const clone=x=>JSON.parse(JSON.stringify(x)),rank=(id,ind)=>O.real(id,ind)<0?100:O.real(id,ind);
-function slots(hand){let a=Array(slotCount).fill(null);hand.forEach((id,i)=>a[i<12?i:i+2]=id);return a}
-function syncSlots(a,hand){let v=a.map(id=>hand.includes(id)?id:null);for(const id of hand)if(!v.includes(id)){let i=v.findIndex(x=>x===null);v[i]=id}return v}
+function slots(hand){let a=Array(slotCount).fill(null);hand.forEach((id,i)=>a[i<8?i:14+i-8]=id);return a}
+function syncSlots(a,hand){let v=a.map(id=>hand.includes(id)?id:null);for(const id of hand)if(!v.includes(id)){let i=-1;for(const base of [14,0]){const row=v.slice(base,base+14),last=row.findLastIndex(x=>x!==null);if(last>=0&&last<13){i=base+last+1;break}}if(i<0)i=v.findIndex(x=>x===null);v[i]=id}return v}
+// Sort into real melds, with one empty physical position between completed groups.
+function arrange(hand,ind){
+ const a=O.analysis(hand,ind),melds=a.groups(a.full).map(g=>g.map(x=>x.id)),pairs=a.pairInfo(a.full).map(g=>g.map(x=>x.id));
+ const groups=pairs.length>=4&&pairs.flat().length>melds.flat().length?pairs:melds;
+ const used=new Set(groups.flat()),rest=hand.filter(x=>!used.has(x)).sort((x,y)=>rank(x,ind)-rank(y,ind)||x-y);
+ const items=[...groups.map(ids=>({ids,per:true})),...rest.map(id=>({ids:[id],per:false}))];
+ const row=items=>{let a=[];for(let i=0;i<items.length;i++){if(i&&(items[i-1].per||items[i].per))a.push(null);a.push(...items[i].ids)}return a};
+ let best=null;
+ for(let i=0;i<=items.length;i++){const l=row(items.slice(0,i)),r=row(items.slice(i));if(l.length>14||r.length>14)continue;const score=Math.max(l.length,r.length)*100+Math.abs(l.length-r.length);if(!best||score<best.score)best={l,r,score}}
+ if(!best)return slots(hand);
+ let rack=Array(slotCount).fill(null);best.l.forEach((id,i)=>rack[i]=id);best.r.forEach((id,i)=>rack[14+i]=id);return rack;
+}
+// One logical 28-position rack survives rotations and old saves. Compact only
+// unused spaces, never an occupied tile; retain internal per gaps before outer blanks.
+function rackLayout(a,compact){
+ const rows=[a.slice(0,14),a.slice(14,28)];if(!compact)return {columns:14,hidden:[]};
+ let columns=10;const spans=rows.map(r=>{const occupied=r.filter(x=>x!==null).length;let first=r.findIndex(x=>x!==null),last=r.findLastIndex(x=>x!==null);return {occupied,first,last,span:last<0?0:last-first+1}});
+ columns=Math.max(columns,...spans.map(x=>Math.min(14,Math.max(x.occupied,Math.min(x.span,x.occupied+2)))));
+ const hidden=[];rows.forEach((r,row)=>{const q=spans[row],empty=r.map((id,i)=>id===null?i:-1).filter(i=>i>=0);empty.sort((i,j)=>{const outside=k=>k<q.first||k>q.last;const ni=outside(i)?0:1,nj=outside(j)?0:1;return ni-nj||j-i});empty.slice(0,14-columns).forEach(i=>hidden.push(row*14+i))});
+ return {columns,hidden};
+}
 function moveSlot(a,from,to){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=slotCount||to>=slotCount||a[from]==null)return false;[a[from],a[to]]=[a[to],a[from]];return true}
 function getFinish(s){if(s.phase!=='discard'||s.result||s.hands[s.turn].length!==15)return [];const a=O.analysis(s.hands[s.turn],s.indicator);return s.hands[s.turn].filter((id,i)=>id!==s.drawnDiscard&&a.winning(a.full^(1<<i)))}
 function legalWaiting(hand,ind,visible=[]){
@@ -56,5 +77,5 @@ function tell(m,rng=Math.random){let s=m.state;if(s.result||s.hands[2].length!==
  let bluff=false;if(m.level==='hard'&&!real&&!m.tell.used&&a.covered(a.full)>=9&&rng()<.18){bluff=true;m.tell.used=true}m.tell={...m.tell,sig,real,show:real||bluff,bluff,held:m.lastActions[2]?.from==='discard'?O.real(m.lastActions[2].drawn,s.indicator):m.tell.held};return m.tell}
 function valid(m){return m?.v===2&&levels.includes(m.level)&&O.valid(m.state)&&Array.isArray(m.scores)&&m.scores.length===4&&m.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=20)&&Array.isArray(m.rack)&&[18,slotCount].includes(m.rack.length)&&m.rack.filter(x=>x!==null).length===m.state.hands[0].length&&new Set(m.rack.filter(x=>x!==null)).size===m.state.hands[0].length&&m.rack.every(x=>x===null||m.state.hands[0].includes(x))&&Array.isArray(m.history)}
 function upgrade(m){if(!valid(m))return null;if(m.rack.length===18){const old=m.rack,a=Array(slotCount).fill(null);old.forEach((v,i)=>a[i<9?i:i+5]=v);m.rack=a}return m}
-return {NAMES,slotCount,upgrade,slots,syncSlots,moveSlot,getFinish,legalWaiting,fastShape,move,chooseDraw,bot,start,settle,next,indicator,tell,valid,clone};
+return {NAMES,slotCount,upgrade,slots,syncSlots,arrange,rackLayout,moveSlot,getFinish,legalWaiting,fastShape,move,chooseDraw,bot,start,settle,next,indicator,tell,valid,clone};
 });
