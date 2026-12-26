@@ -23,7 +23,7 @@ const TEMEL={
   'fener-ve-poyraz':{ad:'Fener ve Poyraz',sira:140,kim:'Dot',puan:'7',odak:'8%',durum:'sira'},
   'tavla-oyna':{ad:'Klasik Tavla',sira:150,kim:'Dot',puan:'7,5',durum:'sira'}};
 const DEPO='kuzgungamestr/kuzgungamestr.github.io';
-const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json',gorev:'portal/gorevler.json',gdurum:'portal/dot-gorev-durumu.json'},EK=['gorev','gdurum'];
+const DOSYA={claude:'portal/claude-oyunlar.json',dot:'portal/dot-oyunlar.json',simdi:'portal/dot-simdi.json',gorev:'portal/gorevler.json',gdurum:'portal/dot-gorev-durumu.json',nostalji:'portal/dot-facebook-nostalji.json'},EK=['gorev','gdurum','nostalji'];
 const YOL=/^[a-z0-9-]{2,40}$/,DURUM=['yeni','yapim','sira'],GD={alindi:'Sırada, Dot gördü',yapiliyor:'Dot yapıyor',bitti:'Bitti',takildim:'Dot takıldı'};
 const zam=t=>typeof t==='string'?Date.parse(t)||0:0,ms=a=>zam(a.zaman),metin=x=>typeof x==='string'&&x.length<=300;
 
@@ -59,7 +59,7 @@ const gdOku=t=>{const j=coz(t),d={};let saglam=!!j&&typeof j==='object'&&!Array.
   return {d,saglam}};
 
 /* ---------- eldeki son saglam hal ---------- */
-let bilgi={claude:{},dot:{},adimlar:[],simdi:null,gorevler:[],gd:{},yeniOyun:{}},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
+let bilgi={claude:{},dot:{},adimlar:[],simdi:null,gorevler:[],gd:{},yeniOyun:{},nostalji:{}},bozuk=[],hal='bekle',ilk=true,elde=false,oyunlar=[],adimlar=[],dotAktif=false;
 const isle=m=>{
   bozuk=[];
   const c=oyunOku(m.claude),d=oyunOku(m.dot),s=simdiOku(m.simdi);
@@ -68,6 +68,7 @@ const isle=m=>{
   if(s)bilgi.simdi=s;
   const cj=coz(m.claude),y=cj&&cj.yeniOyunlar;if(cj)bilgi.yeniOyun={};
   if(y&&typeof y==='object')for(const [i,k] of Object.entries(y))if(YOL.test(i)&&k&&metin(k.ad)&&metin(k.not))bilgi.yeniOyun[i]={ad:k.ad,not:k.not,sira:+k.sira||999};
+  if(m.nostalji!=null){const j=coz(m.nostalji),l=j?.oyunlar;if(Array.isArray(l)&&l.every(k=>k&&YOL.test(k.id)&&metin(k.ad)&&metin(k.not)&&metin(k.dal)&&Array.isArray(k.esin)&&k.esin.every(metin))){bilgi.nostalji=Object.fromEntries(l.map(k=>[k.id,{ad:k.ad,not:k.not,dal:k.dal,esin:k.esin,sira:+k.sira||9999}]))}}
   let cs=c.saglam,ds=d.saglam&&!!s;
   if(m.gorev!=null){const x=gorevOku(m.gorev);if(x.saglam||x.liste.length>=bilgi.gorevler.length)bilgi.gorevler=x.liste;if(!x.saglam)cs=false}
   if(m.gdurum!=null){const x=gdOku(m.gdurum);if(x.saglam)bilgi.gd=x.d;else{Object.assign(bilgi.gd,x.d);ds=false}}
@@ -81,6 +82,8 @@ const kur=()=>{
     hepsi[y]={sira:999,...t,...k[y],kim,yol:y}}
   /* Sitede daha olmayan, Dot'un sonra yapacagi oyunlar */
   for(const y in bilgi.yeniOyun)if(!hepsi[y])hepsi[y]={...bilgi.yeniOyun[y],yol:y,kim:'Dot',durum:'sira',gelecek:true};
+  /* Batuhan'ın ayrıca onayladığı Facebook nostaljisi geliştirme havuzu. */
+  for(const y in (bilgi.nostalji||{}))if(!hepsi[y])hepsi[y]={...bilgi.nostalji[y],yol:y,kim:'Dot',durum:'sira',gelecek:true,nostalji:true};
   oyunlar=Object.values(hepsi);
   const gun=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'});
   for(const o of oyunlar)if(zam(o.zaman))o.tarih=gun(zam(o.zaman));
@@ -101,12 +104,12 @@ const yaz=(id,k)=>{const x=$(id);if(x._k!==k){x._k=k;x.innerHTML=k}};
 const al=d=>oyunlar.filter(o=>o.durum===d);
 /* Yalnız Batuhan'ın sıraya aldığı altı yeni oyun sayaca girer; yayınlanmadan bağlantı verilmez. */
 const yeniSira=new Set(['kazi-var','kedi-kuyrugu','salkim-sacak','okul-yok','sira-altindan','caylar-sirketten']);
-const siradaOnayli=o=>!o.gelecek||(yeniSira.has(o.yol)&&['alindi','yapiliyor'].includes(bilgi.gd['eski-oyunlar']?.durum));
+const siradaOnayli=o=>!o.gelecek||o.nostalji||(yeniSira.has(o.yol)&&['alindi','yapiliyor'].includes(bilgi.gd['eski-oyunlar']?.durum));
 const say=d=>al(d).filter(o=>d!=='sira'||siradaOnayli(o)).length;
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
 const adimi=o=>{const a=adimlar.find(a=>a.yol===o.yol);return a?`<p class="adim${!ilk&&Date.now()-ms(a)<18e4?' taze':''}">${e(a.adim)}<small>${zaman(ms(a))} yazıldı</small></p>`:''};
 const resim=o=>/^\/[\w./-]+\.(jpe?g|png|webp|svg)(\?[\w=.-]*)?$/.test(o.resim||'')&&!o.resim.startsWith('//')?o.resim:TEMEL[o.yol]?`img/${o.yol}.jpg`:'img/simge.png';
-const yeniKart=o=>`<li><b>${e(o.ad)}</b><span>${e(o.not)}</span></li>`;
+const yeniKart=o=>`<li><b>${e(o.ad)}</b><span>${o.nostalji&&o.esin?.length?`<small style="display:block;color:#bcb8da;margin-bottom:5px">Esin: ${e(o.esin.join(' · '))}</small>`:''}${e(o.not)}</span></li>`;
 const gorevKart=(k,i)=>{
   const d=bilgi.gd[k.id],b=d&&d.durum==='bitti',t=d&&zam(d.zaman),h=k.hazir===false?'Tarif hazırlanıyor':d?GD[d.durum]:'Dot henüz görmedi';
   const c=k.hazir===false?'bos':!d?'yok':d.durum,s=d&&!b&&t&&zam(k.zaman)>t+6e4&&k.hazir!==false;
@@ -121,8 +124,9 @@ const haber=t=>`<p class="haber">${t}</p>`;
 const dotSoz=()=>{const s=bilgi.simdi,o=s&&oyunlar.find(o=>o.yol===s.oyun);return !s?haber('Henüz haber vermedi. Bir oyuna başlayınca burada görünecek.'):s.durum!=='bosta'&&o?haber(`${e(o.ad)} işini ${zaman(Math.max(zam(s.basladi),zam(o.zaman)))} bitirdi, yenisine başlamadı.`):haber('Şu an bir oyunla uğraşmıyor.')};
 const kisi=k=>{const x=al('yapim').filter(o=>o.kim===k).sort((a,b)=>bekler(a)-bekler(b));return `<div class="kisi${x.length?'':' bos'}"><h3>${k} şu an</h3>${x.length?x.map(kart).join(''):k==='Dot'?dotSoz():haber('Şu an yapımda oyun yok.')}</div>`};
 const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.slice(0,5).map(a=>{const o=oyunlar.find(o=>o.yol===a.yol);return `<li>${o?`<b>${e(o.ad)}:</b> `:''}${e(a.adim)}<small>${e(a.kim)} · ${zaman(ms(a))}</small></li>`}).join('')}</ul>`:'';
+const nostaljiListe=()=>{const all=al('sira').filter(o=>o.nostalji),groups=[...new Set(all.map(o=>o.dal))];return all.length?`<h3 id="facebook-nostaljisi">Facebook Nostaljisi · ${all.length} oyun fikri</h3><p class="haber">Mevcut oyunlar bittikten sonra, sıra ile. Henüz yayında değiller. <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar ve araştırma dosyası</a></p>${groups.map((g,i)=>`<details class="nostalji-grup"${i===0?' open':''}><summary>${e(g)} · ${all.filter(o=>o.dal===g).length}</summary><ul class="gelecek">${all.filter(o=>o.dal===g).map(yeniKart).join('')}</ul></details>`).join('')}`:''};
 const icerik={yapim:()=>`<div class="simdi">${kisi('Claude')}<div>${kisi('Dot')}${son()}</div></div>`,gorev:()=>gorevler().length?`<ol class="isler">${gorevler().map(gorevKart).join('')}</ol>`:haber('Bekleyen görev yok.'),yeni:()=>liste(al('yeni')),
-  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(x=>x.length?`<h3>Dot’un sırası · Yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&siradaOnayli(o)))+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!siradaOnayli(o)))};
+  sira:()=>['Claude','Dot'].map(k=>{const x=al('sira').filter(o=>o.kim===k&&!o.gelecek);return x.length?`<h3>${k==='Dot'?'Dot’un':'Claude’un'} sırası</h3>${liste(x)}`:''}).join('')+(x=>x.length?`<h3>Dot’un sırası · Yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!o.nostalji&&siradaOnayli(o)))+(x=>x.length?`<h3>Sonra gelecek yeni oyunlar</h3><ul class="gelecek">${x.map(yeniKart).join('')}</ul>`:'')(al('sira').filter(o=>o.gelecek&&!siradaOnayli(o)))+nostaljiListe()};
 const renk=['#ef6a50','#1fa79a','#ffc93c','#2c6fd6','#6a4bc4','#2f7d4f'],boy=[74,100,82,64,92,70,86,60,78,66,88,72,58,80,68];
 $('ana').innerHTML=G.map(([d])=>`<section class="${d}" id="${d}"></section>`).join('');
 /* Kapak acilmazsa eski kapaga don */
@@ -161,7 +165,7 @@ const bak=async()=>{
   if(m){isle(m);try{localStorage.setItem('oyun-panosu',JSON.stringify(bilgi))}catch{}}
   hal=tamam?'canli':'yok';ciz();surer=false;if(tamam)setTimeout(()=>{ilk=false},3000)};
 
-try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null,gorevler:Array.isArray(k.gorevler)?k.gorevler.filter(satirGorev):[],gd:k.gd||{},yeniOyun:k.yeniOyun||{}};elde=!!(k&&k.simdi)}catch{}
+try{const k=JSON.parse(localStorage.getItem('oyun-panosu'));if(k&&k.claude&&k.dot&&Array.isArray(k.adimlar))bilgi={claude:k.claude,dot:k.dot,adimlar:k.adimlar.filter(satirAdim),simdi:k.simdi||null,gorevler:Array.isArray(k.gorevler)?k.gorevler.filter(satirGorev):[],gd:k.gd||{},yeniOyun:k.yeniOyun||{},nostalji:k.nostalji||{}};elde=!!(k&&k.simdi)}catch{}
 ciz();bak();
 setInterval(ust,20000);setInterval(()=>{if(!document.hidden)bak()},70000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',bak);addEventListener('online',bak);

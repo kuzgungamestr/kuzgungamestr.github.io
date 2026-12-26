@@ -13,6 +13,14 @@
 
 ---
 
+# 26 Aralık 11:44 TRT — Facebook Nostaljisi geliştirme havuzu (Batuhan'ın doğrudan kararı)
+
+- Mevcut altı oyunun sırasını kesmeden, sonrasında Facebook döneminden esinlenen **44 özgün oyun adayı / 93 tarihî referans**. Araştırma, GameGene kaynaklı kararlar, senaryolar ve ilk teslim kriterleri: portal/FACEBOOK-NOSTALJISI.md. Dot’un listesi: portal/dot-facebook-nostalji.json; geliştirme panosunda ayrı gruplar, yayınlanmamış oyuna tıklanabilir oyun bağlantısı yok.
+- İlk pilot Mahalle Lokantası. Kullanıcı mevcut siteye ayrı “Facebook Nostaljisi” kategori/alanı istedi; ilk oyun gerçek kalite kapısından geçince Claude ana sayfaya gerçek bağlantı ekler, boş kategori/yanıltıcı kart yok. Özgün ad, kod, çizim, ses, karakter, metin ve seviyeler; tanıdık mekanik hissi ve kaydedilen ilerleme.
+- Eski sıra, Astra ve Claude iş bölümü aynen. Bu havuz için kapsamlı ama tüm tarihî oyunların eksiksiz listesi iddiası yok; yapım öncesi her örnek kaynaklarla yeniden doğrulanır.
+
+---
+
 # 26 Aralık 10:51 TRT — Batuhan: kalite önerileri ve Astra iş bölümü
 
 - Batuhan’ın oynanış/tasarım önerileri kalite hedefinin başlangıcıdır; daha iyi çözüm bulunursa gerçek oynanış, mobil test ve yan yana karşılaştırmayla kanıtlayıp uygula. Güzel görünmek tek başına yetmez; kolay öğrenilsin, keyif versin, kontrol ve hatalar ölçülsün. Açık sınırlar, kayıt/link koruması, iş bölümü ve yayın kapısı aynen geçerli.

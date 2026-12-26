@@ -1,0 +1,586 @@
+{
+  "baslik": "Facebook Nostaljisi",
+  "aciklama": "Batuhan’ın onaylı ikinci seri geliştirme havuzu; mevcut oyun sırası bittikten sonra. Henüz oyunlar yayında değil.",
+  "oyunlar": [
+    {
+      "id": "mahalle-lokantasi",
+      "ad": "Mahalle Lokantası",
+      "dal": "İlk 10",
+      "sira": 1010,
+      "esin": [
+        "Restaurant City",
+        "Kebap Dünyası"
+      ],
+      "not": "Malzeme pazarı, özgün tarifler, masa yerleşimi, aşçı/garson akışı, müşteriye servis, kazançla dekor ve menü açma.",
+      "senaryo": "Kuzgo dededen kalan boş lokantayı devralır.",
+      "ilk": "3 yemek, 4 masa, 2 çalışan; 5 dakikalık servis ve kaydet/geri dön."
+    },
+    {
+      "id": "kuzgo-ciftligi",
+      "ad": "Kuzgo’nun Çiftliği",
+      "dal": "İlk 10",
+      "sira": 1020,
+      "esin": [
+        "FarmVille",
+        "FarmVille 2",
+        "Farm Town",
+        "Country Story",
+        "Country Life",
+        "Bizim Çiftlik",
+        "Tiki Farm"
+      ],
+      "not": "Ekim, hasat, sulama, hayvan bakımı, pazara satış, tezgâh geliştirme ve komşu yardımı.",
+      "senaryo": "Mahalle dışındaki tarlada mevsimlik bahçe kur.",
+      "ilk": "6 bitki, 4 tarla, 2 üretim zinciri; kısa ve uzun yetişme süresi, hasat beklerken çürüme yok."
+    },
+    {
+      "id": "kuzgo-evi",
+      "ad": "Kuzgo’nun Evi",
+      "dal": "İlk 10",
+      "sira": 1030,
+      "esin": [
+        "Pet Society",
+        "PetVille",
+        "Happy Pets"
+      ],
+      "not": "Besle, oyna, yıka; mobilya yerleştir, kıyafet ve dost koleksiyonu, ev ziyaretleri.",
+      "senaryo": "Kuzgo kendine küçük bir oda kurup mahalle dostlarını ağırlar.",
+      "ilk": "1 oda, 3 ihtiyaç, 12 dekor, 2 günlük görev; bakım kaçınca hayvan zarar görmez."
+    },
+    {
+      "id": "mahalleni-kur",
+      "ad": "Mahalleni Kur",
+      "dal": "İlk 10",
+      "sira": 1040,
+      "esin": [
+        "CityVille",
+        "Social City",
+        "SimCity Social",
+        "SuperCity"
+      ],
+      "not": "Yol, konut, dükkân, park, nüfus ve hizmet dengesi; görevlerle yeni parseller.",
+      "senaryo": "Boş sokakları esnaf ve sakinlerle yaşat.",
+      "ilk": "8×8 başlangıç, 5 yapı, trafik ve gelir; özgün yerleşim."
+    },
+    {
+      "id": "balikci-dukkani",
+      "ad": "Balıkçı Dükkânı",
+      "dal": "İlk 10",
+      "sira": 1050,
+      "esin": [
+        "Happy Aquarium",
+        "FishVille"
+      ],
+      "not": "Balığı besleme, su kalitesi, tank tasarımı, tür albümü, dükkân siparişi.",
+      "senaryo": "Balıkçı amcanın akvaryum dükkânını canlandır.",
+      "ilk": "1 tank, 6 tür, 6 dekor; gözle görülür gelişim ve sakin akvaryum."
+    },
+    {
+      "id": "mahalle-kahvesi",
+      "ad": "Mahalle Kahvesi",
+      "dal": "İlk 10",
+      "sira": 1060,
+      "esin": [
+        "Café World",
+        "ChefVille"
+      ],
+      "not": "Çay/kahve hazırlama, peynirli tost ve tatlı, stok yönetimi, masa takibi, dekor.",
+      "senaryo": "Kuzgo bir eski kahveyi komşuların buluşma noktasına çevirir.",
+      "ilk": "4 içecek, 3 yiyecek, müşteri sabrı; Çaylar Şirketten kısa oyunundan farklı kalıcı işletme."
+    },
+    {
+      "id": "efsanevi-dostlar",
+      "ad": "Efsanevi Dostlar",
+      "dal": "İlk 10",
+      "sira": 1070,
+      "esin": [
+        "Dragon City",
+        "Monster Legends",
+        "Monster Galaxy"
+      ],
+      "not": "Yetiştir, eğit, tür uyumu ve sıra tabanlı dostluk müsabakası; albüm.",
+      "senaryo": "Mahalle masallarından özgün dostlar küçük yuvalarda büyür.",
+      "ilk": "6 karakter, 3 habitat, 3 turnuva; satın alma gerektirmez."
+    },
+    {
+      "id": "mahalle-ceteleri",
+      "ad": "Mahalle Çeteleri",
+      "dal": "İlk 10",
+      "sira": 1080,
+      "esin": [
+        "Mafia Wars",
+        "Mafia Wars 2",
+        "Mob Wars"
+      ],
+      "not": "Kartlı görevler, takım itibarı, bölge turnuvası, kaynak ve üye geliştirme; gerçek suç öğretisi yok.",
+      "senaryo": "Kurgusal rakip ekipler mahallenin oyun turnuvalarını düzenler.",
+      "ilk": "3 bölge, 8 soyut görev, 6 karakter ve rekabet puanı."
+    },
+    {
+      "id": "mahalle-kralliklari",
+      "ad": "Mahalle Krallıkları",
+      "dal": "İlk 10",
+      "sira": 1090,
+      "esin": [
+        "Social Empires",
+        "Social Wars",
+        "CastleVille",
+        "Sparta: War of Empires"
+      ],
+      "not": "Yapı, kaynak, birlik seçimi, savunma haritası, hafif strateji.",
+      "senaryo": "Kuzgo masal mahallesinin küçük kalelerini yeniden kurar.",
+      "ilk": "1 kale, 4 yapı, 4 kurgusal birlik; 3 senaryo."
+    },
+    {
+      "id": "mahalle-menajeri",
+      "ad": "Mahalle Menajeri",
+      "dal": "İlk 10",
+      "sira": 1100,
+      "esin": [
+        "Top Eleven",
+        "FIFA Superstars"
+      ],
+      "not": "Kadro, taktik, antrenman, fikstür, maç özeti, genç oyuncu keşfi.",
+      "senaryo": "Mahalle takımını yerel lig şampiyonluğu için yönet.",
+      "ilk": "8 kurgusal takım, 1 kısa lig, 3 taktik, kayıtlı kadro."
+    },
+    {
+      "id": "kebap-atesi",
+      "ad": "Kebap Ateşi",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1110,
+      "esin": [
+        "Kebap Dünyası",
+        "Kitchen Scramble"
+      ],
+      "not": "Şiş hazırlama, ısı ayarı, zamanında çevirme, sipariş zinciri ve tezgâh yükseltme.",
+      "senaryo": "Kuzgo çarşıda kebap tezgâhı açar.",
+      "ilk": "10 sipariş, 3 tarif, yanmayan giriş seviyesi; lokanta yönetiminden ayrı el becerisi."
+    },
+    {
+      "id": "bilgi-seferi",
+      "ad": "Bilgi Seferi",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1120,
+      "esin": [
+        "Bil ve Fethet",
+        "Trivia Crack"
+      ],
+      "not": "Haritada soru seç, komşu durakları bağla, doğru cevapla puan ve bölge koleksiyonu.",
+      "senaryo": "Mahalle yarışmasında Anadolu haritası üstünde bilgi duraklarını kazan.",
+      "ilk": "3 bölge, 60 özgün kaynaklı soru, aynı cihaz iki kişi; Bilgi Merdiveni'nden farklı harita taktiği."
+    },
+    {
+      "id": "garaj-ustasi",
+      "ad": "Garaj Ustası",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1130,
+      "esin": [
+        "Car Town",
+        "Car Town Streets"
+      ],
+      "not": "Araca bakım, parça uyumu, garaj dekoru, müşteri işleri ve güvenli pist yarışı.",
+      "senaryo": "Kuzgo garajda kendi kurgusal otomobillerini biriktirir.",
+      "ilk": "4 kurgusal araç, 6 bakım, 3 kısa yarış; marka logoları kopyalanmaz."
+    },
+    {
+      "id": "golge-ustalari",
+      "ad": "Gölge Ustaları",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1140,
+      "esin": [
+        "Shadow Fight"
+      ],
+      "not": "Stilize dövüş, savunma, zamanlama ve hareketli rakipler; özgün siluet ve arena.",
+      "senaryo": "Masal gölge sahnesinde ustalık sınavına çık.",
+      "ilk": "3 rakip, 3 hareket; dokunmatik kolay, şiddet grafiksiz."
+    },
+    {
+      "id": "mahalle-ninja-okulu",
+      "ad": "Mahalle Ninja Okulu",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1150,
+      "esin": [
+        "Ninja Saga",
+        "Pockie Ninja II Social"
+      ],
+      "not": "Sıra tabanlı yetenek kartları, görev, takım eğitimi; gerçek dövüş/yaralama öğretisi yok.",
+      "senaryo": "Kuzgo'nun kurgusal oyun okulu farklı yetenekleri öğretir.",
+      "ilk": "3 karakter, 6 beceri, 5 özgün bölüm."
+    },
+    {
+      "id": "minik-dost-meydani",
+      "ad": "Minik Dost Meydanı",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1160,
+      "esin": [
+        "Wild Ones"
+      ],
+      "not": "Sıra tabanlı oyuncak atışları, rüzgâr, platform ve stratejik konum; yaralama yok.",
+      "senaryo": "Sevimli dostlar oyuncak yarışmasında renkli yastıklar atar.",
+      "ilk": "2 kişilik 3 özgün arena, 3 yumuşak oyuncak, kolay dokunmatik nişan."
+    },
+    {
+      "id": "bilardo-salonu",
+      "ad": "Mahalle Bilardo Salonu",
+      "dal": "Türkiye efsaneleri",
+      "sira": 1170,
+      "esin": [
+        "8 Ball Pool",
+        "Pool Live Tour"
+      ],
+      "not": "Nişan, ıstaka itişi, falso, fizik, tek/iki kişi ve yerel turnuva.",
+      "senaryo": "Kuzgo kahvesindeki bilardo masasında sıra sende.",
+      "ilk": "8 top kuralları, adil yapay rakip ve hedef alıştırması; bahis yok."
+    },
+    {
+      "id": "mahalle-dosyalari",
+      "ad": "Mahalle Dosyaları",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1180,
+      "esin": [
+        "Criminal Case"
+      ],
+      "not": "Sahnede eşya bulma, bilgi kartları, delil sıralama ve sonuç çıkarma.",
+      "senaryo": "Komşunun kayıp hatıra eşyası için dedektif dosyası aç.",
+      "ilk": "3 kurgusal vaka, kaynaklı/tereddütsüz ipuçları; şiddet/grafik suç sahnesi yok."
+    },
+    {
+      "id": "kayip-hatiralar",
+      "ad": "Kayıp Hatıralar",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1190,
+      "esin": [
+        "Gardens of Time",
+        "Hidden Chronicles"
+      ],
+      "not": "Resimli gizli nesne, ipucu, tarihî hatıra odası ve koleksiyon.",
+      "senaryo": "Eski aile albümlerindeki sokakların unutulmuş detaylarını keşfet.",
+      "ilk": "5 özgün sahne, her birinde 8 adil nesne."
+    },
+    {
+      "id": "sekerci-dukkani",
+      "ad": "Şekerci Dükkânı",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1200,
+      "esin": [
+        "Candy Crush Saga",
+        "Candy Crush Soda Saga",
+        "Cookie Jam"
+      ],
+      "not": "Üçlü eşleme, farklı özel taş kombinasyonları, özgün hedef ve biçimler.",
+      "senaryo": "Mahalle şekerci dükkânındaki siparişleri renkli şekerlerle hazırla.",
+      "ilk": "30 kurgusal bölüm, en az bir geçilebilir çözüm; para veya can bekleme zorunluluğu yok."
+    },
+    {
+      "id": "bahce-bloklari",
+      "ad": "Bahçe Blokları",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1210,
+      "esin": [
+        "Farm Heroes Saga"
+      ],
+      "not": "Sayı hedefli eşleme, kasa engeli, kalan hamle hesabı.",
+      "senaryo": "Pazar için renkli sebze kasalarını sipariş fişine göre doldur.",
+      "ilk": "20 kolaydan zora bölüm; Şekerci'den farklı toplama hedefleri."
+    },
+    {
+      "id": "dostlari-kurtar",
+      "ad": "Dostları Kurtar",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1220,
+      "esin": [
+        "Pet Rescue Saga"
+      ],
+      "not": "Grupları temizle, blok düşüşü, yol açma, hamleye göre bulmaca.",
+      "senaryo": "Sıkışmış oyuncak dostları kutular arasından güvenle bahçeye çıkar.",
+      "ilk": "20 el yapımı özgün bulmaca."
+    },
+    {
+      "id": "kiymetli-taslar",
+      "ad": "Kıymetli Taşlar",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1230,
+      "esin": [
+        "Diamond Dash",
+        "Bejeweled Blitz",
+        "Ruby Blast Adventures"
+      ],
+      "not": "Hızlı grup temizleme, temiz renk/şekil, kişisel rekor, isteğe bağlı zamansız mod.",
+      "senaryo": "Mahalle kuyumcusunda parlayan taşları eş biriktir.",
+      "ilk": "60 saniye ve sakin mod, günlük seed."
+    },
+    {
+      "id": "balon-atolyesi",
+      "ad": "Balon Atölyesi",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1240,
+      "esin": [
+        "Bubble Witch Saga",
+        "Bubble Witch 2 Saga",
+        "Bubble Safari"
+      ],
+      "not": "Açı, duvar sekmesi, renk grubu ve el yapımı puzzle görevleri.",
+      "senaryo": "Atölyede farklı renkli balonlardan desenler oluştur.",
+      "ilk": "20 bölüm ancak Salkım Saçak'la aynıysa ayrı oyun yerine yeni mod."
+    },
+    {
+      "id": "findik-kazan",
+      "ad": "Fındık Kazanı",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1250,
+      "esin": [
+        "Papa Pear Saga"
+      ],
+      "not": "Fizik tabanlı sekme bulmacası, hedef dizilimi ve sınırlı hamle.",
+      "senaryo": "Kuzgo fındıkları sekerek hedef sepetlere ulaştırır.",
+      "ilk": "20 özgün alan, kolay anlaşılır sekme önizlemesi."
+    },
+    {
+      "id": "tugla-yarisi",
+      "ad": "Tuğla Yarışı",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1260,
+      "esin": [
+        "Tetris Battle"
+      ],
+      "not": "Düşen değişik şekiller, sıra temizleme, iki kişilik beceri müsabakası; orijinal kural varyasyonu.",
+      "senaryo": "Mahalle inşaatında özgün bloklarla boşlukları doldur.",
+      "ilk": "3 özgün biçim ailesi ve yarış; klasik Tetris görünümü/markası kullanılmaz."
+    },
+    {
+      "id": "ciz-ve-bul",
+      "ad": "Çiz ve Bul",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1270,
+      "esin": [
+        "Draw Something",
+        "Draw My Thing"
+      ],
+      "not": "Dönüşümlü çizim ve tahmin, özgün Türkçe kelimeler, aynı cihaz, paylaşım.",
+      "senaryo": "Kuzgo çizilen mahalle nesnesinin ne olduğunu tahmin eder.",
+      "ilk": "100 özgün kelime, 2 kişilik akış, çözüm gizli."
+    },
+    {
+      "id": "kelime-kapismasi",
+      "ad": "Kelime Kapışması",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1280,
+      "esin": [
+        "Words With Friends",
+        "Scramble with Friends",
+        "Scrabulous"
+      ],
+      "not": "Özgün harf yerleşimi veya kelime avı, tur bazlı düello, sözlük kontrolü.",
+      "senaryo": "Karşılıklı Türkçe kelime düellosunda harflerle puan kazan.",
+      "ilk": "200+ kelime, 2 kişilik mod; Kelime Rotası'nı kopyalamaz."
+    },
+    {
+      "id": "antik-kartlar",
+      "ad": "Antik Kartlar",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1290,
+      "esin": [
+        "Pyramid Solitaire Saga"
+      ],
+      "not": "Değer toplamı ve kart açma, özgün kart çizimleri, el planlama.",
+      "senaryo": "Kuzgo tarihî eşyaların kartlı koleksiyonunu çözer.",
+      "ilk": "20 çözümü olan iskambil bulmacası; bahis yok."
+    },
+    {
+      "id": "mahalle-beyin-ligi",
+      "ad": "Mahalle Beyin Ligi",
+      "dal": "Gizem ve bulmaca",
+      "sira": 1300,
+      "esin": [
+        "Who Has The Biggest Brain?",
+        "Brain Buddies"
+      ],
+      "not": "Hafıza, hesap, görsel eşleme ve mantık görevleri; beceri kişisel gelişimi.",
+      "senaryo": "Kuzgo farklı zekâ oyunlarının küçük günlük takımını seçer.",
+      "ilk": "4 ayrı görev, seviyeli günlük test; tıbbi/zekâ teşhisi yok."
+    },
+    {
+      "id": "mahalle-oteli",
+      "ad": "Mahalle Oteli",
+      "dal": "İşletme ve yaşam",
+      "sira": 1310,
+      "esin": [
+        "Hotel City"
+      ],
+      "not": "Oda yerleşimi, temizlik, misafir ihtiyacı, oda türü ve fiyat dengesi.",
+      "senaryo": "Kuzgo küçük pansiyona gelen yolcuları ağırlar.",
+      "ilk": "6 oda, 4 misafir tipi, 5 oda dekoru."
+    },
+    {
+      "id": "sokak-sahnesi",
+      "ad": "Sokak Sahnesi",
+      "dal": "İşletme ve yaşam",
+      "sira": 1320,
+      "esin": [
+        "Nightclub City",
+        "Music City"
+      ],
+      "not": "Etkinlik planı, ziyaretçi memnuniyeti, ışık/dekor ve sıralama.",
+      "senaryo": "Mahalle festivali için küçük sahne ve dans alanı kur.",
+      "ilk": "3 güvenli aile etkinliği, 8 dekor; alkol veya gerçek müzik hakları ihlali yok."
+    },
+    {
+      "id": "komsuluk-hayati",
+      "ad": "Komşuluk Hayatı",
+      "dal": "İşletme ve yaşam",
+      "sira": 1330,
+      "esin": [
+        "The Sims Social",
+        "YoVille / YoWorld"
+      ],
+      "not": "Ev düzeni, ihtiyaçlar, komşu diyalogları, özgün kişilik, küçük görevler.",
+      "senaryo": "Kurgusal karakter ve komşularla yaşam hikâyeleri kur.",
+      "ilk": "1 ev, 5 komşu, 10 görev; Pet Society uyarlamasından farklı insan yaşamı."
+    },
+    {
+      "id": "hayvan-bahcesi",
+      "ad": "Hayvan Bahçesi",
+      "dal": "İşletme ve yaşam",
+      "sira": 1340,
+      "esin": [
+        "Zoo World",
+        "Zoo Paradise"
+      ],
+      "not": "Habitat, hayvan refahı, ziyaret, bakım, tür albümü.",
+      "senaryo": "Kuzgo güvenli bir hayvan koruma bahçesi kurar.",
+      "ilk": "4 tür, 3 habitat, 6 ziyaretçi görevi; hayvan zarar görmez."
+    },
+    {
+      "id": "tatil-koyu",
+      "ad": "Tatil Köyü",
+      "dal": "İşletme ve yaşam",
+      "sira": 1350,
+      "esin": [
+        "Happy Island",
+        "Roller Coaster Kingdom"
+      ],
+      "not": "Manzara, ziyaretçi mutluluğu, dükkan konumu ve güvenli oyuncaklar.",
+      "senaryo": "Kıyıda minik eğlence parkı oluştur.",
+      "ilk": "5 yapı, 2 etkinlik, 3 görev."
+    },
+    {
+      "id": "hazine-adasi",
+      "ad": "Hazine Adası",
+      "dal": "Macera ve strateji",
+      "sira": 1360,
+      "esin": [
+        "Treasure Isle",
+        "Adventure World"
+      ],
+      "not": "Izgara keşif, buluntu setleri, adayı düzenleme; kazı kancasından farklı.",
+      "senaryo": "Kuzgo bir Ege adasındaki harita parçalarını arar.",
+      "ilk": "5 ada, 4 koleksiyon, özgün harita."
+    },
+    {
+      "id": "macera-kervani",
+      "ad": "Macera Kervanı",
+      "dal": "Macera ve strateji",
+      "sira": 1370,
+      "esin": [
+        "FrontierVille / The Pioneer Trail",
+        "Klondike",
+        "CastleVille"
+      ],
+      "not": "Kaynak topla, yöre karakteri görevleri, tezgâh/kamp geliştirme, keşif.",
+      "senaryo": "Anadolu'nun masal rotasında kervan duraklarını kur.",
+      "ilk": "3 durak, 6 görev, 3 üretim zinciri."
+    },
+    {
+      "id": "bahce-savunmasi",
+      "ad": "Bahçe Savunması",
+      "dal": "Macera ve strateji",
+      "sira": 1380,
+      "esin": [
+        "Backyard Monsters",
+        "Hero Defense",
+        "Empires & Allies"
+      ],
+      "not": "Kurgusal kuleler, rota ve işçi yönetimi, savunma stratejisi.",
+      "senaryo": "Oyuncak canlılar, çiçek bahçesini masal gölgelerinden korur.",
+      "ilk": "3 sahne, 4 savunma türü, gerçek silah veya zarar tekniği yok."
+    },
+    {
+      "id": "kuzgun-macerasi",
+      "ad": "Kuzgun Macerası",
+      "dal": "Macera ve strateji",
+      "sira": 1390,
+      "esin": [
+        "Dungeon Rampage",
+        "Legend Online",
+        "Deep Realms",
+        "League of Angels"
+      ],
+      "not": "Özgün macera haritaları, beceri kartları, kurgusal yaratıklar ve ekipman.",
+      "senaryo": "Mahallenin eski taş geçidinde kayıp tüylerin masalını çöz.",
+      "ilk": "3 kısa bölüm, 3 kahraman ve gerilimsiz başlangıç."
+    },
+    {
+      "id": "kuzgo-tarih-parki",
+      "ad": "Kuzgo Tarih Parkı",
+      "dal": "Macera ve strateji",
+      "sira": 1400,
+      "esin": [
+        "Jurassic Park Builder"
+      ],
+      "not": "Habitat, bakım, fosil bulmacası, sergi koleksiyonu.",
+      "senaryo": "Canlı tarih parkında hayalî eski çağ canlılarını tanıt.",
+      "ilk": "4 tamamen özgün canlı, 2 habitat, küçük fosil görevi."
+    },
+    {
+      "id": "bisiklet-sokagi",
+      "ad": "Bisiklet Sokağı",
+      "dal": "Spor ve hızlı oyunlar",
+      "sira": 1410,
+      "esin": [
+        "Bike Race"
+      ],
+      "not": "Hız, ağırlık dengeleme, güvenli engeller ve yıldızlı rotalar.",
+      "senaryo": "Mahalle parkurunda bisikletle rampa ve denge yarışına çık.",
+      "ilk": "5 özgün parkur; Facebook bağlantılı mobil dönem örneği."
+    },
+    {
+      "id": "sokak-pisti",
+      "ad": "Sokak Pisti",
+      "dal": "Spor ve hızlı oyunlar",
+      "sira": 1420,
+      "esin": [
+        "CSR Racing",
+        "Car Town"
+      ],
+      "not": "Yarış başlangıcı, vites zamanlama, parçaları deneyerek beceri geliştirme.",
+      "senaryo": "Kapalı güvenli pistte kurgusal otomobiller yarışır.",
+      "ilk": "3 pist, 4 araç; açık trafikte yasa dışı yarış yok."
+    },
+    {
+      "id": "sokak-vuruslari",
+      "ad": "Sokak Vuruşları",
+      "dal": "Spor ve hızlı oyunlar",
+      "sira": 1430,
+      "esin": [
+        "Baseball Heroes",
+        "Sports City"
+      ],
+      "not": "Zamanlama, yön, puan bölgeleri ve kısa günlük mücadele.",
+      "senaryo": "Mahallede güvenli top oyununda uzak hedefleri vur.",
+      "ilk": "3 park, 10 hedef; Mahalle Maçı'ndan farklı refleks/beceri."
+    },
+    {
+      "id": "melodi-bulmaca",
+      "ad": "Melodi Bulmaca",
+      "dal": "Spor ve hızlı oyunlar",
+      "sira": 1440,
+      "esin": [
+        "SongPop"
+      ],
+      "not": "Sesi dinle, doğru nesneyi/türü bul, 10 soruluk karşılaşma.",
+      "senaryo": "Kuzgo yerel sesleri ve özgün melodileri dinletip türlerini tahmin ettirir.",
+      "ilk": "Yalnız kendi yetkili veya kamu malı sesleri; telifli şarkı melodisi/alıntısı yok."
+    }
+  ]
+}
