@@ -20,7 +20,7 @@ function size(){const b=$('game').getBoundingClientRect();scale=Math.max(1,Math.
 function currentGuide(){if(!state||state.phase!=='ready'||state.done)return null;if(preview)return preview;if(!drawHint)return null;const k=state.shots+':'+state.offset+':'+angle;if(k!==guideKey||!guideCache){guideCache=M.trace(state.board,state.offset,angle);guideKey=k}return guideCache}
 function paint(t){ctx.setTransform(c.width/390,0,0,c.height/760,0,0);
  if(screen==='play'&&state)S.drawGame(ctx,state,{mascot:bird,preview:currentGuide(),pull});
- else if(screen==='result'&&state)S.resultWorld(ctx,t,bird,state,state.bestBunch);
+ else if(screen==='result'&&state)S.resultWorld(ctx,t,bird,state);
  else S.menuWorld(ctx,t,bird,record.jars.length)
 }
 function flush(){for(const e of state.events.splice(0)){const type=e.type;const n=(type==='pat'||type==='kop'||type==='sepet'||type==='masa')?Math.min(6,Math.max(1,e.n)):0;window.Ses?.cal(type,n);
@@ -33,11 +33,14 @@ function hud(){if(!state)return;const sec=Math.max(0,Math.ceil(M.TIME-state.time
  $('swap').disabled=state.phase!=='ready'||state.swapped||state.paused;$('landSwap').disabled=$('swap').disabled;$('landFire').disabled=state.phase!=='ready'||state.paused;$('aimL').disabled=$('aimR').disabled=state.phase!=='ready'||state.paused;
  const hint=state.phase==='fall'?'Düşen salkımı sepete yetiştir!':state.phase==='flight'?'Sepeti şimdiden konumlandır.':state.shots===0?'Sapanı geri çek, bırak.':'Üç aynı tane • sepet 2×';
  $('hint').textContent=hint;if($('notice').textContent!==state.notice)$('notice').textContent=state.notice;
- $('basketHelp').setAttribute('aria-hidden',String(!(state.phase==='fall'||state.phase==='flight'||state.shots===0)));
+ $('basketHelp').setAttribute('aria-hidden',String(!(state.phase==='fall'||state.shots===0)));
 }
 function finish(){if(finished)return;finished=true;clearDrag();keys.clear();const r=storageSafe(),first=mode==='daily'&&!Object.hasOwn(r.days,state.day),jarBefore=r.jars.length;record=K.finish(r,state,mode);K.save(localStorage,record);
- $('resultTitle').textContent=state.win?'Çardak boşaldı!':'Hasat bitti!';
- $('resultLead').textContent=state.bestDrop?'Tek atışta '+state.bestDrop+' tane kopardın.':state.win?'Salkımlar tamam, sofralar hazır.':'Bir sonraki hasat daha güzel olsun.';
+ $('resultTitle').textContent=state.win?'Çardak boşaldı!':'Hasat bitti!';$('resultTitle').classList.toggle('win',state.win);
+ $('resultLead').textContent=state.win?'Kuzgo: Pekmezini bana ayırdın mı?':state.caught?'Kuzgo: Bu sepet boş değilmiş!':'Kuzgo: Üzümleri masada bırakma!';
+ $('again').textContent=state.win?'Bir hasat daha':'Tekrar dene';
+ const goal=[500,1000,1500,2500,4000,6000].find(x=>x>state.score);
+ $('nearMiss').textContent=goal?'Bir sonraki hedefe '+tr(goal-state.score)+' puan.':'Çardağın ustası!';
  $('finalScore').textContent=tr(state.score);$('finalDrop').textContent=state.bestDrop;$('finalCatch').textContent=state.caught;$('finalShots').textContent=state.shots;
  $('stamp').textContent=mode==='challenge'&&target?(state.score>target.score?'Hedefi geçtin!':'Hedef '+tr(target.score)+' puandı.'):record.jars.length>jarBefore?'Yeni kavanoz eklendi!':first?'Bugünün ilk sonucu':state.win?'Tüm çardak temizlendi':'Bir tur daha?';$('shareStatus').textContent='';
  screenTo('result');window.Ses?.dongu(null);activeMusic(true);

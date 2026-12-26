@@ -2,7 +2,7 @@
 <html lang="tr" data-sound-profile="salkim">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#39253d"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1846"><meta name="color-scheme" content="dark">
 <title>Balon Patlatma Oyunu – Salkım Saçak | Kuzgun Oyun</title>
 <meta name="description" content="Çardağın altında sapanla üzüm patlat, büyük salkımları kopar ve sepete yakala. Her gün yeni bir çardak; ücretsiz, telefonda hemen oyna.">
 <link rel="canonical" href="https://kuzgungames.com.tr/salkim-sacak/">
@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://kuzgungames.com.tr/salkim-sacak/"><meta property="og:image" content="https://kuzgungames.com.tr/salkim-sacak/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Salkım Saçak oyununda çardaktan büyük bir üzüm salkımı sepete düşüyor">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kuzgungames.com.tr/salkim-sacak/paylasim.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Salkım Saçak","url":"https://kuzgungames.com.tr/salkim-sacak/","applicationCategory":"GameApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
-<link rel="stylesheet" href="stil.css?v=3">
+<link rel="stylesheet" href="stil.css?v=4">
 </head>
 <body>
 <main id="game">
 <canvas id="world" tabindex="0" width="780" height="1520" aria-label="Eylül akşamı üzüm çardağı, sapan ve sepetli çocuk"></canvas>
 <section id="menu" class="screen menu">
-<header class="top"><a href="/" class="circle" aria-label="Oyun salonu">‹</a><span class="eyebrow">Eylül akşamı</span><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
+<header class="top"><a href="/" class="circle" aria-label="Oyun salonu">‹</a><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
 <div class="wordmark"><h1>Salkım<br><em>Saçak</em></h1><p>Bir tane at. Koca salkımı yakala.</p></div>
 <div class="bottom"><button class="primary" id="daily">Sapanı al<span id="dailySub">Bugünün çardağı</span></button>
 <div class="two"><button class="minor" id="practice">Serbest atış</button><button class="minor" id="shelfBtn">Pekmez rafım <small id="jarCount">0/7</small></button></div>
@@ -25,17 +25,17 @@
 </section>
 <section id="play" class="screen play" hidden>
 <header class="top"><button class="circle" id="pauseBtn" aria-label="Mola">Ⅱ</button><div class="hud"><span><small>SÜRE</small><b id="timer">150</b></span><span><small>PUAN</small><b id="score">0</b></span><span><small>ATIŞ</small><b id="shots">0</b></span></div><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
-<div class="tally"><span><i class="grapeDot"></i><b id="remaining">0</b> tane</span><span id="misses" class="misses" aria-label="Iskalar"><i></i><i></i><i></i></span></div>
+<div class="tally"><span hidden><b id="remaining">0</b></span><span id="misses" class="misses" aria-label="Iskalar"><i></i><i></i><i></i></span></div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <div id="basketHelp" class="basket-help"><span>←</span> Sepeti sürükle <span>→</span></div>
 <button id="swap" class="swap" aria-label="Sıradaki taneyle değiştir" title="Tane değiştir">↻<small>DEĞİŞ</small></button>
 <div class="bottomHint" id="hint">Sapanı geri çek, bırak.</div>
 </section>
 <section id="result" class="screen result" hidden>
-<header class="top"><button class="circle" id="goMenu" aria-label="Menü">‹</button><span class="eyebrow">Mahallenin çardağı</span><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
+<header class="top"><button class="circle" id="goMenu" aria-label="Menü">‹</button><button class="circle audio" data-ses aria-label="Ses">♫</button></header>
 <div class="result-head"><h2 id="resultTitle">Hasat bitti!</h2><p id="resultLead">Mahallenin kavanozları hazır.</p></div>
 <div class="bottom result-bottom"><div class="scorecard"><div class="bigStat"><small>HASAT PUANI</small><strong id="finalScore">0</strong><span id="stamp">Bugünün ilk sonucu</span></div><div class="statstack"><span><b id="finalDrop">0</b> en iri salkım</span><span><b id="finalCatch">0</b> sepette</span><span><b id="finalShots">0</b> atış</span></div></div>
-<button class="primary" id="again">Bir hasat daha</button><div class="two"><button class="minor" id="share">Meydan oku</button><button class="minor" id="endShelf">Pekmez rafım</button></div><p id="shareStatus" class="message" aria-live="polite"></p></div>
+<p id="nearMiss" class="near-miss"></p><button class="primary" id="again">Bir hasat daha</button><div class="two"><button class="minor" id="share">Meydan oku</button><button class="minor" id="endShelf">Pekmez rafım</button></div><p id="shareStatus" class="message" aria-live="polite"></p></div>
 </section>
 <div id="pause" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Bir soluklan.</h2><p>Üzümler seni bekliyor.</p><button id="resume" class="primary">Devam et</button><button id="restart" class="minor wide">Yeniden başla</button><button id="exit" class="minor wide">Menüye dön</button></div></div>
 <div id="shelf" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="shelfTitle"><h2 id="shelfTitle">Pekmez rafım</h2><p>Her gün ilk hasatla bir kavanoz; yedi ayrı gün bir raf.</p><p id="shelfSummary"></p><div id="shelfGrid" class="shelves"></div><button id="shelfClose" class="minor wide">Kapat</button></div></div>
@@ -49,6 +49,6 @@
 <aside id="landLeft" class="land-panel land-left" hidden><div class="land-name">Salkım <span>Saçak</span></div><p>NIŞAN</p><div class="land-row"><button id="aimL" aria-label="Sola nişan al">↖</button><button id="aimR" aria-label="Sağa nişan al">↗</button></div><button id="landFire" class="land-primary">Sapanı bırak</button><button id="landSwap" class="land-secondary">Tane değiştir</button></aside>
 <aside id="landRight" class="land-panel land-right" hidden><div class="land-score"><span>SÜRE <b id="landTime">150</b></span><span>PUAN <b id="landPoints">0</b></span></div><p>SEPET</p><div class="land-row"><button id="basketL" aria-label="Sepeti sola taşı">←</button><button id="basketR" aria-label="Sepeti sağa taşı">→</button></div><button id="landPause" class="land-secondary">Mola</button></aside>
 <script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=17"></script>
-<script src="motor.js?v=2"></script><script src="sahne.js?v=6"></script><script src="kayit.js?v=1"></script><script src="oyun.js?v=3"></script>
+<script src="/portal/oyun/kuzgo.js?v=1"></script><script src="motor.js?v=3"></script><script src="sahne.js?v=7"></script><script src="kayit.js?v=1"></script><script src="oyun.js?v=4"></script>
 <script src="/portal/sayac.js?v=2" defer></script>
 </body></html>
