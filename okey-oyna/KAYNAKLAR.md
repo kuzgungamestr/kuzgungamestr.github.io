@@ -14,3 +14,4 @@
 ## V208 masa ve kural referansı
 - [Okey Evi – Oyun Kuralları](https://okeyevi.com.tr/OyunKurallari.aspx): 106 fiziksel taş; aynı renk ardışık seri, farklı renk aynı sayı per, yedi çift, gerçek ve sahte okey. Mevcut motorun fiziksel kimlikleri ve per çözümü ayrı regresyon testleriyle doğrulandı.
 - Halil Usta ve Rıza Dayı, Kuzgun için ayrı üretilmiş özgün kurgusal çizimlerdir; gerçek kişi veya başka oyunun görseli kullanılmadı.
+- V209 Halil Usta ve Rıza Dayı: önceki portreler yerine Kuzgo'nun sağlanan özgün çiziminden stil referansıyla yeni özgün 2B animasyon çizimleri; OpenAI ImageGen ile iki büstlük sayfa, saydam kesit ve WebP küçültme. Gerçek kişi yok; Kuzgo aynı orijinal dosyadan omuz/bel üstü kadrajlandı. 

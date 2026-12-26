@@ -15,3 +15,9 @@ Seçim 2: fiziksel masa duygusu ve 101'in yerleşim fikri, fakat özgün çay ba
 - Taş parmak/fareyi takip eder, kaynak gözü boş görünür, hedefe yumuşakça oturur. Soldan alınan taşın gerçek kimliği korunur; geri atılamaz. Rakip çekme ve atma adımları ayrı, her birinde 1–2,05 sn düşünme; isteğe bağlı hız modu.
 - 106 taşın kimlikleri, 14/15 taş geçişi, iki siyah 12'nin yalnız çift oluşu, geçerli ve geçersiz seriler, gerçek/sahte okey ve eski 18 gözlü kaydın 28 göze kayıpsız taşınması doğrulandı. 36 motor maçı, 12 tam el, 8 iki aşamalı el, 60 soldan alış ve gerçek tarayıcıda bir tam el.
 - Görsel kontrol 320, 390, 430, 740, 1000, 1280 px. Menü, fiziksel hamle ve bitiş Kutu Kapışması yanında. Eski ses dosyalarına ve diğer oyunlara dokunulmadı.
+
+## V209 — 19:32 kullanıcı geri bildirimi
+- PC V208 yerleşimi beğenildi; masa/ıstaka/çekme koordinatları korunur. Yalnız iki rakip aynı Kuzgo çizgi film diline geçti ve Kuzgo çember çizgisinden kurtuldu.
+- Portre telefon: masa uzunluğunu kısalt; üç karakter arka tarafta ayrı sandalyelerde; orta deste ve gösterge yan yana, çeken ve atan hedefleri ayrı, 28 göz altta. Başlık ve düğmeler iPhone safe-area sınırının içinde.
+- Üç aday: döndürülmüş PC, üstten kuşbakışı kompakt masa, üstte belden yukarı rakiplerle çay bahçesi. Üçüncü seçildi; gerçek taş hedefleri aynı sahneye bağlı, eski motor/geçmiş ve sesler değişmedi.
+- Üçüncü turda sıcak ışıklar, büyük Kuzgo büstü, rakiplerin özgün çizgi film büstleri, daha belirgin fiziksel gösterge ve deste. Çember yüzün üzerine çizilmiyor.
