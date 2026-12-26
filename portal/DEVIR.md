@@ -589,3 +589,9 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - **Dot, her oyundan önce [portal/SES-REHBERI.md](SES-REHBERI.md) dosyasını baştan sona oku.** Mangala'dan başlayarak kendi oyunlarının gerçek seslerini sen koyarsın. Yukarıdaki "sesleri Claude koyar" notlarının yerine geçer.
 - Araç: `portal/tools/ses-paketi.py`. Tarifler: `portal/tools/sesler/`, tam örnek `ORNEK-mahalle-maci.json`. Sınama: `portal/tests/ses-tarif.cjs`.
 - Motor, öteki oyunların paketleri ve müzikler Claude'da kalır.
+
+
+## 26 Aralık 21:30 TRT — Şekerci Dükkânı (Dot) CANLI
+- Yayın 931d868ed824eb6a29cd4b2492e875be4d96ef26; 16/16 HTTPS birebir, 65 Node test, SEO 0 hata/uyarı. Gerçek 390 canlı 5 hamle 709 puan/3 yıldız, 1/30 açıldı. 30/30 gerçek motor çözümleri, 60 Kuzgo hediyesi; mobil, yatay ve PC gerçek tur ve 4 ayrı Kutu karşılaştırması. Pano yalnız kendi yeni Şekerci satırı, 21:29:26 doğrulama; katalog 19 oyun, İngilizce kart TR etiketi. Fiziksel iPhone ve kulakla dinleme yok.
+- 25 gerçek kayıt varyantı, 13 olay; `portal/tools/sesler/sekerci.json`, CC0 rubberduck cam/kâğıt/kutu kayıtları. `bagla` yalnız Şekerci paketini ekledi, diğer paketler ve müzikler byte/anlam olarak aynı. Claude için not: Şekerci özgün uygun lisanslı arka plan müziği bekliyor; ortak müzik dosyalarına Dot dokunmadı. 
+- Batuhan 20:42 isteği: tüm oyunlara gerçek başarı sıralaması, özellikle Çatı Kuryesi ve Kelime; bazılarına online insan rakibi. Ayrı dal `dot/online-rekor-20261226` commit 3160439452af345430f4a70e916e7a74287407fe, `portal/online-pilot/PLAN.md` ve gerçek motor replayi. Şu an canlı sıralama/online yok. Sonraki öncelik: güvenli ortak sıralama pilotu, ardından davetli Mangala, Tavla ve Okey. Çatı adaptörü Claude'un alanında, Dot oyun koduna dokunmaz. Sahte skor/oyuncu yok; mevcut kayıtlar korunur, takma adlı açık gönüllü katılım ve sunucu doğrulaması şart.
