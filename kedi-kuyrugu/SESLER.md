@@ -26,3 +26,6 @@
 - TheWoodlandNomad, Kitten Growl and Hiss: https://freesound.org/people/TheWoodlandNomad/sounds/363105/ — CC0, gerçek kayıt; yetkili indirilebilir kayıt henüz bulunmadı, kullanma.
 
 `ses-paketi.py ara` çıktısı gerçek kayıt adaylarının açık CC0 depo kopyalarını buldu, birincil sayfa doğrulananları yalnız ölçümden sonra kullan. Sahne seslerinde martı/ıslak taş/tepsi için uygun kayıt araştırması sürüyor. Müzik yok, paket yok, kulakla dinlenmedi; yayın yok.
+
+## 13:26 Aday paket oluşturuldu
+9 birincil sayfadan CC0 gerçek kayıtlar ve mevcut Fener suya düşme kaydıyla 10 olay, ayrıca kısa gerçek mırıltı döngüsü. `portal/tools/sesler/kedi.json` tarifidir; ölçülen 16,3 sn / 117 KB, hedef dB'ler geçti, ilk ses 0,0515 sn. TheWoodlandNomad kaydı klipli olduğu için reddedildi; yerine Dinoroki gerçek CC0 hırıltısı -18,5 dB tepe, 48 dB dip gürültü farkı. Martı Nigelcoop ve tabak Hinzebeat CC0 sayfaları tarifte. Henüz kulakla dinleme ve gerçek sesli tam tarayıcı turu yapılmadı; yeni müzik henüz yok (Claude).

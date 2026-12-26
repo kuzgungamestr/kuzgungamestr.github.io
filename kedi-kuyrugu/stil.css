@@ -37,3 +37,5 @@
 #shareStatus{overflow-wrap:anywhere;font-size:13px;margin:8px 0 0}.dialog a{color:#ffdc83}
 
 .hud .points{border-left:1px solid #ffffff36;padding-left:7px;font-size:12px}.hud{gap:7px;padding:10px 12px}.hud .tail{font-size:13px}@media(max-width:350px){.top{padding-inline:8px;gap:5px}.hud{padding:9px 10px;gap:5px;font-size:13px}.hud b{font-size:19px}.hud .points{padding-left:5px}.hud .tail{font-size:12px}}
+
+button[data-ses][aria-pressed="false"]{text-decoration:line-through;opacity:.8}
