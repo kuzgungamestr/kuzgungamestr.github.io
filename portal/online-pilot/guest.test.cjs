@@ -6,7 +6,7 @@ const {PGlite}=require(process.env.PGTEST_MODULE||'@electric-sql/pglite');
  await db.exec("create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); grant usage on schema public to anon,authenticated,service_role;");
  for(const x of ['schema-candidate.sql','guest-candidate.sql']) await db.exec(fs.readFileSync(path.join(__dirname,x),'utf8'));
  const get=async(q,a=[])=> (await db.query(q,a)).rows[0]?.v;
- const issue='select public.kuzgun_rank_v1_guest_issue($1,$2,$3) v', verify='select public.kuzgun_rank_v1_guest_verify($1) v', remove='select public.kuzgun_rank_v1_remove($1) v';
+ const issue='select public.kuzgun_rank_v1_guest_issue($1,$2,$3) v', verify='select public.kuzgun_rank_v1_guest_verify($1) v', remove='select public.kuzgun_rank_v1_guest_remove($1) v';
  const h='a'.repeat(64),b='b'.repeat(64),wrong='c'.repeat(64);
  for(const role of ['anon','authenticated']){
   await db.exec('set role '+role);

@@ -42,7 +42,7 @@ export function makeHandler({rpc,secret,enabled=true}){
   switch(b.action){
    case 'remove':
     if(!shape(b,['action']))reject(400,'Geçersiz istek.');
-    return reply(200,{removed:await rpc('kuzgun_rank_v1_remove',{p_user:u})});
+    return reply(200,{removed:await rpc('kuzgun_rank_v1_guest_remove',{p_user:u})});
    case 'room-create':{
     if(!shape(b,['action']))reject(400,'Geçersiz istek.');
     const code=rand(12);const state=await rpc('kuzgun_room_v1_create',{p_user:u,p_hash:await digest(code)});
