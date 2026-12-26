@@ -19,7 +19,7 @@ body{background:#4c2418;color:var(--murekkep);overflow:hidden}
 .hakkinda{color:#4b4156;font-size:16px;display:grid;gap:10px;padding-top:10px}.hakkinda h2{font-size:21px;color:var(--murekkep)}.hakkinda a{color:#12468f}.hakkinda summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .kodlar{list-style:none;margin:0;padding:0;columns:2;gap:12px}.kodlar li{padding:3px 0;break-inside:avoid}.kodlar b{display:inline-block;width:30px;font-variant-numeric:tabular-nums}
 /* acilis: ustte yol, altta torpido */
-.menu{position:fixed;z-index:5;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
+.menu{--sahne:max(43dvh,min(100dvh - 352px,60dvh,130vw));position:fixed;z-index:5;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
 .menu-sahne{display:block;width:100%;height:var(--sahne);border:0;background:none;padding:0;cursor:default}
 .torpido{position:relative;padding:84px 14px 0;display:grid;gap:11px;color:#fff;background:linear-gradient(#9a5a3a,#7c4229 110px,#5a2c1c 340px,#4c2418);border-radius:50% 50% 0 0/22px 22px 0 0;margin-top:-16px}
 .torpido::before{content:'';position:absolute;left:4px;right:4px;top:11px;height:22px;border-top:2px dashed #e8c79a;border-radius:50% 50% 0 0/22px 22px 0 0;pointer-events:none}

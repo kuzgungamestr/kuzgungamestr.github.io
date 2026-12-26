@@ -1,5 +1,9 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Arama başlıkları (26 Aralık 2026)
+- 13 sayfada yeni başlık ve açıklama, ilgili oyun bağlantıları, Şehir ve Mangala'da "Nasıl oynanır?" penceresi, Plaka'da 81 ilin plaka listesi hazır yazı olarak.
+- Plaka açılırken sayfa artık zıplamıyor. Site haritasında tarihler güncel. Her oyunun uyacağı arama kuralları ve denetleyicisi eklendi.
+
 ## V1.83 · Mahalle Maçı — sokakta falsolu futbol (26 Aralık 2026)
 - Artık iki numaralı pul değil: akşam sokağı, dört oyuncu/kaleci, iki taş kale, fırın, çamaşır ipi, park etmiş araba. Atılan golde takımın apartmanında pencere yanar. Sokak lambası son topu bildirir, bitişte kazananın pencereleri yanar.
 - Tek parmakla sürükle, 0,6s top kontrolü, temas sonrası gerçek hız ve kavisle şut, rakip kaleciler, beş farklı sokak. Son golde yarım hız ve daha güçlü görsel tepki. Kuzgo 1,5s ölü topu geri getirir, altı saniyelik adil sektirme çift gol fırsatı.

@@ -13,6 +13,15 @@
 
 ---
 
+# 26 Aralık 08:20 TRT — Arama başlıkları ve kuralları (Claude, Batuhan'ın onayıyla)
+
+- 13 sayfanın başlığı ve açıklaması Google'da gerçekten aranan sözlere göre yazıldı. Oyun adları ve görüntüler aynı. Bu başlıkları değiştirme; oyun değişirse açıklamayı oyuna uydur.
+- Kurallar `portal/ARAMA-KURALLARI.md`, denetleyici `python3 portal/tests/arama-denet.py . <oyun-yolu>`. HATA varken yayınlama.
+- Şehir ve Mangala menüsünde "Nasıl oynanır?" düğmesi ve penceresi var, sayfanın içinde hazır yazı. Yeniden kurarken koru.
+- Plaka: `stil.css` içindeki `--sahne` başlangıç değeri açılışta sayfanın zıplamasını önler, silme.
+
+---
+
 # 26 Aralık 07:45 TRT — Hrafel Studio imzası (Claude, Batuhan'ın onayıyla)
 
 - Ana sayfanın altında stüdyo binası bandı var (`index.html` içinde `.studyo`, stil `portal/home.css`). Ana sayfayı değiştirirken koru.
