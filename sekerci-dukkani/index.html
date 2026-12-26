@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="sekerci">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1b1846">
+<title>Şeker Eşleştirme Oyunu – Şekerci Dükkânı | Kuzgun Oyun</title>
+<meta name="description" content="Mahalle şekerci dükkânında üç aynı şekeri eşleştir, müşterinin kutusunu doldur. 30 özgün bölüm, günlük sipariş ve Kuzgo'nun şekerleriyle ücretsiz oyna.">
+<link rel="canonical" href="https://kuzgungames.com.tr/sekerci-dukkani/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:url" content="https://kuzgungames.com.tr/sekerci-dukkani/"><meta property="og:title" content="Şekerci Dükkânı | Kuzgun Oyun">
+<meta property="og:description" content="Üç şekeri eşleştir, kutuları doldur; Kuzgo sana fazladan şeker bırakır.">
+<meta property="og:image" content="https://kuzgungames.com.tr/sekerci-dukkani/paylasim-v1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Şekerci dükkânında şeker tepsisi ve Kuzgo.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Şekerci Dükkânı"><meta name="twitter:description" content="Üç şekeri eşleştir, kutuyu doldur."><meta name="twitter:image" content="https://kuzgungames.com.tr/sekerci-dukkani/paylasim-v1.jpg">
+<link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="stil.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Şekerci Dükkânı","url":"https://kuzgungames.com.tr/sekerci-dukkani/","description":"Ücretsiz Türkçe şeker eşleştirme oyunu; sipariş kutusu ve 30 bölüm.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Bulmaca","playMode":"SinglePlayer","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
+</head>
+<body><main id="stage" data-view="menu">
+<canvas id="scene" width="390" height="760" aria-label="Mahalle şekerci dükkânı, müşteriler, Kuzgo, sipariş kutusu ve şeker tepsisi"></canvas>
+<header class="hud"><button id="back" aria-label="Oyun salonuna dön">‹</button><div id="status"><span id="hudMode">MAHALLE ŞEKERCİSİ</span><strong id="hudScore" hidden></strong></div><button id="sound" data-ses aria-label="Sesi aç veya kapat">♪</button></header>
+<section id="menu" class="screen menu"><div class="name"><h1>Şekerci<br>Dükkânı</h1></div><div class="menu-bottom"><button class="primary" id="start">Siparişi hazırla<small id="startDetail">Sabah lokumu · Bölüm 1</small></button><div class="menu-buttons"><button id="levels">Bölümler<small id="levelsDetail">0 / 30</small></button><button id="daily">Günün kutusu<small id="dailyDetail">Her gün yeni sipariş</small></button></div><div class="menu-links" data-imza><button id="rules">Nasıl oynanır?</button><button id="favorite" aria-pressed="false">Favorilere ekle</button></div></div></section>
+<section id="play" class="screen" hidden>
+<div id="birdMsg" class="bird-msg" aria-live="polite">İşaretliyi eşle, şeker benden!</div>
+<div id="board" class="board" role="group" aria-label="Yedi satır ve yedi sütun şeker tepsisi"></div>
+<div id="goals" class="goals" aria-label="Siparişte kalan şekerler"></div>
+<div id="hintLine" class="hintline"><button id="hint" aria-label="Geçerli hamleyi göster">İpucu</button><span id="message" aria-live="polite">Yan yana üç aynı şekeri eşle.</span></div>
+</section>
+<section id="result" class="screen" hidden><div class="result-top"><h2 id="resultTitle"></h2><span id="resultOrder"></span></div><div class="result-bottom"><div class="score-card"><p id="scoreLabel">SİPARİŞ PUANI</p><strong id="score"></strong><div id="stars" aria-label="Kazanılan yıldızlar"></div><p id="near"></p></div><p id="quip" class="quip"></p><button id="again" class="primary">Bir sipariş daha</button><div class="menu-buttons"><button id="share">Paylaş</button><button id="resultMenu">Menü</button></div></div></section>
+<section id="levelPicker" class="sheet" hidden><h2>Sipariş defteri</h2><div class="level-list" id="levelList"></div><button class="primary" id="levelBack">Dükkâna dön</button></section>
+<section id="pause" class="sheet" hidden><h2>Bir çay molası</h2><button id="continue" class="primary">Devam et</button><button id="restart">Siparişi baştan al</button><button id="pauseMenu">Menü</button></section>
+<section id="help" class="sheet" hidden><h2>Nasıl oynanır?</h2><div class="help-copy"><p>Mahallenin müşterileri kendi lokumunu, akidesini ve diğer şekerlerini bekliyor. Yan yana iki şekere dokun veya birini diğerine sürükle. Üç ya da daha fazla aynı şekeri bir araya getirdiğinde şekerler kutuya gider. Geçersiz eşleşme hamle harcamaz.</p><p>Dörtlü eşleşmeler sıra temizler; beşli veya kesişen eşleşmeler özel paket oluşturur. İki özel şekeri birleştirince büyük bir tepsi temizlenir. Kuzgo halkalı şekeri üç geçerli hamle boyunca sana ayırır. Onu zamanında eşleştirirsen kutuya bir şeker daha bırakır.</p><p>Siparişlerin tamamını hamlelerin bitmeden doldur. Otuz özgün bölümde ayrı yıldızlar kazan; günlük kutu herkeste aynı. İpucu sabitlenmez ve süre sınırı veya ücretli can yoktur.</p><p>Bilgisayarda ok tuşları ile gez, Enter ile şeker seç. Oyunu arkadaşınla paylaşabilir ve aynı siparişi çözebilirsin. Kayıtlar bu cihazda saklanır. Başka oyunlar: <a href="/salkim-sacak/">Salkım Saçak</a> · <a href="/kelime-bulmaca/">Kelime Rotası</a> · <a href="/">Tüm oyunlar</a>.</p></div><button id="helpBack" class="primary">Tamam</button></section>
+</main>
+<script src="/portal/oyun/kuzgo.js?v=1"></script><script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=12"></script>
+<script src="motor.js?v=1"></script><script src="bolumler.js?v=1"></script><script src="kayit.js?v=1"></script><script src="sahne.js?v=1"></script><script src="oyun.js?v=1"></script><script src="/portal/sayac.js?v=2" defer></script>
+</body></html>

@@ -78,19 +78,26 @@ function draw(c,tiles,opts={}){
    bigOrderBox(c,147-v*92,205-v*20,126,48,opts.filled||[],true);
    if(p>.65)bigOrderBox(c,147,205,126,48,[],false);
  }else bigOrderBox(c,147,205,126,48,opts.filled||[],!!opts.closed);
- (opts.goalTypes||[0,4,2]).slice(0,3).forEach((k,i)=>candy(c,171+i*28,705,k,.47,0));
+ if(opts.goals?.length){
+   const goals=opts.goals,n=goals.length;rr(c,0,638,W,122,0,'#382d61');rr(c,14,645,362,86,12,'#694653');
+   rr(c,14,642,362,82,12,'#fff0cd');rr(c,22,650,346,66,9,'#f8d8ad');
+   for(let i=0;i<n;i++){const g=goals[i],x=20+(i+.5)*350/n;
+     if(i)line(c,[[20+i*350/n,654],[20+i*350/n,714]],'#dbab75',1.8);
+     candy(c,x,669,g.type,.66,0);if((opts.counts?.[g.type]||0)>=g.amount){e(c,x+22,659,9,9,'#267b67');line(c,[[x+18,659],[x+21,662],[x+26,656]],'#fff3ce',2)}
+   }
+ }else (opts.goalTypes||[0,4,2]).slice(0,3).forEach((k,i)=>candy(c,171+i*28,705,k,.47,0));
  const fly=anim?.type==='birdMiss'||anim?.type==='birdPerch';
  if(fly&&root.Kuzgo?.ciz){let a=anim.type==='birdMiss'?p:1-p;root.Kuzgo.ciz(c,323+a*170,153-Math.sin(Math.PI*a)*38,116*(1-.35*a),opts.t||p,{yon:anim.type==='birdMiss'?1:-1})}
  else raven(c,opts.mascot,323,235,146,opts.bird?.type??(opts.sample?0:null));
  for(let r=0;r<N;r++)for(let col=0;col<N;col++){
-   const id=r*N+col,tile=tiles[id];if(tile==null)continue;if(anim?.type==='swap'&&(id===anim.a||id===anim.b))continue;if(anim?.type==='drop'&&anim.moves.some(m=>m.to===id))continue;
+   const id=r*N+col,tile=tiles[id];if(tile==null)continue;if((anim?.type==='swap'||anim?.type==='reject')&&(id===anim.a||id===anim.b))continue;if(anim?.type==='drop'&&anim.moves.some(m=>m.to===id))continue;
    const x=OX+col*C+(C-3)/2,y=OY+r*C+(C-3)/2,t=typeof tile==='number'?tile:tile.type,special=typeof tile==='number'?'':tile.special;
    if(opts.selected===id)rr(c,x-21,y-21,42,42,9,'#bd7b6a','#fff2c1',3);
    candy(c,x,y,t,.98,0,special);
    if((opts.bird?.at??(opts.sample?17:-1))===id){c.beginPath();c.arc(x,y,21,0,TAU);c.strokeStyle='#fff3cd';c.lineWidth=3;c.stroke();for(let j=0;j<(opts.bird?.left??3);j++)e(c,x-8+j*8,y+23,3.5,3.5,'#fff3cd')}
  }
- if(anim?.type==='swap'){
-   const a=xy(anim.a),b=xy(anim.b),q=smooth(p);
+ if(anim?.type==='swap'||anim?.type==='reject'){
+   const a=xy(anim.a),b=xy(anim.b),q=anim.type==='reject'?1-smooth(p):smooth(p);
    paintMoving(c,tiles[anim.a],a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,1+.05*Math.sin(p*Math.PI),.12*Math.sin(p*Math.PI));
    paintMoving(c,tiles[anim.b],b.x+(a.x-b.x)*q,b.y+(a.y-b.y)*q,1+.05*Math.sin(p*Math.PI),-.12*Math.sin(p*Math.PI));
  }
@@ -120,7 +127,26 @@ function draw(c,tiles,opts={}){
    for(let i=0;i<3;i++){let x=196+i*9,y=238+i*26;e(c,x,y,3,3,'#fff0cd')}
  }
 }
+// Menu uses the same world, reframed so the title is a real shop sign above the awning.
+function drawMenu(c,tiles,opts={}){
+ c.clearRect(0,0,W,H);rr(c,0,0,W,H,0,INK);
+ c.save();c.translate(0,100);c.scale(1,.82);draw(c,tiles,opts);c.restore();
+ rr(c,0,0,W,141,0,INK);rr(c,0,138,W,5,2,'#563d65');
+ for(let i=0;i<6;i++){let x=16+i*71;e(c,x,94+(i%2)*18,2,2,'#a99bc4')}
+}
+// A completed delivery changes the world: no leftover playable tray behind the score.
+function drawResult(c,opts={}){
+ c.clearRect(0,0,W,H);rr(c,0,0,W,H,0,INK);
+ c.save();c.translate(0,64);c.scale(1,.82);shop(c,opts.t||0);
+ customer(c,62,163,0,1.28);customer(c,124,171,1,1.0);raven(c,opts.mascot,323,235,146,opts.win?null:(opts.bird?.type??0));c.restore();
+ rr(c,0,0,W,112,0,INK);rr(c,0,111,W,6,2,'#563d65');
+ rr(c,0,259,W,229,0,'#a66c61');rr(c,0,259,W,12,4,'#efb275');rr(c,0,476,W,14,3,'#684052');
+ for(let i=0;i<4;i++)line(c,[[0,292+i*55],[W,292+i*55]],'#95645f',2);
+ e(c,195,399,142,23,'#694651');bigOrderBox(c,69,305,252,93,opts.filled||[],!!opts.win);
+ if(opts.win){const t=opts.t||0;for(let i=0;i<8;i++){let x=25+(i*49)%350,y=293+Math.sin(t+i*1.3)*6-((i*23)%26);e(c,x,y,3,3,['#e49b63','#f5d5a1','#b975b8','#56b69a'][i%4])}}
+ for(let i=0;i<3;i++)candy(c,35+i*49,433,(i+1)%6,.66,(i-1)*.16);for(let i=0;i<3;i++)candy(c,254+i*48,433,(i+3)%6,.66,(1-i)*.16);
+}
 const demo=[0,1,2,3,4,5,0, 1,2,3,5,0,1,2, 4,3,0,1,2,5,3, 0,2,4,3,5,1,0, 2,4,1,5,0,3,4, 3,5,2,0,4,5,1, 5,0,3,2,1,4,2];
 demo[17]={type:0,special:'row'};demo[29]={type:4,special:'parcel'};demo[16]=null;demo[18]=null;demo[25]=null;
-root.SekerSahne={W,H,N,C,OX,OY,types,candy,box,bigOrderBox,raven,shop,draw,xy,ease,smooth,demo};if(typeof module!=='undefined')module.exports=root.SekerSahne;
+root.SekerSahne={W,H,N,C,OX,OY,types,candy,box,bigOrderBox,raven,shop,draw,drawMenu,drawResult,xy,ease,smooth,demo};if(typeof module!=='undefined')module.exports=root.SekerSahne;
 })(typeof window==='undefined'?globalThis:window);

@@ -41,7 +41,7 @@ function apply(old,a,b){if(old.status!=='play'||!adj(a,b)||!old.board[a]||!old.b
  for(let j=0;j<s.goals.length;j++){const g=s.goals[j];if(!previousMet[j]&&s.counts[g.type]>=g.amount){s.orders++;events.push({type:'order',kind:g.type,amount:g.amount,count:s.counts[g.type]})}}
  if(s.bird&&--s.bird.left===0){events.push({type:'birdMiss',at:s.bird.at,kind:s.bird.type});s.birdMisses++;s.bird=null;birdEnded=true}
  if(goalsMet(s)){s.status='win';s.score+=s.moves*15;events.push({type:'win',bonus:s.moves*15})}else if(s.moves===0){s.status='lose';events.push({type:'lose'})}else if(!swaps(s.board).length){s.board=initialBoard(s);s.shuffles++;if(s.bird){s.bird=null;birdEnded=true}events.push({type:'shuffle',board:clone(s.board)})}
- if(birdEnded&&s.status==='play'){birdPick(s);if(s.bird)events.push({type:'birdPerch',...s.bird})}
+ if(birdEnded&&s.status==='play'){birdPick(s);if(s.bird)events.push({type:'birdPerch',at:s.bird.at,kind:s.bird.type,left:s.bird.left})}
  return {ok:true,state:s,events};}
 function choose(s){const remaining=s.goals.map(g=>[g.type,Math.max(0,g.amount-s.counts[g.type])]);let best=null;for(const [a,b] of swaps(s.board)){const next=apply(s,a,b).state;if(next===s)continue;const gain=remaining.reduce((acc,[t,n])=>acc+Math.min(n,next.counts[t]-s.counts[t]),0);const value=(next.status==='win'?100000:0)+gain*130+(next.score-s.score)/10+next.board.filter(x=>x.special).length*5+(next.specials-s.specials)*12;if(!best||value>best.value)best={a,b,state:next,value}}return best}
 function solve(level){let s=state(level),path=[];while(s.status==='play'){const n=choose(s);if(!n)break;path.push([n.a,n.b]);s=n.state}return {path,state:s}}
