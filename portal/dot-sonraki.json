@@ -1,10 +1,9 @@
 {
   "oyun": "salkim-sacak",
   "adimlar": [
-    "Salkımın kopuşu, sepeti ve Kuzgo tepkisini görsel olarak iyileştir.",
-    "Menü, tek satır oyun arayüzü ve bitiş ekranını kur.",
-    "Gerçek ses kayıtlarını, mobil tam turu ve arama kurallarını denetle.",
-    "Kutu Kapışması ile üç görsel tur ve yedi yayın kriterini tamamla.",
-    "Canlıda oyna, karşılaştırmayı gönder ve paneli güncelle."
+    "İkinci ve üçüncü Kutu Kapışması görsel kıyasını yap; her tur üç somut kusuru gider.",
+    "Gerçek kayıtları, yakın hedefi, sepete yakalamayı, mobil ve masaüstü tam turu denetle.",
+    "Yedi yayın kriteri, eski kayıtlar, paylaşım ve arama denetimini tamamla.",
+    "Canlıda oyna, üç ekran karşılaştırmasını gönder ve paneli güncelle."
   ]
 }
