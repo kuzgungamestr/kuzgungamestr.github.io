@@ -1,0 +1,138 @@
+V12 | Chromium | Otomatik tekrarlar | İlk 10 masaüstü odası su yansıması optimizasyonundan sonra tekrar koşuldu. Fiziksel iPhone ve öznel ses kalite testi yok.
+--- motor ---
+routes PASS 20 exits, zero falls, correct doors
+bonus PASS 20 exits, zero falls, correct doors
+--- verify ---
+1366 solo small or clipped 0
+1 Oda tamamlandı! ★★★　15.19 sn · 0 düşüş
+1366 solo small or clipped 0
+2 Oda tamamlandı! ★★★　13.75 sn · 0 düşüş
+1366 solo small or clipped 0
+3 Oda tamamlandı! ★★★　22.60 sn · 0 düşüş
+1366 solo small or clipped 0
+4 Oda tamamlandı! ★★★　19.37 sn · 0 düşüş
+1366 solo small or clipped 0
+5 Oda tamamlandı! ★★★　21.60 sn · 0 düşüş
+1366 solo small or clipped 0
+6 Oda tamamlandı! ★★★　15.30 sn · 0 düşüş
+1366 solo small or clipped 0
+7 Oda tamamlandı! ★★★　23.17 sn · 0 düşüş
+1366 solo small or clipped 0
+8 Oda tamamlandı! ★★★　27.41 sn · 0 düşüş
+1366 solo small or clipped 0
+9 Oda tamamlandı! ★★★　16.99 sn · 0 düşüş
+1366 solo small or clipped 0
+10 Oda tamamlandı! ★★★　23.03 sn · 0 düşüş
+1366 solo small or clipped 0
+11 Oda tamamlandı! ★★★　20.93 sn · 0 düşüş
+1366 solo small or clipped 0
+12 Oda tamamlandı! ★★★　24.10 sn · 0 düşüş
+1366 solo small or clipped 0
+13 Oda tamamlandı! ★★★　25.02 sn · 0 düşüş
+1366 solo small or clipped 0
+14 Oda tamamlandı! ★★★　18.64 sn · 0 düşüş
+1366 solo small or clipped 0
+15 Oda tamamlandı! ★★★　31.19 sn · 0 düşüş
+1366 solo small or clipped 0
+16 Oda tamamlandı! ★★★　17.67 sn · 0 düşüş
+1366 solo small or clipped 0
+17 Oda tamamlandı! ★★★　25.48 sn · 0 düşüş
+1366 solo small or clipped 0
+18 Oda tamamlandı! ★★★　27.40 sn · 0 düşüş
+1366 solo small or clipped 0
+19 Oda tamamlandı! ★★★　17.39 sn · 0 düşüş
+1366 solo small or clipped 0
+20 Oda tamamlandı! ★★★　38.55 sn · 0 düşüş
+390 duo small or clipped 0
+1 Oda tamamlandı! ★★★　15.19 sn · 0 düşüş
+390 duo small or clipped 0
+2 Oda tamamlandı! ★★★　15.42 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+3 Oda tamamlandı! ★★★　24.21 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+4 Oda tamamlandı! ★★★　21.04 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+5 Oda tamamlandı! ★★★　23.27 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+6 Oda tamamlandı! ★★★　17.25 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+7 Oda tamamlandı! ★★★　24.82 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+8 Oda tamamlandı! ★★★　30.50 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+9 Oda tamamlandı! ★★★　20.07 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+10 Oda tamamlandı! ★★★　25.00 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+11 Oda tamamlandı! ★★★　22.60 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+12 Oda tamamlandı! ★★★　27.27 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+13 Oda tamamlandı! ★★★　26.66 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+14 Oda tamamlandı! ★★★　21.31 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+15 Oda tamamlandı! ★★★　31.21 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+16 Oda tamamlandı! ★★★　19.26 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+17 Oda tamamlandı! ★★★　28.58 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+18 Oda tamamlandı! ★★★　29.05 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+19 Oda tamamlandı! ★★★　20.45 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+20 Oda tamamlandı! ★★★　39.62 sn · 0 düşüş · Tılsım bulundu
+--- redo ---
+1366 solo small or clipped 0
+1 Oda tamamlandı! ★★★　15.19 sn · 0 düşüş
+1366 solo small or clipped 0
+2 Oda tamamlandı! ★★★　13.75 sn · 0 düşüş
+1366 solo small or clipped 0
+3 Oda tamamlandı! ★★★　22.60 sn · 0 düşüş
+1366 solo small or clipped 0
+4 Oda tamamlandı! ★★★　19.37 sn · 0 düşüş
+1366 solo small or clipped 0
+5 Oda tamamlandı! ★★★　21.60 sn · 0 düşüş
+1366 solo small or clipped 0
+6 Oda tamamlandı! ★★★　15.30 sn · 0 düşüş
+1366 solo small or clipped 0
+7 Oda tamamlandı! ★★★　23.17 sn · 0 düşüş
+1366 solo small or clipped 0
+8 Oda tamamlandı! ★★★　27.41 sn · 0 düşüş
+1366 solo small or clipped 0
+9 Oda tamamlandı! ★★★　16.99 sn · 0 düşüş
+1366 solo small or clipped 0
+10 Oda tamamlandı! ★★★　23.03 sn · 0 düşüş
+--- site ---
+320 650 0 small/clipped 0
+320 650 1 small/clipped 0
+390 760 0 small/clipped 0
+390 760 1 small/clipped 0
+430 932 0 small/clipped 0
+430 932 1 small/clipped 0
+740 390 0 small/clipped 0
+740 390 1 small/clipped 0
+1024 600 0 small/clipped 0
+1024 600 1 small/clipped 0
+1366 768 0 small/clipped 0
+1366 768 1 small/clipped 0
+1920 1080 0 small/clipped 0
+1920 1080 1 small/clipped 0
+http://local.test/index.html?oda=15&mod=solo []
+--- touch ---
+PASS 5s right and left, slide out, release, context scope
+PASS three fingers, cancel, overview, orientation event, two players, blur, mute
+--- sound ---
+[[917.8999999999069, 0.3551, 0.23099999999999998, 25.32278911564626], [1314.1999999999534, 7.4758, 0.385, 25.32278911564626], [1701.5999999998603, 8.7122, 0.385, 25.32278911564626], [2101.5999999998603, 7.4758, 0.385, 25.32278911564626], [2504.1999999999534, 8.0922, 0.385, 25.32278911564626], [2900.899999999907, 8.7122, 0.385, 25.32278911564626]]
+PASS mute, no autoplay, repeated wind, sample duration
+--- audio-site ---
+index.html
+portal/home-fonts.css
+portal/oyun/kuzgo.js
+fx.js
+game.js
+poyraz.mp3
+portal/oyun/ses/kuzgo-v1.mp3
+[[1079.7000000001863, 0.05, 0.255, 25.32278911564626], [1472.7000000001863, 8.0922, 0.385, 25.32278911564626], [1854.2000000001863, 8.7122, 0.385, 25.32278911564626], [2251, 8.0922, 0.385, 25.32278911564626], [2670.2000000001863, 8.7122, 0.385, 25.32278911564626], [3055.100000000093, 8.0922, 0.385, 25.32278911564626]]
+PASS mute, no autoplay, repeated wind, sample duration
