@@ -1,5 +1,7 @@
 # Kuzgun Oyun geliştirme kuralları
 
+**İlk iş:** Her Kuzgun Games isteğinde önce özel `kuzgungamestr/batus` ana dalındaki AGENTS.md ve AI-CALISMA-STANDARDI.md kurallarını, ardından aşağıdaki güncel oyun rehberlerini ve HRAFEL OS görev/sorumlu durumunu kontrol et. İş başlamadan ortak [ajan görev kaydını](portal/AJAN-GOREV-KAYDI.md) oku; uygulama öncesi kendi kaydını oluştur/güncelle. Gerçek aşama, engel ve devirlerde aynı kaydı güncelle. Erişim eksikse bildir; başka ajanın işini ezme.
+
 Yeni oyun, devam, yeniden yapım ve yayın incelemesinde başlamadan önce güncel ana daldaki [devir notlarının üst bölümünü](portal/DEVIR.md), [görevleri](portal/gorevler.json), [oyun kurma rehberini ekleriyle birlikte](portal/DOT-OYUN-KURMA-REHBERI.md) ve [kalite standardını](portal/OYUN-KALITE-STANDARDI.md) oku. Bu sıra Dot2, Codex, Claude ve diğer geliştiriciler için ortaktır. Portal dışı işler kendi proje kurallarını izler.
 
 - Aktif sorumluyu ve bekleyen işleri kontrol et. Aynı oyun üzerinde paralel değişiklik yapma. Proje sahibinin iş bölümü ve yayın yetkilerini koru.

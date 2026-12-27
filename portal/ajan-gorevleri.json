@@ -1,0 +1,55 @@
+{
+  "surum": 1,
+  "gorevler": [
+    {
+      "id": "kg-fener-v13-1",
+      "oyun": "fener-ve-poyraz",
+      "ajan": "V13.1 geliştiren ajan (teyit bekliyor)",
+      "baslik": "Fener ve Poyraz V13.1",
+      "durum": "test",
+      "guncel": "2026-12-28T01:23:50+03:00",
+      "not": "Canlı deneme ve olumlu oyuncu geri bildirimi; kalan yayın kanıtları doğrulanacak.",
+      "sonraki": "Gönüllü tekrar ve kalite kapısı kanıtları."
+    },
+    {
+      "id": "kg-kazi-yenileme",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var — baştan sona yenileme",
+      "durum": "sirada",
+      "guncel": "2026-12-28T01:24:44+03:00",
+      "not": "Görev Astra'ya verilecek; başlama henüz doğrulanmadı.",
+      "sonraki": "Sorumlu ajan görevi kabul edip ilk planı kaydeder."
+    },
+    {
+      "id": "kg-mac-yenileme",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Diğer ajan",
+      "baslik": "Mahalle Maçı — baştan sona yenileme",
+      "durum": "takildi",
+      "guncel": "2026-12-28T01:24:44+03:00",
+      "not": "Başlayan ajan kullanım limitine ulaştı; paralel düzenleme yapılmaz.",
+      "sonraki": "Mevcut ajan kendi çalışmasını günceller veya açık devir alır."
+    },
+    {
+      "id": "kg-dolmus-yenileme",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Kuzgo 2",
+      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
+      "durum": "sirada",
+      "guncel": "2026-12-28T01:24:44+03:00",
+      "not": "Fener kapanış kontrolünden sonra Dot'un kendi işi.",
+      "sonraki": "Rehbere göre sahne tasarımı ve oynanış."
+    },
+    {
+      "id": "kg-oyun-ogreticileri",
+      "oyun": "portal",
+      "ajan": "Kuzgo 2",
+      "baslik": "Oyun içi başlangıç öğreticileri",
+      "durum": "sirada",
+      "guncel": "2026-12-28T01:06:02+03:00",
+      "not": "Önce mevcut yenilemeler ve PC uyumu; Mangala/Okey/Tavla öncelikli.",
+      "sonraki": "Etkileşimli, atlanabilir öğreticiler; basit oyunlarda kısa ipucu."
+    }
+  ]
+}
