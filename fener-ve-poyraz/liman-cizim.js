@@ -96,46 +96,126 @@ if(b.key){jewel(c,b.x+21,y+19,false,0);line(c,b.x+21,y+21,b.x+37,y+21,'#ffd23f',
 }
 function drawDoor(c,d,open,ready){arch(c,d.x-33,d.y-99,66,103,open?'#ffda77':'#102a42','#a67c69');if(!open){for(let i=-24;i<=24;i+=12)line(c,d.x+i,d.y-78,d.x+i,d.y,'#596c7c',4);R(c,d.x-29,d.y-50,58,10,'#ba9b77',3);E(c,d.x,d.y-45,7,7,ready?'#ffdc75':'#914e65');}else{poly(c,[[d.x-14,d.y-78],[d.x+14,d.y-78],[d.x+48,d.y+5],[d.x-48,d.y+5]],'#fff1b6');}}
 function flower(c,x,y){line(c,x,y,x-2,y-15,'#769991',2);E(c,x-2,y-17,5,5,'#a2a4b0')}
+// Five authored places, each with its own architecture and silhouettes. Static art is rasterized once
+// per room theme (bounded cache); foreground art remains on the real game canvas.
+const LAND=[
+ {base:'#142b45',sky:'#15223f',far:'#20364e',mid:'#29485c',stone:'#506a77',shade:'#344d63',accent:'#8b9688',water:'#1e566e',ripple:'#3b8190'},
+ {base:'#1b2e48',sky:'#242947',far:'#2e3b55',mid:'#344b60',stone:'#70645f',shade:'#464654',accent:'#a18e74',water:'#285a72',ripple:'#4f7d8d'},
+ {base:'#143842',sky:'#142d3b',far:'#20494d',mid:'#2d595b',stone:'#527573',shade:'#345553',accent:'#7c9983',water:'#225b61',ripple:'#4a8f87'},
+ {base:'#202b49',sky:'#27263e',far:'#323952',mid:'#3d485c',stone:'#606773',shade:'#44475c',accent:'#98857a',water:'#264e6e',ripple:'#4e7c8e'},
+ {base:'#263552',sky:'#23274a',far:'#3b4c68',mid:'#48566d',stone:'#737983',shade:'#4b586e',accent:'#9b9587',water:'#315d76',ripple:'#7295a6'}
+];
+const backdropCache=new Map();
+const reef=(c,x,y,w,h,col,shade)=>{poly(c,[[x,y+h],[x+w*.06,y+h*.36],[x+w*.28,y+h*.10],[x+w*.43,y],[x+w*.69,y+h*.27],[x+w*.86,y+h*.19],[x+w,y+h]],col);poly(c,[[x+w*.43,y],[x+w*.69,y+h*.27],[x+w*.49,y+h*.43],[x+w*.39,y+h]],shade)};
+function masonry(c,x,y,w,h,dark,lit){R(c,x,y,w,h,dark,3);for(let i=0;i<Math.floor(h/38);i++){let yy=y+i*38+8;R(c,x+(i%2)*5+3,yy,w-7-(i%2)*5,22,lit,3)}}
+function columns(c,x,y,w,h,p){R(c,x-w/2-8,y-10,w+16,13,p.shade,3);R(c,x-w/2,y,w,h,p.stone,2);R(c,x-w/2+5,y,w*.27,h,p.accent,2);R(c,x+w/2-9,y,9,h,p.shade,2);for(let k=20;k<h-10;k+=72)line(c,x-w/2,y+k,x+w/2,y+k,p.shade,2);R(c,x-w/2-9,y+h-6,w+18,16,p.shade,3);R(c,x-w/2-7,y+h-7,w+14,6,p.stone,2)}
+function niches(c,x,y,w,h,p){arch(c,x,y,w,h,p.far,p.shade);arch(c,x+9,y+12,w-18,h-15,p.sky,p.mid);R(c,x-5,y+h-8,w+10,7,p.stone,3);for(let k=14;k<w;k+=25)R(c,x+k,y+h-8,2,7,p.shade,1)}
+function blockArch(c,x,y,w,h,p){
+ const cx=x+w/2,cy=y+w/2;
+ // Open architectural frame: preserve the distant scene through the arch, rather than painting a blank wall.
+ c.fillStyle=p.shade;c.beginPath();c.moveTo(x,y+h);c.lineTo(x,cy);c.arc(cx,cy,w/2,Math.PI,0);c.lineTo(x+w,y+h);c.lineTo(x+w-24,y+h);c.lineTo(x+w-24,cy);c.arc(cx,cy,w/2-24,0,Math.PI,true);c.lineTo(x+24,y+h);c.closePath();c.fill();
+ c.strokeStyle=p.stone;c.lineWidth=11;c.beginPath();c.moveTo(x+8,y+h);c.lineTo(x+8,cy);c.arc(cx,cy,w/2-8,Math.PI,0);c.lineTo(x+w-8,y+h);c.stroke();
+
+ for(let j=1;j<11;j++){let a=Math.PI+j*Math.PI/12;line(c,cx+Math.cos(a)*(w/2-23),cy+Math.sin(a)*(w/2-23),cx+Math.cos(a)*(w/2-2),cy+Math.sin(a)*(w/2-2),p.shade,3)}
+}
+function lamp(c,x,y,scale,p){c.save();c.translate(x,y);c.scale(scale,scale);
+ line(c,0,-200,0,-22,p.shade,3);for(let k=-176;k<-25;k+=24)R(c,-3,k,6,14,p.stone,3);
+ poly(c,[[-18,-18],[18,-18],[22,7],[17,38],[-17,38],[-22,7]],'#705d58');
+ R(c,-13,-12,26,41,'#b98957',8);R(c,-9,-8,18,33,'#e2ba79',6);R(c,-5,-6,10,26,'#eed5a0',4);
+ R(c,-20,-21,40,8,'#897260',3);R(c,-20,31,40,7,'#897260',4);
+ c.restore();}
+function fern(c,x,y,s,p){c.save();c.translate(x,y);c.scale(s,s);line(c,0,0,-2,-37,'#527b77',2);for(let k=0;k<5;k++){let yy=-7-k*6,a=17-k*2;E(c,-a*.55,yy-5,a*.44,3.8,p.accent);E(c,a*.55,yy-3,a*.44,3.5,p.stone)}c.restore()}
+function wheelArt(c,x,y,r,p){E(c,x,y,r+9,r+9,p.shade);E(c,x,y,r,r,p.stone);E(c,x,y,r-10,r-10,p.far);
+ for(let j=0;j<10;j++){const a=j*Math.PI/5;line(c,x+Math.cos(a)*10,y+Math.sin(a)*10,x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5),p.shade,8);line(c,x+Math.cos(a)*(r-1),y+Math.sin(a)*(r-1),x+Math.cos(a)*(r+10),y+Math.sin(a)*(r+10),p.accent,9)}E(c,x,y,13,13,p.stone);E(c,x,y,5,5,p.shade)}
+function landscapeArt(c,k,p,presentation){
+ // The far layer goes well above the visible playfield and beneath the current water level.
+ R(c,-520,-500,2100,1500,p.base);R(c,-520,-500,2100,560,p.sky);
+ if(k===0){
+   // Basilica cistern: a receding arcade and massive carved pillars.
+   poly(c,[[-500,0],[50,-175],[430,-110],[770,-160],[1560,-10],[1560,470],[-500,470]],p.far);
+   for(const [x,w,yy] of [[-180,146,95],[40,156,120],[238,138,36],[460,154,85],[675,156,120],[888,150,50],[1100,154,75]])niches(c,x,yy,w,320,p);
+   for(const x of [-50,230,510,790,1070]){R(c,x,302,128,27,p.shade,4);for(let j=0;j<5;j++){let xx=x+15+j*24;poly(c,[[xx,305],[xx+9,315],[xx,325],[xx-9,315]],j%2?p.stone:p.mid)}}
+   for(const [x,w,yy] of [[-220,290,-90],[80,290,-76],[404,315,-100],[750,280,-70],[1050,300,-90]])blockArch(c,x,yy,w,560,p);
+   for(const x of [-210,77,398,742,1044,1348])columns(c,x,73,37,431,p);
+   for(const x of [125,478,822]){R(c,x,355,55,25,p.shade,3);poly(c,[[x+11,355],[x+28,339],[x+45,355]],p.accent)}
+   // Broken stone plinths flanking the water, clearly behind the path.
+   for(const [x,y,w] of [[-80,455,100],[307,470,86],[690,460,100],[1090,470,68]]){masonry(c,x,y,w,100,p.shade,p.mid);fern(c,x+w/2,y,1.05,p)}
+   lamp(c,170,85,.74,p);if(!presentation)lamp(c,565,114,.8,p);lamp(c,920,105,.7,p);
+ } else if(k===1){
+   // Flooded underground wharf: timber supports, actual boats and a distant loading gallery.
+   R(c,-500,108,2100,367,p.far);for(const x of [-190,30,267,550,813,1080,1320]){niches(c,x,45,155,290,p);R(c,x+16,190,123,8,p.shade,2)}
+   for(const [x,y,w]of [[-180,20,320],[148,42,270],[471,22,280],[800,38,310],[1124,12,240]]){R(c,x,y,w,20,p.stone,4);R(c,x,y+20,w,18,p.shade,4);line(c,x+8,y+18,x+w-6,y+18,p.accent,2)}
+   for(const x of [-90,220,535,835,1150]){R(c,x,-35,27,520,p.shade,4);R(c,x+3,10,7,470,p.stone,3);line(c,x+14,117,x+100,38,p.stone,13);line(c,x+14,117,x-80,35,p.shade,11);R(c,x-8,198,43,12,p.stone,4)}
+   for(const [x,y,w]of [[-125,425,170],[350,398,220],[860,433,190]]){
+    poly(c,[[x,y],[x+w,y],[x+w-25,y+28],[x+33,y+28]],'#62535e');R(c,x+12,y-8,w-24,8,'#827364',4);
+    line(c,x+w*.55,y-5,x+w*.55,y-93,p.stone,4);poly(c,[[x+w*.55,y-90],[x+w*.86,y-16],[x+w*.55,y-16]],'#677f85');
+    for(let z=30;z<w-26;z+=28)line(c,x+z,y+6,x+z-3,y+20,p.shade,1.7)
+   }
+   for(const [x,y]of [[-55,345],[310,328],[735,340],[1195,345]]){R(c,x,y,54,37,p.shade,4);R(c,x+3,y+3,48,6,p.stone,2);line(c,x+5,y+10,x+48,y+30,p.stone,3)}
+   lamp(c,110,115,.69,p);if(!presentation)lamp(c,678,88,.7,p);lamp(c,1000,133,.7,p);
+ } else if(k===2){
+   // A root-grown underground cavern, not masonry recoloured green.
+   for(const [x,y,w,h]of [[-220,-50,300,540],[10,70,280,400],[228,-10,400,510],[600,112,315,367],[825,-30,390,530],[1160,30,300,460]])reef(c,x,y,w,h,p.far,p.mid);
+   poly(c,[[-520,-500],[1570,-500],[1570,80],[1200,26],[1110,88],[975,38],[885,112],[710,54],[645,102],[480,23],[358,59],[220,14],[125,96],[-10,45],[-120,114],[-520,60]],p.shade);
+   for(const [x,y,h] of [[-85,45,105],[140,100,180],[382,75,110],[618,80,175],[895,70,154],[1120,56,185]]){
+    poly(c,[[x-34,y],[x+24,y-10],[x+11,y+h*.63],[x+2,y+h], [x-10,y+h*.48]],p.stone);
+    poly(c,[[x+5,y],[x+24,y-10],[x+2,y+h]],p.mid);
+   }
+   for(const [x,y,l]of [[62,67,137],[280,20,160],[690,78,168],[1020,48,200]]){
+     curve(c,x,y,x-20,y+45,x+24,y+l*.65,x-18,y+l,p.accent,4);
+     for(let j=0;j<5;j++){const yy=y+32+j*22,xx=x+Math.sin(j*1.4)*9;E(c,xx-8,yy,8,4,p.stone);E(c,xx+8,yy+7,7,3.5,p.accent)}
+   }
+   for(const [x,y,w,h]of [[-70,362,190,120],[246,391,177,100],[558,370,158,140],[831,388,196,110],[1115,360,150,150]]){
+    reef(c,x,y,w,h,p.stone,p.shade);
+    for(let j=0;j<3;j++){let xx=x+30+j*31,yy=y+74+j%2*11;poly(c,[[xx-8,yy],[xx-3,yy-30-j*6],[xx+8,yy-19],[xx+10,yy]],'#5c9497');poly(c,[[xx-3,yy-30-j*6],[xx+8,yy-19],[xx,yy]],'#93b7aa')}
+    fern(c,x+w*.7,y+h*.62,1.2,p)
+   }
+   lamp(c,180,90,.65,p);if(!presentation)lamp(c,538,117,.64,p);lamp(c,984,105,.64,p);
+ } else if(k===3){
+   // Old waterworks: enormous silhouette gears and pipework behind playable wheels.
+   R(c,-500,0,2100,480,p.far);for(const x of [-200,85,385,670,980,1270]){R(c,x,0,192,420,p.mid,9);R(c,x+18,18,155,345,p.sky,8);for(let y=68;y<360;y+=67)R(c,x+20,y,150,6,p.shade,2)}
+   for(const [x,y,r]of [[120,273,84],[303,345,65],[728,241,105],[940,326,64],[1167,198,87]])wheelArt(c,x,y,r,p);
+   for(const [x,y,ex,ey]of [[-130,106,385,190],[381,190,572,55],[615,55,1078,131],[1078,131,1350,305]]){
+    curve(c,x,y,x+(ex-x)*.42,y,ex-(ex-x)*.34,ey,ex,ey,p.shade,26);curve(c,x,y,x+(ex-x)*.42,y,ex-(ex-x)*.34,ey,ex,ey,p.stone,17);
+    curve(c,x,y-4,x+(ex-x)*.42,y-4,ex-(ex-x)*.34,ey-4,ex,ey-4,p.accent,3);E(c,ex,ey,12,13,p.shade);
+   }
+   for(const x of [-72,230,535,850,1160]){R(c,x,427,70,63,p.shade,6);R(c,x+5,431,60,8,p.stone,3);for(let j=0;j<4;j++)R(c,x+10+j*13,443,6,37,p.mid,2)}
+   lamp(c,165,84,.69,p);if(!presentation)lamp(c,570,112,.66,p);lamp(c,1015,95,.65,p);
+ } else {
+   // An open ruined courtyard above the cistern, moonlight and distant Istanbul-inspired rooftops.
+   R(c,-520,-500,2100,725,p.sky);
+   if(!presentation)E(c,179,-26,54,54,'#a5a3a1');else E(c,810,-16,53,53,'#a5a3a1');
+   for(let j=0;j<26;j++){let x=(j*147.2)%1500-200,y=-175+(j*51)%225;E(c,x,y,1.5,1.5,'#99a0b2')}
+   poly(c,[[-520,237],[-180,68],[22,137],[188,65],[386,158],[560,88],[777,172],[996,67],[1240,145],[1580,78],[1580,500],[-520,500]],p.far);
+   for(const [x,y,w] of [[-210,235,155],[-25,207,110],[120,235,180],[330,201,90],[456,217,155],[672,205,135],[880,219,125],[1038,202,175],[1270,221,120]]){R(c,x,y,w,170,p.mid,2);poly(c,[[x-8,y],[x+w*.5,y-42],[x+w+8,y]],p.shade);for(let r=0;r<2;r++)for(let j=14;j<w-14;j+=32)R(c,x+j,y+24+r*40,9,13,(j+r)%3?'#586981':'#a0a08d',2)}
+   for(const [x,y,w]of [[100,185,102],[640,147,115],[1175,187,100]]){arch(c,x-w/2,y,w,218,p.shade,p.mid);R(c,x-3,y-30,6,35,p.shade,2);E(c,x,y-33,8,8,p.accent)}
+   for(const [x,y,w,h]of [[-140,54,210,475],[102,-40,240,545],[480,85,175,420],[820,5,250,505],[1180,67,195,438]]){blockArch(c,x,y,w,h,p); // only ruins framing the view
+    columns(c,x+3,y+w*.5,25,h-w*.5,p);
+   }
+   for(const [x,y]of [[30,414],[370,438],[780,410],[1120,425]]){reef(c,x-23,y,86,89,p.stone,p.shade);fern(c,x+23,y+10,1.5,p)}
+   lamp(c,175,106,.72,p);lamp(c,980,128,.68,p);
+ }
+}
 function backdrop(c,cam,worldW,worldH,t,theme=0,presentation=false){
- const palettes=[['#142b45','#25425a','#435b6e','#28465d'],['#202c4b','#343b62','#4a5977','#2b425c'],['#193b49','#30525e','#566c72','#244a53'],['#202d50','#384661','#505d78','#253b58'],['#1d394a','#30495a','#58727b','#30495c']];
- const [deep,mid,edge,inner]=palettes[theme%palettes.length]||palettes[0];
- R(c,cam.x-500,cam.y-800,worldW+1000,worldH+1600,deep);
- // Far arcade: large independent architecture, not a tiled wall.
- R(c,-300,-340,W+600,245,'#171b3a');R(c,-300,-95,W+600,570,mid);
- for(const [x,w,h] of [[-210,215,480],[18,232,485],[286,205,460],[530,252,490],[812,228,460],[1070,236,490]]){
-   arch(c,x,-45,w,h,deep,edge);
-   arch(c,x+25,-25,w-50,h-22,deep,inner);
-   // Recessed window through a deep stone frame, deliberately muted.
-   const xx=x+w*.5, yy=122+(Math.floor((x+210)/70)%3)*15;
-   arch(c,xx-27,yy-48,54,112,'#233c54','#344d64');
-   R(c,xx-17,yy-13,34,52,'#263f58',4);
-   for(let q=-10;q<=10;q+=10)line(c,xx+q,yy-9,xx+q,yy+34,'#526477',2);
-   line(c,xx-18,yy+9,xx+18,yy+9,'#526477',2);
-   // Stone footing and uneven weathering, stays lower contrast than play objects.
-   R(c,x+4,419,25,56,edge,3); R(c,x+w-29,419,25,56,edge,3);
-   for(let j=0;j<4;j++){const yy=210+j*58;R(c,x+5,yy,25,6,inner,2);R(c,x+w-27,yy+25,22,6,inner,2);}
+ const k=((theme%5)+5)%5,p=LAND[k],key=k+':'+Number(presentation);
+ R(c,cam.x-500,cam.y-800,worldW+1000,worldH+1600,p.base);
+ let layer=backdropCache.get(key);
+ if(!layer&&typeof document!=='undefined'){
+  layer=document.createElement('canvas');layer.width=1900;layer.height=1200;
+  const q=layer.getContext('2d');q.translate(420,400);landscapeArt(q,k,p,presentation);
+  backdropCache.set(key,layer);if(backdropCache.size>3)backdropCache.delete(backdropCache.keys().next().value);
  }
- // Three lit fixtures separated by darker recesses; chain and warm lens.
- for(const [x,y,d] of [[117,72,1],[418,116,.83],[715,78,1],[994,139,.76]]){
-   if(presentation&&x===418)continue;
-   line(c,x,-150,x,y-10,'#6b677f',3);for(let a=-130;a<y-12;a+=20)R(c,x-3,a,6,11,'#6d7189',3);
-   E(c,x,y+19,32*d,37*d,'#4c5969');R(c,x-17*d,y-8,34*d,52*d,'#725e67',9);
-   R(c,x-11*d,y,22*d,31*d,'#daa976',5);R(c,x-6*d,y+3,12*d,24*d,'#ffe3a8',4);R(c,x-19*d,y-10,38*d,7*d,'#b27e6e',4);R(c,x-18*d,y+34*d,36*d,8*d,'#b27e6e',4);
- }
- // Quiet masonry ledges, reeds and a dripping pipe near the waterline.
- for(const [x,y,w] of [[58,348,76],[325,309,108],[610,354,97],[895,312,72]]){
- R(c,x,y,w,30,inner,6);R(c,x+5,y+5,w-10,20,deep,4);
- poly(c,[[x+w*.5,y+5],[x+w*.5+6,y+15],[x+w*.5,y+25],[x+w*.5-6,y+15]],'#567477');
- for(let j=0;j<2;j++)E(c,x+17+j*(w-34),y+15,2.5,2.5,'#887e73');
- }
- for(const [x,y] of [[42,453],[242,475],[493,455],[784,475],[1031,451]]){
- R(c,x-13,y,29,8,'#66818a',3);R(c,x-12,y-14,27,17,'#395a64',4);flower(c,x,y-9);
- }
- for(let i=0;i<26;i++){const x=(i*123.47)%1060,y=(i*83.37)%430+25;E(c,x,y+Math.sin(t*.7+i)*2,1,1,'#6c9199')}
+ // The backdrop shifts only slightly as the camera follows the player, giving a separate depth plane.
+ const dx=cam.x*.11,dy=cam.y*.07;
+ if(layer)c.drawImage(layer,-420+dx,-400+dy);else{c.save();c.translate(dx,dy);landscapeArt(c,k,p,presentation);c.restore()}
+ for(let i=0;i<14;i++){let x=(i*137.4)%1060,y=(i*73.3)%420+30;E(c,x+Math.sin(t*.45+i)*3,y+Math.sin(t*.8+i)*2,1.1,1.1,p.accent)}
+ return p;
 }
 
-function view(c,s,t,cam,w,h,opts={}){c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.scale(cam.zoom,cam.zoom);c.translate(-cam.x,-cam.y);backdrop(c,cam,w/cam.zoom,h/cam.zoom,t,s.theme||0,opts.presentation);
-const water=s.water??552;if(water<H+20){R(c,-700,water,W+1400,H+500-water,'#1a526c');R(c,-700,water,W+1400,6,'#629eb0');for(let i=0;i<28;i++){const x=((i*57+t*12)%1280)-100;line(c,x,water+12+(i%3)*13,x+16+(i%4)*11,water+12+(i%3)*13,'#397a91',2)}}
+function view(c,s,t,cam,w,h,opts={}){c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.scale(cam.zoom,cam.zoom);c.translate(-cam.x,-cam.y);const pal=backdrop(c,cam,w/cam.zoom,h/cam.zoom,t,s.theme||0,opts.presentation);
+const water=s.water??552;if(water<H+20){R(c,-700,water,W+1400,H+500-water,pal.water);R(c,-700,water+32,W+1400,350,pal.mid);R(c,-700,water,W+1400,4,pal.ripple);c.globalAlpha=.42;
+for(const x of [170,565,920])for(let j=0;j<6;j++){const y=water+10+j*10,w=11+j*6,xx=x+Math.sin(t*1.8+j)*5;R(c,xx-w/2,y,w,2,'#b59b72',1)}
+c.globalAlpha=1;for(let i=0;i<24;i++){const x=((i*63+t*9)%1500)-180,yy=water+12+(i%5)*15;line(c,x,yy,x+23+(i%4)*12,yy,pal.ripple,1.5)}}
 let p0=s.players[0];if(p0){const a=p0.face||1;c.globalAlpha=.25;poly(c,[[p0.x+a*20,p0.y-43],[p0.x+a*195,p0.y-145],[p0.x+a*210,p0.y+36]],'#ffd981');c.globalAlpha=1;}
 for(const p of s.platforms||[])stone(c,p,p.live||p.type!=='light',t);
 for(const plate of s.plates||[]){R(c,plate.x-18,plate.y-7,36,10,plate.on?'#ffd68b':'#77899e',4);R(c,plate.x-12,plate.y-9,24,5,plate.on?'#fff3bd':'#adbdc6',2);if(plate.role===0)E(c,plate.x,plate.y-16,5,5,plate.on?'#ffe4a2':'#bd5968');else poly(c,[[plate.x,plate.y-22],[plate.x+6,plate.y-16],[plate.x,plate.y-10],[plate.x-6,plate.y-16]],plate.on?'#ffe4a2':'#93e0e6')}
