@@ -64,24 +64,27 @@
  }});
  root.HrafelGameMetrics=tracker;
  function setConsent(value){optIn=!!value&&ready&&!privacyBlocked();if(!optIn){tracker.disable();visitId=null}try{root.localStorage.setItem(key,optIn?'yes':'no')}catch{optIn=false;tracker.disable();visitId=null}draw()}
- const container=doc.createElement('section'),desc=doc.createElement('p'),button=doc.createElement('button'),status=doc.createElement('p');
+ const container=doc.createElement('section'),desc=doc.createElement('p'),button=doc.createElement('button'),status=doc.createElement('p'),settings=doc.createElement('button');
  container.id='hrafelMetricsConsent';
  container.setAttribute('aria-label',en?'Optional game analytics':'İsteğe bağlı oyun analitiği');
  container.style.cssText='display:grid;gap:7px;width:min(460px,calc(100% - 24px));box-sizing:border-box;margin:8px auto 0;padding:12px;border:2px solid #ffd23f;border-radius:12px;background:#171c46;color:#fff;font-size:14px;text-align:left';
  desc.style.margin='0';status.style.margin='0';status.setAttribute('role','status');
  desc.textContent=en?'Optional PostHog measurement: starts, active time, mode, round and outcome, using a temporary random ID. No scores, profiles, recordings or pause/background time.':'İsteğe bağlı PostHog ölçümü: geçici rastgele kimlikle başlangıç, aktif süre, mod, tur ve sonuç. Skor, profil, ekran kaydı, mola ve arka plan süresi yok.';
- button.type='button';button.className='dugme koyu';button.style.cssText='min-height:44px;width:100%;font-size:16px';button.onclick=()=>setConsent(!optIn);
+ button.type='button';button.className='dugme koyu';button.style.cssText='min-height:44px;width:100%;font-size:16px';button.onclick=()=>{setConsent(!optIn);if(permitted())doc.getElementById('basla')?.focus?.()};
+ settings.id='hrafelMetricsSettings';settings.type='button';settings.className='duz';settings.textContent=qa?(en?'QA measurement on · Turn off':'QA ölçümü açık · Kapat'):(en?'Measurement on · Turn off':'Ölçüm açık · Kapat');settings.onclick=()=>{setConsent(false);tracker.showConsent()};
  const starts=['basla','rakipAc','gunluk','testAc','ikiAc'].map(id=>doc.getElementById(id)).filter(Boolean);
  function draw(){
   const blocked=privacyBlocked(),enabled=permitted();
   button.textContent=!ready?(en?'Measurement unavailable':'Ölçüm bağlantısı kullanılamıyor'):blocked?(en?'Privacy setting blocks analytics':'Gizlilik ayarın ölçümü engelliyor'):optIn?(en?'Turn off optional game analytics':'Oyun ölçümünü kapat'):(en?'Allow optional game analytics':'Oyun ölçümüne izin ver');
   button.disabled=!ready||blocked;button.setAttribute('aria-pressed',String(optIn&&ready&&!blocked));
   status.textContent=qa?(enabled?(en?'Test measurement is on. You can play.':'Test ölçümü açık. Oyuna başlayabilirsin.'):(en?'To start the measured test, enable measurement first. You can play normally without sharing.':'Ölçümlü testi başlatmak için önce izin ver. Paylaşmadan normal oyunu oynayabilirsin.')):(en?'You can play without sharing.':'İzin vermeden de oynayabilirsin.');
+  container.hidden=enabled;container.style.display=enabled?'none':'grid';settings.hidden=!enabled;settings.style.display=enabled?'inline-block':'none';if(scene?.parentNode===menu)menu.style.gridTemplateRows=enabled?'auto auto 1fr':'auto auto auto 1fr';
   if(qa)for(const b of starts)b.disabled=!enabled;
  }
  if(qa){const notice=doc.createElement('strong'),normal=doc.createElement('a');notice.textContent=en?'QA MODE · test data only':'QA TEST MODU · sadece test verisi';normal.href=loc.pathname;normal.textContent=en?'Play normally without test measurement':'Ölçümsüz normal oyuna geç';normal.style.cssText='display:block;min-height:44px;line-height:1.4;padding:10px 0;color:#fff;text-decoration:underline';container.append(notice,desc,status,button,normal)}
  else container.append(desc,status,button);
  const scene=doc.getElementById('manzara'),menu=doc.getElementById('menu');if(scene?.parentNode===menu){menu.style.gridTemplateRows='auto auto auto 1fr';menu.insertBefore(container,scene)}else if(menu)menu.append(container);
+ if(menu)(menu.querySelector?.('.alt-dugmeler')||menu).append(settings);
  tracker.canStart=()=>!qa||(permitted()&&!doc.hidden&&doc.hasFocus());
  tracker.showConsent=()=>{draw();container.scrollIntoView?.({block:'center'});if(!button.disabled)button.focus?.()};
  draw();
