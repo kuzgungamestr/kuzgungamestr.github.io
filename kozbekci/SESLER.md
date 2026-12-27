@@ -32,3 +32,5 @@ Kullanıcının mevcut 3D prototipini koruyan ses düzenlemesi. Özgün gündüz
 - drum2: cabled_mess — https://freesound.org/people/cabled_mess/sounds/345632/ — CC0 1.0 — SHA-256 f550927ef179c654669776beb4ab8d4705af081879ff0825959b67388a523178
 - cello: sgossner — https://freesound.org/people/sgossner/sounds/372845/ — CC0 1.0 — SHA-256 b3958c47fe73b9b6dbd90224fa8941f373d2cccdeb89f72473a457f092ff8ea3
 - horn: sgossner — https://freesound.org/people/sgossner/sounds/373263/ — CC0 1.0 — SHA-256 818e7f5c31725982ac1a3e4bbaa201b1820f36ed4b3012bf5a200b88a1e97516
+
+28 Aralık 00:30 TRT: Batuhan doğrudan ana kataloğa eklenmesini istedi. 20. oyun olarak TR/EN kartları, gerçek oyun görüntüsünden 840×600 kapak, Prototip/Prototype ve EN TR etiketi eklendi. Noindex ve sitemap dışı durum fiziksel kabul gerçekleşene kadar korunur; tam 8/8 kalite kabulü iddiası yok.

@@ -9,6 +9,7 @@ const art={
  race:svg('#26354b','<rect x="101" y="0" width="98" height="160" fill="#454c5b"/><path d="M128 0v160M172 0v160" stroke="#f4ddb5" stroke-width="3" stroke-dasharray="12 14"/><path d="M95 0v160M205 0v160" stroke="#cfaf70" stroke-width="3"/><rect x="139" y="111" width="22" height="32" rx="4" fill="#eeb55d"/><rect x="143" y="117" width="14" height="9" rx="2" fill="#263a52"/><rect x="135" y="118" width="4" height="9" fill="#121c28"/><rect x="161" y="118" width="4" height="9" fill="#121c28"/><rect x="177" y="48" width="18" height="27" rx="3" fill="#d96863"/><rect x="104" y="16" width="18" height="25" rx="3" fill="#87aaa8"/><rect x="139" y="0" width="18" height="26" rx="3" fill="#b85f60"/><path d="M68 16h15M68 49h15M68 82h15M68 115h15" stroke="#728ba7" stroke-width="4" stroke-linecap="round"/><text x="22" y="19" fill="#f3c781" font-family="monospace" font-size="10">SKOR</text><text x="24" y="41" fill="#fff" font-family="monospace" font-size="23" font-weight="bold">12</text>')
 };
 const games=[
+{id:'kozbekci',title:'Közbekçi',cat:'Beceri',type:'Prototip',tags:['Yeni','Simülasyon'],art:'<img src="/kozbekci/kapak-katalog.webp" width="840" height="600" alt="">',desc:'Bozkırda kaynak topla, ocağını güçlendir ve üç gece Zemheri’ye karşı dayan. Oynanabilir prototip.',href:'/kozbekci/'},
 {id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/kapaklar/v2/plaka-oyunu.webp" width="840" height="600" alt="">',desc:'Plakayı oku, 81 ili dolaş. Kuzgo yol arkadaşın.',href:'/plaka-oyunu/'},
 {id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Günlük',tags:['Yarışma'],art:'<img src="/kapaklar/v2/sehir-dedektifi.webp" width="840" height="600" alt="">',desc:'Günde üç gizli paket. Haritaya iğneyi batır, Kuzgo’yu yakala.',href:'/sehir-dedektifi/'},
 {id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<img src="/kapaklar/v2/fener-ve-poyraz.webp" width="840" height="600" alt="">',desc:'20 dikey sarnıç odası; ışık ve rüzgârla birlikte yüksel.',href:'/fener-ve-poyraz/'},
@@ -34,7 +35,7 @@ const games=[
 if($('heroArt'))$('heroArt').innerHTML='<img src="/kapaklar/v2/plaka-oyunu.webp" width="840" height="600" alt="Plaka Kapışması"><span class="game-caption">81 İL · GÜNÜN YOLU</span>';
 // The English page ships crawlable cards. Reuse their translated copy and URLs.
 const english = document.documentElement.lang === 'en' && !!$('games');
-const labels = {'Tümü':'All','Favoriler':'Favourites','İki kişilik':'Two players','Masa':'Board','Platform':'Platform','Simülasyon':'Simulation','Kelime':'Word','Bilgi':'Trivia','Beceri':'Skill','Yarış':'Racing','Yarışma':'Game shows','Günlük':'Daily','Yeni':'New','Futbol':'Football'};
+const labels = {'Tümü':'All','Favoriler':'Favourites','İki kişilik':'Two players','Masa':'Board','Platform':'Platform','Simülasyon':'Simulation','Kelime':'Word','Bilgi':'Trivia','Beceri':'Skill','Yarış':'Racing','Yarışma':'Game shows','Günlük':'Daily','Yeni':'New','Prototip':'Prototype','Futbol':'Football'};
 const label = value => english ? labels[value] || value : value;
 if (english) {
   for (const card of document.querySelectorAll('#games [data-game-id]')) {
