@@ -51,7 +51,7 @@ function setView(v){
  $('back').href=v==='menu'?'/':'#';$('back').setAttribute('aria-label',v==='menu'?'Oyun salonuna dön':'Mola ver');paused=false;
  if(v==='menu')menuData();music()
 }
-function start(mode){sound('basla');const seed=crypto.getRandomValues(new Uint32Array(1))[0];build(C.init({mode,level,total,seed,first:0}));recent();notice='';setView('play');updateHUD(controller.get());schedule()}
+function start(mode){window.HrafelGameSession?.restart();sound('basla');const seed=crypto.getRandomValues(new Uint32Array(1))[0];build(C.init({mode,level,total,seed,first:0}));recent();notice='';setView('play');updateHUD(controller.get());schedule()}
 function resume(){if(!match)return;sound('basla');build(match);setView('play');if(match.board.done){const r=C.result(match);if(r?.overall){showResult();return}showResult();return}recent();updateHUD(controller.get());schedule()}
 $('start').onclick=()=>{if(match&&!C.result(match)?.overall)resume();else start('solo')};
 $('duo').onclick=()=>{if(match&&!C.result(match)?.overall){pending='duo';$('replaceDialog').showModal()}else start('duo')};
@@ -115,4 +115,7 @@ function layout(t){
 document.addEventListener('visibilitychange',()=>{clearTimeout(botTimer);clearPointer();if(document.hidden){controller?.settle();save(true)}else schedule();music()});window.addEventListener('pagehide',()=>{clearTimeout(botTimer);save(true)});window.addEventListener('blur',clearPointer);window.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='play'&&!paused){e.preventDefault();pause()}});
 document.addEventListener('click',e=>{if(e.target.closest('#settings,#favorite,[data-level],[data-close],#menuBack,#speed,#pickOpen,#cancelNew,#share'))sound('dokun')});
 if(match)build(match);fav();menuData();music();requestAnimationFrame(layout);
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(view==='result'?'result':view==='play'?(paused?'pause':'play'):'menu'),mode:(match?.mode==='daily'||match?.mode==='gun'?'daily':match?.mode==='duo'?'duo':match?.mode==='duel'?'duel':match?.mode==='solo'?'solo':match?.mode==='challenge'?'challenge':match?.mode==='practice'?'practice':match?.mode==='level'?'level':'standard'),active:!!match&&!match.board.done,stage:1,turnBased:true}));
 })();

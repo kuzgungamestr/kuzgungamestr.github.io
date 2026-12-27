@@ -8,7 +8,7 @@ function clearDrag(){const d=drag;drag=null;if(d&&c.hasPointerCapture(d.id))try{
 function refresh(){ $('best').textContent=n(record.best);$('albumCount').textContent=record.album.length+'/24';$('dailySub').textContent=Object.hasOwn(record.days,day)?'Bugünün ilk sonucu: '+n(record.days[day]):'Bugünün sokağı: '+M.names[M.dailyCat(day)];$('daily').firstChild.textContent=challenge?'Meydan okumaya başla':'Balıklar hazır';if(challenge)$('dailySub').textContent='Hedef '+n(challenge.score)+' puan'}
 function activeMusic(on){window.KuzgunMusic?.setActive(on)}
 function openMenu(){s=null;modalFrom=null;for(const id of ['pause','album','help'])$(id).hidden=true;setScreen('menu');record=K.load(localStorage);refresh();activeMusic(true)}
-function start(next='daily',retry=false){
+function start(next='daily',retry=false){window.HrafelGameSession?.restart();
  clearDrag();mode=next;if(!retry){gameDay=mode==='challenge'&&challenge?challenge.day:day;seed=mode==='challenge'&&challenge?challenge.seed:mode==='daily'?dailySeed:(crypto.getRandomValues(new Uint32Array(1))[0]>>>0)}if(mode==='daily')seed=dailySeed;
  s=M.create({seed,day:gameDay}); $('timer').textContent='90';$('tailNum').textContent='0';$('score').textContent='0';$('hint').textContent='Sürükle: kedileri topla';$('pause').hidden=true; $('album').hidden=true;setScreen('play');acc=0;last=performance.now();prevStep=-1;activeMusic(true);window.Ses?.cal('dokun');window.Ses?.cal('marti')
 }
@@ -44,4 +44,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])c.addEvent
 addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];if(d&&screen==='play'&&s&&!s.paused){e.preventDefault();M.steer(s,...d)}if(e.key==='Escape'&&screen==='play')s.paused?resume():pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();activeMusic(false)}else if(screen!=='play')activeMusic(true)});
 addEventListener('blur',clearDrag);addEventListener('resize',size);size();refresh();requestAnimationFrame(frame);ready=true;
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(screen==='result'?'result':screen==='play'?(!!s?.paused||!!modalFrom?'pause':'play'):'menu'),mode:(mode==='daily'||mode==='gun'?'daily':mode==='duo'?'duo':mode==='duel'?'duel':mode==='solo'?'solo':mode==='challenge'?'challenge':mode==='practice'?'practice':mode==='level'?'level':'standard'),active:!!s&&!s.done,stage:1,turnBased:false}));
 })();

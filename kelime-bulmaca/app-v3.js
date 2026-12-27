@@ -35,7 +35,7 @@ function menu(){clearTimeout(finishTimer);clearTimeout(junctionTimer);junction=n
  $('line-name').textContent=transferTarget?A.get(transferTarget.id).theme+(transferTarget.points!=null?' · '+format(transferTarget.points)+' arkadaş hedefi':' · özel hat'):(target?'Arkadaşının hattı: ':'Bugünün hattı: ')+(target?P[target.id].theme:p.theme)+(target?.points!=null?' · '+format(target.points)+(target.version<3?' eski puan':' puan'):'');
  $('archive-count').textContent=(Math.max(0,V.available(date).length-1))+' geçmiş · Aktarma';$('streak-count').textContent=storage.streak(date)+' günlük seri';fav();show('menu');
 }
-function enter(id,hard=false,kind='practice',seedOverride=null){
+function enter(id,hard=false,kind='practice',seedOverride=null){window.HrafelGameSession?.restart();
  clearTimeout(finishTimer);clearTimeout(junctionTimer);round?.destroy();puzzle=kind.startsWith('transfer')?A.get(id):P[id];mode=kind;if(!puzzle)return;
  state=kind==='transfer'?A.begin(id):(kind==='daily'||kind==='harddaily')?storage.read(date,hard):null;
  if(!state)state=M.initial(puzzle,{hard,seed:(seedOverride||(kind.startsWith('transfer')?A.seed(id):kind==='challenge'&&target?.seed?target.seed:kind==='daily'||kind==='harddaily'?date:'hat-'+id)),steal:true});
@@ -93,4 +93,7 @@ document.addEventListener('visibilitychange',()=>{if(view==='play'){window.Kuzgu
 window.addEventListener('pagehide',()=>{if(round){if(mode.endsWith('daily'))storage.save(date,state);else if(mode==='transfer')A.save(puzzle,state,date)}});
 document.querySelector('button[data-ses]')?.addEventListener('click',()=>setTimeout(()=>window.KuzgunMusic?.setActive(window.Ses?.acik!==false&&['play','menu','transfer'].includes(view)),0));
 menu();
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(view==='result'?'result':view==='play'?(!!document.querySelector('dialog[open]')?'pause':'play'):'menu'),mode:(mode==='harddaily'?'hard':mode.startsWith('transfer')?'transfer':(mode==='daily'||mode==='gun'?'daily':mode==='duo'?'duo':mode==='duel'?'duel':mode==='solo'?'solo':mode==='challenge'?'challenge':mode==='practice'?'practice':mode==='level'?'level':'standard')),active:!!state&&M.status(state)==='playing',stage:(state?.solved?.length??0)+1,turnBased:true}));
 })();

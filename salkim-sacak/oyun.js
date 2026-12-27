@@ -11,7 +11,7 @@ function openModal(id){modalFrom=id;releaseFocus=document.activeElement;$(id).hi
 function refresh(){record=K.load(localStorage);$('jarCount').textContent=(record.jars.length%7|| (record.jars.length?7:0))+'/7';$('bestMenu').textContent='Rekor '+tr(record.best);$('daily').firstChild.textContent=target?'Meydan okumaya başla':'Sapanı al';$('dailySub').textContent=target?'Hedef '+tr(target.score)+' puan':record.days[today]?'Bugünün ilk puanı: '+tr(record.days[today].score):'Bugünün çardağı • 2,5 dk'}
 function storageSafe(){record=K.load(localStorage);return record}
 function menu(){for(const id of ['pause','shelf','help','archive'])$(id).hidden=true;modalFrom=null;state=null;screenTo('menu');refresh();window.Ses?.dongu(null);activeMusic(true)}
-function start(next='daily',options=null,retry=false){
+function start(next='daily',options=null,retry=false){window.HrafelGameSession?.restart();
  for(const id of ['pause','archive','shelf','help'])$(id).hidden=true;modalFrom=null;
  if(!retry){mode=next;if(next==='challenge'&&target)config={seed:target.seed,level:target.level,day:target.day};else if(next==='archive'&&options)config=K.daily(options,M.hash);else if(next==='practice'){const seed=crypto.getRandomValues(new Uint32Array(1))[0]>>>0;config={seed,day:today,level:1+seed%6}}else config=daily;}
  state=M.create(config);drawHint=true;finished=false;angle=-Math.PI/2;last=performance.now();acc=0;prevSec=-1;prevEvent='';screenTo('play');c.focus({preventScroll:true});hud();window.Ses?.cal('dokun');window.Ses?.dongu('aksam',1,.35);activeMusic(true)
@@ -87,4 +87,7 @@ $('helpTopClose').onclick=()=>closeModal('help');$('archiveTopClose').onclick=()
 $('daily').onclick=()=>start(target?'challenge':'daily');$('practice').onclick=()=>start('practice');$('shelfBtn').onclick=openShelf;$('endShelf').onclick=openShelf;$('shelfClose').onclick=()=>closeModal('shelf');$('archiveBtn').onclick=openArchive;$('archiveClose').onclick=()=>closeModal('archive');$('helpBtn').onclick=()=>openModal('help');$('helpClose').onclick=()=>closeModal('help');
 $('pauseBtn').onclick=pause;$('resume').onclick=()=>{resume();c.focus({preventScroll:true})};$('restart').onclick=()=>start(mode,null,true);$('exit').onclick=menu;$('goMenu').onclick=menu;$('again').onclick=()=>start(mode,null,true);$('share').onclick=share;$('swap').onclick=()=>{if(M.swap(state)){drawHint=true;guideCache=null;c.focus({preventScroll:true})}};
 addEventListener('resize',size);size();refresh();requestAnimationFrame(frame)
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(screen==='result'?'result':screen==='play'?(!!state?.paused||!!modalFrom?'pause':'play'):'menu'),mode:(mode==='daily'||mode==='gun'?'daily':mode==='duo'?'duo':mode==='duel'?'duel':mode==='solo'?'solo':mode==='challenge'?'challenge':mode==='practice'?'practice':mode==='level'?'level':'standard'),active:!!state&&!state.done,stage:1,turnBased:false}));
 })();

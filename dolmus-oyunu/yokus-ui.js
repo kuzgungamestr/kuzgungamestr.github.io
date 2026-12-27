@@ -52,7 +52,7 @@ function setView(next){
  $('back').setAttribute('aria-label',view==='menu'?'Oyun salonuna dön':'Mola ver');$('back').href=view==='menu'?'/':'#';
  if(view==='menu')menuData();music();last=performance.now()
 }
-function begin(level,seed=0,day='',force=false){
+function begin(level,seed=0,day='',force=false){window.HrafelGameSession?.restart();
  let preserve=!force&&s?.state==='playing'&&s.level===level&&s.seed===seed&&s.day===day;
  if(!preserve)s=D.init(level,seed,day);
  selection=level;lastSeq=s.seq;resultSaved=false;routeLen=0;feedback='';feedbackUntil=0;
@@ -125,4 +125,7 @@ function draw(now){
  requestAnimationFrame(draw)
 }
 fav();menuData();music();requestAnimationFrame(draw);
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(view==='result'?'result':view==='play'?(paused?'pause':'play'):'menu'),mode:s?.day?'daily':target?'challenge':'level',active:s?.state==='playing',stage:(s?.level??0)+1,turnBased:false}));
 })();

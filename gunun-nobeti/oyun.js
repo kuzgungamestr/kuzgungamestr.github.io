@@ -34,7 +34,7 @@ function meslekAc(){gorun('meslek');$('nobetler').replaceChildren(...M.NOBET.map
 function favori(cevir){const p=oku(PORTAL,{});let f=Array.isArray(p.favorites)?p.favorites:[],v=f.includes('nobet');if(cevir){p.favorites=v?f.filter(x=>x!=='nobet'):[...f,'nobet'];if(!Array.isArray(p.recent))p.recent=[];yaz(PORTAL,p);v=!v}$('fav').textContent=v?'Favorilerinde':'Favorilere ekle';$('fav').setAttribute('aria-pressed',String(v))}
 
 /* ---- nobet ---- */
-function baslat(m,q){
+function baslat(m,q){window.HrafelGameSession?.restart();
  oyunNo++;mod=m;no=q||0;const g=bugun();N=m==='gun'?M.gunluk(g):m==='meslek'?M.meslek(no,(Math.random()*4294967296)>>>0,g):M.kur({tohum:(Math.random()*4294967296)>>>0,tarih:g,tur:serbestTur(),adet:8,sn:20});
  i=0;puan=0;ihtar=0;soru=3;sonuclar=[];kalan=N.sure;secili='';sonTik=99;evre='brifing';
  const p=oku(PORTAL,{});p.recent=['nobet',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='nobet')].slice(0,8);if(!Array.isArray(p.favorites))p.favorites=[];yaz(PORTAL,p);
@@ -124,4 +124,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&evre==='in
 const ESKI_ADRES=new Set(['#vizyon','#kulube','#arsiv','#gunluk','#kuzgo','#basin','#sss','#iletisim','#studyo','#kuzgo-not','#yayin']);const yonlen=()=>{if(ESKI_ADRES.has(location.hash))location.replace('https://hrafel.com/'+location.hash)};yonlen();addEventListener('hashchange',yonlen);
 menu();if(location.hash==='#gizlilik')$('gizlilik').scrollIntoView();
 window.__nobet={get N(){return N},get i(){return i},get evre(){return evre},get kalan(){return kalan},set kalan(v){kalan=v}};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(!$('perde').hidden?'pause':'play'):'menu'),mode:mod==='gun'?'daily':mod==='meslek'?'career':'standard',active:['incele','neden','sonuc'].includes(evre)&&$('perde').hidden,stage:i+1,turnBased:true}));
 })();

@@ -78,7 +78,7 @@ function sonOynanan(){const p=oku(PORTAL,{});p.recent=['kurye',...(Array.isArray
 function favori(cevir){const p=oku(PORTAL,{});let f=Array.isArray(p.favorites)?p.favorites:[],v=f.includes('kurye');if(cevir){f=v?f.filter(x=>x!=='kurye'):[...f,'kurye'];p.favorites=f;if(!Array.isArray(p.recent))p.recent=[];yaz(PORTAL,p);v=!v}$('fav').textContent=v?'Favorilerinde':'Favorilere ekle';$('fav').setAttribute('aria-pressed',String(v))}
 
 /* ---- oyun akisi ---- */
-function basla(n){
+function basla(n){window.HrafelGameSession?.restart();
  no=n;gun=n==='gun';nokta=null;giden=tasi=null;soylendi={};dusus=0;can=0;seri=0;ayni=0;parca=[];L=gun?M.sonsuz(M.gunTohumu(tarih())):M.bolum(n);if(gun)L.no=0;eskiden=gun?[]:k.bolum[n]?.p||[];o=yeniO();sonOynanan();
  gorun('saha');$('yavasla').hidden=true;evre='hazir';evreT=0;basili=false;kamera(true);hud();ipucu(gun?'Bugünün yolu herkese aynı. 3 paket bir can eder.':'Koşmak için dokun');calistir();
 }
@@ -181,4 +181,7 @@ $('basla').onclick=()=>{ses('dokun');k.acik>SON?harita():basla(k.acik)};$('gunlu
 try{document.fonts?.load("22px 'Paytone One'",'AaĞğİıŞş')}catch{}
 boyut();menu();
 window.__cati={get o(){return o},get L(){return L},get evre(){return evre},set can(v){can=v},bas,birak};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(evre==='dur'?'pause':'play'):'menu'),mode:gun?'daily':'level',active:evre==='kos',stage:Number.isInteger(no)?no+1:1,turnBased:false}));
 })();

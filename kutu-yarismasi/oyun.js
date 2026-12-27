@@ -42,7 +42,7 @@ function menu(){
  const k=[['Rekor',say(kayit.rekor)],['Sen – Kuzgo',kayit.sen+' – '+kayit.kuzgo],['Seri',String(kayit.seri)]];
  $('karne').hidden=!(kayit.sen+kayit.kuzgo);$('karne').innerHTML=k.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
 }
-function basla(m){
+function basla(m){window.HrafelGameSession?.restart();
  oyunNo++;mod=m;isaret={};mesgul=false;
  const p=oku(PORTAL,{});p.recent=['kutu',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='kutu')].slice(0,8);if(!Array.isArray(p.favorites))p.favorites=[];yaz(PORTAL,p);
  s=m==='gun'?K.yeni(K.gunTohumu(bugun()),1):K.yeni((Math.random()*4294967296)>>>0,seciliSeviye);
@@ -50,7 +50,7 @@ function basla(m){
  konus('Bir kutu seç, senin olsun. İçinde ne olduğunu ben biliyorum!');ses('gak');
  if(!kayit.tanidi)nasil();
 }
-function surdur(d){oyunNo++;mesgul=false;s=d.s;mod=d.mod;isaret=d.isaret||{};sahaKur();if(s.evre==='teklif')teklifGoster(true);else if(s.evre==='son')sonGoster();else konus(s.evre==='sec'?'Bir kutu seç, senin olsun.':'Nerede kalmıştık?')}
+function surdur(d){window.HrafelGameSession?.restart();oyunNo++;mesgul=false;s=d.s;mod=d.mod;isaret=d.isaret||{};sahaKur();if(s.evre==='teklif')teklifGoster(true);else if(s.evre==='son')sonGoster();else konus(s.evre==='sec'?'Bir kutu seç, senin olsun.':'Nerede kalmıştık?')}
 function sahaKur(){
  gorun('saha');$('teklif').hidden=true;$('acilis').hidden=true;$('telefon').classList.remove('calar');
  $('degerler').innerHTML=K.DEGERLER.map((v,i)=>'<li data-v="'+v+'" style="--s:'+(i%10)+'">'+say(v)+'</li>').join('');
@@ -183,4 +183,7 @@ const sicak=window.claude?.hot;sicak?.snapshot?.(()=>s&&s.evre!=='bitti'&&!$('sa
 function ilk(d){if(d?.s)surdur(d);else menu()}
 sicak?.ready?sicak.ready(ilk):ilk(sicak?.data);
 window.__kutu={durum:()=>s};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(!!document.querySelector('dialog[open]')||!$('perde')?.hidden&&!!$('perde')?'pause':'play'):'menu'),mode:mod==='gun'?'daily':'standard',active:!!s&&!mesgul,stage:Number.isInteger(s?.tur)?s.tur+1:1,turnBased:true}));
 })();

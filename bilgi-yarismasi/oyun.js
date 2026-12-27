@@ -75,7 +75,7 @@ function soyle(l,{hal='',otus=''}={}){const b=$('kzSoz');b.textContent=window.Ku
 const susKz=()=>$('kzSoz').hidden=true;
 
 /* ---- oyun akisi ---- */
-function basla(n){
+function basla(n){window.HrafelGameSession?.restart();
  temizle();gun=n==='gun';yerNo=gun?new Date().getDate()%6:n;const Y=gun?M.GUN:M.YER[n];o=M.basla(Y,gun?'gun'+tarih():'s'+Date.now()+Math.random(),gun?[]:k.gorulen);cocuk={b:0,p:0};cam=0;hareket=null;parca=[];kz={x:112,b:1.4};konus=0;sonOynanan();gorun('saha');ust();soyle(gun?SOZ.gun:SOZ.basla[n],{otus:'gakMerak'});secim();calistir();
 }
 function ust(){
@@ -174,4 +174,7 @@ $('basla').onclick=()=>{ses('dokun');k.acik>SON?yerler():basla(k.acik)};$('gunlu
 try{document.fonts?.load("17px 'Paytone One'",'0123')}catch{}
 boyut();menu();
 window.__bilgi={get o(){return o},get evre(){return evre},get kalan(){return kalan},set kalan(v){kalan=v},k,cevap,sor};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(evre==='dur'?'pause':'play'):'menu'),mode:gun?'daily':'level',active:['sec','soru','cevap','hediye'].includes(evre),stage:Number.isInteger(o?.adim)?o.adim+1:1,turnBased:true}));
 })();
