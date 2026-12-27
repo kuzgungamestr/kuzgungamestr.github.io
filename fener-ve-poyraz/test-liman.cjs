@@ -60,3 +60,20 @@ assert.equal(M.compareTarget({stars:3,time:12},friend,5,'solo'),null);
 assert.equal(M.compareTarget({stars:3,time:12},friend,4,'duo'),null);
 assert.equal(M.compareTarget({stars:3,time:12},null,4,'solo'),null);
 console.log('Friend target: same room and same mode only: PASS');
+
+// Character posing is visual-only, distinct for walking, air, wind and rest.
+require('./liman-cizim.js');
+const pose=globalThis.FenerArt.pose,assertPose=require('node:assert/strict');
+const basePose={role:0,x:0,y:480,vx:0,vy:0,ground:true,squash:0};
+const check=(p,t,o)=>pose({...basePose,...p},t,o);
+assertPose.notEqual(check({},.3).body,check({},1.1).body);
+const walkA=check({x:15,vx:225},1),walkB=check({x:45,vx:225},1);
+assertPose.ok(walkA.footA*walkB.footA<0&&walkA.footA===-walkA.footB);
+assertPose.notEqual(check({ground:false,vy:-495},1).footA,check({ground:false,vy:200},1).footA);
+assertPose.ok(check({role:1,windWait:.22},1).blow>.65);
+assertPose.equal(check({role:0,windWait:.22},1).blow,0);
+assertPose.equal(check({},1,{light:.5}).light,.5);
+assertPose.equal(check({squash:.18},1).stretch,.18);
+assertPose.deepEqual(check({vx:225},1,{reduced:true}),check({vx:225},15,{reduced:true}));
+assertPose.deepEqual(check({vx:225},1,{reduced:true}),check({vx:225,x:90},15,{reduced:true}));
+console.log('Character pose: stride, landing, idle, wind, lantern, reduced motion PASS');
