@@ -77,3 +77,7 @@ assertPose.equal(check({squash:.18},1).stretch,.18);
 assertPose.deepEqual(check({vx:225},1,{reduced:true}),check({vx:225},15,{reduced:true}));
 assertPose.deepEqual(check({vx:225},1,{reduced:true}),check({vx:225,x:90},15,{reduced:true}));
 console.log('Character pose: stride, landing, idle, wind, lantern, reduced motion PASS');
+
+assertPose.notEqual(check({role:0,vx:210,x:33},.4).footA,check({role:1,vx:210,x:33},.4).footA);
+assertPose.notEqual(check({role:0},.7).body,check({role:1},.7).body);
+console.log('Distinct role stride and idle motion PASS');
