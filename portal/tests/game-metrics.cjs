@@ -27,25 +27,29 @@ vm.runInNewContext(code,{window:win});assert.equal(requests,0);assert(!win.Hrafe
 win.location.hostname='kuzgungames.com.tr';win.HRAFEL_POSTHOG_CONFIG.enabled=false;vm.runInNewContext(code,{window:win});assert.equal(requests,0);assert(!win.HrafelGameMetrics);
 // Exercise browser adapter in a mocked DOM: no real request, fake capture token only.
 const nodes=[],listeners={},posted=[];let stored=null,ct=0;
-const mk=()=>({style:{},append(...a){this.children=a},setAttribute(){},textContent:''});
-const menu={append(el){nodes.push(el)}};
-const mock={document:{hidden:false,hasFocus:()=>true,createElement:mk,getElementById:()=>menu,addEventListener:(k,v)=>listeners[k]=v},
+const mk=(tag)=>({tag,style:{},append(...a){this.children=a},setAttribute(){},textContent:''});
+const menu={append(el){nodes.push(el)}};const startIds=['basla','rakipAc','gunluk','testAc','ikiAc'];const panel={insertBefore(el,before){assert.equal(before,controls.basla);nodes.push(el)}};const controls=Object.fromEntries(startIds.map(id=>[id,{disabled:false,parentNode:panel}]));
+const mock={document:{hidden:false,hasFocus:()=>true,createElement:mk,getElementById:id=>id==='menu'?menu:controls[id]||null,addEventListener:(k,v)=>listeners[k]=v},
  location:{protocol:'https:',hostname:'kuzgungames.com.tr',pathname:'/refleks-testi/'},navigator:{},
  localStorage:{getItem:()=>stored,setItem:(_k,v)=>{stored=v}},crypto:{randomUUID:()=>String(++seq)},
  performance:{now:()=>ct},fetch:(url,opts)=>{posted.push({url,...opts});return Promise.resolve({ok:true})},
  addEventListener:(k,v)=>listeners[k]=v,HRAFEL_POSTHOG_CONFIG:{enabled:true,token,host:'https://eu.i.posthog.com'}};
 vm.runInNewContext(code,{window:mock});
-const toggle=nodes[0].children[1]; mock.HrafelGameMetrics.start('test');assert.equal(posted.length,0);
+const toggle=nodes[0].children.find(e=>e.tag==='button');assert(mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>!controls[id].disabled));mock.HrafelGameMetrics.start('test');assert.equal(posted.length,0);
 toggle.onclick();mock.HrafelGameMetrics.start('test');ct=100;mock.HrafelGameMetrics.sample(true);ct=200;mock.HrafelGameMetrics.sample(true);mock.HrafelGameMetrics.stage(2);listeners.pagehide();
 assert.equal(posted.length,2);assert.equal(JSON.parse(posted[1].body).properties.round,2);assert.equal(JSON.parse(posted[1].body).properties.active_ms,100);assert.equal(posted[1].credentials,'omit');assert.equal(posted[1].referrerPolicy,'no-referrer');
 toggle.onclick();mock.HrafelGameMetrics.start('test');assert.equal(posted.length,2);
 mock.navigator.globalPrivacyControl=true;toggle.onclick();assert.equal(toggle.disabled,true);
 // QA link uses separate opt-in and only test event data; no production consent leaks.
 mock.location.search='?hrafel_qa=1';mock.navigator.globalPrivacyControl=false;nodes.length=0;posted.length=0;stored=null;
-vm.runInNewContext(code,{window:mock});const b=nodes[0].children.at(-1);
+vm.runInNewContext(code,{window:mock});const b=nodes[0].children.find(e=>e.tag==='button');
+assert(!mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>controls[id].disabled));assert.equal(nodes[0].children.find(e=>e.tag==='a').href,'/refleks-testi/');
 mock.HrafelGameMetrics.start('test');assert.equal(posted.length,0);
-b.onclick();mock.HrafelGameMetrics.start('test');mock.HrafelGameMetrics.stop('exit');
+b.onclick();assert(mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>!controls[id].disabled));mock.HrafelGameMetrics.start('test');mock.HrafelGameMetrics.stop('exit');
 assert.equal(posted.length,2);assert(posted.every(x=>JSON.parse(x.body).properties.environment==='test'));
+b.onclick();assert(!mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>controls[id].disabled));mock.HrafelGameMetrics.start('test');assert.equal(posted.length,2);
+mock.navigator.globalPrivacyControl=true;b.onclick();assert(b.disabled);assert(!mock.HrafelGameMetrics.canStart());assert.equal(posted.length,2);
+mock.navigator.globalPrivacyControl=false;mock.HRAFEL_POSTHOG_CONFIG.enabled=false;nodes.length=0;stored=null;vm.runInNewContext(code,{window:mock});assert(!mock.HrafelGameMetrics.canStart());assert(nodes[0].children.find(e=>e.tag==='button').disabled);assert(startIds.every(id=>controls[id].disabled));
 assert(fs.readFileSync('portal/sayac.js','utf8').includes('hrafel_qa=1')); 
-for(const lang of ['refleks-testi','en/refleks-testi']){const html=fs.readFileSync(lang+'/index.html','utf8'),js=fs.readFileSync(lang+'/oyun.js','utf8');assert(html.includes('/portal/posthog-config.js?v=1'));assert(html.includes('/portal/game-metrics.js?v=3'));assert(js.includes("sample(evre==='bekle'||evre==='canli')"));assert(js.includes('start(m)'));assert(js.includes('stage(i+1)'));assert.equal((js.match(/stop\('complete'\)/g)||[]).length,2);assert(js.includes("stop('exit')"));}
+for(const lang of ['refleks-testi','en/refleks-testi']){const html=fs.readFileSync(lang+'/index.html','utf8'),js=fs.readFileSync(lang+'/oyun.js','utf8');assert(html.includes('/portal/posthog-config.js?v=1'));assert(html.includes('/portal/game-metrics.js?v=4'));assert(js.includes("sample(evre==='bekle'||evre==='canli')"));assert(js.includes('start(m)'));assert(js.includes("get('hrafel_qa')==='1'&&window.HrafelGameMetrics?.canStart?.()!==true"));assert(js.includes('stage(i+1)'));assert.equal((js.match(/stop\('complete'\)/g)||[]).length,2);assert(js.includes("stop('exit')"));}
 console.log('PASS opt-in and host/config gates, active time, paused/background/long gaps, cumulative checkpoint, mode/round, completion, restart, no repeat identity, consent withdrawal, payload separation, TR+EN wiring');
