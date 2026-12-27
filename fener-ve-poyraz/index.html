@@ -53,7 +53,8 @@ nav [aria-pressed=false] .strike{display:block;stroke:#ff937f;stroke-width:3}
 #pad button[data-a=wind]{box-shadow:inset 0 0 0 2px #6ee0d5,0 3px #080d20}
 #clock{font-weight:600;color:#f4eeda}
 @media(max-width:430px){#clock{top:calc(69px + env(safe-area-inset-top));font-size:13px}}
-</style></head><body>
+</style><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head><body>
 <header><h1><button id="rooms" aria-label="Oda haritası">Odalar</button></h1><span id="clock">0:00</span><nav><button id="overview" aria-label="Tüm odayı göster" aria-pressed="false">⛶</button><button id="music" ><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 17V5l11-2v12M9 17a3 2.6 0 1 1-6 0a3 2.6 0 1 1 6 0M20 15a3 2.6 0 1 1-6 0a3 2.6 0 1 1 6 0"/><path class="strike" d="M3 3L21 21"/></svg></button><button id="sound" data-ses><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/><path class="strike" d="M3 3L21 21"/></svg></button><button id="help" aria-label="İpucu">?</button><button id="pause" aria-label="Duraklat">Ⅱ</button></nav></header>
 <canvas aria-label="İki Kemer sarnıcı"></canvas><div id="hint" hidden role="status"></div>
 <footer><div id="pad"></div></footer><div id="keys"></div>

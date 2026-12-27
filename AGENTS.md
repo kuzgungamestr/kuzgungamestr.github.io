@@ -5,3 +5,5 @@ Yeni oyun, devam, yeniden yapım ve yayın incelemesinde başlamadan önce günc
 - Aktif sorumluyu ve bekleyen işleri kontrol et. Aynı oyun üzerinde paralel değişiklik yapma. Proje sahibinin iş bölümü ve yayın yetkilerini koru.
 - İlgili işte [Kuzgo](portal/oyun/KUZGO.md), [ses](portal/SES-REHBERI.md) ve [nostalji](portal/FACEBOOK-NOSTALJISI.md) kurallarını da uygula.
 - Oyun değişikliğinde yedi başlığı değerlendir, kanıtı çalışma notuna ekle. Yayın öncesi sekiz ölçütü kontrol et. Yalnız belge veya altyapı değiştiyse ilgili testi çalıştır. Depo kökünden `node portal/tests/rehber.cjs` bağlantıları ve ölçüt sayısını denetler. Görsel kaliteyi ve insanın oynama isteğini otomatik olarak ölçmez.
+
+- Dokunmatik regresyon: oyun sayfalarının head bölümünde /portal/game-touch.css?v=1 bulunmalı; iOS uzun basışında ve çift dokunuşta oyun metni seçilmemeli. Yazı girişleri, paylaşım kodları, normal bağlantılar, kaydırma, klavye ve mevcut pointer kontrolleri korunur. node portal/tests/game-touch.cjs çalıştır; gerçek iPhone kabulünü emülasyondan ayrı kaydet. Yeni oyun sayfasını test kapsamına ekle.
