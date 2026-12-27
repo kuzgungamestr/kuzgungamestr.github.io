@@ -21,9 +21,10 @@ function activities(id){const pl=s.platforms[id];for(let role=0;role<2;role++){l
  if(s.keyDrop&&!s.keyDrop.got&&s.keyDrop.x>=pl.x+10&&s.keyDrop.x<=pl.x+pl.w-10&&Math.abs(s.keyDrop.y-pl.y)<70)walk(role,s.keyDrop.x);
 }}
 function solve(i){s=M.make(i);for(let id=0;id<M.levels[i].ps.length;id++){activities(id);let next=s.platforms[id+1];if(!next||next.optional)break;let pl=s.platforms[id];if(next.type==='light'&&!next.live){walk(0,pl.x+pl.w-18);face(0,1);wait(50)}if(next.type==='sail'&&!next.moved){walk(1,pl.x+pl.w-18);face(1,1);tick(1,{wind:true},100);wait(260)}
+ let relay=s.relays.find(r=>r.platform===id+1);if(relay){const holder=relay.role,other=1-holder;walk(holder,relay.x);wait(55);if(!s.platforms[id+1].live)return 'relay failed to open '+id; if(!cross(other,id+1))return 'relay partner cross '+id; if(!s.relays.find(r=>r.platform===id+1).latched)return 'relay failed to latch '+id; if(!cross(holder,id+1))return 'relay holder cross '+id; continue;}
  if(!cross(0,id+1))return 'F cross '+id+' to '+(id+1)+' from '+JSON.stringify(s.players[0])+' target '+JSON.stringify(s.platforms[id+1]);if(!cross(1,id+1))return 'P cross '+id+' to '+(id+1);
  }
- walk(0,s.gate.x);walk(1,s.gate.x);wait(20);
+ walk(0,s.doors?.[0].x??s.gate.x);walk(1,s.doors?.[1].x??s.gate.x);wait(20);
  return s.phase==='won'?'won '+s.t.toFixed(2)+'s / falls '+s.falls+' '+JSON.stringify(M.score(s)):'locked '+JSON.stringify({j:s.jewels,p:s.plates,w:s.wheels,b:s.bird,k:s.keyDrop,platforms:s.platforms.map(x=>[x.type,x.live,x.moved]),p0:s.players[0],p1:s.players[1]})
 }
 assert.equal(M.levels.length,20);let rare=0;
@@ -32,3 +33,23 @@ assert.equal(rare,M.levels.filter(r=>r.bird).length);
 
 for(let i=0;i<20;i++){const a=M.make(i),b=M.make(i,true);assert.equal(a.width,2080);assert.equal(b.width,1060);assert(a.platforms.length>=b.platforms.length+5);assert(a.gate.x>1900);assert(a.jewels[1].x>1600);}
 console.log('20 wide rooms + legacy geometry: PASS');
+
+// First chamber: real solo-input switching between the two characters.
+// Wrong role cannot hold the relay, leaving before a friend crosses retracts it.
+s=M.make(0);walk(0,226);wait(45);assert(s.platforms[1].live);assert(cross(0,1));assert(cross(1,1));
+let r=s.relays[0];walk(0,280);walk(1,r.x);wait(45);assert(!s.platforms[r.platform].live,'wrong role cannot hold plate');
+walk(0,r.x);wait(45);assert(s.platforms[r.platform].live);assert(!r.latched);
+walk(0,280);wait(45);assert(!s.platforms[r.platform].live,'release before partner lands retracts bridge');assert(!r.latched);
+walk(0,r.x);wait(45);assert(cross(1,r.platform));assert(s.relays[0].latched);assert(cross(0,2));
+walk(0,625);tick(0,{right:true},25);tick(0,{},65);
+assert(s.bonus.got,'lower optional path collects a brass fragment');assert.equal(s.falls,0);assert(cross(0,3),'lower route returns to main path');
+assert(s.relays[0].latched&&s.platforms[2].live,'bridge stays latched after holder leaves');
+console.log('First room real wrong-role refusal, retract, partner latch, optional fragment, recovery PASS');
+// V4 geometry is available untouched; no new puzzle changes old time challenges.
+for(let i=0;i<20;i++){let a=M.make(i,false,true);assert.equal(a.relays.length,0);assert.equal(a.doors,null);assert.equal(a.bonus,null);assert.deepEqual(a.platforms.slice(0,M.wideLevels[i].ps.length).map(p=>[p.x,p.y,p.w,p.type]),M.wideLevels[i].ps.map(p=>[p.x,p.y,p.w,p.type]))}
+console.log('V4 challenge layout and old V3 layout kept separate PASS');
+const target={room:0,mode:'solo',stars:3,time:30,points:1680};
+assert(M.compareTarget({time:35,stars:3,points:1740},target,0,'solo'));
+assert(!M.compareTarget({time:20,stars:3,points:1670},target,0,'solo'));
+assert(!M.compareTarget({time:20,stars:2,points:1900},target,0,'solo'));
+console.log('Optional fragment points are meaningful in same-version challenge PASS');

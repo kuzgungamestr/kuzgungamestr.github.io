@@ -37,7 +37,7 @@ const profiles=[
  [-55,40,-77,55,-82],[-82,55,-80,-75,65]
 ];
 const clampY=y=>Math.min(704,Math.max(177,y));
-const levels=classicLevels.map((l,i)=>{
+const wideLevels=classicLevels.map((l,i)=>{
  const dy=170,shift=o=>({...o,y:o.y+dy,...(o.ty==null?{}:{ty:o.ty+dy})});
  let ps=l.ps.map(shift),j=l.j.map(([x,y])=>[x,y+dy]),plates=(l.plates||[]).map(shift),wheels=(l.wheels||[]).map(shift),wind=(l.wind||[]).map(shift);
  let y=ps[ps.length-1].y;const x=[1114,1302,1489,1679,1874],w=[140,136,138,151,206];
@@ -54,16 +54,42 @@ const levels=classicLevels.map((l,i)=>{
  return {...l,ps,j,plates,wheels,wind,bird:l.bird?shift(l.bird):undefined,
   ...(i===12?{spikes:[{x:445,y:705,w:62}]}:{})};
 });
+// Every new chamber has a true partner-operated counterweight, not just two
+// characters following one another. Roles alternate, and some chambers add a
+// lower optional ledge with a brass fragment: shortcut/risk is visible in-world.
+const levels=wideLevels.map((l,i)=>{
+ const ps=l.ps.map(p=>({...p})),origCount=classicLevels[i].ps.length;
+ // Vary the gaps and island widths while retaining the authored puzzle geometry.
+ const shift=(i%4)*6;
+ for(let k=0;k<4;k++){const a=ps[origCount+k];if(a.type==='stone'){a.x+=(k%2?shift:-shift);a.w-=shift*.5;}}
+ const relays=[];
+ const candidates=[origCount+2,origCount+1,origCount+3];
+ const id=i===0?2:candidates.find(n=>ps[n].type==='stone'&&ps[n-1].type==='stone')??candidates.find(n=>ps[n].type==='stone');
+ const src=ps[id-1],bridge=ps[id];
+ bridge.type='relay';
+ relays.push({source:id-1,platform:id,role:i%2,x:Math.round(src.x+src.w*.50),y:src.y});
+ let optional=[],bonus=null;
+ // Lower fork within the jump height from both landings; can turn back at any time.
+ for(const n of [...Array(3)].map((_,k)=>k+origCount+1).concat([...Array(origCount-1)].map((_,k)=>k+1))){
+  let a=ps[n-1],b=ps[n];if(a.type!=='stone'||b.type!=='stone'||Math.abs(a.y-b.y)>67)continue;
+  const x=Math.round(a.x+a.w-12),w=Math.round(b.x-x+28),y=Math.max(a.y,b.y)+25;
+  if(w<42||w>120||y>727||i===0)continue;
+  optional.push({...P(x,y,w,'stone'),optional:true});bonus={x:x+w*.5,y:y-23};break;
+ }
+ if(i===0)bonus={x:674,y:666};return {...l,ps,relays,optional,bonus};
+});
 const close=(x,y,X,Y,dx=35,dy=42)=>Math.abs(x-X)<dx&&Math.abs(y-Y)<dy,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-function make(i,legacy=false){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=(legacy?classicLevels:levels)[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
+function make(i,legacy=false,wideOnly=false){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=(legacy?classicLevels:wideOnly?wideLevels:levels)[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light'&&p.type!=='relay',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
+for(const p of l.optional||[])ps.push({...p,id:ps.length,live:true,fromX:p.x,fromY:p.y});
 if(i===0)ps.push({...P(650,legacy?519:689,49,'stone'),id:ps.length,live:true,optional:true,fromX:650,fromY:legacy?519:689});
-return {room:i,name:l.name,theme:l.theme,phase:'playing',legacy,width:legacy?1060:W,height:legacy?570:H,t:0,falls:0,water:legacy?555:775,waterRise:l.waterRise||0,platforms:ps,
+return {room:i,name:l.name,theme:l.theme,phase:'playing',legacy,wideOnly,width:legacy?1060:W,height:legacy?570:H,t:0,falls:0,water:legacy?555:775,waterRise:l.waterRise||0,platforms:ps,
 players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground:true,on:0,safe:{x:role===0?62:116,y:start},coyote:.1,jbuffer:0,lastJ:false,squash:0,windWait:0,respawnLock:false})),
 jewels:l.j.map((j,role)=>({role,x:j[0],y:j[1],got:false})),
+relays:(l.relays||[]).map(r=>({...r,held:false,latched:false,charge:0})),bonus:l.bonus?{...l.bonus,got:false}:null,doors:legacy||wideOnly?null:[{x:1935,y:l.ps[l.ps.length-1].y},{x:2028,y:l.ps[l.ps.length-1].y}],
 plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],spikes:legacy?(i===12?[{x:445,y:535,w:62}]:[]):l.spikes||[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:legacy?1008:W-52,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
 function evt(s,x){s.events.push(x)}
 function cone(p,x,y,limit=218,height=100){return ((x-p.x)*p.face>=-18)&&((x-p.x)*p.face<limit)&&Math.abs(y-(p.y-37))<height}
-function checkpoint(p,plat){if(plat.type!=='sail'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
+function checkpoint(p,plat){if(plat.type!=='sail'&&plat.type!=='relay'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
 function resetPlayer(s,p,reason='suya'){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0;p.respawnLock=true; s.falls++;evt(s,reason);if(s.falls===4)evt(s,'kaybet')}
 function wind(s,p){evt(s,'ufle');p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
 for(const a of s.wind){const pl=s.platforms[a.p];if(!pl.moved&&cone(p,pl.x+pl.w/2,pl.y-45,240,118)){pl.moved=true;evt(s,'yelken')}}
@@ -71,6 +97,11 @@ for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.
 let b=s.bird;if(b&&b.stage===1&&cone(p,b.x,b.y,220,126)){b.stage=2;b.flight=true;b.key=false;s.keyDrop={x:b.tx,y:b.ty+32,vy:0,got:false};evt(s,'kanat');evt(s,'tasi')}
 }
 function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(s.legacy?480:650,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
+for(const r of s.relays||[]){const a=s.platforms[r.platform],holder=s.players[r.role];
+ r.held=holder.ground&&holder.on===r.source&&Math.abs(holder.x-r.x)<26;
+ const was=a.live;r.charge=r.latched||r.held?Math.min(.16,r.charge+dt):Math.max(0,r.charge-dt*2);
+ a.live=r.latched||(r.held&&r.charge>=.16);if(a.live&&!was)evt(s,'relayOn');
+}
 for(const a of s.platforms){if(a.type==='sail'&&a.moved){let px=a.x,py=a.y;a.x+=clamp((a.tx-a.x)*dt*3,-220*dt,220*dt);a.y+=clamp((a.ty-a.y)*dt*3,-165*dt,165*dt);if(Math.abs(a.tx-a.x)<.3)a.x=a.tx;if(Math.abs(a.ty-a.y)<.3)a.y=a.ty;for(const p of s.players)if(p.ground&&p.on===a.id){p.x+=a.x-px;p.y+=a.y-py}}}
 for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(p.respawnLock){if(!dir||a.jump)p.respawnLock=false;else dir=0}if(dir)p.face=dir;
 let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,s.width-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
@@ -82,17 +113,21 @@ if(s.spikes.some(z=>p.x>z.x-8&&p.x<z.x+z.w+8&&p.y>=z.y-11&&p.y<=z.y+22&&!p.groun
 if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>s.height+25){resetPlayer(s,p);continue}
 if(role===1&&a.wind&&p.windWait<=0)wind(s,p);
 }
+for(const r of s.relays||[]){const other=s.players[1-r.role],a=s.platforms[r.platform];if(!r.latched&&r.held&&a.live&&other.ground&&other.on===r.platform){
+ r.latched=true;checkpoint(other,{...a,type:'stone'});evt(s,'relayLatch');
+}}
+if(s.bonus&&!s.bonus.got&&s.players.some(p=>close(p.x,p.y-22,s.bonus.x,s.bonus.y,24,28))){s.bonus.got=true;evt(s,'bonus')}
 const f=s.players[0];for(const pl of s.platforms)if(pl.type==='light'&&!pl.live){const target=pl.x+Math.min(pl.w/2,36);if(cone(f,target,pl.y-10,190,125)){pl.charge=Math.min(.28,pl.charge+dt);if(pl.charge>=.28){pl.live=true;evt(s,'isik')}}else pl.charge=Math.max(0,pl.charge-dt*1.5)}
 for(const j of s.jewels)if(!j.got&&close(s.players[j.role].x,s.players[j.role].y-31,j.x,j.y,30,48)){j.got=true;evt(s,'muhur')}
 for(const a of s.plates)if(!a.on&&close(s.players[a.role].x,s.players[a.role].y,a.x,a.y,24,8)){a.on=true;evt(s,'levha')}
 let b=s.bird;if(b){if(b.stage===0&&cone(f,b.x,b.y,205,123)){b.stun+=dt;if(b.stun>.25){b.stage=1;b.flight=true;evt(s,'kanat');evt(s,'gakMerak')}}else if(b.stage===0)b.stun=0;if(b.stage>0){const goal=b.stage===1?b.tx:b.tx+75,gy=b.stage===1?b.ty:b.ty-55;b.x+=clamp((goal-b.x)*dt*3.4,-190*dt,190*dt);b.y+=clamp((gy-b.y)*dt*3.4,-165*dt,165*dt);b.face=b.x<goal?1:-1}}
 if(s.keyDrop&&!s.keyDrop.got){const k=s.keyDrop;let old=k.y;k.vy+=G*dt;k.y+=k.vy*dt;for(const p of s.platforms)if(p.live&&k.x>=p.x&&k.x<=p.x+p.w&&old<=p.y-18&&k.y>=p.y-18){k.y=p.y-18;k.vy=0;break}if(k.y>s.height){let p=s.platforms.find(x=>x.live&&x.x+x.w>=k.x)||s.platforms[s.platforms.length-1];k.x=p.x+p.w/2;k.y=p.y-18;k.vy=0}for(const p of s.players)if(close(p.x,p.y-25,k.x,k.y,29,38)){k.got=true;evt(s,'muhur')}}
 s.windRings=s.windRings.filter(z=>(z.t+=dt)<.36);
-s.ready=s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
+s.ready=(s.relays||[]).every(r=>r.latched)&&s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
 if(s.ready&&!s.open){s.open=true;evt(s,'kapi')}
-if(s.open&&s.players.every(p=>close(p.x,p.y,s.gate.x,s.gate.y,55,28))){s.phase='won';if(s.bird&&s.falls===0&&s.keyDrop?.got){s.rare=true;evt(s,'gakSevin')}evt(s,'kazan')}
+if(s.open&&s.players.every(p=>{const d=s.doors?.[p.role]||s.gate;return close(p.x,p.y,d.x,d.y,s.doors?33:55,28)})){s.phase='won';if(s.bird&&s.falls===0&&s.keyDrop?.got){s.rare=true;evt(s,'gakSevin')}evt(s,'kazan')}
 return s}
-function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90):0,falls:s.falls}}
-function compareTarget(result,target,room,mode){if(!target||target.room!==room||target.mode!==mode)return null;return result.stars>target.stars||result.stars===target.stars&&result.time<target.time}
-return {W,H,STEP,levels,classicLevels,make,tick,score,cone,compareTarget}
+function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90+(s.bonus?.got?80:0)):0,falls:s.falls}}
+function compareTarget(result,target,room,mode){if(!target||target.room!==room||target.mode!==mode)return null;if(result.stars!==target.stars)return result.stars>target.stars;if(Number.isFinite(target.points)&&result.points!==target.points)return result.points>target.points;return result.time<target.time}
+return {W,H,STEP,levels,wideLevels,classicLevels,make,tick,score,cone,compareTarget}
 });

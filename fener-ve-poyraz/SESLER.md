@@ -23,3 +23,5 @@ Yeni düzen yalnız önceden kabul edilmiş, gerçek kayıtlı `fener-v1` ve ort
 | gakSevin | Yalnız Kuzgo anahtarlı odada düşmeden bitirince; puanı değiştirmez |
 
 Eski sarnıç sayfaları kendi olaylarıyla çalışmaya devam eder. Yeni efekt ve yapay ses üretilmedi. Ses kaydı fiziksel cihazda dinlenmedi; gerçek tarayıcının ses aç/kapatı ve döngünün görünür oyunla sınırı ayrıca yayın kapısında doğrulanmalı.
+
+V8: zincirli taş açılınca `levha` (mevcut üç levha kaydı), arkadaş taşın üzerine inip kilitleyince `kapi` (mevcut kapı kaydı), bakır tılsım toplanınca `muhur` (mevcut gerçek toplama kayıtları). Yeni ses üretimi ve ortak paket değişikliği yok.
