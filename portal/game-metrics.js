@@ -49,28 +49,42 @@
  const en=loc.pathname.startsWith('/en/'),language=en?'en':'tr',qa=/(?:^|[?&])hrafel_qa=1(?:&|$)/.test(loc.search||''),environment=qa?'test':'production',key='hrafel.game.posthog.consent.v1'+(qa?'.qa':'');
  const config=root.HRAFEL_POSTHOG_CONFIG, url=endpoint(config);
  // No runtime config/no consent = no request. No SDK autocapture or external scripts.
- if(!url||typeof root.crypto?.randomUUID!=='function'||typeof root.fetch!=='function')return;
+ const ready=!!url&&typeof root.crypto?.randomUUID==='function'&&typeof root.fetch==='function';
+ if(!ready&&!qa)return;
  let optIn=false,visitId=null,events=0;
  const privacyBlocked=()=>root.navigator.globalPrivacyControl===true||['1','yes'].includes(root.navigator.doNotTrack)||root.doNotTrack==='1';
  try{optIn=root.localStorage.getItem(key)==='yes'&&!privacyBlocked()}catch{}
- const tracker=createTracker({allowed:()=>optIn&&!privacyBlocked()&&events<300,visible:()=>!doc.hidden&&doc.hasFocus(),clock:()=>root.performance.now(),uuid:()=>root.crypto.randomUUID(),send:(event,props)=>{
-  if(!optIn||privacyBlocked()||events>=300)return;
+ const permitted=()=>ready&&optIn&&!privacyBlocked()&&events<300;
+ const tracker=createTracker({allowed:permitted,visible:()=>!doc.hidden&&doc.hasFocus(),clock:()=>root.performance.now(),uuid:()=>root.crypto.randomUUID(),send:(event,props)=>{
+  if(!permitted())return;
   visitId??=root.crypto.randomUUID();events++;
   const body=payload(config.token,visitId,language,event,props,environment);
   // Official capture API, no cookies, referrer or custom persistent ID. No retry on unload.
   root.fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
  }});
  root.HrafelGameMetrics=tracker;
- function setConsent(value){optIn=!!value&&!privacyBlocked();if(!optIn){tracker.disable();visitId=null}try{root.localStorage.setItem(key,optIn?'yes':'no')}catch{optIn=false;tracker.disable();visitId=null}draw()}
- const container=doc.createElement('section'),desc=doc.createElement('p'),button=doc.createElement('button');
+ function setConsent(value){optIn=!!value&&ready&&!privacyBlocked();if(!optIn){tracker.disable();visitId=null}try{root.localStorage.setItem(key,optIn?'yes':'no')}catch{optIn=false;tracker.disable();visitId=null}draw()}
+ const container=doc.createElement('section'),desc=doc.createElement('p'),button=doc.createElement('button'),status=doc.createElement('p');
+ container.id='hrafelMetricsConsent';
  container.setAttribute('aria-label',en?'Optional game analytics':'İsteğe bağlı oyun analitiği');
- container.style.cssText='padding:12px;margin:12px 0;border:1px solid currentColor;border-radius:10px;font-size:14px;text-align:left';
- desc.textContent=en?'Optional PostHog measurement: starts, active time, mode, round, completion and exit, using a temporary random visit ID. No scores, profiles, recordings or pause/background time. Play without sharing.':'İsteğe bağlı PostHog ölçümü: geçici rastgele ziyaret kimliğiyle başlatma, aktif süre, mod, tur, tamamlama ve çıkış. Skor, kişi profili, ekran kaydı, mola ve arka plan süresi gönderilmez. Paylaşmadan oynayabilirsin.';
- button.type='button';button.className='dugme koyu';button.style.minHeight='44px';button.onclick=()=>setConsent(!optIn);
- function draw(){button.textContent=privacyBlocked()?(en?'Privacy setting blocks analytics':'Gizlilik ayarın ölçümü engelliyor'):optIn?(en?'Turn off optional game analytics':'Oyun ölçümünü kapat'):(en?'Allow optional game analytics':'Oyun ölçümüne izin ver');button.disabled=privacyBlocked();button.setAttribute('aria-pressed',String(optIn&&!privacyBlocked()));}
- if(qa){const notice=doc.createElement('strong');notice.textContent=en?'QA MODE · test data only':'QA TEST MODU · veriler yalnız test olarak ayrılır';container.append(notice)}
- container.append(desc,button);draw();
- const menu=doc.getElementById('menu');if(menu)menu.append(container);
+ container.style.cssText='display:grid;gap:7px;width:min(460px,calc(100% - 24px));box-sizing:border-box;margin:8px auto 0;padding:12px;border:2px solid #ffd23f;border-radius:12px;background:#171c46;color:#fff;font-size:14px;text-align:left';
+ desc.style.margin='0';status.style.margin='0';status.setAttribute('role','status');
+ desc.textContent=en?'Optional PostHog measurement: starts, active time, mode, round and outcome, using a temporary random ID. No scores, profiles, recordings or pause/background time.':'İsteğe bağlı PostHog ölçümü: geçici rastgele kimlikle başlangıç, aktif süre, mod, tur ve sonuç. Skor, profil, ekran kaydı, mola ve arka plan süresi yok.';
+ button.type='button';button.className='dugme koyu';button.style.cssText='min-height:44px;width:100%;font-size:16px';button.onclick=()=>setConsent(!optIn);
+ const starts=['basla','rakipAc','gunluk','testAc','ikiAc'].map(id=>doc.getElementById(id)).filter(Boolean);
+ function draw(){
+  const blocked=privacyBlocked(),enabled=permitted();
+  button.textContent=!ready?(en?'Measurement unavailable':'Ölçüm bağlantısı kullanılamıyor'):blocked?(en?'Privacy setting blocks analytics':'Gizlilik ayarın ölçümü engelliyor'):optIn?(en?'Turn off optional game analytics':'Oyun ölçümünü kapat'):(en?'Allow optional game analytics':'Oyun ölçümüne izin ver');
+  button.disabled=!ready||blocked;button.setAttribute('aria-pressed',String(optIn&&ready&&!blocked));
+  status.textContent=qa?(enabled?(en?'Test measurement is on. You can play.':'Test ölçümü açık. Oyuna başlayabilirsin.'):(en?'To start the measured test, enable measurement first. You can play normally without sharing.':'Ölçümlü testi başlatmak için önce izin ver. Paylaşmadan normal oyunu oynayabilirsin.')):(en?'You can play without sharing.':'İzin vermeden de oynayabilirsin.');
+  if(qa)for(const b of starts)b.disabled=!enabled;
+ }
+ if(qa){const notice=doc.createElement('strong'),normal=doc.createElement('a');notice.textContent=en?'QA MODE · test data only':'QA TEST MODU · sadece test verisi';normal.href=loc.pathname;normal.textContent=en?'Play normally without test measurement':'Ölçümsüz normal oyuna geç';normal.style.cssText='display:block;min-height:44px;line-height:1.4;padding:10px 0;color:#fff;text-decoration:underline';container.append(notice,desc,status,button,normal)}
+ else container.append(desc,status,button);
+ const scene=doc.getElementById('manzara'),menu=doc.getElementById('menu');if(scene?.parentNode===menu){menu.style.gridTemplateRows='auto auto auto 1fr';menu.insertBefore(container,scene)}else if(menu)menu.append(container);
+ tracker.canStart=()=>!qa||(permitted()&&!doc.hidden&&doc.hasFocus());
+ tracker.showConsent=()=>{draw();container.scrollIntoView?.({block:'center'});if(!button.disabled)button.focus?.()};
+ draw();
  doc.addEventListener('visibilitychange',()=>tracker.pause());
  root.addEventListener('pagehide',()=>tracker.stop('pagehide'));
  root.addEventListener('blur',()=>tracker.pause());

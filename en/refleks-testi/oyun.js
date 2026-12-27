@@ -60,6 +60,7 @@ const susKz=()=>{clearTimeout(baloncuk);$('kzSoz').hidden=true};
 
 /* ---- oyun akisi ---- */
 function basla(m,n=0){
+ if(new URLSearchParams(location.search).get('hrafel_qa')==='1'&&window.HrafelGameMetrics?.canStart?.()!==true){menu();if(window.HrafelGameMetrics?.showConsent)window.HrafelGameMetrics.showConsent();else window.alert('Enable measurement in the menu to start the test. If unavailable, play normally.');return}
  window.HrafelGameMetrics?.start(m);
  mod=m;no=n;sen=kz=puan=0;izler=[];msler=[];iki=[0,0];parca=[];konustu=0;kaptigi=0;sonOynanan();
  const toh=Math.floor(Math.random()*1e6);L=m==='lig'?M.lig(n,toh):m==='gun'?M.gunluk(tarih()):m==='test'?M.olcum(toh):M.ikili(toh);
