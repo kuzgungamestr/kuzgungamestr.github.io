@@ -1,10 +1,10 @@
 {
   "oyun": "fener-ve-poyraz",
   "adimlar": [
-    "Fener ve Poyraz V13.1: canlı deneme sonuçları, gerçek iPhone ve gönüllü tekrar; yayın kapısını tamamla.",
-    "Kazı Var: sıfırdan kanca/çıkrık, gerçek kazı fiziği ve yeni sahne.",
-    "Mahalle Dolmuşu: A’dan Z’ye yeni sürüş, yolcular ve duraklar.",
-    "Mahalle Maçı: A’dan Z’ye yeni sokak futbolu ve oynanış.",
+    "Fener ve Poyraz V13.1: oyuncu geri bildirimi olumlu; kalan yayın kapısı kanıtlarını doğrula.",
+    "Mahalle Dolmuşu: A’dan Z’ye yeni sürüş, yolcular ve duraklar (Dot).",
+    "Kazı Var: A’dan Z’ye yenileme Astra’ya verilecek; Dot paralel düzenlemeyecek.",
+    "Mahalle Maçı: diğer ajan başladığı çalışmaya devam edecek; kullanım limiti bekleniyor.",
     "Şehir, Salkım, Tavla, Şekerci, Bilgi ve Mangala: PC uyarlamalarını tek tek doğrula.",
     "Başlangıç öğreticileri: önce Mangala, Okey, Tavla; ardından karmaşık oyunlarda uygulamalı eğitim, basitlerde kısa ipucu."
   ]
