@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b2b">
 <title>Yayıncılar İçin Ücretsiz Oyunlar | Kuzgun Oyun</title>
-<meta name="description" content="Canlı yayında izleyicilerinle plaka, şehir tahmini, bilgi ve kutu yarışması oyna. Ücretsiz, 16:9 yayıncı ekranı, sohbetten elle seçim ve hesap gerektirmeyen rövanş bağlantısı.">
+<meta name="description" content="Kuzgun Oyun’da izleyicilerinle plaka, şehir, bilgi ve kutu yarışmaları oyna. Ücretsiz beş yayın formatını keşfet ve OBS’de 16:9 oyun ekranını kur.">
 <link rel="canonical" href="https://kuzgungames.com.tr/yayinci-oyunlari/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -25,6 +25,92 @@
 <link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
 <link rel="stylesheet" href="/portal-fonts.css">
 <link rel="stylesheet" href="style.css?v=155">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hrafel.com/#org",
+      "name": "Hrafel Studio",
+      "url": "https://hrafel.com/",
+      "logo": "https://hrafel.com/img/hrafel-logo-512.webp"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kuzgungames.com.tr/#site",
+      "name": "Kuzgun Oyun",
+      "alternateName": [
+        "Kuzgun Games by Hrafel Studio",
+        "kuzgungames.com.tr"
+      ],
+      "url": "https://kuzgungames.com.tr/",
+      "inLanguage": [
+        "tr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://hrafel.com/#org"
+      },
+      "description": "Hrafel Studio’nun ücretsiz tarayıcı oyunları platformu.",
+      "image": "https://kuzgungames.com.tr/portal/brand/simge-192.png"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kuzgungames.com.tr/yayinci-oyunlari/#page",
+      "url": "https://kuzgungames.com.tr/yayinci-oyunlari/",
+      "name": "Yayıncılar İçin Ücretsiz Oyunlar | Kuzgun Oyun",
+      "description": "Kuzgun Oyun’da izleyicilerinle plaka, şehir, bilgi ve kutu yarışmaları oyna. Ücretsiz beş yayın formatını keşfet ve OBS’de 16:9 oyun ekranını kur.",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@id": "https://kuzgungames.com.tr/#site"
+      },
+      "publisher": {
+        "@id": "https://hrafel.com/#org"
+      },
+      "mainEntity": {
+        "@id": "https://kuzgungames.com.tr/yayinci-oyunlari/#formats"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://kuzgungames.com.tr/yayinci-oyunlari/#formats",
+      "name": "Yayın formatları",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Plaka Kapışması",
+          "url": "https://kuzgungames.com.tr/plaka-oyunu/yayin.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Şehir Dedektifi",
+          "url": "https://kuzgungames.com.tr/sehir-dedektifi/?yayin=1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lezzet Dosyaları",
+          "url": "https://kuzgungames.com.tr/sehir-dedektifi/?tema=lezzet&yayin=1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bilgi Merdiveni",
+          "url": "https://kuzgungames.com.tr/bilgi-yarismasi/?yayin=1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Kutu Kapışması",
+          "url": "https://kuzgungames.com.tr/kutu-yarismasi/?yayin=1"
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 <a class="skip" href="#formats">Oyunlara geç</a>
@@ -51,10 +137,12 @@
 <aside class="keycard" aria-labelledby="key-title"><h3 id="key-title">Yayın kumandası</h3><dl><div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>Cevabı seç (soru oyunları)</dd></div><div><dt><kbd>Boşluk</kbd></dt><dd>Duraklat / sürdür</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Cevabı veya seçili kutuyu aç</dd></div></dl><p>Oyun penceresi odakta olmalı. Tam ekran düğmesi tüm yayınlarda var. Müzik ve efekt ayrı açılıp kapanabilir.</p></aside>
 </section>
 <section class="questions" aria-labelledby="faq-title"><h2 id="faq-title">Yayın öncesi bilmen gerekenler</h2>
+<details><summary>İlk yayınımda hangi oyunu seçeyim?</summary><p>Kısa bir tur için Plaka Kapışması’nı aç. İlk soruda 30 saniye ver ve izleyicilerden sohbete 1, 2, 3 veya 4 yazmalarını iste. Son beş saniyede en çok tekrarlanan cevabı seç. Sohbet gecikiyorsa Kutu Kapışması’na geç. Burada kutuyu açmadan önce tüm tahminleri okuyabilirsin.</p></details>
 <details><summary>İzleyiciler oyuna otomatik bağlanıyor mu?</summary><p>Hayır. İzleyiciler yayını izleyip sohbetten tahminlerini yazar; yayıncı, seçimi bu ekranda işaretler. Bu sürüm bireysel izleyici oyu veya sıralaması tutmaz.</p></details>
 <details><summary>Arkadaşlarım farklı cihazdan oynayabilir mi?</summary><p>Soru oyunlarında aynı soru setini, Kutu Kapışması’nda yeni karılmış kutuların bağlantısını paylaşınca herkes kendi tarayıcısında oynayabilir. Bu bağımsız bir rövanştır, eşzamanlı çevrimiçi çok oyunculu oturum değildir.</p></details>
 <details><summary>Telefonumda oynayabilir miyim?</summary><p>Bireysel mod telefon ve bilgisayarda çalışır. Yayın düzeni için masaüstü tarayıcı ve 16:9 pencere önerilir. Telefonun tarayıcı penceresinde yayın modu da açılabilir.</p></details>
 <details><summary>Ücret veya üyelik gerekiyor mu?</summary><p>Bu formatların tamamı ücretsiz ve indirmeden oynanır. Oyun için hesap açılmaz. Yayın platformunun kendi hesap koşulları ayrıdır.</p></details>
+<details><summary>Yayın açıklamasına ne yazabilirim?</summary><p>“Bugün Hrafel Studio’nun Kuzgun Oyun platformunda oynuyoruz. Tahmininizi sohbete yazın, seçimi ben yapacağım. Siz de kendi turunuzu buradan başlatabilirsiniz.” <a href="https://kuzgungames.com.tr/">Kuzgun Oyun bağlantısını</a> kopyalayıp açıklamaya ekleyebilirsin.</p></details>
 </section>
 </main>
 <footer><span>KUZGUN OYUN / YAYINCI ODASI</span><a href="/">Tüm oyunlara dön →</a><a href="/#gizlilik">Gizlilik</a></footer>
