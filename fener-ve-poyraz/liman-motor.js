@@ -64,5 +64,6 @@ if(s.ready&&!s.open){s.open=true;evt(s,'kapi')}
 if(s.open&&s.players.every(p=>close(p.x,p.y,s.gate.x,s.gate.y,55,28))){s.phase='won';if(s.bird&&s.falls===0&&s.keyDrop?.got){s.rare=true;evt(s,'gakSevin')}evt(s,'kazan')}
 return s}
 function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90):0,falls:s.falls}}
-return {W,H,STEP,levels,make,tick,score,cone}
+function compareTarget(result,target,room,mode){if(!target||target.room!==room||target.mode!==mode)return null;return result.stars>target.stars||result.stars===target.stars&&result.time<target.time}
+return {W,H,STEP,levels,make,tick,score,cone,compareTarget}
 });

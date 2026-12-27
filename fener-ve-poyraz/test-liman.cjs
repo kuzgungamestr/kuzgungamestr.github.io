@@ -51,3 +51,12 @@ for(let k=0;k<240;k++)tick(0,{right:true});
 assert.equal(s.falls,1,'held direction must not repeatedly punish the same mistake');
 tick(0,{},1);assert(!s.players[0].respawnLock);
 console.log('Held-input fall recovery: PASS');
+
+const friend={room:4,mode:'solo',stars:3,time:25};
+assert.equal(M.compareTarget({stars:3,time:12},friend,4,'solo'),true);
+assert.equal(M.compareTarget({stars:2,time:12},friend,4,'solo'),false);
+assert.equal(M.compareTarget({stars:3,time:25},friend,4,'solo'),false);
+assert.equal(M.compareTarget({stars:3,time:12},friend,5,'solo'),null);
+assert.equal(M.compareTarget({stars:3,time:12},friend,4,'duo'),null);
+assert.equal(M.compareTarget({stars:3,time:12},null,4,'solo'),null);
+console.log('Friend target: same room and same mode only: PASS');
