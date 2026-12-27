@@ -1,0 +1,162 @@
+[
+  {
+    "name": "swing",
+    "author": "qubodup",
+    "id": 59992,
+    "source": "https://freesound.org/people/qubodup/sounds/59992/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/59/59992_71257-hq.mp3",
+    "sha256": "9503cb8193bcaa66f594a0f6c764359527cabbe4020f15b058ee98509e38cfb5",
+    "bytes": 12210
+  },
+  {
+    "name": "wood",
+    "author": "micahlg",
+    "id": 421928,
+    "source": "https://freesound.org/people/micahlg/sounds/421928/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/421/421928_8090574-hq.mp3",
+    "sha256": "bde28673ac52907111749c4c6d888959bb02e70d4bdeb643e30cdc96546c6859",
+    "bytes": 8035
+  },
+  {
+    "name": "chop",
+    "author": "CamoMano",
+    "id": 431019,
+    "source": "https://freesound.org/people/CamoMano/sounds/431019/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/431/431019_5635287-hq.mp3",
+    "sha256": "4931b810647c8254bc1310bcbbb02fe148c6b31d4abf0d47fa6a841ffa019057",
+    "bytes": 9360
+  },
+  {
+    "name": "stone",
+    "author": "aerror",
+    "id": 350749,
+    "source": "https://freesound.org/people/aerror/sounds/350749/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/350/350749_2472895-hq.mp3",
+    "sha256": "f0acc02d5bcee8620338cb77d3f76e21cdc14476481d404a61823005755bfdee",
+    "bytes": 84123
+  },
+  {
+    "name": "ice",
+    "author": "AugustSandberg",
+    "id": 677719,
+    "source": "https://freesound.org/people/AugustSandberg/sounds/677719/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/677/677719_1934171-hq.mp3",
+    "sha256": "6b1319fe4f31f2c7fdd1572f3ed59e9c15a0174c4e35a5207f07c8fa02557b47",
+    "bytes": 2468448
+  },
+  {
+    "name": "fire",
+    "author": "HECKFRICKER",
+    "id": 729395,
+    "source": "https://freesound.org/people/HECKFRICKER/sounds/729395/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/729/729395_12863902-hq.mp3",
+    "sha256": "2b7533bba55456bfd45b887ab94d7cc1e4e7ba330510d26131147e69f4185342",
+    "bytes": 2793935
+  },
+  {
+    "name": "wind",
+    "author": "ERR0",
+    "id": 210220,
+    "source": "https://freesound.org/people/ERR0/sounds/210220/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/210/210220_2610425-hq.mp3",
+    "sha256": "fc4d493a07d0e64790ec9951afc1ff99f2309863ee670dd6b5fe2dd045abaeff",
+    "bytes": 658281
+  },
+  {
+    "name": "boom",
+    "author": "kingsrow",
+    "id": 181577,
+    "source": "https://freesound.org/people/kingsrow/sounds/181577/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+    "sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+    "bytes": 221994
+  },
+  {
+    "name": "hit",
+    "author": "danlucaz",
+    "id": 517744,
+    "source": "https://freesound.org/people/danlucaz/sounds/517744/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/517/517744_9996727-hq.mp3",
+    "sha256": "a35af73c1a8c35f1c418c638fbf0809eedabdb489fcfc51d731ae21bd060ccbb",
+    "bytes": 25834
+  },
+  {
+    "name": "die",
+    "author": "C_Rogers",
+    "id": 203371,
+    "source": "https://freesound.org/people/C_Rogers/sounds/203371/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/203/203371_3569783-hq.mp3",
+    "sha256": "b445d3fac027d71b74f7a34c8ceff58badd107aa52c0d520811550e0c740fb76",
+    "bytes": 30266
+  },
+  {
+    "name": "flute",
+    "author": "sgossner",
+    "id": 373282,
+    "source": "https://freesound.org/people/sgossner/sounds/373282/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/373/373282_2475994-hq.mp3",
+    "sha256": "f15c2e6ed110143eecfc68f5f37a261089f307c38c529719b2ebfd42eab25f73",
+    "bytes": 244905
+  },
+  {
+    "name": "pluck",
+    "author": "spt3125",
+    "id": 24563,
+    "source": "https://freesound.org/people/spt3125/sounds/24563/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/24/24563_164315-hq.mp3",
+    "sha256": "5c5df1cf7c94c9427b7952c0b507c9843b9d96259c8a08bf74c1f75a934e06e1",
+    "bytes": 130606
+  },
+  {
+    "name": "drum",
+    "author": "cabled_mess",
+    "id": 345622,
+    "source": "https://freesound.org/people/cabled_mess/sounds/345622/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/345/345622_5450487-hq.mp3",
+    "sha256": "ea4ebca9af670682a2f6435896c3610f8bb87be86f7de92d130bb2ac880ff1cf",
+    "bytes": 57024
+  },
+  {
+    "name": "drum2",
+    "author": "cabled_mess",
+    "id": 345632,
+    "source": "https://freesound.org/people/cabled_mess/sounds/345632/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/345/345632_5450487-hq.mp3",
+    "sha256": "f550927ef179c654669776beb4ab8d4705af081879ff0825959b67388a523178",
+    "bytes": 73584
+  },
+  {
+    "name": "cello",
+    "author": "sgossner",
+    "id": 372845,
+    "source": "https://freesound.org/people/sgossner/sounds/372845/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/372/372845_2475994-hq.mp3",
+    "sha256": "b3958c47fe73b9b6dbd90224fa8941f373d2cccdeb89f72473a457f092ff8ea3",
+    "bytes": 159343
+  },
+  {
+    "name": "horn",
+    "author": "sgossner",
+    "id": 373263,
+    "source": "https://freesound.org/people/sgossner/sounds/373263/",
+    "license": "CC0 1.0",
+    "preview": "https://cdn.freesound.org/previews/373/373263_2475994-hq.mp3",
+    "sha256": "818e7f5c31725982ac1a3e4bbaa201b1820f36ed4b3012bf5a200b88a1e97516",
+    "bytes": 245629
+  }
+]
