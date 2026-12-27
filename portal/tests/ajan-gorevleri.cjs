@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(roo
 const YOL=/^[a-z0-9-]{2,40}$/,DURUM=new Set(['sirada','yapimda','test','takildi','onay','bitti']),fields=['id','oyun','ajan','baslik','durum','guncel','not','sonraki'].sort(),metin=x=>typeof x==='string'&&x.trim().length&&x.length<=300;
 function validate(j){
  assert.equal(j.surum,1);assert(Array.isArray(j.gorevler));const ids=new Set(),locks=new Set();
- for(const x of j.gorevler){assert.deepEqual(Object.keys(x).sort(),fields);assert(YOL.test(x.id)&&YOL.test(x.oyun));assert(!ids.has(x.id),'duplicate task id');ids.add(x.id);assert(DURUM.has(x.durum)&&Date.parse(x.guncel)>0);assert([x.ajan,x.baslik,x.not,x.sonraki].every(metin));if(['yapimda','test','onay'].includes(x.durum)&&x.oyun!=='portal'){assert(!locks.has(x.oyun),'parallel write lock');locks.add(x.oyun)}}
+ for(const x of j.gorevler){assert.deepEqual(Object.keys(x).sort(),fields);assert(typeof x.id==='string'&&typeof x.oyun==='string'&&YOL.test(x.id)&&YOL.test(x.oyun));assert(!ids.has(x.id),'duplicate task id');ids.add(x.id);assert(DURUM.has(x.durum)&&Date.parse(x.guncel)>0);assert([x.ajan,x.baslik,x.not,x.sonraki].every(metin));if(['yapimda','test','takildi','onay'].includes(x.durum)&&x.oyun!=='portal'){assert(!locks.has(x.oyun),'parallel write lock');locks.add(x.oyun)}}
 }
 validate(doc);
 assert.throws(()=>validate({surum:1,gorevler:[doc.gorevler[0],doc.gorevler[0]]}));
@@ -16,6 +16,7 @@ async function render(ledger,cache=null){
 }
 (async()=>{const a=await render(JSON.stringify(doc));assert(a.html.includes('Ortak ajan görevleri'));for(const x of doc.gorevler)assert(a.html.includes(x.baslik));assert(a.html.includes('Engel var')&&a.html.includes('Test ediliyor'));assert(a.html.includes('Sonraki adımlar')&&a.html.includes('Son adımlar'));
  const malicious={surum:1,gorevler:[{...doc.gorevler[0],not:'<img src=x onerror=alert(1)>'}]};const b=await render(JSON.stringify(malicious));assert(!b.html.includes('<img src=x onerror=alert(1)>'));assert(b.html.includes('&#60;img'));
+ const clash={surum:1,gorevler:[doc.gorevler[0],{...doc.gorevler[0],id:'kg-paralel',durum:'takildi'}]};const d=await render(JSON.stringify(clash),a.saved);assert(d.warning.includes('Ortak ajan çakışması'));assert(d.html.includes(doc.gorevler[0].baslik));
  const c=await render('{bad',a.saved);assert(c.html.includes(doc.gorevler[0].baslik));assert(c.warning.includes('Ortak ajan görevleri'));
  console.log('Ortak ajan görevleri: şema, çakışma, pano, escaping, bozuk kayıt fallback PASS');
 })().catch(e=>{console.error(e);process.exitCode=1});

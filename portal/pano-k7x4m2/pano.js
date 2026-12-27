@@ -45,7 +45,7 @@ const oyunOku=t=>{
   if(!Object.keys(oyunlar).length)saglam=false;
   return {oyunlar,adimlar,saglam}};
 const AJAN_DURUM={sirada:'Sırada',yapimda:'Yapımda',test:'Test ediliyor',takildi:'Engel var',onay:'Onay bekliyor',bitti:'Bitti'};
-const satirAjan=k=>k&&YOL.test(k.id)&&YOL.test(k.oyun)&&Object.hasOwn(AJAN_DURUM,k.durum)&&zam(k.guncel)>0&&[k.ajan,k.baslik,k.not,k.sonraki].every(x=>metin(x)&&x.trim());
+const satirAjan=k=>k&&typeof k.id==="string"&&typeof k.oyun==="string"&&YOL.test(k.id)&&YOL.test(k.oyun)&&Object.hasOwn(AJAN_DURUM,k.durum)&&zam(k.guncel)>0&&[k.ajan,k.baslik,k.not,k.sonraki].every(x=>metin(x)&&x.trim());
 const simdiOku=t=>{const j=coz(t);return j&&YOL.test(j.oyun)&&metin(j.is)&&zam(j.basladi)>0&&['yapimda','bitti','bosta'].includes(j.durum)?j:null};
 
 /* gorevler: Claude'un listesi; gdurum: Dot'un her gorev icin tek satiri. Bozuksa okunan satirlar alinir. */
@@ -74,7 +74,7 @@ const isle=m=>{
   if(m.oncelik!=null){const j=coz(m.oncelik),l=j?.sira;if(Array.isArray(l)&&l.length&&new Set(l.map(k=>k?.id)).size===l.length&&new Set(l.map(k=>k?.sira)).size===l.length&&l.every(k=>k&&YOL.test(k.id)&&Number.isInteger(k.sira)&&k.sira>0&&metin(k.not))){bilgi.oncelik=Object.fromEntries(l.map(k=>[k.id,{sira:k.sira,not:k.not}]))}}
   if(m.sonraki!=null){const p=coz(m.sonraki);bilgi.sonraki=p&&YOL.test(p.oyun)&&Array.isArray(p.adimlar)&&p.adimlar.length<=6&&p.adimlar.every(x=>metin(x)&&x.trim())?p:null}
   if(m.ajan!=null){const j=coz(m.ajan),l=j?.gorevler;
-    if(j?.surum===1&&Array.isArray(l)&&l.every(satirAjan)&&new Set(l.map(k=>k.id)).size===l.length)bilgi.ajan=l;
+    if(j?.surum===1&&Array.isArray(l)&&l.every(satirAjan)&&new Set(l.map(k=>k.id)).size===l.length){const locks=l.filter(k=>k.oyun!=='portal'&&['yapimda','test','takildi','onay'].includes(k.durum)).map(k=>k.oyun);if(new Set(locks).size===locks.length)bilgi.ajan=l;else bozuk.push('Ortak ajan çakışması');}
     else bozuk.push('Ortak ajan görevleri')}
   let cs=c.saglam,ds=d.saglam&&!!s;
   if(m.gorev!=null){const x=gorevOku(m.gorev);if(x.saglam||x.liste.length>=bilgi.gorevler.length)bilgi.gorevler=x.liste;if(!x.saglam)cs=false}
