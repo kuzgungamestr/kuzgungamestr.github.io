@@ -28,14 +28,14 @@ win.location.hostname='kuzgungames.com.tr';win.HRAFEL_POSTHOG_CONFIG.enabled=fal
 // Exercise browser adapter in a mocked DOM: no real request, fake capture token only.
 const nodes=[],listeners={},posted=[];let stored=null,ct=0;
 const mk=(tag)=>({tag,style:{},append(...a){this.children=a},setAttribute(){},textContent:''});
-const menu={append(el){nodes.push(el)}};const startIds=['basla','rakipAc','gunluk','testAc','ikiAc'];const panel={insertBefore(el,before){assert.equal(before,controls.basla);nodes.push(el)}};const controls=Object.fromEntries(startIds.map(id=>[id,{disabled:false,parentNode:panel}]));
-const mock={document:{hidden:false,hasFocus:()=>true,createElement:mk,getElementById:id=>id==='menu'?menu:controls[id]||null,addEventListener:(k,v)=>listeners[k]=v},
+const menu={style:{},append(el){nodes.push(el)},insertBefore(el,before){assert.equal(before,scene);nodes.push(el)}};const scene={parentNode:menu};const startIds=['basla','rakipAc','gunluk','testAc','ikiAc'];const panel={insertBefore(el,before){assert.equal(before,controls.basla);nodes.push(el)}};const controls=Object.fromEntries(startIds.map(id=>[id,{disabled:false,parentNode:panel}]));
+const mock={document:{hidden:false,hasFocus:()=>true,createElement:mk,getElementById:id=>id==='menu'?menu:id==='manzara'?scene:controls[id]||null,addEventListener:(k,v)=>listeners[k]=v},
  location:{protocol:'https:',hostname:'kuzgungames.com.tr',pathname:'/refleks-testi/'},navigator:{},
  localStorage:{getItem:()=>stored,setItem:(_k,v)=>{stored=v}},crypto:{randomUUID:()=>String(++seq)},
  performance:{now:()=>ct},fetch:(url,opts)=>{posted.push({url,...opts});return Promise.resolve({ok:true})},
  addEventListener:(k,v)=>listeners[k]=v,HRAFEL_POSTHOG_CONFIG:{enabled:true,token,host:'https://eu.i.posthog.com'}};
 vm.runInNewContext(code,{window:mock});
-const toggle=nodes[0].children.find(e=>e.tag==='button');assert(mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>!controls[id].disabled));mock.HrafelGameMetrics.start('test');assert.equal(posted.length,0);
+assert.equal(menu.style.gridTemplateRows,'auto auto auto 1fr');const toggle=nodes[0].children.find(e=>e.tag==='button');assert(mock.HrafelGameMetrics.canStart());assert(startIds.every(id=>!controls[id].disabled));mock.HrafelGameMetrics.start('test');assert.equal(posted.length,0);
 toggle.onclick();mock.HrafelGameMetrics.start('test');ct=100;mock.HrafelGameMetrics.sample(true);ct=200;mock.HrafelGameMetrics.sample(true);mock.HrafelGameMetrics.stage(2);listeners.pagehide();
 assert.equal(posted.length,2);assert.equal(JSON.parse(posted[1].body).properties.round,2);assert.equal(JSON.parse(posted[1].body).properties.active_ms,100);assert.equal(posted[1].credentials,'omit');assert.equal(posted[1].referrerPolicy,'no-referrer');
 toggle.onclick();mock.HrafelGameMetrics.start('test');assert.equal(posted.length,2);

@@ -36,7 +36,7 @@ const {chromium}=require('playwright');
   const gate=page.locator('#hrafelMetricsConsent button'),start=page.locator('#basla');
   assert.equal(await gate.getAttribute('aria-pressed'),'false');
   assert(await start.isDisabled());assert(await page.locator('#gunluk').isDisabled());assert(await page.locator('#testAc').isDisabled());assert(await page.locator('#ikiAc').isDisabled());assert(await page.locator('#rakipAc').isDisabled());
-  const consentRect=await gate.boundingBox(),playRect=await start.boundingBox();assert(consentRect.y<playRect.y);assert(consentRect.y+consentRect.height<=h);
+  const consentRect=await gate.boundingBox(),playRect=await start.boundingBox(),sceneRect=await page.locator('#manzara').boundingBox();assert(consentRect.y+consentRect.height<sceneRect.y);assert(consentRect.y<playRect.y);assert(consentRect.y+consentRect.height<=h);
   assert.equal(captures.length,2);assert(await page.locator('#hrafelMetricsConsent a').getAttribute('href')===(lang==='en'?'/en/refleks-testi/':'/refleks-testi/'));
   await gate.click();assert(await start.isEnabled());await page.locator('#testAc').click();await page.waitForTimeout(3000);await page.locator('#geri').click();await page.locator('#cik').click();await page.waitForTimeout(500);
   assert.deepEqual(captures.slice(2).map(e=>e.event),['kuzgun_game_start','kuzgun_game_exit']);assert(captures.slice(2).every(e=>e.properties.environment==='test'));assert(captures.slice(0,2).every(e=>e.properties.environment==='production'));

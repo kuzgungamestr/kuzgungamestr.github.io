@@ -67,7 +67,7 @@
  const container=doc.createElement('section'),desc=doc.createElement('p'),button=doc.createElement('button'),status=doc.createElement('p');
  container.id='hrafelMetricsConsent';
  container.setAttribute('aria-label',en?'Optional game analytics':'İsteğe bağlı oyun analitiği');
- container.style.cssText='display:grid;gap:7px;padding:12px;border:1px solid currentColor;border-radius:12px;background:#171c46;color:#fff;font-size:14px;text-align:left';
+ container.style.cssText='display:grid;gap:7px;width:min(460px,calc(100% - 24px));box-sizing:border-box;margin:8px auto 0;padding:12px;border:2px solid #ffd23f;border-radius:12px;background:#171c46;color:#fff;font-size:14px;text-align:left';
  desc.style.margin='0';status.style.margin='0';status.setAttribute('role','status');
  desc.textContent=en?'Optional PostHog measurement: starts, active time, mode, round and outcome, using a temporary random ID. No scores, profiles, recordings or pause/background time.':'İsteğe bağlı PostHog ölçümü: geçici rastgele kimlikle başlangıç, aktif süre, mod, tur ve sonuç. Skor, profil, ekran kaydı, mola ve arka plan süresi yok.';
  button.type='button';button.className='dugme koyu';button.style.cssText='min-height:44px;width:100%;font-size:16px';button.onclick=()=>setConsent(!optIn);
@@ -81,7 +81,7 @@
  }
  if(qa){const notice=doc.createElement('strong'),normal=doc.createElement('a');notice.textContent=en?'QA MODE · test data only':'QA TEST MODU · sadece test verisi';normal.href=loc.pathname;normal.textContent=en?'Play normally without test measurement':'Ölçümsüz normal oyuna geç';normal.style.cssText='display:block;min-height:44px;line-height:1.4;padding:10px 0;color:#fff;text-decoration:underline';container.append(notice,desc,status,button,normal)}
  else container.append(desc,status,button);
- const play=doc.getElementById('basla'),menu=doc.getElementById('menu');if(play?.parentNode)play.parentNode.insertBefore(container,play);else if(menu)menu.append(container);
+ const scene=doc.getElementById('manzara'),menu=doc.getElementById('menu');if(scene?.parentNode===menu){menu.style.gridTemplateRows='auto auto auto 1fr';menu.insertBefore(container,scene)}else if(menu)menu.append(container);
  tracker.canStart=()=>!qa||(permitted()&&!doc.hidden&&doc.hasFocus());
  tracker.showConsent=()=>{draw();container.scrollIntoView?.({block:'center'});if(!button.disabled)button.focus?.()};
  draw();
