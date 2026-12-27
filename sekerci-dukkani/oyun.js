@@ -27,7 +27,7 @@ function show(v){view=v;$('stage').dataset.view=v;for(const name of ['menu','pla
  $('back').setAttribute('aria-label',v==='play'?'Mola ver':v==='result'?'Menüye dön':'Oyun salonuna dön');$('hudMode').textContent=v==='menu'?'MAHALLE ŞEKERCİSİ':level?.name||'ŞEKERCİ';$('hudScore').hidden=v!=='play';if(v==='result')$('hudMode').textContent='SİPARİŞ SONU';if(v==='menu')updateMenu();if(v==='play')drawUI();window.KuzgunMusic?.setActive(v!=='result'&&!document.hidden);dirty=true}
 function overlay(name){dialogReturn=view;$(name).hidden=false;dirty=true;if(name==='pause'){window.KuzgunMusic?.setActive(false);window.Ses?.dongu(null)}}
 function closeOverlay(name){$(name).hidden=true;window.KuzgunMusic?.setActive(view!=='result'&&!document.hidden);dirty=true}
-function start(l,m='level',d='',resume=null,c=null){
+function start(l,m='level',d='',resume=null,c=null){window.HrafelGameSession?.restart();
  level=l;mode=m;day=d;target=c;game=resume?clone(resume):M.state(l);visual=clone(game);ended=false;queue=[];anim=null;selected=-1;lastInput=performance.now();hint=[];noteRecent();persist();show('play');setMessage(messages.normal);setBird(game.bird?messages.bird:'Kutuyu dolduralım!');sound('basla');
 }
 function doStart(){const c=K.parse(location.hash,L);if(c){start(c.level,'challenge',c.day,null,c.score);return}
@@ -135,4 +135,7 @@ $('continue').onclick=()=>closeOverlay('pause');$('restart').onclick=()=>{closeO
 $('favorite').onclick=()=>{let p=read(prefKey,{}),a=Array.isArray(p.favorites)?p.favorites:[];p.favorites=a.includes('sekerci')?a.filter(x=>x!=='sekerci'):[...a,'sekerci'];write(prefKey,p);fav();sound('dokun')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(anim||queue.length)endAnimation();persist();window.KuzgunMusic?.setActive(false)}else window.KuzgunMusic?.setActive(view!=='result'&&$('pause').hidden)});window.addEventListener('pagehide',persist);
 show('menu');requestAnimationFrame(frame);
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(view==='result'?'result':view==='play'?(!$('pause').hidden||!$('help').hidden||!$('levelPicker').hidden?'pause':'play'):'menu'),mode:(mode==='daily'||mode==='gun'?'daily':mode==='duo'?'duo':mode==='duel'?'duel':mode==='solo'?'solo':mode==='challenge'?'challenge':mode==='practice'?'practice':mode==='level'?'level':'standard'),active:!!game&&!ended,stage:level?.id??1,turnBased:true}));
 })();

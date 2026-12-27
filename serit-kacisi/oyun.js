@@ -58,7 +58,7 @@ function sonOynanan(){const p=oku(PORTAL,{});p.recent=['serit',...(Array.isArray
 function favori(cevir){const p=oku(PORTAL,{});let f=Array.isArray(p.favorites)?p.favorites:[],v=f.includes('serit');if(cevir){f=v?f.filter(x=>x!=='serit'):[...f,'serit'];p.favorites=f;if(!Array.isArray(p.recent))p.recent=[];yaz(PORTAL,p);v=!v}$('fav').textContent=v?'Favorilerinde':'Favorilere ekle';$('fav').setAttribute('aria-pressed',String(v))}
 
 /* ---- oyun akisi ---- */
-function basla(n){
+function basla(n){window.HrafelGameSession?.restart();
  no=n==='gun'?0:n;gun=n==='gun';soylendi={};parca=[];sars=0;don=0;cevizN=0;degisim=0;hazirdi=false;L=gun?M.gunluk(tarih()):M.etap(n);o=M.oyuncu();kz={u:0,x:0,d:0,y:2,yon:1};sonOynanan();window.Kuzgo?.bildirSus();
  gorun('saha');evre='kos';evreT=0;biriken=0;$('gorevler').hidden=gun;hud(true);ses('motor');
  ipucu(k.bilir.dokun?(gun?'Günün yolu':M.ETAP[no].ad):'Sağa dokun sağa, sola dokun sola geç',k.bilir.dokun?1500:9000);calistir();
@@ -168,4 +168,7 @@ $('basla').onclick=()=>{ses('dokun');k.acik>SON?harita():basla(k.acik)};$('gunlu
 try{document.fonts?.load("22px 'Paytone One'",'AaĞğİıŞş')?.then(()=>C.temizle())}catch{}
 boyut();menu();
 window.__serit={get o(){return o},get L(){return L},get evre(){return evre},get kz(){return kz},git,turboBas,k};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(evre==='dur'?'pause':'play'):'menu'),mode:gun?'daily':'level',active:evre==='kos',stage:Number.isInteger(no)?no+1:1,turnBased:false}));
 })();

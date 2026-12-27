@@ -144,7 +144,7 @@ function gorun(ad){
  gorunum=ad;document.body.dataset.gorunum=ad;for(const [id,g] of [['menu','menu'],['yol','yol'],['bitis','bitis'],['harita','harita'],['kapisma','kapis']])$(id).hidden=g!==ad;$('durum').hidden=ad!=='yol';$('kart').hidden=true;$('geri').setAttribute('aria-label',ad==='menu'?'Oyunlara dön':'Menüye dön');window.KuzgunMusic?.setActive(ad==='yol',ad!=='yol');duraklat=false;boyutla();if(ad!=='kapis')document.querySelector('meta[name=theme-color]').content=ad==='bitis'||ad==='harita'?'#fdf3dc':ad==='menu'?C.vakit(S.gun).ust:'#5fb0e6';
 }
 function sonOynanan(){const p=oku(PORTAL,{});p.recent=['plaka',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='plaka')].slice(0,8);if(!Array.isArray(p.favorites))p.favorites=[];yaz(PORTAL,p)}
-function basla(mod,gun){
+function basla(mod,gun){window.HrafelGameSession?.restart();
  sonOynanan();s=M.yeni({tohum:mod==='gun'?'gun:'+gun:tohum(),mod,seviye:mod==='yol'?K.seviye:1,bas:K.konum,bilinen:K.il});if(mod==='gun')s.gun=gun;maratonSure=300;sakla();yolaGir(false);
 }
 function yolaGir(devam){
@@ -314,7 +314,7 @@ function ilSec(n,git){
 $('haritaAc').onclick=()=>{ses('dokun');haritaAc()};
 /* ---- iki kisi ---- */
 let W=null;
-function kapisAc(){kosu++;gorun('kapis');sonOynanan();W={t:tohum(),no:0,p:[0,0],kilit:[false,false],bekle:true};const k=$('kapisma'),taraf=(i,ad)=>'<section class="taraf '+(i?'b':'a')+'" data-t="'+i+'"><header><b>'+ad+'</b><span></span><div class="noktalar" role="img" aria-label="0 puan">'+'<i></i>'.repeat(7)+'</div></header><div class="dortlu"></div></section>';
+function kapisAc(){window.HrafelGameSession?.restart();kosu++;gorun('kapis');sonOynanan();W={t:tohum(),no:0,p:[0,0],kilit:[false,false],bekle:true};const k=$('kapisma'),taraf=(i,ad)=>'<section class="taraf '+(i?'b':'a')+'" data-t="'+i+'"><header><b>'+ad+'</b><span></span><div class="noktalar" role="img" aria-label="0 puan">'+'<i></i>'.repeat(7)+'</div></header><div class="dortlu"></div></section>';
  k.innerHTML=taraf(1,'Mavi')+'<div class="orta-soru" id="ortaSoru"></div>'+taraf(0,'Kırmızı');
  k.onpointerdown=e=>{const b=e.target.closest('.dortlu button');if(b){e.preventDefault();kapisBas(+b.closest('.taraf').dataset.t,+b.dataset.i)}};k.onclick=e=>{if(e.detail===0){const b=e.target.closest('.dortlu button');if(b)kapisBas(+b.closest('.taraf').dataset.t,+b.dataset.i)}};
  $('ortaSoru').innerHTML='<img src="/portal/oyun/kuzgo-bas.webp" width="176" height="192" alt="Kuzgo">';let n=3;const bu=kosu,yaziT=x=>{for(const h of document.querySelectorAll('.taraf header span'))h.textContent=x};document.querySelectorAll('.taraf .dortlu').forEach(d=>d.innerHTML='');yaziT('Hazır ol');ses('gak');setTimeout(()=>{if(bu===kosu){yaziT('');kapisSor()}},azHareket?500:1500);
@@ -351,4 +351,7 @@ $('kodlar').innerHTML=M.HEP.map(n=>'<li><b>'+M.kod(n)+'</b>'+M.ad(n)+'</li>').jo
 document.fonts?.load?.("700 40px 'Barlow Condensed'",'KAPIŞMASI 81').catch(()=>{});
 menu();requestAnimationFrame(cizAdim);
 window.__plaka={S,durum:()=>s,M,K,D:()=>D,ciz,basla,cevapla};
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(gorunum==='bitis'||(gorunum==='kapis'&&W?.p.some(n=>n>=7))?'result':gorunum==='yol'||gorunum==='kapis'?(duraklat||!$('perde').hidden?'pause':'play'):'menu'),mode:gorunum==='kapis'?'duo':s?.mod==='gun'?'daily':s?.mod==='maraton'?'marathon':'standard',active:gorunum==='kapis'?!!W&&!W.bekle:S.evre==='sor',stage:gorunum==='kapis'?(W?.no??0)+1:(s?.adim??0)+1,turnBased:true}));
 })();

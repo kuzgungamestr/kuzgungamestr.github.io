@@ -14,7 +14,7 @@ function recent(){const p=safePref();p.recent=['kazi',...(Array.isArray(p.recent
 function newSeed(){const a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch{a[0]=Math.floor(Math.random()*0xffffffff)}return 'kazi-p1-'+a[0].toString(16).padStart(8,'0')}
 function show(v){view=v;document.body.dataset.view=v;for(const k of ['menu','play','upgrade','result','museum'])$(k+'-view').hidden=k!==v;$('back').setAttribute('aria-label',v==='menu'?'Oyunlara dön':v==='play'?'Mola ver':'Menüye dön');$('app').classList.toggle('duel',mode==='duel'&&v==='play');$('app').classList.toggle('duel-mode',mode==='duel');$('pause').hidden=true;paused=false;window.scrollTo(0,0);if(v!=='play')loop(null);music(v==='play'||v==='menu'||v==='upgrade')}
 function menu(){date=M.daily();const data=S.read(mem),draft=S.loadDraft(mem,date);$('start-title').textContent=challenge?'Meydan oku':draft?.mode==='daily'?'Kazıya devam et':data.days[date]?'Bugünün kazısını tekrar oyna':'İpi sal';$('start-sub').textContent=challenge?fmt(challenge.score)+' puanı geç':draft?.mode==='daily'?(draft.boards[0].pit+1)+'. çukur · '+fmt(draft.boards[0].score)+' puan':data.days[date]?'İlk bilet '+fmt(data.days[date].first)+' puan · 5 çukur':'Bugünün kazısı · 5 çukur';$('museum-count').textContent=data.museum.length+' / 40 eser';$('practice').querySelector('small').textContent=draft?.mode==='practice'?'Yarım kazıyı sürdür':'Yeni yer, yeni hedefler';$('duel').querySelector('small').textContent=draft?.mode==='duel'?'Yarım kapışmayı sürdür':'Aynı cihazda kapış';fav();const mu=document.querySelector('[data-music-toggle]');if(mu&&!window.KuzgunAudioProfiles?.kazi?.music){mu.hidden=true}show('menu')}
-function start(kind){
+function start(kind){window.HrafelGameSession?.restart();
  date=M.daily();const draft=S.loadDraft(mem,date);mode=kind;let seed=kind==='daily'?M.dailySeed(date):kind==='challenge'?challenge.seed:newSeed();
  if(draft?.mode===kind&&kind!=='challenge'){boards=draft.boards;seed=boards[0].seed}else boards=kind==='duel'?[M.game(seed,{mode:kind}),M.game(seed,{mode:kind})]:[M.game(seed,{mode:kind})];
  activeSeed=seed;lastToast=[];recent();makeBoards();show('play');save();snd('dokun');prev=performance.now();updatePlay();
@@ -64,4 +64,7 @@ $('share').onclick=()=>{if(!lastResult)return;const n=lastResult.boards[0].score
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasHidden=true;if(view==='play'){save();loop(null);music(false)}}else if(wasHidden){wasHidden=false;prev=performance.now();if(view==='play'&&!paused)music(true)}});window.addEventListener('pagehide',()=>{save();loop(null);music(false)});
 document.querySelector('[data-ses]')?.addEventListener('click',()=>setTimeout(()=>music(!paused&&['play','menu','upgrade'].includes(view)),0));
 menu();raf=requestAnimationFrame(frame);
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(view==='upgrade'?'pause':(view==='result'?'result':view==='play'?(paused?'pause':'play'):'menu')),mode:(mode==='daily'||mode==='gun'?'daily':mode==='duo'?'duo':mode==='duel'?'duel':mode==='solo'?'solo':mode==='challenge'?'challenge':mode==='practice'?'practice':mode==='level'?'level':'standard'),active:true,stage:(boards[0]?.pit??0)+1,turnBased:false}));
 })();

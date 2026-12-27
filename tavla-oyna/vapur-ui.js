@@ -37,7 +37,7 @@ function recent(){let p=prefRead();p.recent=['tavla',...p.recent.filter(x=>x!=='
 function clear(){clearTimeout(timer);timer=0;clearTimeout(holdTimer);holdTimer=0;pointer=null;botPlan=[]}
 function ambience(){clearInterval(audioTimer);audioTimer=0;loop(null);let visible=!document.hidden,active=scene==='play'||scene==='menu';music(visible&&active);if(visible&&scene==='play'){loop('deniz');audioTimer=setInterval(()=>loop('deniz'),200)}}
 function view(s){scene=s;document.body.dataset.scene=s;$('menu').hidden=s!=='menu';$('table').hidden=s!=='play';$('result').hidden=s!=='result';$('back').setAttribute('aria-label',s==='play'?'Mola ver':'Oyun salonuna dön');ambience();}
-function newMatch(mode){clear();rolling=animating=false;chosen=null;g={pos:T.fresh(),mode,difficulty:levelPick,turn:0,phase:'opening',dice:[],base:[],goal:goalPick,scores:[0,0],diceStats:emptyDiceStats(),undo:[],review:null,recorded:false,hand:1,roundWinner:null,last:'Başlangıç zarı.',mars:false,handPoints:0};recent();save();activeQuote='';view('play');quote('start');render();schedule();say('iskele')}
+function newMatch(mode){window.HrafelGameSession?.restart();clear();rolling=animating=false;chosen=null;g={pos:T.fresh(),mode,difficulty:levelPick,turn:0,phase:'opening',dice:[],base:[],goal:goalPick,scores:[0,0],diceStats:emptyDiceStats(),undo:[],review:null,recorded:false,hand:1,roundWinner:null,last:'Başlangıç zarı.',mars:false,handPoints:0};recent();save();activeQuote='';view('play');quote('start');render();schedule();say('iskele')}
 function resume(){if(!g)return;clear();chosen=null;rolling=animating=false;view(['won','hand'].includes(g.phase)?'result':'play');render();if(scene==='play')schedule()}
 function menu(){clear();rolling=animating=false;chosen=null;view('menu');renderMenu();save()}
 function setMenu(){for(const b of $('goal').querySelectorAll('[data-goal]'))b.setAttribute('aria-pressed',String(+b.dataset.goal===goalPick));for(const b of $('difficulty').querySelectorAll('[data-level]'))b.setAttribute('aria-pressed',String(b.dataset.level===levelPick))}
@@ -206,4 +206,7 @@ window.addEventListener('storage',e=>{if(e.key!==key)return;const z=read(key,{})
  clear();rolling=animating=false;chosen=null;targets=[];g=incoming;stats=incomingStats;view('menu');renderMenu()
 });
 favorite();view('menu');renderMenu();
+
+// Optional analytics uses the actual game state; no game rules or stored records changed.
+window.HrafelGameSession?.watch(()=>({phase:(scene==='result'?'result':scene==='play'?(!!$('modal').open?'pause':'play'):'menu'),mode:(g?.mode==='daily'||g?.mode==='gun'?'daily':g?.mode==='duo'?'duo':g?.mode==='duel'?'duel':g?.mode==='solo'?'solo':g?.mode==='challenge'?'challenge':g?.mode==='practice'?'practice':g?.mode==='level'?'level':'standard'),active:!!g&&!['won','hand'].includes(g.phase),stage:g?.hand??1,turnBased:true}));
 })();
