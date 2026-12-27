@@ -1,0 +1,6 @@
+# Game touch fix — 2026-12-28
+
+Base: 26617cc9a871801903f546342276038ea5666e98.
+The original Fener game suppresses selection on canvas and #pad only; the pause dialog resume button had no protection. The common stylesheet now loads at the end of head on 41 game routes (TR/EN, archives, practice and multiplayer pages). No JS, saves, audio, telemetry, site homepage, access or zoom settings change. Native text selection remains available in form inputs, editable text, share-code fields, and explicit opt-in text zones. Normal links retain native link callouts. No event cancellation is added.
+
+Tests: game-touch.cjs 41/41 link checks; game-touch-browser.cjs 31/31 routes in isolated Chromium at 390x844 (all tested controls and editable fields computed expected styles), Fener pause / 900ms held resume / pause / resume plus desktop drag. Ten archive/online/ranked/stream routes have static checks only. HTTPS telemetry blocked in local browser. 14/16 existing suites passed; all-game-metrics and ses-tarif fail identically in untranslated baseline (Fener entry and source-doc errors). Physical iPhone native selection handles, actual WebKit, independent human gameplay still need verification. No production change. Rollback: revert this one commit; no migration or data changes.
