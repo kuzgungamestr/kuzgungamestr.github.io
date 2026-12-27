@@ -1,6 +1,8 @@
 # Fener ve Poyraz · Yirmi Oda
 
-Aday klasör `/fener-ve-poyraz/yolculuk/`. Depo kökünden HTTP ile sunulur. Üretim adresi değiştirilmedi. Ortak Kuzgo, font ve ses dosyaları salt okunur kullanılır. Beş WebP dosyası dörder özgün sahne içerir. Arka planlar görsel üretim aracıyla oluşturuldu. Kahramanlar, kapılar ve çarpışmalar çalışma anında çizilir. Yeni ses ve müzik eklenmedi.
+Aday klasör `/fener-ve-poyraz/yolculuk/`. Depo kökünden HTTP ile sunulur. Üretim adresi değiştirilmedi. Ortak Kuzgo, font ve ses dosyaları salt okunur kullanılır. V12 ile sahne, oda önizlemeleri ve Kuzgo yenilendi. Eski world dosyaları yüklenmez. Odaya girildiğinde iki derinlik katmanı tuvale çizilir. Kemerler, farklı hızlarda kayan silüetler, su, ışık ve mekanizmalar çalışma anında birleşir. Kuzgo bu oyuna özel çizim kullanır. Ortak karakter ve ses dosyaları değiştirilmedi. Rüzgâr montajı için SESLER.md dosyasına bakın.
+
+Kuzgo 1, 4, 8, 11, 15, 18, 19 ve 20. odalarda anahtarı alır. İlk odada Fener sol kuleden sağa bakar. Poyraz sağ kuleden sola üfler. Anahtar aşağıdaki platforma düşer. Diğer yedi odada Fener tüneğe yaklaşır ve Poyraz kuş karşıya konunca altından üfler. Anahtar yere düştüğünde bir karakterin yanına gitmesi gerekir. Diğer odalarda anahtar koşulunu mekanizmalar ve mühürler sağlar. Eski kayıt anahtarı, geometri ve fizik V11 ile aynıdır.
 
 Sol üstten oda değiştir. Tüm odalar açıktır. A D W veya yön tuşları ile hareket et. Q karakter değiştirir. E üfler. İki kişilik modda ikinci oyuncu oklar ve Enter kullanır. M genel görünümü açar. Soru işareti o anki hedefi gösterir. Kapıda beklerken yönü bırakıp tekrar basarak geri çıkılabilir. Altın halka Fener, turkuaz baklava Poyraz, pembe kristal isteğe bağlı tılsımdır.
 
@@ -30,7 +32,7 @@ Oda ve mod bağlantısı için `?oda=19&mod=duo`. Günün odası UTC gününe g�
 
 ## Test
 
-`qa` içinde Node ile sırasıyla `node test.cjs`, `node solve.cjs`, `node solve.cjs --bonus`, `node replay.cjs` çalıştırılır. Motor kopyası game.js içinde birebir bulunmalıdır. Tarayıcı için Python Playwright, CHROME ve URL ortam değişkenleri gerekir. verify.py kontrollü saat ve klavye girdileriyle oyun döngüsünü çalıştırır. touch.py gerçek zamanlı Chromium dokunma olayları gönderir. Performans betiği aynı dizinde V10 ve V11 tek dosya önizlemelerini bekler. test.txt ham sonuçları içerir. Bellek değeri Chromium'un yuvarlanmış JS heap tahminidir, cihaz belleği değildir.
+`qa` içinde Node ile sırasıyla `node test.cjs`, `node solve.cjs`, `node solve.cjs --bonus`, `node replay.cjs` çalıştırılır. Motor kopyası game.js içinde birebir bulunmalıdır. Tarayıcı için Python Playwright, CHROME ve URL ortam değişkenleri gerekir. verify.py kontrollü saat ve klavye girdileriyle oyun döngüsünü çalıştırır. touch.py gerçek zamanlı Chromium dokunma olayları gönderir. Performans betiği aynı dizinde V10 ve V11 tek dosya önizlemelerini bekler. test.txt V11 sonuçlarını, V12-test.txt V12 sonuçlarını içerir. Bellek değeri Chromium'un yuvarlanmış JS heap tahminidir, cihaz belleği değildir.
 
 ## Yayın engelleri
 
