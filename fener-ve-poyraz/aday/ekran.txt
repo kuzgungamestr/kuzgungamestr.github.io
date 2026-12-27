@@ -1,0 +1,21 @@
+320 solo []
+320 duo []
+390 solo []
+390 duo []
+430 solo []
+430 duo []
+740 solo []
+740 duo []
+1024 solo []
+1024 duo []
+1366 solo []
+1366 duo []
+1920 solo []
+1920 duo []
+v5 unlock + corrupt v9 OK
+daily, restart, mute, reduced motion, dark OK
+link 3 OK
+link 4 OK
+link 5 OK
+link 9 OK
+storage blocked OK

@@ -1,0 +1,7 @@
+Rehber bağlantıları, 7 başlık ve 8 ölçüt doğrulandı.
+Rehber bağlantıları, 7 başlık ve 8 ölçüt doğrulandı.
+Durum dosyalari: 7+12 oyun, 16 adim, Dot yapimda, 4 gorev: PASS
+Sonraki adımlar: active-only plan and dynamic queue PASS
+TAMAM /fener-ve-poyraz/  [58/148 harf, 200 kelime, 60 KB]
+
+0 hata, 0 uyari

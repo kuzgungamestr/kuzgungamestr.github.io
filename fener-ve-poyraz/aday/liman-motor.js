@@ -153,9 +153,9 @@ function chamber(i){
   s.jewels[role]={x:cx,y:y-29,role,got:false}
  }
  // Optional high alcove over the turn, reached by jumping out and back.
- const far=ps.reduce((a,b)=>a.cx>b.cx?a:b);
+ const far=s.portal?ps[n-2]:ps.reduce((a,b)=>a.cx>b.cx?a:b);
  if(i!==1&&i!==5&&i!==12&&i!==16){
-  const cx=far.cx+133,y=far.y-82;
+  const cx=far.cx+133,y=(far.ty??far.y)-82;
   ps.push({...P(cx-37,y,74),id:ps.length,cx,optional:true,live:true});
   s.width+=154;s.bonus={x:cx,y:y-25,got:false}
  }
