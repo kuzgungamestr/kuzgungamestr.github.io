@@ -25,3 +25,7 @@ dialog{border:0;border-radius:23px;background:#302b60;color:#fff;padding:22px;wi
 #endStats strong{display:block;font:400 clamp(28px,8vw,40px)/1.05 Paytone One,Rubik,sans-serif;color:#fff4d6;margin-bottom:4px}#endStats span{display:block;font:600 13px/1.3 Rubik,sans-serif}#result #stars{font-size:41px}@media(max-height:470px) and (orientation:landscape){#endStats strong{font-size:22px}#endStats span{font-size:11px}#result #stars{font-size:25px}}
 
 @media (max-height:470px) and (orientation:landscape){#controls button{min-height:44px}header a,header button{width:44px;height:44px;min-height:44px}.menu-actions .primary,.result-actions .primary{min-height:44px} .two button{min-height:44px}}
+
+/* Wide desk viewport versus phone follow/split viewport. */
+@media(max-width:999px) and (orientation:landscape){#stage.split #scene,#stage.split #splitScene{width:50%;height:100%;border:0}#stage.split #scene{border-right:3px solid #f8e8bb}#stage.split #splitScene{left:50%;top:0}}
+@media(min-width:1000px) and (orientation:landscape){#mini{width:min(300px,32vw)}}

@@ -1,4 +1,4 @@
-const M=require('./liman-motor.js');const assert=require('node:assert/strict');
+const engine=require('./liman-motor.js');const M={...engine,levels:engine.classicLevels,make:i=>engine.make(i,true)};const assert=require('node:assert/strict');
 let s; const tick=(role,a,n=1)=>{for(let k=0;k<n;k++)M.tick(s,role===0?[a,{}]:[{},a])};const wait=(n=50)=>tick(0,{},n);const walk=(role,x)=>{let p=s.players[role],i=0;while(Math.abs(x-p.x)>9&&i++<900&&s.phase==='playing'){tick(role,x>p.x?{right:true}:{left:true});if(!p.ground&&p.vy>20)break;}tick(role,{},18);return Math.abs(x-p.x)<20};
 const face=(role,f)=>{if(s.players[role].face!==f){tick(role,f===1?{right:true}:{left:true},3);tick(role,{},5)}};
 function cross(role,id){let p=s.players[role],dst=s.platforms[id],src=s.platforms[p.on];if(!src)return false;

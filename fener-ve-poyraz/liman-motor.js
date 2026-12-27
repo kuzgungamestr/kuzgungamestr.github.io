@@ -2,8 +2,8 @@
  * Simulation has no canvas, DOM, clocks, sound, saves or random global state. */
 (function(root,f){const v=f();if(typeof module==='object')module.exports=v;else root.FenerLiman=v})(typeof window!=='undefined'?window:globalThis,()=>{
 'use strict';
-const W=1060,H=570,STEP=1/120, G=1050, P=(x,y,w,type='stone',extra={})=>({x,y,w,h:22,type,...extra});
-const levels=[
+const W=2080,H=790,STEP=1/120, G=1050, P=(x,y,w,type='stone',extra={})=>({x,y,w,h:22,type,...extra});
+const classicLevels=[
  {name:'Uyanan köprü',theme:0,ps:[P(0,480,246),P(246,480,218,'light'),P(464,480,188),P(702,441,358)],j:[[405,448],[805,409]],hint:'Fener’i köprüye yaklaştır, ışık yolu açar.'},
  {name:'Yelkenli taş',theme:1,ps:[P(0,470,230),P(240,470,100,'sail',{tx:405,ty:470}),P(490,470,165),P(706,430,354)],j:[[563,439],[817,399]],hint:'Poyraz’la yelkene doğru üfle, köprüyü yaklaştır.',wind:[{x:275,y:420,kind:'sail',p:1}]},
  {name:'Işıklı merdiven',theme:2,ps:[P(0,510,205),P(230,445,152,'light'),P(419,380,155),P(612,326,165,'light'),P(806,280,254)],j:[[332,413],[705,294]],hint:'İki gizli taş, iki ayrı fener ışığı.'},
@@ -25,39 +25,68 @@ const levels=[
  {name:'Son yükseliş',theme:3,ps:[P(0,520,210),P(241,458,155),P(429,396,108,'sail',{tx:480,ty:382}),P(628,352,140,'light'),P(813,293,247)],j:[[311,426],[900,261]],wind:[{x:469,y:445,kind:'sail',p:2}],wheels:[{x:718,y:304}],waterRise:1.9,hint:'Yukarıdaki yelkeni önden üfle, aydınlanan son kemere tırman.'},
  {name:'Gün ışığı',theme:4,ps:[P(0,510,225),P(258,449,145,'light'),P(434,390,166),P(630,329,118,'sail',{tx:687,ty:315}),P(847,274,213)],j:[[502,358],[911,242]],wind:[{x:667,y:335,kind:'sail',p:3}],plates:[{x:343,y:449,role:0},{x:931,y:274,role:1}],wheels:[{x:555,y:343}],bird:{x:540,y:316,tx:895,ty:202},waterRise:1.6,hint:'Işığı, çarkı, rüzgârı ve Kuzgo’yu son çıkışa taşı.'}
 ];
+// A second navigable wing of every room, not a scaled-up picture. Each silhouette
+// has its own staircase, ledges and descent. Initial puzzle positions are preserved.
+const profiles=[
+ [-84,-78,-72,-65,-50],[-72,35,-83,-75,-58],[-78,55,-83,-77,-44],
+ [35,-80,-83,62,-75],[-80,-72,60,-83,-60],[50,-78,45,-80,-63],
+ [-72,-80,60,-83,55],[-45,-84,60,-70,-75],[36,-83,-65,80,-57],
+ [-80,60,-77,-82,70],[25,-80,-77,45,-66],[-68,-80,55,-76,48],
+ [-74,65,-85,-70,42],[45,-81,-83,68,-55],[-82,45,-75,58,-78],
+ [-54,-63,65,-82,-73],[-80,-81,52,-65,50],[-65,60,-82,-75,50],
+ [-55,40,-77,55,-82],[-82,55,-80,-75,65]
+];
+const clampY=y=>Math.min(704,Math.max(177,y));
+const levels=classicLevels.map((l,i)=>{
+ const dy=170,shift=o=>({...o,y:o.y+dy,...(o.ty==null?{}:{ty:o.ty+dy})});
+ let ps=l.ps.map(shift),j=l.j.map(([x,y])=>[x,y+dy]),plates=(l.plates||[]).map(shift),wheels=(l.wheels||[]).map(shift),wind=(l.wind||[]).map(shift);
+ let y=ps[ps.length-1].y;const x=[1114,1302,1489,1679,1874],w=[140,136,138,151,206];
+ for(let k=0;k<5;k++){
+  y=clampY(y+profiles[i][k]);let type='stone',extra={};
+  if((i+k)%4===2&&k===2)type='light';
+  if(i%5===1&&k===1){type='sail';extra={tx:x[k]+38,ty:y-12};wind.push({x:x[k]+42,y:y-45,kind:'sail',p:ps.length})}
+  ps.push(P(x[k],y,w[k],type,extra));
+ }
+ // The second seal marks the new wing's destination, not the old exit.
+ const pen=ps[ps.length-2];j[1]=[pen.x+pen.w*.59,pen.y-32];
+ if(i>=5&&i%3===2){let q=ps[ps.length-3];plates.push({x:q.x+q.w*.65,y:q.y,role:i%2})}
+ if(i>=8&&i%4===1){let q=ps[ps.length-2];wheels.push({x:q.x+q.w*.38,y:q.y-49})}
+ return {...l,ps,j,plates,wheels,wind,bird:l.bird?shift(l.bird):undefined,
+  ...(i===12?{spikes:[{x:445,y:705,w:62}]}:{})};
+});
 const close=(x,y,X,Y,dx=35,dy=42)=>Math.abs(x-X)<dx&&Math.abs(y-Y)<dy,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-function make(i){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=levels[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
-if(i===0)ps.push({...P(650,519,49,'stone'),id:ps.length,live:true,optional:true,fromX:650,fromY:519});
-return {room:i,name:l.name,theme:l.theme,phase:'playing',t:0,falls:0,water:555,waterRise:l.waterRise||0,platforms:ps,
+function make(i,legacy=false){if(!Number.isInteger(i)||i<0||i>=levels.length)throw new RangeError('room');let l=(legacy?classicLevels:levels)[i], ps=l.ps.map((p,id)=>({...p,id,live:p.type!=='light',charge:0,fromX:p.x,fromY:p.y,moved:false})),start=ps[0].y;
+if(i===0)ps.push({...P(650,legacy?519:689,49,'stone'),id:ps.length,live:true,optional:true,fromX:650,fromY:legacy?519:689});
+return {room:i,name:l.name,theme:l.theme,phase:'playing',legacy,width:legacy?1060:W,height:legacy?570:H,t:0,falls:0,water:legacy?555:775,waterRise:l.waterRise||0,platforms:ps,
 players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground:true,on:0,safe:{x:role===0?62:116,y:start},coyote:.1,jbuffer:0,lastJ:false,squash:0,windWait:0,respawnLock:false})),
 jewels:l.j.map((j,role)=>({role,x:j[0],y:j[1],got:false})),
-plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],spikes:i===12?[{x:445,y:535,w:62}]:[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:1008,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
+plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],spikes:legacy?(i===12?[{x:445,y:535,w:62}]:[]):l.spikes||[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:legacy?1008:W-52,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
 function evt(s,x){s.events.push(x)}
 function cone(p,x,y,limit=218,height=100){return ((x-p.x)*p.face>=-18)&&((x-p.x)*p.face<limit)&&Math.abs(y-(p.y-37))<height}
 function checkpoint(p,plat){if(plat.type!=='sail'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
 function resetPlayer(s,p,reason='suya'){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0;p.respawnLock=true; s.falls++;evt(s,reason);if(s.falls===4)evt(s,'kaybet')}
 function wind(s,p){evt(s,'ufle');p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
 for(const a of s.wind){const pl=s.platforms[a.p];if(!pl.moved&&cone(p,pl.x+pl.w/2,pl.y-45,240,118)){pl.moved=true;evt(s,'yelken')}}
-for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.charge+.5);w.angle+=1.4;evt(s,'cark');if(w.charge>=1){w.on=true;s.water=Math.min(555,s.water+36)}}
+for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.charge+.5);w.angle+=1.4;evt(s,'cark');if(w.charge>=1){w.on=true;s.water=Math.min(s.height-15,s.water+36)}}
 let b=s.bird;if(b&&b.stage===1&&cone(p,b.x,b.y,220,126)){b.stage=2;b.flight=true;b.key=false;s.keyDrop={x:b.tx,y:b.ty+32,vy:0,got:false};evt(s,'kanat');evt(s,'tasi')}
 }
-function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(480,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
+function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(s.legacy?480:650,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
 for(const a of s.platforms){if(a.type==='sail'&&a.moved){let px=a.x,py=a.y;a.x+=clamp((a.tx-a.x)*dt*3,-220*dt,220*dt);a.y+=clamp((a.ty-a.y)*dt*3,-165*dt,165*dt);if(Math.abs(a.tx-a.x)<.3)a.x=a.tx;if(Math.abs(a.ty-a.y)<.3)a.y=a.ty;for(const p of s.players)if(p.ground&&p.on===a.id){p.x+=a.x-px;p.y+=a.y-py}}}
 for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(p.respawnLock){if(!dir||a.jump)p.respawnLock=false;else dir=0}if(dir)p.face=dir;
-let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,W-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
+let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,s.width-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
 if(a.jump&&!p.lastJ)p.jbuffer=.145;p.lastJ=!!a.jump;if(p.ground)p.coyote=.11;else p.coyote-=dt;
 if(p.jbuffer>0&&p.coyote>0){p.vy=role?-530:-495;p.ground=false;p.on=null;p.coyote=0;p.jbuffer=0;p.squash=-.14;evt(s,'zipla')}else p.jbuffer=Math.max(0,p.jbuffer-dt);
 let prev=p.y;p.vy+=G*dt;p.y+=p.vy*dt;let landed=null;if(p.vy>=0){for(const pl of s.platforms){if(pl.live&&p.x>pl.x-8&&p.x<pl.x+pl.w+8&&prev<=pl.y+.6&&p.y>=pl.y&&(!landed||pl.y<landed.y))landed=pl}}
 if(landed){if(!p.ground){p.squash=.18;if(p.vy>120)evt(s,'in')}p.y=landed.y;p.vy=0;p.ground=true;p.on=landed.id;checkpoint(p,landed)}else{p.ground=false;p.on=null}
 if(s.spikes.some(z=>p.x>z.x-8&&p.x<z.x+z.w+8&&p.y>=z.y-11&&p.y<=z.y+22&&!p.ground)){resetPlayer(s,p,'diken');continue}
-if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>H+25){resetPlayer(s,p);continue}
+if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>s.height+25){resetPlayer(s,p);continue}
 if(role===1&&a.wind&&p.windWait<=0)wind(s,p);
 }
 const f=s.players[0];for(const pl of s.platforms)if(pl.type==='light'&&!pl.live){const target=pl.x+Math.min(pl.w/2,36);if(cone(f,target,pl.y-10,190,125)){pl.charge=Math.min(.28,pl.charge+dt);if(pl.charge>=.28){pl.live=true;evt(s,'isik')}}else pl.charge=Math.max(0,pl.charge-dt*1.5)}
 for(const j of s.jewels)if(!j.got&&close(s.players[j.role].x,s.players[j.role].y-31,j.x,j.y,30,48)){j.got=true;evt(s,'muhur')}
 for(const a of s.plates)if(!a.on&&close(s.players[a.role].x,s.players[a.role].y,a.x,a.y,24,8)){a.on=true;evt(s,'levha')}
 let b=s.bird;if(b){if(b.stage===0&&cone(f,b.x,b.y,205,123)){b.stun+=dt;if(b.stun>.25){b.stage=1;b.flight=true;evt(s,'kanat');evt(s,'gakMerak')}}else if(b.stage===0)b.stun=0;if(b.stage>0){const goal=b.stage===1?b.tx:b.tx+75,gy=b.stage===1?b.ty:b.ty-55;b.x+=clamp((goal-b.x)*dt*3.4,-190*dt,190*dt);b.y+=clamp((gy-b.y)*dt*3.4,-165*dt,165*dt);b.face=b.x<goal?1:-1}}
-if(s.keyDrop&&!s.keyDrop.got){const k=s.keyDrop;let old=k.y;k.vy+=G*dt;k.y+=k.vy*dt;for(const p of s.platforms)if(p.live&&k.x>=p.x&&k.x<=p.x+p.w&&old<=p.y-18&&k.y>=p.y-18){k.y=p.y-18;k.vy=0;break}if(k.y>H){let p=s.platforms.find(x=>x.live&&x.x+x.w>=k.x)||s.platforms[s.platforms.length-1];k.x=p.x+p.w/2;k.y=p.y-18;k.vy=0}for(const p of s.players)if(close(p.x,p.y-25,k.x,k.y,29,38)){k.got=true;evt(s,'muhur')}}
+if(s.keyDrop&&!s.keyDrop.got){const k=s.keyDrop;let old=k.y;k.vy+=G*dt;k.y+=k.vy*dt;for(const p of s.platforms)if(p.live&&k.x>=p.x&&k.x<=p.x+p.w&&old<=p.y-18&&k.y>=p.y-18){k.y=p.y-18;k.vy=0;break}if(k.y>s.height){let p=s.platforms.find(x=>x.live&&x.x+x.w>=k.x)||s.platforms[s.platforms.length-1];k.x=p.x+p.w/2;k.y=p.y-18;k.vy=0}for(const p of s.players)if(close(p.x,p.y-25,k.x,k.y,29,38)){k.got=true;evt(s,'muhur')}}
 s.windRings=s.windRings.filter(z=>(z.t+=dt)<.36);
 s.ready=s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
 if(s.ready&&!s.open){s.open=true;evt(s,'kapi')}
@@ -65,5 +94,5 @@ if(s.open&&s.players.every(p=>close(p.x,p.y,s.gate.x,s.gate.y,55,28))){s.phase='
 return s}
 function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90):0,falls:s.falls}}
 function compareTarget(result,target,room,mode){if(!target||target.room!==room||target.mode!==mode)return null;return result.stars>target.stars||result.stars===target.stars&&result.time<target.time}
-return {W,H,STEP,levels,make,tick,score,cone,compareTarget}
+return {W,H,STEP,levels,classicLevels,make,tick,score,cone,compareTarget}
 });
