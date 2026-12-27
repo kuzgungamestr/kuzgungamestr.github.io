@@ -1,0 +1,21 @@
+1 İlk kemer { time: 15.11, stars: 3, points: 1740, falls: 0 }
+2 İki yaka { time: 15.16, stars: 3, points: 1739, falls: 0 }
+3 Karga yuvası { time: 20.47, stars: 3, points: 1718, falls: 0 }
+4 Kilit taşı { time: 21.25, stars: 3, points: 1715, falls: 0 }
+5 Yelken aç { time: 21.77, stars: 3, points: 1713, falls: 0 }
+6 Ters akıntı { time: 21.79, stars: 3, points: 1713, falls: 0 }
+7 Çifte makara { time: 21.37, stars: 3, points: 1715, falls: 0 }
+8 Fırtına gözü { time: 20.8, stars: 3, points: 1717, falls: 0 }
+9 Prizma { time: 21.4, stars: 3, points: 1714, falls: 0 }
+10 Donmuş göl { time: 26.12, stars: 3, points: 1696, falls: 0 }
+11 Sönen lamba { time: 23.08, stars: 3, points: 1708, falls: 0 }
+12 Gölge kuyusu { time: 27.91, stars: 3, points: 1688, falls: 0 }
+13 Taşın ağırlığı { time: 21.32, stars: 3, points: 1715, falls: 0 }
+14 Sarkaç { time: 23.44, stars: 3, points: 1706, falls: 0 }
+15 Su saati { time: 23.13, stars: 3, points: 1707, falls: 0 }
+16 Gece vardiyası { time: 27.78, stars: 3, points: 1689, falls: 0 }
+17 Ay geçidi { time: 14.51, stars: 3, points: 1742, falls: 0 }
+18 Kaybolan iz { time: 18.57, stars: 3, points: 1726, falls: 0 }
+19 Tutulma { time: 13.23, stars: 3, points: 1747, falls: 0 }
+20 Yuvaya dönüş { time: 35.77, stars: 3, points: 1657, falls: 0 }
+Wrong role, early release, latch, fall, reset, target, 16 alcoves, V8 load PASS

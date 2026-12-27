@@ -43,3 +43,27 @@ dialog{border:0;border-radius:23px;background:#302b60;color:#fff;padding:22px;wi
  #controls .solo-pad{grid-template-columns:1fr 50px 1fr;gap:4px}
  #controls .directions,#controls .actions{gap:4px}
 }
+#roomList h3{grid-column:1/-1;margin:12px 0 4px;color:#ffda7f}
+#roomList button{overflow-wrap:anywhere}
+#collection button{width:100%}
+#controls .play-bottom{height:auto}
+[data-act=left],[data-act=right]{font-family:Rubik,sans-serif}
+#controls button[data-act=left],#controls button[data-act=right]{font:700 33px/.8 Rubik,sans-serif}
+#controls button[data-act=jump]{font:700 25px/1 Rubik,sans-serif}
+#controls .duo-pads .fener button{background:#644045}
+#controls .duo-pads .poyraz button:not([data-act=wind]){background:#27576f}
+#controls .duo-pads button.held{filter:brightness(1.6)}
+#endStats strong{font-size:clamp(28px,8vw,44px)}
+@media(max-height:480px){#endStats strong{font-size:22px}}
+@media(pointer:coarse){#keyHint{font-size:12px}}
+#stage[data-view=play] #radar{position:absolute;right:13px;top:68px;width:84px;height:51px;background:#12132bc9;border-radius:12px;pointer-events:none}
+#stage #status{top:122px;max-width:88%;font-weight:500}
+#result #endStats strong{font:400 clamp(27px,8vw,43px)/1.2 Paytone One,sans-serif}
+#result #endStats span{font-size:14px}
+#controls .pad{gap:5px}
+@media(min-width:1000px),(max-height:480px){
+ #stage #radar{display:none}
+ #stage #status{top:53px}
+ #result #endStats strong{font-size:26px}
+}
+@media(max-width:375px){#result #endStats span{font-size:12px}}

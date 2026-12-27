@@ -87,29 +87,146 @@ players:[0,1].map(role=>({role,x:role===0?62:116,y:start,vx:0,vy:0,face:1,ground
 jewels:l.j.map((j,role)=>({role,x:j[0],y:j[1],got:false})),
 relays:(l.relays||[]).map(r=>({...r,held:false,latched:false,charge:0})),bonus:l.bonus?{...l.bonus,got:false}:null,doors:legacy||wideOnly?null:[{x:1935,y:l.ps[l.ps.length-1].y},{x:2028,y:l.ps[l.ps.length-1].y}],
 plates:(l.plates||[]).map(p=>({...p,on:false})),wheels:(l.wheels||[]).map(p=>({...p,angle:0,on:false,charge:0})),wind:l.wind||[],spikes:legacy?(i===12?[{x:445,y:535,w:62}]:[]):l.spikes||[],bird:l.bird?{...l.bird,face:1,key:true,flight:false,stage:0,stun:0,ready:false}:null,keyDrop:null,gate:{x:legacy?1008:W-52,y:l.ps[l.ps.length-1].y},ready:false,open:false,rare:false,windRings:[],events:[]}}
+// Grid coordinates are column then elevation. Order describes the main traversal.
+const worlds=['Kadim Sarnıç','Rüzgârlı İskele','Kristal Mağarası','Saatli Su Değirmeni','Gece Harabeleri'];
+const plans=[
+ ['İlk kemer','00 11 22 33 24 15 06','L',1],
+ ['İki yaka','00 10 21 32 43 34 25 16','',2],
+ ['Karga yuvası','00 11 22 32 43 54 45 36 26','B',1],
+ ['Kilit taşı','00 10 21 32 23 14 05 16 26','XL',2],
+ ['Yelken aç','00 11 21 32 43 54 45 36 26 16','S',1],
+ ['Ters akıntı','00 10 21 32 43 53 64 55 46 36','D',2],
+ ['Çifte makara','00 11 22 33 44 35 26 16 06','SW',1],
+ ['Fırtına gözü','00 10 21 32 43 34 25 15 06','SBD',2],
+ ['Prizma','00 11 22 33 43 54 45 36 26','M',1],
+ ['Donmuş göl','00 10 21 32 43 54 64 55 46 36 26','MI',2],
+ ['Sönen lamba','00 11 22 33 24 15 06 16 26 36','MRB',1],
+ ['Gölge kuyusu','00 10 21 32 43 54 45 36 26 16 06','XMIW',2],
+ ['Taşın ağırlığı','00 10 21 32 43 54 45 36 26','XH',2],
+ ['Sarkaç','00 11 22 33 44 54 65 56 46 36','TW',1],
+ ['Su saati','00 10 21 32 43 34 25 16 06','XHTB',2],
+ ['Gece vardiyası','00 11 22 33 43 54 65 56 46 36 26','TSW',1],
+ ['Ay geçidi','00 11 22 33 44 35 26 16 06','PB',1],
+ ['Kaybolan iz','00 10 21 32 43 54 65 56 46 36 26 16','PMRI',2],
+ ['Tutulma','00 11 22 32 43 54 65 56 46 36 26','PTBW',1],
+ ['Yuvaya dönüş','00 10 21 32 43 54 65 56 46 36 26 16 06','XHMTBW',2]
+];
+const chambers=plans.map(([name,path,flags,source],i)=>({name,path,flags,source,world:worlds[i>>2],
+ hint:[flags.includes('X')?'Sandığı turkuaz yuvaya it.':'',flags.includes('M')?'Poyraz aynayı üflesin, Fener ışık tutsun.':'',flags.includes('S')?'Yelkeni üfleyerek taşı.':'',flags.includes('W')?'Çarkı iki kez üfle.':'',flags.includes('B')?'Kuzgo’ya ışık tut, sonra üfle.':''].filter(Boolean).join(' ')||'Halkada Fener, baklavada Poyraz beklesin.'}));
+function chamber(i){
+ const s=make(i),l=chambers[i],has=k=>l.flags.includes(k);
+ const ps=l.path.split(' ').map(([x,y],id)=>{
+  const cx=118+x*162,w=id===0?230:138;
+  return {...P(cx-w/2,694-88*y,w),id,cx,live:true,charge:0}
+ });
+ const n=ps.length-1,src=l.source,mid=src+2,end=ps[n];
+ const at=(j,h=0)=>({x:ps[j].cx,y:ps[j].y-h});
+ const relay=(j,role)=>{Object.assign(ps[j+1],{live:false,type:'relay'});return {...at(j),source:j,platform:j+1,held:false,latched:false,charge:0,role}};
+ Object.assign(s,{v9:true,name:l.name,theme:i>>2,width:Math.max(...ps.map(p=>p.cx))+118,height:790,
+  platforms:ps,water:764,waterRise:0,wind:[],spikes:[],plates:[],wheels:[],bird:null,bonus:null,
+  relays:[relay(src,i%2)],slide:0,lit:!has('M'),errors:{},route:n,
+  doors:[-43,43].map(dx=>({x:end.cx+dx,y:end.y})),gate:at(n),
+  jewels:[{...at(i%2?mid:n-1,32),role:0,got:false},{...at(i%2?n-1:mid,32),role:1,got:false}]});
+ for(const p of s.players){p.y=p.safe.y=694;p.scale=1.12}
+ if(has('L'))ps[1].type='light';
+ if(has('X'))s.box={x:162,y:694,goal:210,set:false};
+ if(has('H')){const p=ps[1];p.lift=true;p.top=p.y;p.y+=130;p.live=false}
+ if(has('S')){let p=ps[mid];Object.assign(p,{type:'sail',tx:p.x,ty:p.y,moved:false});p.y+=48;p.x-=48;s.wind=[{p:mid}]}
+ if(has('D')){ps[mid+1].draft=true;ps[mid+2].y-=47}
+ if(has('I'))ps[n-2].ice=true;
+ if(has('D'))ps[mid+1].current=i%2?1:-1;
+ if(has('R'))ps[1].spray=true;
+ if(has('M')){ps[mid].mirror=true;s.receiver=at(mid+1,48);s.mirror=mid}
+ if(has('T'))ps[n-2].clock=true;
+ if(has('R'))ps[1].shade=true;
+ if(has('P')){ps[mid].portal=true;ps[n-2].portal=true;s.portal=[mid,n-2]}
+ if(has('B')){const a=at(has("T")&&!has("P")?n-1:n-2,76);s.bird={...at(n-3,72),tx:a.x,ty:a.y,face:-1,key:true,stage:0,stun:0}}
+ if(has('W'))s.wheels.push({...at(n-1,60),charge:0,on:false,angle:0});
+ if(i>=10&&n-3>mid&&!has('P')&&!ps[n-3].clock)s.relays.push(relay(n-4,1-i%2));
+ ps[src+1].shutter=true;
+ // Side galleries: one player doubles back for a seal while the other can ascend.
+ if([2,5,6,8,9,11,12,13,15,17,19].includes(i)){
+  const j=src+1,role=i%2,anchor=ps[j],cx=anchor.cx-157,y=anchor.y-56;
+  const id=ps.length;
+  ps.push({...P(cx-49,y,98),cx,id,live:true,gallery:true});
+  s.fork={j,id,role};
+  s.jewels[role]={x:cx,y:y-29,role,got:false}
+ }
+ // Optional high alcove over the turn, reached by jumping out and back.
+ const far=ps.reduce((a,b)=>a.cx>b.cx?a:b);
+ if(i!==1&&i!==5&&i!==12&&i!==16){
+  const cx=far.cx+133,y=far.y-82;
+  ps.push({...P(cx-37,y,74),id:ps.length,cx,optional:true,live:true});
+  s.width+=154;s.bonus={x:cx,y:y-25,got:false}
+ }
+ return s
+}
+function mechanisms(s,dt){
+ const [f,p]=s.players;
+ if(s.mirror!==undefined){
+  const a=s.platforms[s.mirror];
+  s.beam=s.rotated&&!f.dark&&cone(f,a.cx,a.y-24,210,85);
+ }
+ s.slide=clamp(s.slide+(s.relays[0].held||s.relays[0].latched?1:-1)*dt*7,0,1);
+ if(s.box){
+  const b=s.box;
+  if(!b.set)for(const a of s.players)if(a.on===0&&a.x>b.x-36&&a.x<=b.x&&a.vx>0){
+   b.x=Math.min(b.goal,b.x+a.vx*dt*.73);a.x=Math.min(a.x,b.x-34);
+   if(b.x===b.goal){b.set=true;evt(s,'levha');break}
+  }
+  const pl=s.platforms[1];
+  if(pl.lift&&b.set){
+   const before=pl.y;pl.y=Math.max(pl.top,pl.y-110*dt);pl.live=true;
+   for(const rider of s.players)if(rider.on===pl.id)rider.y+=pl.y-before
+  }
+ }
+ for(const a of s.platforms)if(a.clock)a.live=Math.sin(s.t*Math.PI/2)>-.4||s.players.some(p=>p.on===a.id);
+ for(const w of s.wheels)if(w.on)w.angle+=dt*3;
+ if(!s.lit){
+  if(s.beam){s.lit=true;evt(s,'isik')}
+ }
+ if(s.portal)for(const a of s.players){
+  const [from,to]=s.portal;
+  if(a.on===from&&Math.abs(a.x-s.platforms[from].cx)<25&&s.lit){
+   const dest=s.platforms[to];a.x=dest.cx;a.on=to;a.y=dest.y;evt(s,'tasi')
+  }
+ }
+}
 function evt(s,x){s.events.push(x)}
 function cone(p,x,y,limit=218,height=100){return ((x-p.x)*p.face>=-18)&&((x-p.x)*p.face<limit)&&Math.abs(y-(p.y-37))<height}
-function checkpoint(p,plat){if(plat.type!=='sail'&&plat.type!=='relay'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
-function resetPlayer(s,p,reason='suya'){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0;p.respawnLock=true; s.falls++;evt(s,reason);if(s.falls===4)evt(s,'kaybet')}
-function wind(s,p){evt(s,'ufle');p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
+function checkpoint(p,plat){if(!plat.clock&&(!plat.lift||plat.y===plat.top)&&plat.type!=='sail'&&plat.type!=='relay'&&plat.live){p.safe={x:clamp(p.x,plat.x+18,plat.x+plat.w-18),y:plat.y}}}
+function resetPlayer(s,p,reason='suya'){p.x=p.safe.x;p.y=p.safe.y;p.vx=0;p.vy=0;p.ground=true;p.on=s.platforms.find(a=>Math.abs(a.y-p.y)<1&&p.x>a.x&&p.x<a.x+a.w)?.id??0;p.squash=.12;p.jbuffer=0;p.respawnLock=true; s.falls++;if(s.v9)s.errors[reason]=(s.errors[reason]||0)+1;evt(s,reason);if(s.falls===4)evt(s,'kaybet')}
+function wind(s,p){evt(s,'ufle');
+if(s.v9&&s.mirror!==undefined){const a=s.platforms[s.mirror];if(cone(p,a.cx,a.y-24,225,105))s.rotated=true}
+p.windWait=.36;s.windRings.push({x:p.x,y:p.y-34,face:p.face,t:0});const partner=s.players[0];if(!partner.ground&&cone(p,partner.x,partner.y-29,142,80)&&partner.vy> -90){partner.vy=-310;partner.squash=-.12;evt(s,'tasi')}
 for(const a of s.wind){const pl=s.platforms[a.p];if(!pl.moved&&cone(p,pl.x+pl.w/2,pl.y-45,240,118)){pl.moved=true;evt(s,'yelken')}}
 for(const w of s.wheels)if(!w.on&&cone(p,w.x,w.y,202,93)){w.charge=Math.min(1,w.charge+.5);w.angle+=1.4;evt(s,'cark');if(w.charge>=1){w.on=true;s.water=Math.min(s.height-15,s.water+36)}}
 let b=s.bird;if(b&&b.stage===1&&cone(p,b.x,b.y,220,126)){b.stage=2;b.flight=true;b.key=false;s.keyDrop={x:b.tx,y:b.ty+32,vy:0,got:false};evt(s,'kanat');evt(s,'tasi')}
 }
 function tick(s,input=[{},{}],dt=STEP){if(s.phase!=='playing')return s;dt=clamp(Number(dt)||STEP,STEP/4,STEP*2);s.t+=dt;s.events=[];s.water=Math.max(s.legacy?480:650,...s.players.map(p=>p.safe.y+17),s.water-s.waterRise*dt);
+if(s.v9)mechanisms(s,dt);
 for(const r of s.relays||[]){const a=s.platforms[r.platform],holder=s.players[r.role];
- r.held=holder.ground&&holder.on===r.source&&Math.abs(holder.x-r.x)<26;
+ r.held=(!s.box||s.box.set)&&holder.ground&&holder.on===r.source&&Math.abs(holder.x-r.x)<26;
  const was=a.live;r.charge=r.latched||r.held?Math.min(.16,r.charge+dt):Math.max(0,r.charge-dt*2);
  a.live=r.latched||(r.held&&r.charge>=.16);if(a.live&&!was)evt(s,'relayOn');
 }
 for(const a of s.platforms){if(a.type==='sail'&&a.moved){let px=a.x,py=a.y;a.x+=clamp((a.tx-a.x)*dt*3,-220*dt,220*dt);a.y+=clamp((a.ty-a.y)*dt*3,-165*dt,165*dt);if(Math.abs(a.tx-a.x)<.3)a.x=a.tx;if(Math.abs(a.ty-a.y)<.3)a.y=a.ty;for(const p of s.players)if(p.ground&&p.on===a.id){p.x+=a.x-px;p.y+=a.y-py}}}
 for(const [role,p] of s.players.entries()){let a=input[role]||{},dir=(a.right?1:0)-(a.left?1:0);if(p.respawnLock){if(!dir||a.jump)p.respawnLock=false;else dir=0}if(dir)p.face=dir;
-let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-1900*dt,1900*dt);p.x=clamp(p.x+p.vx*dt,15,s.width-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
+const under=s.platforms[p.on];
+if(s.v9)p.dark=under?.spray&&role===0?1.3:Math.max(0,(p.dark||0)-dt);
+const accel=under?.ice?880:1900;
+let speed=role?245:225;p.vx+=clamp((dir*speed-p.vx),-accel*dt,accel*dt);p.x=clamp(p.x+(p.vx+(dir?under?.current||0:0)*30)*dt,15,s.width-15);p.squash*=Math.pow(.004,dt);p.windWait=Math.max(0,p.windWait-dt);
 if(a.jump&&!p.lastJ)p.jbuffer=.145;p.lastJ=!!a.jump;if(p.ground)p.coyote=.11;else p.coyote-=dt;
-if(p.jbuffer>0&&p.coyote>0){p.vy=role?-530:-495;p.ground=false;p.on=null;p.coyote=0;p.jbuffer=0;p.squash=-.14;evt(s,'zipla')}else p.jbuffer=Math.max(0,p.jbuffer-dt);
+if(p.jbuffer>0&&p.coyote>0){p.vy=under?.draft?(role?-620:-575):role?-530:-495;p.ground=false;p.on=null;p.coyote=0;p.jbuffer=0;p.squash=-.14;evt(s,'zipla')}else p.jbuffer=Math.max(0,p.jbuffer-dt);
 let prev=p.y;p.vy+=G*dt;p.y+=p.vy*dt;let landed=null;if(p.vy>=0){for(const pl of s.platforms){if(pl.live&&p.x>pl.x-8&&p.x<pl.x+pl.w+8&&prev<=pl.y+.6&&p.y>=pl.y&&(!landed||pl.y<landed.y))landed=pl}}
 if(landed){if(!p.ground){p.squash=.18;if(p.vy>120)evt(s,'in')}p.y=landed.y;p.vy=0;p.ground=true;p.on=landed.id;checkpoint(p,landed)}else{p.ground=false;p.on=null}
 if(s.spikes.some(z=>p.x>z.x-8&&p.x<z.x+z.w+8&&p.y>=z.y-11&&p.y<=z.y+22&&!p.ground)){resetPlayer(s,p,'diken');continue}
+if(s.v9&&s.slide<.95){
+ const gate=s.platforms[s.relays[0].platform];
+ if(Math.abs(p.x-gate.cx)<17&&p.y>gate.y-98&&p.y<gate.y+4){
+  p.x=gate.cx+(p.x<gate.cx?-17:17);p.vx=0
+ }
+}
 if(p.y>s.water-4&&p.y>p.safe.y+12||p.y>s.height+25){resetPlayer(s,p);continue}
 if(role===1&&a.wind&&p.windWait<=0)wind(s,p);
 }
@@ -117,17 +234,17 @@ for(const r of s.relays||[]){const other=s.players[1-r.role],a=s.platforms[r.pla
  r.latched=true;checkpoint(other,{...a,type:'stone'});evt(s,'relayLatch');
 }}
 if(s.bonus&&!s.bonus.got&&s.players.some(p=>close(p.x,p.y-22,s.bonus.x,s.bonus.y,24,28))){s.bonus.got=true;evt(s,'bonus')}
-const f=s.players[0];for(const pl of s.platforms)if(pl.type==='light'&&!pl.live){const target=pl.x+Math.min(pl.w/2,36);if(cone(f,target,pl.y-10,190,125)){pl.charge=Math.min(.28,pl.charge+dt);if(pl.charge>=.28){pl.live=true;evt(s,'isik')}}else pl.charge=Math.max(0,pl.charge-dt*1.5)}
+const f=s.players[0];for(const pl of s.platforms)if(pl.type==='light'&&!pl.live){const target=pl.x+Math.min(pl.w/2,36);if(!f.dark&&cone(f,target,pl.y-10,190,125)){pl.charge=Math.min(.28,pl.charge+dt);if(pl.charge>=.28){pl.live=true;evt(s,'isik')}}else pl.charge=Math.max(0,pl.charge-dt*1.5)}
 for(const j of s.jewels)if(!j.got&&close(s.players[j.role].x,s.players[j.role].y-31,j.x,j.y,30,48)){j.got=true;evt(s,'muhur')}
 for(const a of s.plates)if(!a.on&&close(s.players[a.role].x,s.players[a.role].y,a.x,a.y,24,8)){a.on=true;evt(s,'levha')}
-let b=s.bird;if(b){if(b.stage===0&&cone(f,b.x,b.y,205,123)){b.stun+=dt;if(b.stun>.25){b.stage=1;b.flight=true;evt(s,'kanat');evt(s,'gakMerak')}}else if(b.stage===0)b.stun=0;if(b.stage>0){const goal=b.stage===1?b.tx:b.tx+75,gy=b.stage===1?b.ty:b.ty-55;b.x+=clamp((goal-b.x)*dt*3.4,-190*dt,190*dt);b.y+=clamp((gy-b.y)*dt*3.4,-165*dt,165*dt);b.face=b.x<goal?1:-1}}
+let b=s.bird;if(b){if(!f.dark&&b.stage===0&&cone(f,b.x,b.y,205,123)){b.stun+=dt;if(b.stun>.25){b.stage=1;b.flight=true;evt(s,'kanat');evt(s,'gakMerak')}}else if(b.stage===0)b.stun=0;if(b.stage>0){const goal=b.stage===1?b.tx:b.tx+75,gy=b.stage===1?b.ty:b.ty-55;b.x+=clamp((goal-b.x)*dt*3.4,-190*dt,190*dt);b.y+=clamp((gy-b.y)*dt*3.4,-165*dt,165*dt);b.face=b.x<goal?1:-1}}
 if(s.keyDrop&&!s.keyDrop.got){const k=s.keyDrop;let old=k.y;k.vy+=G*dt;k.y+=k.vy*dt;for(const p of s.platforms)if(p.live&&k.x>=p.x&&k.x<=p.x+p.w&&old<=p.y-18&&k.y>=p.y-18){k.y=p.y-18;k.vy=0;break}if(k.y>s.height){let p=s.platforms.find(x=>x.live&&x.x+x.w>=k.x)||s.platforms[s.platforms.length-1];k.x=p.x+p.w/2;k.y=p.y-18;k.vy=0}for(const p of s.players)if(close(p.x,p.y-25,k.x,k.y,29,38)){k.got=true;evt(s,'muhur')}}
 s.windRings=s.windRings.filter(z=>(z.t+=dt)<.36);
-s.ready=(s.relays||[]).every(r=>r.latched)&&s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
+s.ready=(!s.v9||s.lit)&&(s.relays||[]).every(r=>r.latched)&&s.jewels.every(j=>j.got)&&s.plates.every(a=>a.on)&&s.wheels.every(w=>w.on)&&s.platforms.filter(p=>p.type==='light').every(p=>p.live)&&s.platforms.filter(p=>p.type==='sail').every(p=>p.moved)&&(!b||s.keyDrop?.got);
 if(s.ready&&!s.open){s.open=true;evt(s,'kapi')}
 if(s.open&&s.players.every(p=>{const d=s.doors?.[p.role]||s.gate;return close(p.x,p.y,d.x,d.y,s.doors?33:55,28)})){s.phase='won';if(s.bird&&s.falls===0&&s.keyDrop?.got){s.rare=true;evt(s,'gakSevin')}evt(s,'kazan')}
 return s}
 function score(s){const time=Math.round(s.t*100)/100;return {time,stars:s.phase==='won'?(s.falls===0?3:s.falls<4?2:1):0,points:s.phase==='won'?Math.max(100,1800-Math.round(s.t*4)-s.falls*90+(s.bonus?.got?80:0)):0,falls:s.falls}}
 function compareTarget(result,target,room,mode){if(!target||target.room!==room||target.mode!==mode)return null;if(result.stars!==target.stars)return result.stars>target.stars;if(Number.isFinite(target.points)&&result.points!==target.points)return result.points>target.points;return result.time<target.time}
-return {W,H,STEP,levels,wideLevels,classicLevels,make,tick,score,cone,compareTarget}
+return {W,H,STEP,chambers,chamber,levels,wideLevels,classicLevels,make,tick,score,cone,compareTarget}
 });
