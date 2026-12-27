@@ -1,0 +1,176 @@
+V11 | Chromium | 1366×768 solo ana yol + 390×760 duo tılsım | Saat kontrollü klavye tekrarı. Fiziksel cihaz veya insan testi yok.
+
+--- replay ---
+routes PASS 20 exits, zero falls, correct doors
+bonus PASS 20 exits, zero falls, correct doors
+
+--- motor ---
+0.59 levha [ [ 0, 218 ], [ 0, 163 ] ]
+3.54 ufle,cark [ [ 0, 246 ], [ 1, 680 ] ]
+4.32 zipla [ [ -1, 246 ], [ 1, 680 ] ]
+5.03 in [ [ 3, 356 ], [ 1, 680 ] ]
+5.04 zipla [ [ -1, 356 ], [ 1, 680 ] ]
+5.76 in [ [ 4, 205 ], [ 1, 680 ] ]
+5.95 zipla [ [ -1, 180 ], [ 1, 680 ] ]
+6.67 in [ [ 5, 330 ], [ 1, 680 ] ]
+7.12 gakMerak,kanat [ [ 5, 354 ], [ 1, 680 ] ]
+7.37 zipla [ [ 5, 354 ], [ -1, 680 ] ]
+8.15 in [ [ 5, 354 ], [ 6, 857 ] ]
+8.28 zipla [ [ 5, 354 ], [ -1, 870 ] ]
+9.06 in [ [ 5, 354 ], [ 7, 1042 ] ]
+9.12 ufle,kanat [ [ 5, 354 ], [ 7, 1044 ] ]
+11.11 in,muhur,kapi [ [ 5, 354 ], [ 6, 869 ] ]
+11.94 in [ [ 5, 354 ], [ 1, 696 ] ]
+12.05 muhur [ [ 5, 354 ], [ 1, 670 ] ]
+13.81 in,muhur [ [ 1, 522 ], [ 1, 651 ] ]
+15.19 kazan [ [ 1, 521 ], [ 1, 651 ] ]
+won 0
+PASS hold at door, re-exit, wrong role, temporary bridge, fall recovery
+2 Zeytin Değirmeni 13.75 PASS
+3 Yıldızlı Hamam 22.60 PASS
+4 Fener Çarşısı 19.37 PASS
+5 Gün Doğumu 21.60 PASS
+6 Yel Sırtı 15.30 PASS
+7 Tersane 23.17 PASS
+8 Fırtına Burnu 27.41 PASS
+9 Mavi Oyuk 16.99 PASS
+10 Cam Boğaz 23.03 PASS
+11 Mor Damar 20.93 PASS
+12 Tuz Ocağı 24.10 PASS
+13 Su Terazisi 25.02 PASS
+14 Akrep ile Yelkovan 18.64 PASS
+15 Taşkın 31.19 PASS
+16 Bakırhane 17.67 PASS
+17 Hilal Rasathanesi 25.48 PASS
+18 Mor Avlu 27.40 PASS
+19 Güneş Tutulması 17.39 PASS
+20 Son Vapur 38.55 PASS
+2 Zeytin Değirmeni 15.42 PASS
+3 Yıldızlı Hamam 24.21 PASS
+4 Fener Çarşısı 21.04 PASS
+5 Gün Doğumu 23.27 PASS
+6 Yel Sırtı 17.25 PASS
+7 Tersane 24.82 PASS
+8 Fırtına Burnu 30.50 PASS
+9 Mavi Oyuk 20.07 PASS
+10 Cam Boğaz 25.00 PASS
+11 Mor Damar 22.60 PASS
+12 Tuz Ocağı 27.27 PASS
+13 Su Terazisi 26.66 PASS
+14 Akrep ile Yelkovan 21.31 PASS
+15 Taşkın 31.21 PASS
+16 Bakırhane 19.26 PASS
+17 Hilal Rasathanesi 28.58 PASS
+18 Mor Avlu 29.05 PASS
+19 Güneş Tutulması 20.45 PASS
+20 Son Vapur 39.62 PASS
+
+--- final ---
+1366 solo small or clipped 0
+1 Oda tamamlandı! ★★★　15.19 sn · 0 düşüş
+1366 solo small or clipped 0
+2 Oda tamamlandı! ★★★　13.75 sn · 0 düşüş
+1366 solo small or clipped 0
+3 Oda tamamlandı! ★★★　22.60 sn · 0 düşüş
+1366 solo small or clipped 0
+4 Oda tamamlandı! ★★★　19.37 sn · 0 düşüş
+1366 solo small or clipped 0
+5 Oda tamamlandı! ★★★　21.60 sn · 0 düşüş
+1366 solo small or clipped 0
+6 Oda tamamlandı! ★★★　15.30 sn · 0 düşüş
+1366 solo small or clipped 0
+7 Oda tamamlandı! ★★★　23.17 sn · 0 düşüş
+1366 solo small or clipped 0
+8 Oda tamamlandı! ★★★　27.41 sn · 0 düşüş
+1366 solo small or clipped 0
+9 Oda tamamlandı! ★★★　16.99 sn · 0 düşüş
+1366 solo small or clipped 0
+10 Oda tamamlandı! ★★★　23.03 sn · 0 düşüş
+1366 solo small or clipped 0
+11 Oda tamamlandı! ★★★　20.93 sn · 0 düşüş
+1366 solo small or clipped 0
+12 Oda tamamlandı! ★★★　24.10 sn · 0 düşüş
+1366 solo small or clipped 0
+13 Oda tamamlandı! ★★★　25.02 sn · 0 düşüş
+1366 solo small or clipped 0
+14 Oda tamamlandı! ★★★　18.64 sn · 0 düşüş
+1366 solo small or clipped 0
+15 Oda tamamlandı! ★★★　31.19 sn · 0 düşüş
+1366 solo small or clipped 0
+16 Oda tamamlandı! ★★★　17.67 sn · 0 düşüş
+1366 solo small or clipped 0
+17 Oda tamamlandı! ★★★　25.48 sn · 0 düşüş
+1366 solo small or clipped 0
+18 Oda tamamlandı! ★★★　27.40 sn · 0 düşüş
+1366 solo small or clipped 0
+19 Oda tamamlandı! ★★★　17.39 sn · 0 düşüş
+1366 solo small or clipped 0
+20 Oda tamamlandı! ★★★　38.55 sn · 0 düşüş
+390 duo small or clipped 0
+1 Oda tamamlandı! ★★★　15.19 sn · 0 düşüş
+390 duo small or clipped 0
+2 Oda tamamlandı! ★★★　15.42 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+3 Oda tamamlandı! ★★★　24.21 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+4 Oda tamamlandı! ★★★　21.04 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+5 Oda tamamlandı! ★★★　23.27 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+6 Oda tamamlandı! ★★★　17.25 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+7 Oda tamamlandı! ★★★　24.82 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+8 Oda tamamlandı! ★★★　30.50 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+9 Oda tamamlandı! ★★★　20.07 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+10 Oda tamamlandı! ★★★　25.00 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+11 Oda tamamlandı! ★★★　22.60 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+12 Oda tamamlandı! ★★★　27.27 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+13 Oda tamamlandı! ★★★　26.66 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+14 Oda tamamlandı! ★★★　21.31 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+15 Oda tamamlandı! ★★★　31.21 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+16 Oda tamamlandı! ★★★　19.26 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+17 Oda tamamlandı! ★★★　28.58 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+18 Oda tamamlandı! ★★★　29.05 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+19 Oda tamamlandı! ★★★　20.45 sn · 0 düşüş · Tılsım bulundu
+390 duo small or clipped 0
+20 Oda tamamlandı! ★★★　39.62 sn · 0 düşüş · Tılsım bulundu
+
+--- touch ---
+PASS 5s right and left, slide out, release, context scope
+PASS three fingers, cancel, overview, orientation event, two players, blur, mute
+
+--- site ---
+320 650 0 small/clipped 0
+320 650 1 small/clipped 0
+390 760 0 small/clipped 0
+390 760 1 small/clipped 0
+430 932 0 small/clipped 0
+430 932 1 small/clipped 0
+740 390 0 small/clipped 0
+740 390 1 small/clipped 0
+1024 600 0 small/clipped 0
+1024 600 1 small/clipped 0
+1366 768 0 small/clipped 0
+1366 768 1 small/clipped 0
+1920 1080 0 small/clipped 0
+1920 1080 1 small/clipped 0
+http://local.test/index.html?oda=15&mod=solo []
+
+--- perf ---
+10 {'ms': 30039.90000000014, 'frames': 1778, 'median': 16.699999999999818, 'p95': 16.799999999999272, 'long': 1, 'heap': 10600000}
+11 {'ms': 30000.199999999953, 'frames': 1677, 'median': 16.699999999999818, 'p95': 16.800000000000182, 'long': 16, 'heap': 10600000}
+10 {'ms': 30000.600000000093, 'frames': 1778, 'median': 16.69999999999891, 'p95': 16.799999999999272, 'long': 5, 'heap': 10600000}
+11 {'ms': 30005.699999999953, 'frames': 1791, 'median': 16.699999999999818, 'p95': 16.700000000000728, 'long': 0, 'heap': 10600000}
+Performans | Aynı ortamda 390x760 boyutunda iki tur, aynı 30 sn tuş dizisi. long >50 ms, heap yuvarlanmış JS tahmini. İlk turda eşzamanlı işlemler vardı. Cihaz performansı için sonuç kesin değil.
