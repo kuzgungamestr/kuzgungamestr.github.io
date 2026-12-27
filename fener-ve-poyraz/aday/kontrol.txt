@@ -1,0 +1,12 @@
+context default [False, False, True]
+held 1
+held 0
+held 1
+held 0
+held 3
+held 0
+held 0
+held 0
+held 2
+held 0
+Chromium 143 CDP, sağ/sol 5 sn, sürükle, bırak, üç tuş, iptal, sentetik orientationchange ve blur, iki oyuncu. V8 contextmenu varsayılanı açık. iPhone test edilmedi.
