@@ -60,6 +60,16 @@
       "guncel": "2026-12-28T06:42:26.034Z",
       "not": "Dil seçimi ve site haritası yayında, canlı dosyalar doğrulandı.",
       "sonraki": "Dizin durumunu takip et."
+    },
+    {
+      "id": "kg-satranc-online",
+      "oyun": "satranc-oyna",
+      "ajan": "Kuzgo Business",
+      "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
+      "durum": "test",
+      "guncel": "2026-12-28T11:26:00Z",
+      "not": "Özel V1 aday; iki tarayıcıda davet ve hamle doğrulaması geçti. Canlı değil.",
+      "sonraki": "Fiziksel PC/telefon, FIDE kuralları, kalıcı rekabet altyapısı ve görsel kalite."
     }
   ]
 }
