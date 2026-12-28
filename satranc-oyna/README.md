@@ -1,4 +1,6 @@
-# Kuzgun Satranç — V2 özel aday
+# Kuzgun Satranç — V6 yerel özel aday
+
+**17:23 TRT, 28 Aralık 2026 — V4–V6 eklentileri aşağıdaki sürüm bölümlerinde.** Şimdiki aday yerel Node sunucusudur; mevcut özel internet V3 ve canlı portal değişmez. V2/V3 tarihsel notları korunmuştur; V4–V6 ile tamamlanmış özelliklerde güncel bölüm esas alınır.
 
 Görev kg-satranc-online. Ayrı aday, üretim değil. Node 24+ gerekir (yerleşik node:sqlite). `CHESS_DB=./kuzgun-test.sqlite node server.mjs`, tarayıcı: http://127.0.0.1:8080. Bu adres yalnız aynı cihazda çalışır. İki farklı tarayıcı/özel pencere aç; puansız arkadaş masasında daveti gir veya iki ayrı misafirle puanlı deneme eşleştirmesini kullan. CHESS_DB verilmezse bellekte çalışır. Dosyalı test veri tabanı yeniden başlatılınca korunur; özel test dosyasını depoya ekleme.
 ## V2
