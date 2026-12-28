@@ -1,4 +1,6 @@
-# Kuzgun Satranç — V6 yerel özel aday
+# Kuzgun Satranç — V10 yerel özel aday
+
+**V10: mobil 3D kontrol, Kuzey Kalesi, mod seçimi, ses ve sonuç düzeni. [V10 kalite ve test notu](V10-KALITE.md).** V9.1 ve canlı özel Site değişmedi.
 
 **17:23 TRT, 28 Aralık 2026 — V4–V6 eklentileri aşağıdaki sürüm bölümlerinde.** Şimdiki aday yerel Node sunucusudur; mevcut özel internet V3 ve canlı portal değişmez. V2/V3 tarihsel notları korunmuştur; V4–V6 ile tamamlanmış özelliklerde güncel bölüm esas alınır.
 

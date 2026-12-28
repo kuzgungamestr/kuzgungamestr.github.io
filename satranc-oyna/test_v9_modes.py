@@ -23,8 +23,10 @@ with sync_playwright() as p:
  tap(a,'e4');moves(a,1);moves(z,1)
  z.locator('[data-square=d7]').click();z.locator('[data-square=d5]').click();moves(z,2);moves(a,2)
  tap(a,'e4');assert 'selected' in a.locator('[data-square=e4]').get_attribute('class')
- tap(a,'d5');moves(a,3);moves(z,3);a.wait_for_function("document.querySelector('#board3d').dataset.cinematic === 'true'",timeout=10000)
- print('actual capture scene signal observed');a.screenshot(path='/tmp/kuzgo-v9-duel.png')
+ a.evaluate("""()=>{window.actualCaptureSeen=false;let stage=document.querySelector('#board3d');new MutationObserver(()=>{if(stage.dataset.cinematic==='true')window.actualCaptureSeen=true}).observe(stage,{attributes:true,attributeFilter:['data-cinematic']})}""")
+ tap(a,'d5');moves(a,3);moves(z,3);a.wait_for_function("window.actualCaptureSeen===true",timeout=15000)
+ print('actual capture scene signal observed');
+ if a.locator('#board3d').get_attribute('data-cinematic')=='true':a.screenshot(path='/tmp/kuzgo-v9-duel.png')
  if a.locator('#battleSkip').is_visible():a.locator('#battleSkip').click()
  a.wait_for_function("document.querySelector('#board3d').dataset.cinematic === 'false'")
  assert a.locator('#moves').inner_text()==z.locator('#moves').inner_text()

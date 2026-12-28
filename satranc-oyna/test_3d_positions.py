@@ -20,7 +20,7 @@ with sync_playwright() as p:
    ['vezir alma','4k3/8/4p3/4Q3/8/8/8/4K3 w - - 0 1','Qxe6'],
    ['şah alma','8/4k3/8/4p3/4K3/8/8/8 w - - 0 1','Kxe5']
   ];
-  for(const [name,fen,move] of cases){let g=new Chess(fen);v.sync(state(g,name));check(g,name+' başlangıç');let m=g.move(move);v.sync(state(g,name,m));if(stage.dataset.animating!=='true')throw Error(name+' animation did not start');v.skip();check(g,name+' bitiş');g.undo();v.sync(state(g,name));check(g,name+' geri inceleme')}
+  for(const [name,fen,move] of cases){let g=new Chess(fen);v.sync(state(g,name));check(g,name+' başlangıç');let before=stage.dataset.renderCount;v.sync(state(g,name));if(stage.dataset.renderCount!==before)throw Error(name+' repeated identical state redraw');let m=g.move(move);v.sync(state(g,name,m));if(stage.dataset.animating!=='true')throw Error(name+' animation did not start');v.skip();check(g,name+' bitiş');g.undo();v.sync(state(g,name));check(g,name+' geri inceleme')}
   v.dispose();stage.remove();return tested;
  }''')
  print('PASS',len(result),'renderer position checks:',', '.join(result))
