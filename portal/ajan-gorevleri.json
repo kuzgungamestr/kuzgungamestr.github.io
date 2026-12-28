@@ -56,10 +56,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "SEO ve dil seçimi",
-      "durum": "onay",
-      "guncel": "2026-12-28T06:29:34.002Z",
-      "not": "Dil ve site haritası testleri geçti.",
-      "sonraki": "Yayın onayı"
+      "durum": "bitti",
+      "guncel": "2026-12-28T06:42:26.034Z",
+      "not": "Dil seçimi ve site haritası yayında, canlı dosyalar doğrulandı.",
+      "sonraki": "Dizin durumunu takip et."
     }
   ]
 }
