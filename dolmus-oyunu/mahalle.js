@@ -27,7 +27,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>held.delete(e.code));
 function show(name){
  clear();mode=name;document.querySelectorAll('section').forEach(b=>b.hidden=b.id!==name);
- if(name!=='play')window.Ses?.dongu(null);
+ if(name!=='play'){window.Ses?.dongu(null);MaviSes.stop()}
  window.KuzgunMusic?.setActive(name!=='settings');
 }
 function pause(){if(mode==='play'){settings(true)}else clear()}
@@ -89,8 +89,8 @@ function update(cmd){
  const events=M.step(s,cmd);
  for(const e of events){
   switch(e){
-   case 'door':sound('door');clear();break;
-   case 'close':sound('doorClose');break;
+   case 'door':MaviSes.hiss();sound('door');clear();break;
+   case 'close':MaviSes.hiss();sound('doorClose');break;
    case 'guest':sound('gakMerak');message('Kuzgo haber verdi! Atkılı yolcu sırada.');break;
    case 'missed':message('Durak kaçtı · Sıradakine yetiş');break;
    case 'brake':case 'traffic':case 'bump':
@@ -142,7 +142,7 @@ function frame(now){
   bank+=dt;
   while(bank>=M.DT&&mode==='play'){update(cmd);bank-=M.DT}
   if(mode==='play'){
-   hud(cmd);
+   hud(cmd);MaviSes.run(s,cmd);
    if(now>engine){engine=now+170;window.Ses?.dongu('idle',.85+s.speed*.038,.45)}
   }
  }else bank=0;
