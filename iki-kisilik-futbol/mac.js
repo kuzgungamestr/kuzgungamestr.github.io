@@ -84,7 +84,7 @@ function down(id,i,a,b){
 }
 function up(id){const q=pressed.get(id);pressed.delete(id);if(q?.b&&![...pressed.values()].some(x=>x.b===q.b))q.b.classList.remove('held')}
 const keys={ArrowLeft:[0,'left'],ArrowRight:[0,'right'],ArrowUp:[0,'jump'],Space:[0,'shoot'],KeyA:[1,'left'],KeyD:[1,'right'],KeyW:[1,'jump'],KeyF:[1,'shoot']};
-window.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{if(app.hasAttribute('inert'))return;
  if(e.ctrlKey||e.metaKey||e.altKey||box.open||scene!=='play')return;
  if(e.repeat){if(keys[e.code])e.preventDefault();return}
  if(e.code==='Escape'){e.preventDefault();pause();return}
@@ -134,5 +134,8 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 window.HrafelGameSession?.watch(()=>({phase:scene==='home'?'menu':scene==='play'?(paused?'pause':'play'):'result',mode:mode==='duo'?'duo':mode==='cup'?'cup':'solo',stage:mode==='cup'?round+1:1,active:scene==='play'&&!paused&&s.phase==='play',turnBased:false}));
-prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');
+window.KuzgunAcilis?.({
+ app, images:[...A.images,...app.querySelectorAll('img')],
+ start:()=>{prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');}
+});
 })();

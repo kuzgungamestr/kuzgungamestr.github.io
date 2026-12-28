@@ -99,5 +99,5 @@ function draw(s,now){
  for(let q of bits){q.x+=q.v*dt;q.w-=1060*dt;q.y+=q.w*dt;q.life-=dt;c.save();c.translate(q.x,-q.y);c.rotate(q.life*11);c.globalAlpha=Math.min(1,Math.max(0,q.life*4));c.fillStyle=q.col;c.fillRect(-q.r,-q.r,2*q.r,3*q.r);c.restore()}bits=bits.filter(q=>q.life>0&&q.y>-80);
  c.restore();if(flash>0&&!reduce){c.fillStyle='rgba(255,235,155,'+flash*.65+')';c.fillRect(0,0,w,h);flash-=dt}
 }
-return {draw,event,reset(){trail=[];bits=[];net=[0,0];flash=shake=0}}
+return {images:[bg,...heads,bird],draw,event,reset(){trail=[];bits=[];net=[0,0];flash=shake=0}}
 })();

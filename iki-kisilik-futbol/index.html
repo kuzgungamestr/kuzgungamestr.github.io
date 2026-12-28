@@ -1,7 +1,48 @@
 <!doctype html><html lang="tr" data-sound-profile="football"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#322641"><title>İki Kişilik Futbol Oyunu – Mahalle Maçı | Kuzgun Oyun</title><meta name="description" content="Ankara sokaklarında teke tek futbol. Vole vur, kafa golü at, arkadaşınla aynı cihazda oyna veya üç turlu Mahalle Kupası’na katıl."><link rel="canonical" href="https://kuzgungames.com.tr/iki-kisilik-futbol/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="derbi.css?v=42"><meta property="og:title" content="Mahalle Maçı | İki kişilik futbol"><meta property="og:description" content="Ankara’da gün batımı, son top ve mahalle kupası!"><meta property="og:image" content="https://kuzgungames.com.tr/iki-kisilik-futbol/paylasim-v3.jpg"><meta property="og:url" content="https://kuzgungames.com.tr/iki-kisilik-futbol/"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mahalle Maçı","url":"https://kuzgungames.com.tr/iki-kisilik-futbol/","inLanguage":"tr","isAccessibleForFree":true}</script><link rel="alternate" hreflang="tr" href="https://kuzgungames.com.tr/iki-kisilik-futbol/"><link rel="alternate" hreflang="en" href="https://kuzgungames.com.tr/en/iki-kisilik-futbol/"><link rel="alternate" hreflang="x-default" href="https://kuzgungames.com.tr/iki-kisilik-futbol/"><link rel="stylesheet" href="/portal/language.css"><script defer src="/portal/language.js"></script>
 <link rel="preload" href="ankara.webp" as="image"><link rel="stylesheet" href="/portal/game-touch.css?v=1"></head>
 <body>
-<main id="app" data-scene="home">
+<style>
+#kg-open{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 48%,#28366b,#10152e 76%);color:#fff6df;text-align:center;font:700 15px 'Kuzgun Text',system-ui;transition:opacity .16s ease-out;padding:12px}
+#kg-open.kg-ready{opacity:0}
+#kg-open .pitch{position:absolute;inset:6%;border:2px solid #bcd2ff14;border-radius:14px;pointer-events:none}
+#kg-open .pitch:before,#kg-open .pitch:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:2px;background:#bcd2ff12}
+#kg-open .pitch:after{width:min(62vw,65vh);height:min(62vw,65vh);border:2px solid #bcd2ff14;background:none;border-radius:100%}
+#kg-open>*:not(.pitch){position:relative}
+#kg-open small{letter-spacing:3px;color:#b2c5ec;font-size:11px}
+#kg-open strong{font:700 clamp(28px,min(9vw,7vh),55px)/1.1 'Kuzgun Display',system-ui;text-shadow:0 4px #111631}
+#kg-open em{color:#ffcc46;font-style:normal}
+#kg-open .ball{margin:clamp(12px,4vh,35px) 0 0;width:min(22vw,14vh,105px);height:auto;fill:#fff7df;stroke:#121a37;stroke-width:3;animation:kg-ball .65s ease-in-out infinite alternate}
+#kg-open .shadow{width:min(20vw,13vh,93px);height:9px;margin:4px 0 clamp(15px,3vh,24px);border-radius:50%;background:#0a113283;animation:kg-shadow .65s ease-in-out infinite alternate}
+#kg-open progress{appearance:none;display:block;border:0;background:#0d1630;border-radius:12px;width:min(66vw,280px);height:10px;overflow:hidden;margin:23px auto 12px;accent-color:#ffcd45}
+#kg-open progress::-webkit-progress-bar{background:#0d1630}
+#kg-open progress::-webkit-progress-value{background:#ffcc46;border-radius:10px}
+#kg-open progress::-moz-progress-bar{background:#ffcc46}
+#kg-open [hidden]{display:none}
+#kg-open button{margin-top:16px;min-height:46px;padding:8px 20px;background:#ffce46;color:#121832;border-radius:14px}
+#kg-open a{margin-top:12px;padding:12px;color:#c3d1f7;font-size:14px}
+@keyframes kg-ball{to{transform:translateY(-13%) rotate(24deg)}}
+@keyframes kg-shadow{to{transform:scaleX(.71);opacity:.45}}
+@media(prefers-reduced-motion:reduce){#kg-open,#kg-open *{animation:none!important;transition:none!important}}
+@media(max-height:425px){#kg-open progress{margin:13px auto 8px}#kg-open .ball{width:46px}#kg-open button{margin-top:7px}#kg-open a{margin-top:0}}
+</style>
+<div id="kg-open" data-kg-loading>
+ <div class="pitch"></div>
+ <small>KUZGUN GAMES</small>
+ <svg class="ball" aria-hidden="true" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="47"/>
+  <path d="M9 69Q68 97 94 38Q99 76 70 91Q32 108 9 69" fill="#adc4db" stroke="none"/>
+  <path d="M50 34 66 46 60 64 40 64 34 46Z M36 6 50 15 64 6Q50 1 36 6 M5 35 20 37 17 20Z M95 35 80 37 83 20Z M14 80 25 80 33 92Z M86 80 75 80 67 92Z" fill="#151f40"/>
+  <path d="M50 34V15M34 46 20 37 5 55M66 46 80 37 95 55M40 64 25 80M60 64 75 80" fill="none"/>
+ </svg>
+ <div class="shadow"></div>
+ <strong>Mahalle <em>Maçı</em></strong>
+ <progress aria-label="Hazırlanan oyun kaynakları"></progress>
+ <span role="status">Saha hazırlanıyor…</span>
+ <button type="button" hidden>Tekrar dene</button>
+ <a href="/">Oyun salonuna dön</a>
+</div>
+<script src="/portal/acilis/hazir.js?v=43" onerror="const box=document.getElementById('kg-open');box.querySelector('[role=status]').textContent='Oyun yüklenemedi.';const b=box.querySelector('button');b.hidden=false;b.onclick=()=>location.reload()"></script>
+<main inert aria-busy="true" id="app" data-scene="home">
 <div id="sky"></div>
 <canvas id="arena" aria-label="Sol kale mavi, sağ kale kırmızı"></canvas>
 <header>
@@ -29,4 +70,4 @@
 <div id="audio" hidden><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button><label>Müzik seviyesi<input type="range" min="0" max="100" data-music-volume></label></div>
 </dialog></main>
 <script src="/portal/audio-profiles.js?v=182"></script><script>{const p=window.KuzgunAudioProfiles;window.KuzgunAudioProfiles=Object.freeze({...p,football:{...p.football,music:'tribun.mp3',loop:[0,64]}})}</script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script>
-<script src="derbi.js?v=42"></script><script src="saha.js?v=42"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script src="mac.js?v=42"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
+<script src="derbi.js?v=42"></script><script src="saha.js?v=acilis43"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script src="mac.js?v=acilis43"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
