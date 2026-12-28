@@ -34,12 +34,12 @@
     {
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
-      "ajan": "Astra (devir kabulü bekliyor)",
+      "ajan": "Codex",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
-      "durum": "takildi",
-      "guncel": "2026-12-28T09:08:00+03:00",
-      "not": "İlk prototip ve testler hazır; Astra’ya devir istendi, kabul doğrulanmadı.",
-      "sonraki": "Astra kendi oturumundan devri kabul edip aynı aday dalında devam eder."
+      "durum": "test",
+      "guncel": "2026-12-28T06:59:56Z",
+      "not": "Adayda beş hat ve 28 durak Chromium’da tamamlandı. Yayın yapılmadı.",
+      "sonraki": "Bağımsız oyuncu ve fiziksel iPhone testi, ardından yayın değerlendirmesi."
     },
     {
       "id": "kg-oyun-ogreticileri",
