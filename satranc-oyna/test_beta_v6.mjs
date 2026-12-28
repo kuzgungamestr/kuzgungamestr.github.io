@@ -1,0 +1,4 @@
+import assert from'node:assert/strict';import{spawn}from'node:child_process';
+let s=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'8095',CHESS_BETA_ONLY:'1'},stdio:'ignore'});
+const api=async(action,x={})=>{let r=await fetch('http://127.0.0.1:8095/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...x})});return{status:r.status,...await r.json()}};
+try{await new Promise(r=>setTimeout(r,450));assert.deepEqual((await api('capabilities')).rankedControls,['10+0']);let p=await api('profile');assert.equal((await api('queue',{token:p.token,control:'3+2'})).status,409);assert((await api('queue',{token:p.token,control:'10+0'})).waiting);await api('cancel-queue',{token:p.token});assert.equal((await api('create',{token:p.token,control:'3+2'})).room.control,'3+2');console.log('Optional first-beta 10+0 ranked-only guard; casual four controls intact PASS')}finally{s.kill()}

@@ -30,7 +30,7 @@ try:
   a.locator('#reviewFindings article button').nth(1).click();assert 'daha iyi bir hamle' in a.locator('#reviewProgress').inner_text()
   assert any('.wasm' in x for x in engine)
   a.screenshot(path='v5-coach-mobile.png',full_page=True)
-  a.locator('#resultHome').click();a.locator('#profileOpen').click();assert 'Elo -12' in a.locator('#profileHistory').inner_text();a.locator('#profileClose').click()
+  a.locator('#resultHome').click();a.locator('#profileOpen').click();a.wait_for_function("document.querySelector('#profileHistory').textContent.includes('Elo -12')");assert 'Elo -12' in a.locator('#profileHistory').inner_text();a.locator('#profileClose').click()
   a.locator('#practice').click();a.locator('[data-skill="0"]').click();a.locator('[data-square=e2]').click();a.locator('[data-square=e4]').click();a.wait_for_function("document.querySelectorAll('#moves span').length===2",timeout=15000);assert 'Kuzgo' in a.locator('#coachText').inner_text()
   a.screenshot(path='v5-bot-mobile.png');assert not errors,errors
   print('300 puzzle subset, real mate puzzle saved, opening, real local Stockfish graded bot, PGN actual download, real UCI full review and retry, no live ranked engine PASS')

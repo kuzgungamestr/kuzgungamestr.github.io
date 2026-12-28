@@ -13,14 +13,16 @@ export function archiveMatch(data,r){
  for(let c of ['w','b']){
   let p=data.players[r.players[c]],other=data.players[r.players[c==='w'?'b':'w']];if(!p)continue;
   p.history??=[];if(p.history.some(h=>h.id===r.id))continue;
-  p.history.unshift({id:r.id,opponentId:other?.id||null,opponent:other?.alias||'Eski misafir',seat:c,control:r.control||'10+0',ranked:r.ranked,rated:!!r.result.rating,at:r.result.at,result:r.result.winner===null?'draw':r.result.winner===c?'win':'loss',reason:r.result.reason,delta:r.result.rating?.[c]??null,ratingReason:r.result.ratingReason||null,moves:r.moves.map(m=>({...m}))});
+  p.history.unshift({id:r.id,opponentId:other?.id||null,opponent:other?.alias||'Eski misafir',seat:c,control:r.control||'10+0',ranked:r.ranked,tournament:r.tournamentId||null,rated:!!r.result.rating,at:r.result.at,result:r.result.winner===null?'draw':r.result.winner===c?'win':'loss',reason:r.result.reason,delta:r.result.rating?.[c]??null,ratingReason:r.result.ratingReason||null,moves:r.moves.map(m=>({...m}))});
   p.history=p.history.slice(0,HISTORY_LIMIT);
  }
 }
 export function publicHistory(p){return (p.history||[]).map(({opponentId,...h})=>h)}
 export function eraseProfileReferences(data,id){
  for(const p of Object.values(data.players)){for(const h of p.history||[]){if(h.opponentId===id){h.opponentId=null;h.opponent='Silinmiş misafir'}}if(p.friends) p.friends=p.friends.filter(x=>x!==id)}
+ for(const [key,req] of Object.entries(data.friendInvites||{}))if(req.from===id||req.to===id)delete data.friendInvites[key];
  for(const [key,req] of Object.entries(data.friendRequests||{}))if(req.from===id||req.to===id)delete data.friendRequests[key];
+ for(const key of Object.keys(data.refunds||{}))if(key.endsWith(':'+id))delete data.refunds[key];
  for(const [key,t] of Object.entries(data.transfers||{}))if(t.player===id)delete data.transfers[key];
  for(const [key,r] of Object.entries(data.reports||{}))if(r.reporter===id||r.subject===id)delete data.reports[key];
  for(const club of Object.values(data.clubs||{})){club.members=club.members.filter(x=>x!==id);if(club.owner===id)club.owner=club.members[0]||null}

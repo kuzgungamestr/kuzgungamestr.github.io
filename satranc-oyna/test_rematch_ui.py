@@ -10,7 +10,7 @@ try:
    pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080')
   a.locator('#create').click();a.locator('#roomCode').wait_for();code=a.locator('#roomCode').inner_text().split(': ')[1];z.locator('#invite').fill(code);z.locator('#join').click();a.wait_for_timeout(1600)
   a.locator('[data-square=e2]').click();a.locator('[data-square=e4]').click();z.wait_for_timeout(1600);z.locator('[data-square=e7]').click();z.locator('[data-square=e5]').click();a.wait_for_timeout(1600)
-  a.on('dialog',lambda d:d.accept());a.locator('#resign').click();a.locator('#result').wait_for();z.locator('#result').wait_for()
+  a.on('dialog',lambda d:d.accept());a.locator('#matchToggle').click();a.locator('#resign').click();a.locator('#result').wait_for();z.locator('#result').wait_for()
   a.locator('#rematch').click();a.wait_for_timeout(350);assert 'Rövanş önerildi' in a.locator('#resultDetail').inner_text()
   # Deliberate visibility simulation only; not a physical device test.
   a.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})")
