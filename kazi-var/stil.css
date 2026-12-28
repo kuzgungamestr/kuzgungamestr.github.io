@@ -12,3 +12,33 @@
 .result-quip{color:#f6d8a0!important;font-size:14px!important;font-weight:700}.mark{white-space:nowrap;min-width:0;padding:7px 6px}@media(max-width:350px){.mark{font-size:11px;padding:6px 4px}.result-quip{font-size:12px!important}.result-body{gap:5px}}
 
 @media(orientation:landscape) and (max-height:550px){#app.duel-mode .choices{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:8px;padding:8px}.duel-mode .upgrade-row{display:grid;gap:5px;align-content:start}.duel-mode .upgrade-row .upgrade-choice{min-height:56px;padding:6px 8px;font-size:16px;white-space:normal}.duel-mode .upgrade-choice small{font-size:11px;line-height:1.1}.duel-mode .upgrade-row h3{font-size:15px;margin:0}}
+
+/* Kazı Var V2 — dusk palette, readable controls on small touchscreens. */
+:root{--ink:#1b1935;--panel:#2a2647;--gold:#ffe064;--cream:#fff2d5;--dim:#d8cccf}
+body{background:#131426}
+#app{background:var(--ink);max-width:430px}
+.menu-world{background:#302c68;height:clamp(295px,49dvh,420px)}
+.menu-world h1{color:#fff0c0;text-shadow:0 4px #50365d,0 6px #231d46;font-size:clamp(51px,13vw,70px);padding-top:52px}
+.menu-world p{color:#fff0cf;text-shadow:0 2px #292141}
+.menu-buttons{gap:9px;padding:10px 16px 16px}
+.big{background:#393456;box-shadow:inset 0 -5px #292641;border-radius:14px}
+.big.primary{box-shadow:inset 0 -5px #c99b26}
+.round{background:#211c3de8}
+.controlbar{background:#1b1935fa;border-top:1px solid #6f5368}
+.goal{background:#47364d;border:1px solid #87614b}
+.goal.done{border-color:#97d2a4}
+.action.fragile{background:#d37b58;color:#21152a;box-shadow:inset 0 -5px #a65642;font-size:18px!important}
+.legacy-resume{background:#44354f;min-height:44px;font-size:15px}
+.museum{background:#26223f}
+.museum-slot{background:#393149;border:1px solid #574657}
+.result-body,.choices{background:#211d38}
+@media(orientation:portrait){body[data-view=play] #app:not(.duel){max-width:min(100%, calc((100dvh - 76px) * .63), 430px)}body[data-view=play] #app:not(.duel) .top{position:absolute;left:8px;right:8px}.top{left:max(8px,calc(50vw - 207px));right:max(8px,calc(50vw - 207px))}.duel .top{left:8px;right:8px}.menu-world canvas{top:-7px}.gear-chip{background:#201b38e0}}
+@media(max-width:350px){.menu-world h1{font-size:49px}.menu-world{height:clamp(270px,46dvh,340px)}.menu-buttons{gap:8px;padding:9px 12px}.action.fragile{font-size:16px!important}}
+@media(orientation:landscape) and (max-height:550px){#app{max-width:none}.menu-world{height:100dvh}.menu-world h1{font-size:42px}.controlbar{border:0}.top{left:8px;right:8px}}
+.mastery{background:#25233f;border:1px solid #544766;border-radius:12px;padding:8px;display:grid;gap:6px;text-align:left}
+.mastery-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;align-items:center;color:#d6c4c7;padding:4px 6px;border-radius:7px;font-size:12px}
+.mastery-row strong{font-size:13px;color:#ffe0a1}
+.mastery-row small{font-size:11px}
+.mastery-row.done{background:#29504f;color:#e0efdb}
+.mastery-row.done strong{color:#c1f5d4}
+.mastery p{font-size:12px!important;color:#ffe064}

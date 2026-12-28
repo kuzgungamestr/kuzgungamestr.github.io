@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const box=vm.createContext({console});box.window=box;for(const f of ['eserler.js','motor.js','kayit.js','motor-v2.js','kayit-v2.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),box,{filename:f});
+const {KaziMotor:M,KaziEser:A,KaziKayit:S}=box,L=M.legacy,LS=S.legacy;
+const map=new Map(),mem={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)},date='2026-12-28',a=L.game(L.dailySeed(date),{mode:'daily'}),b=M.game(M.dailySeed(date),{mode:'daily'});
+assert.equal(a.v,1);assert.equal(b.v,2);a.score=900;a.all=[A.ALL[0].id];LS.record(mem,'daily',date,[a]);LS.saveDraft(mem,'daily',date,[a]);
+const legacyRaw=mem.getItem(LS.key);assert.equal(S.loadDraft(mem,date,'daily').boards[0].v,1);
+b.score=1100;b.all=[A.ALL[1].id];S.saveDraft(mem,'daily',date,[b]);assert.equal(S.loadDraft(mem,date,'daily').boards[0].v,2);assert.equal(S.legacyDraft(mem,date).boards[0].v,1);
+S.addFind(mem,'daily',[b]);S.record(mem,'daily',date,[b]);assert.equal(mem.getItem(LS.key),legacyRaw);assert.equal(S.read(mem).museum.length,2);assert.equal(S.read(mem).legacyDays[date].first,900);assert.equal(S.read(mem).days[date].first,1100);
+assert.equal(S.target(a.seed,'k1-900').score,900);assert.equal(S.target(b.seed,'k2-1100').score,1100);assert.equal(S.target(a.seed,'k2-900'),null);assert.equal(M.game(a.seed).v,1);assert.equal(M.game(b.seed).v,2);
+const before=JSON.stringify([...map]);for(const x of [a,b]){S.addFind(mem,'challenge',[x]);S.saveDraft(mem,'challenge',date,[x]);S.record(mem,'challenge',date,[x]);}assert.equal(JSON.stringify([...map]),before);
+const bad=S.pack(b);bad.reelSpeed=-20;assert.equal(S.restore(bad),null);const blocked={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};assert.equal(S.read(blocked).museum.length,0);assert.equal(S.saveDraft(blocked,'daily',date,[b]),false);
+const p=M.game(b.seed);M.action(p);M.step(p,.3);const saved=S.restore(S.pack(p));assert(saved);M.step(p,.7);M.step(saved,.7);assert.equal(p.len,saved.len);assert.equal(p.phase,saved.phase);assert.equal(p.reelSpeed,saved.reelSpeed);
+console.log('Browser script-order compatibility: independent v1/v2 dates, museum union, old draft and links, challenge isolation, storage failures, mid-cast restore PASS');
+const pr=M.game('kazi-p2-00000042',{mode:'practice'}),du=M.game('kazi-p2-00000042',{mode:'duel'});S.saveDraft(mem,'practice',date,[pr]);S.saveDraft(mem,'duel',date,[du,M.game(du.seed,{mode:'duel'})]);S.saveDraft(mem,'daily',date,[b]);
+pr.score=2000;pr.status='done';pr.stats.finds=18;pr.stats.goals=15;pr.stats.rocks=5;S.record(mem,'practice',date,[pr]);assert.equal(S.loadDraft(mem,date,'practice'),null);assert(S.loadDraft(mem,date,'daily'));assert(S.loadDraft(mem,date,'duel'));assert.equal(S.read(mem).seedBests[pr.seed],2000);assert.equal(S.read(mem).medals.length,3);pr.score=100;S.record(mem,'practice',date,[pr]);assert.equal(S.read(mem).seedBests[pr.seed],2000);
+console.log('Independent drafts, persistent mastery awards, seed personal best never lowered PASS');

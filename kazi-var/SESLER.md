@@ -20,3 +20,6 @@ Yeni müzik üretilmez. Kazının havası: akşamüstü mahalle, sıcak ve harek
 | cikrik | Çekiş sırasında, ağırlıkla değişen hız | Gerçek büyük ip makarası, 3,1 s çapraz geçişli döngü |
 | gak, gakMerak, gakSevin, gakKiz, kanat | Kuzgo görünür, çalar, yakalanır | Sitedeki hazır karga kayıtları |
 Kaynak sayfaları CC0 olarak ayrı ayrı kontrol edildi; araç ölçümleri ve kaynaklar portal/tools/sesler/kazi.json ve portal/audio/SOURCES.md. Müzik yok, yeni müzik uydurulmadı. Gerçek kayıtların kesitleri dışında ses üretilmedi. 
+
+## V2 adayı
+Aynı iki doğrulanmış MP3 paketi kullanılır; ortak Ses motoruna veya diğer oyunlara dokunulmadı. Kancanın gerçek temasında taş ya da eşya kaydı, hafif temasta küçük perde farkı duyulur. Çıkrığın hızı artık motorun anlık çekiş hızına bağlanır; ağırlık arttığında ses seviyesi kademeli artar. Kazı duraklatıldığında, menüye dönüldüğünde veya sayfa gizlendiğinde döngü kesilir. Yeni müzik/sentezlenen kayıt yok. İki MP3 dosyası ffprobe ile okunabildi (20,48 s ve 13,06 s); tarayıcı hoparlöründe dinleme testi yapılmadı.
