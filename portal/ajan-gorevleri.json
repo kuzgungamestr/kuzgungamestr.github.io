@@ -67,9 +67,9 @@
       "ajan": "Kuzgo Business",
       "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
       "durum": "test",
-      "guncel": "2026-12-28T12:20:00Z",
-      "not": "Özel internet test alanı açık; uzak eşleştirme, Elo ve davet testleri geçti. Halka açık oyun değil.",
-      "sonraki": "Gerçek PC ve telefon oynanışı, FIDE/bağımsız QA ve görsel kalite."
+      "guncel": "2026-12-28T13:31:00Z",
+      "not": "V3 ayrı aday: 15 ders + yardımsız tekrar, gerçek Stockfish, 4 süre, sahne/ses ve yerel QA geçti. Özel internet V2 test alanı sabit.",
+      "sonraki": "Gerçek PC/telefon ve gönüllü test; güvenlik/fair-play, yük testi ve özel V3 geçiş onayı."
     }
   ]
 }
