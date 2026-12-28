@@ -1,23 +1,107 @@
-/* First vertical slice: deterministic fictional minibus stop; no global records. */
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DolmusAday=api})(typeof globalThis==='object'?globalThis:this,function(){
-const DT=1/60, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const ROUTE=[{at:80,board:2,leave:0,optional:false},{at:190,board:2,leave:1,optional:true},{at:280,board:0,leave:3,optional:false}];
-function create(){return {time:0,position:0,speed:0,lane:.35,accel:0,comfort:100,passengers:0,delivered:0,index:0,door:0,phase:'drive',served:0,missed:0,optional:false,events:[],lastGood:0}}
-function step(s,cmd={},dt=DT){if(s.phase==='done')return [];dt=clamp(Number.isFinite(dt)?dt:DT,0,.05);s.events=[];s.time+=dt;const event=x=>s.events.push(x),stop=ROUTE[s.index];
- if(!stop){s.phase='done';return s.events}
- if(s.phase==='boarding'){s.door=Math.min(1,s.door+dt*1.8);s.lastGood+=dt;if(s.lastGood>=1.8){const leave=Math.min(stop.leave,s.passengers);s.passengers-=leave;s.delivered+=leave;s.passengers=Math.min(8,s.passengers+stop.board+(stop.optional&&s.optional?1:0));s.served++;s.index++;s.phase=s.index===ROUTE.length?'done':'departing';s.lastGood=0;s.optional=false;event('boarded');if(s.phase==='done')event('finished')}return s.events}
- if(s.phase==='departing'){s.door=Math.max(0,s.door-dt*2.5);if(!s.door)s.phase='drive';return s.events}
- if(stop.optional&&Math.abs(stop.at-s.position)<36&&cmd.accept)s.optional=true;
- const prev=s.speed,desired=cmd.brake?-5.4:cmd.gas?2.6:-.65;const old=s.accel;
- s.accel+=clamp(desired-s.accel,-7*dt,7*dt);s.speed=clamp(s.speed+s.accel*dt,0,14);s.position+=s.speed*dt;
- const dir=Number(!!cmd.right)-Number(!!cmd.left);s.lane=clamp(s.lane+dir*dt*(.35+s.speed*.025),.1,.9);
- if(s.passengers){const harsh=Math.max(0,-s.accel-3.7)+Math.max(0,Math.abs(s.accel-old)/Math.max(dt,.001)-6)*.1;s.comfort=clamp(s.comfort-harsh*dt*2.5,0,100)}
- const delta=stop.at-s.position;
- if(cmd.door&&Math.abs(delta)<=5&&s.speed<.65&&s.lane>.65){s.phase='boarding';s.speed=0;s.accel=0;s.lastGood=0;event('door')}
- else if(cmd.door&&s.speed>.65)event('moving');
- if(delta<-9){s.missed++;s.index++;s.optional=false;event('missed');if(s.index===ROUTE.length){s.phase='done';event('finished')}}
- return s.events
+/* kg-dolmus-yenileme • metre, saniye. Simülasyon çizimden bağımsızdır. */
+(function(root,factory){
+ const api=factory();
+ if(typeof module==='object')module.exports=api;else root.DolmusAday=api;
+})(globalThis,function(){
+'use strict';
+const DT=1/60, CAP=8, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lines=[
+ ['Sabah pazarı','07.20','Fırın|Pazar|Saat Kulesi|Çarşı',[80,110,90,95],[2,2,3,0],'·TIS'],
+ ['Okul çıkışı','15.10','Okul|Park|Kütüphane|Spor Salonu|Mahalle',[72,120,95,125,100],[4,2,3,2,0],'·SITB'],
+ ['Aktarma saati','18.05','Eczane|Meydan|Köprü|Ulus|Gar|İstasyon',[85,98,115,106,120,95],[3,4,3,4,2,0],'STITBI'],
+ ['Son sefer','22.40','Hastane|Bakkal|Sinema|Kale|Depo|Garaj',[105,100,125,110,95,135],[3,2,4,3,3,0],'ITBIST'],
+ ['Pazar dönüşü','16.45','Pazar|Sağlık Ocağı|Postane|Han|Çeşme|Çınar|Meydan',[80,110,128,105,130,100,140],[4,4,5,4,5,4,0],'·TBSIBT']
+].map(([name,time,names,lengths,counts,traffic],id)=>{
+ let at=0;
+ const stops=names.split('|').map((name,i)=>{
+  const start=at;at+=lengths[i];
+  return {at,name,start,board:counts[i],optional:!!(counts[i]&&i%2),kind:traffic[i],lane:(id+i)%2?.76:.24,mark:start+lengths[i]*.43};
+ });
+ return {id,name,time,stops};
+});
+function create(id=0){
+ return {id:lines[id].id,time:0,position:0,speed:0,accel:0,lane:.35,index:0,comfort:100,people:[],delivered:0,
+  missed:0,served:0,exact:0,bonus:0,waiting:0,phase:'drive',door:0,optional:false,events:[],queue:[],elapsed:0,
+  faults:{brake:0,traffic:0,bump:0},hit:false,hard:false,blocked:false};
 }
-function finishedScore(s){return Math.round(s.served*100+s.delivered*30+s.comfort*2-s.missed*80)}
-return {DT,ROUTE,create,step,finishedScore}
+const current=s=>lines[s.id].stops[s.index];
+function road(s){
+ const a=current(s);if(!a)return {};
+ const t=(s.time+s.index*1.7)%7;
+ const car=a.start+23+4.1*s.elapsed;
+ return {delta:a.at-s.position,signal:a.kind==='I',red:a.kind==='I'&&t<3.8,t,
+  car:('TB'.includes(a.kind)&&car<a.at-12)?car:null,bump:'SB'.includes(a.kind),
+  warn:s.speed*.33+s.speed**2/8.4,can:s.speed<.45&&s.lane>=.65&&Math.abs(a.at-s.position)<=5,
+  offer:a.optional&&!s.optional&&a.at-s.position<60&&a.at-s.position>=-5};
+}
+function riders(s){
+ const a=current(s),last=lines[s.id].stops.length-1;
+ const list=s.people.filter(p=>p.to<=s.index).map(p=>({...p,out:true}));
+ const room=CAP-s.people.length+list.length;
+ const n=Math.min(room,a.board+Number(s.optional));
+ for(let i=0;i<n;i++){
+  const guest=s.optional&&i===0;
+  list.push({id:s.index*10+i,guest,to:Math.min(last,s.index+(guest?3:1+(i-Number(s.optional))%2)),out:false});
+ }
+ return list;
+}
+const walk=1.65, interval=1.05;
+function timing(s,i){return (s.elapsed-.48-i*interval)/walk}
+function step(s,c={},dt=DT){
+ if(s.phase==='done')return [];
+ dt=clamp(Number.isFinite(dt)?dt:DT,0,.05);
+ const a=current(s),r=road(s),ev=s.events=[],end=()=>{s.index++;s.elapsed=0;s.optional=s.blocked=s.hit=s.hard=false;
+  if(!current(s)){s.phase='done';ev.push('finished')}else s.phase='drive'};
+ s.time+=dt;s.elapsed+=dt;
+ if(s.phase==='boarding'){
+  s.door=Math.min(1,s.elapsed/.44);
+  for(let i=0;i<s.queue.length;i++){
+   const p=s.queue[i];if(p.done||timing(s,i)<1)continue;
+   p.done=true;
+   if(p.out){s.people=s.people.filter(q=>q.id!==p.id);s.delivered++;if(p.guest)s.bonus++}
+   else s.people.push({id:p.id,guest:p.guest,to:p.to});
+   ev.push('step');
+  }
+  if(s.elapsed>.7+Math.max(0,s.queue.length-1)*interval+(s.queue.length?walk:0)){
+   s.phase='closing';s.served++;s.elapsed=0;ev.push('close');
+  }
+  return ev;
+ }
+ if(s.phase==='closing'){s.door=Math.max(0,1-s.elapsed/.48);if(!s.door){s.queue=[];end()}return ev}
+ if(c.accept&&r.offer){s.optional=true;ev.push('guest')}
+ const dir=+!!c.right-+!!c.left,prev=s.position;
+ s.lane=clamp(s.lane+dir*dt*(.48+s.speed*.012),.1,.9);
+ const hurt=(type,n)=>{s.faults[type]++;s.comfort=Math.max(0,s.comfort-n);ev.push(type)};
+ const desired=c.brake?(c.gas?-6:-4.2):c.gas?2.9:-.86;
+ s.accel+=clamp(desired-s.accel,-18*dt,10*dt);
+ s.speed=clamp(s.speed+s.accel*dt,0,14);
+ if(!s.speed)s.accel=0;
+ if(c.brake&&s.speed>11&&!s.hard){s.hard=true;hurt('brake',s.people.length?6:3)}
+ if(!c.brake)s.hard=false;
+ s.position+=dt*s.speed;
+ const gap=r.car===null?Infinity:r.car-prev;
+ const behind=r.car!==null&&gap>=0&&Math.abs(s.lane-a.lane)<.32;
+ const wall=r.red&&prev<=a.mark-3?a.mark-3:behind?r.car-6:Infinity;
+ const limit=behind?4.1:0;
+ s.blocked=false;
+ if(s.position>=wall&&s.speed>=limit){
+  if(!s.hit&&s.speed>limit+2){s.hit=true;hurt('traffic',9)}
+  s.position=Math.max(prev,wall);s.speed=limit;s.accel=0;s.blocked=true;
+ }else if(wall-s.position>2)s.hit=false;
+ if(r.bump&&prev<a.mark&&s.position>=a.mark&&Math.abs(s.lane-(a.kind==='B'?1-a.lane:a.lane))<.32&&s.speed>5)hurt('bump',8);
+ const u=road(s);
+ if(c.door&&u.can){
+  s.speed=s.accel=s.elapsed=0;s.phase='boarding';s.queue=riders(s);
+  s.waiting+=a.board+Number(s.optional)-s.queue.filter(p=>!p.out).length;
+  if(Math.abs(u.delta)<=2)s.exact++;
+  ev.push('door');
+ }else if(u.delta < -5){s.missed++;ev.push('missed');end()}
+ else if(c.door)ev.push('locked');
+ return ev;
+}
+function finishedScore(s){
+ return Math.max(0,Math.round(s.served*100+s.delivered*30+s.comfort*2+s.exact*25+s.bonus*50-s.missed*110-s.waiting*15-s.time));
+}
+const stars=s=>!s.delivered?0:s.missed?1:s.comfort>=85&&s.exact>=Math.ceil(s.served/2)?3:2;
+return {lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
 });
