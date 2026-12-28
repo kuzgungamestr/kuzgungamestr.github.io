@@ -1,11 +1,11 @@
 {
-  "oyun": "fener-ve-poyraz",
+  "oyun": "dolmus-oyunu",
   "adimlar": [
-    "Fener ve Poyraz: kamera ve sahne yoğunluğu, gerçek iPhone ve gönüllü tekrar, görsel yayın kapısı.",
-    "Kazı Var: sıfırdan kanca/çıkrık, gerçek kazı fiziği ve yeni sahne.",
-    "Mahalle Dolmuşu: A’dan Z’ye yeni sürüş, yolcular ve duraklar.",
-    "Mahalle Maçı: A’dan Z’ye yeni sokak futbolu ve oynanış.",
-    "Şehir, Salkım, Tavla, Şekerci, Bilgi ve Mangala: PC uyarlamalarını tek tek doğrula.",
-    "Sonra tüm oyunlara etkileşimli başlangıç eğitimi: önce Mangala, Okey ve Tavla."
+    "Mahalle Dolmuşu: Astra devri kabul edince aynı aday dalında devam edecek.",
+    "Mobil ve PC oynanışını geliştirme; konfor, Kuzgo karşı hamlesi ve görsel kalite.",
+    "Gerçek tur, eski kayıt, ses ve SEO kontrolü; sekiz yayın ölçütü.",
+    "Kazı Var: Astra sorumluluğunda; Mahalle Maçı: diğer ajanın açık işi.",
+    "Şehir, Salkım, Tavla, Şekerci, Bilgi ve Mangala PC uyumu.",
+    "Başlangıç öğreticileri: Mangala, Okey, Tavla öncelikli."
   ]
 }

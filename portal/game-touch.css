@@ -1,0 +1,14 @@
+/* Game surfaces only. Keep native gestures, scrolling, zoom and keyboard focus unchanged. */
+body, button, button *, [role="button"], [role="button"] *, canvas {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+/* Keep text entry, accessible editing, and manual share-code copying available. */
+input, textarea, select, [contenteditable]:not([contenteditable="false"]),
+[contenteditable]:not([contenteditable="false"]) *, [data-kuzgun-selectable], [data-kuzgun-selectable] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default;
+}
+a[href]:not([role="button"]) { -webkit-touch-callout: default; }

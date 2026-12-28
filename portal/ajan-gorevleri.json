@@ -1,0 +1,65 @@
+{
+  "surum": 1,
+  "gorevler": [
+    {
+      "id": "kg-fener-v13-1",
+      "oyun": "fener-ve-poyraz",
+      "ajan": "V13.1 geliştiren ajan (teyit bekliyor)",
+      "baslik": "Fener ve Poyraz V13.1",
+      "durum": "bitti",
+      "guncel": "2026-12-28T08:43:00+03:00",
+      "not": "V13.1 rehberi yayında; canlı tarayıcı ve oyuncu teyitleri tamam.",
+      "sonraki": "Yeni geri bildirim olursa değerlendir."
+    },
+    {
+      "id": "kg-kazi-yenileme",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var — baştan sona yenileme",
+      "durum": "yapimda",
+      "guncel": "2026-12-28T07:53:42.585Z",
+      "not": "Astra kabul etti. Mevcut kayıtlar ve sesler korunarak ayrı aday dalında çalışılıyor.",
+      "sonraki": "390 genişlikte referanslar, sahne ve oynanış denemesi."
+    },
+    {
+      "id": "kg-mac-yenileme",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Diğer ajan",
+      "baslik": "Mahalle Maçı — baştan sona yenileme",
+      "durum": "takildi",
+      "guncel": "2026-12-28T01:24:44+03:00",
+      "not": "Başlayan ajan kullanım limitine ulaştı; paralel düzenleme yapılmaz.",
+      "sonraki": "Mevcut ajan kendi çalışmasını günceller veya açık devir alır."
+    },
+    {
+      "id": "kg-dolmus-yenileme",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Astra (devir kabulü bekliyor)",
+      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
+      "durum": "test",
+      "guncel": "2026-12-28T10:18:00+03:00",
+      "not": "Adayda 5 hat, 28 durak; motor ve tarayıcı bağımsız testleri geçti.",
+      "sonraki": "Aday geliştirici kimliği teyidi, görsel ve gerçek iPhone/oyuncu testi; yayınlanmadı."
+    },
+    {
+      "id": "kg-oyun-ogreticileri",
+      "oyun": "portal",
+      "ajan": "Kuzgo 2",
+      "baslik": "Oyun içi başlangıç öğreticileri",
+      "durum": "sirada",
+      "guncel": "2026-12-28T01:06:02+03:00",
+      "not": "Önce mevcut yenilemeler ve PC uyumu; Mangala/Okey/Tavla öncelikli.",
+      "sonraki": "Etkileşimli, atlanabilir öğreticiler; basit oyunlarda kısa ipucu."
+    },
+    {
+      "id": "kg-seo-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "SEO ve dil seçimi",
+      "durum": "bitti",
+      "guncel": "2026-12-28T06:42:26.034Z",
+      "not": "Dil seçimi ve site haritası yayında, canlı dosyalar doğrulandı.",
+      "sonraki": "Dizin durumunu takip et."
+    }
+  ]
+}
