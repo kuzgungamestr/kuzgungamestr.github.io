@@ -15,11 +15,11 @@ function check(language, path, expected, saved, agent='Browser') {
   assert.equal(!!window.kuzgunChangingLanguage,!!expected);
 }
 check('tr-TR','/',null);
-check('en-US','/','/en/');
-check('de','/?utm_source=x','/en/?utm_source=x');
-check('tr','/','/en/','en');
+check('en-US','/',null);
+check('de','/?utm_source=x',null);
+check('tr','/',null,'en');
 check('en','/',null,'tr');
-check('fr','/','/en/','blocked');
+check('fr','/',null,'blocked');
 check('fr','/?lang=tr',null,'blocked');
 check('en','/',null,null,'Googlebot/2.1');
 for(const path of ['/en/','/#gizlilik','/?oyun=refleks','/refleks-testi/','/en/tavla-oyna/','/fener-ve-poyraz/?oda=3#rota=solo-2-4500']) check('en',path,null);
