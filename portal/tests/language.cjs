@@ -71,3 +71,26 @@ for (const [html,lang,pathname] of [[tr,'tr','/'],[en,'en','/en/']]) {
   assert.equal(games.numberOfItems,games.itemListElement.length);
 }
 console.log('PASS TR/EN platform identity and catalogue metadata');
+
+// Check the four English game pages in PR #16 independently of their localized titles.
+const aliases = ['Kuzgun Games by Hrafel Studio', 'kuzgungames.com.tr'];
+assert.deepEqual(graph.find(n => n['@type'] === 'WebSite').alternateName, aliases);
+for (const slug of ['cati-kuryesi', 'fener-ve-poyraz', 'iki-kisilik-futbol', 'tavla-oyna']) {
+  const html = fs.readFileSync('en/' + slug + '/index.html', 'utf8');
+  const url = 'https://kuzgungames.com.tr/en/' + slug + '/';
+  const nodes = JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])['@graph'];
+  const site = nodes.find(n => n['@type'] === 'WebSite');
+  const page = nodes.find(n => n['@type'] === 'WebPage');
+  assert.deepEqual(site.alternateName, aliases, slug);
+  assert.equal(site.name, 'Kuzgun Oyun', slug);
+  assert.equal(site['@id'], 'https://kuzgungames.com.tr/#site', slug);
+  assert.equal(site.publisher['@id'], 'https://hrafel.com/#org', slug);
+  assert.equal(page.isPartOf['@id'], site['@id'], slug);
+  assert.equal(page.inLanguage, 'en', slug);
+  assert.equal(page.url, url, slug);
+  assert(html.includes('rel="canonical" href="' + url + '"'), slug);
+  const game = nodes.find(n => n['@id'] === page.mainEntity['@id']);
+  assert.deepEqual(game['@type'], ['VideoGame', 'WebApplication'], slug);
+  assert.equal(game.url, url, slug);
+}
+console.log('PASS English game site identity and canonical URLs');
