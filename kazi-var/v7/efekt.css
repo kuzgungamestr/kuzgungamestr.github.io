@@ -1,0 +1,19 @@
+/* V7 feedback: visual effects stay inside the field; never move hitboxes. */
+#dede{transform:translate(-50%,-98%) translate(var(--dede-x,0px),var(--dede-y,0px)) rotate(var(--dede-rot,0deg)) scale(var(--dede-sx,1),var(--dede-sy,1));transform-origin:50% 94%;will-change:transform}
+#dede[data-pose=braced]{filter:drop-shadow(2px 4px 4px #29160caa) saturate(1.05)}
+#kazifx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;border-radius:inherit;contain:layout paint}
+.kfx{position:absolute;left:var(--x);top:var(--y);pointer-events:none;will-change:transform,opacity;transform:translate(-50%,-50%);animation:kfx-ring .45s ease-out both;border-radius:50%;width:18px;height:18px;border:2px solid #ffd68b;box-shadow:0 0 10px #ffd18a77}
+.kfx.rock{border-color:#f7bd75;box-shadow:0 0 8px #c35f3b99;animation-duration:.35s}.kfx.water{border-color:#87ddff;box-shadow:0 0 20px #4dcaff88}.kfx.dust{background:#e1a06f4a;border-color:#f1b68c50;box-shadow:none;animation-duration:.6s}.kfx.gold{width:25px;height:25px;border-color:#ffe077;box-shadow:0 0 27px #ffb636;animation-duration:.65s}.kfx.gem{border-color:#b4f5ff;box-shadow:0 0 23px #3ce2ff;animation-duration:.67s}
+.kfx-spark{position:absolute;left:var(--x);top:var(--y);width:var(--size,5px);height:var(--size,5px);background:var(--tint,#ffe77a);box-shadow:0 0 7px var(--tint,#ffe77a);border-radius:1px;pointer-events:none;animation:kfx-spark .72s cubic-bezier(.11,.65,.34,1) both;transform:translate(-50%,-50%)}
+.kfx-spark.grit{box-shadow:none;border-radius:35%;animation:kfx-grit .48s ease-out both}
+@keyframes kfx-ring{0%{transform:translate(-50%,-50%) scale(.25);opacity:1}100%{transform:translate(-50%,-50%) scale(4.7);opacity:0}}
+@keyframes kfx-spark{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}65%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--ang));opacity:0}}
+@keyframes kfx-grit{0%{transform:translate(-50%,-50%) scale(.7);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--ang)) scale(.2);opacity:0}}
+#combo-flash{position:absolute;top:8%;left:50%;z-index:4;pointer-events:none;max-width:90%;text-align:center;white-space:nowrap;transform:translateX(-50%);padding:6px 16px;border-radius:9px;background:linear-gradient(150deg,#482213ee,#25172cd9);color:#ffec92;border:1px solid #ffcc62;font-size:clamp(13px,2vw,26px);font-weight:900;letter-spacing:.3px;text-shadow:0 2px #833916;box-shadow:0 0 24px #ffba0055;animation:kfx-combo 1.55s ease-out both}
+@keyframes kfx-combo{0%{opacity:0;transform:translateX(-50%) translateY(-9px) scale(.9)}14%{opacity:1;transform:translateX(-50%) scale(1.05)}83%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+.stage[data-impact=rock] #kazifx{animation:kfx-warm .23s ease-out}.stage[data-impact=reward] #kazifx{animation:kfx-shine .45s ease-out}.field-hud[data-reward=hit]>div:nth-child(2){animation:kfx-score .44s ease-out}
+@keyframes kfx-warm{0%{box-shadow:inset 0 0 36px #f29c4966}100%{box-shadow:inset 0 0 0 transparent}}
+@keyframes kfx-shine{0%{box-shadow:inset 0 0 26px #ffea9caa}100%{box-shadow:inset 0 0 0 transparent}}
+@keyframes kfx-score{0%{border-color:#fff29a;box-shadow:inset 0 0 20px #ffc52f55}100%{border-color:#8055393d;box-shadow:none}}
+#music-menu{min-height:34px;color:#efc47d}#music-menu[aria-pressed=false],#music-pause[aria-pressed=false]{color:#a89c93}
+@media(prefers-reduced-motion:reduce){#dede{will-change:auto;transform:translate(-50%,-98%)}.kfx,.kfx-spark{display:none}#combo-flash{animation:none!important}.stage[data-impact] #kazifx,.field-hud[data-reward]>*{animation:none!important}}
