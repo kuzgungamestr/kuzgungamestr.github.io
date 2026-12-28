@@ -67,9 +67,9 @@
       "ajan": "Kuzgo Business",
       "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
       "durum": "test",
-      "guncel": "2026-12-28T14:25:00Z",
-      "not": "V6 ayrı yerel aday hazır: profil, 300 taktik, koç, SSE, lobi, kulüp, turnuva ve mobil kontroller test edildi. Özel V3 sabit.",
-      "sonraki": "Ayrı özel V6 geçiş onayı, gerçek telefon/PC, uzak eşitleme/yük ve fair-play QA; halka açık yayın ayrı."
+      "guncel": "2026-12-28T14:50:00Z",
+      "not": "Özel V6 internet testi güncellendi; turnuva, davet, kulüp, Elo ve geçmiş uzak QA geçti, 300 taktik tarayıcıda açıldı. Halka açık değil.",
+      "sonraki": "Fiziksel telefon/PC gerçek maç ve bağlantı kopması; uzak realtime/yük ve adil oyun doğrulaması."
     }
   ]
 }
