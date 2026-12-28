@@ -1,0 +1,3 @@
+# Taktik verisi
+Kaynak: https://database.lichess.org/lichess_db_puzzle.csv.zst (Lichess database snapshot 2026-12-24, CC0 — https://database.lichess.org/). 10 tema × 3 zorluk × 10 pozisyon; popülerlik >=80, oynanış >=60, 700–2199 kaynak bulmaca puanı. Başlangıç FEN ve ilk rakip hamlesi, çözüm çizgisi, tema ve kaynak parti bağlantısı korunmuştur. Tüm 300 çizgi chess.js ile yasal hamleler olarak doğrulandı. Türkçe açıklama ve arayüz bağımsız; kaynak puanı bizim Elo veya yerel öğrenme ölçümü değildir. Kaynak olası tek çözümü, mat-1 için birden fazla doğru matı destekler. 
+SHA256 172e47c777a8f39e71638af866d520ad872bc4293e17670745f2efcc845ec1bd.
