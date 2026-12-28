@@ -52,5 +52,64 @@ body[data-view=menu] .board,body[data-view=menu] .square{touch-action:pan-y}
 .coordinates3d span{position:absolute;top:-7px;left:-4px;color:#f6dfaa;font:700 12px system-ui;text-shadow:0 1px 2px #000}
 #status3d{font-size:11px;color:#f2d8ab;margin:0 0 2px;line-height:1.35}
 @media(max-width:550px){.view3d-controls{gap:4px}.view3d-controls button{font-size:11px;padding:6px 7px;min-height:38px}.coordinates3d span{font-size:10px}}
-.battle-caption{position:absolute;right:8px;top:8px;width:38%;z-index:2;pointer-events:none;color:#ffdfa1;background:#111e2ac9;border:1px solid #c4a064;text-align:center;font:700 10px system-ui;padding:3px 1px;letter-spacing:.06em}
+.battle-caption{position:absolute;right:8px;top:8px;width:49%;z-index:2;pointer-events:none;color:#ffdfa1;background:#111e2ac9;border:1px solid #c4a064;text-align:center;font:700 10px system-ui;padding:3px 1px;letter-spacing:.06em}
 .battle-caption[hidden]{display:none!important}
+
+/* V8: compact, task-based navigation and a gallery-like presentation. */
+body[data-view=menu] main{align-items:start}
+body[data-view=menu] .table{padding:13px}
+body[data-view=menu] .scene-hero{height:clamp(110px,17vw,190px);border-radius:12px;margin-bottom:9px}
+body[data-view=menu] .frame{max-width:365px;margin:0 auto 10px}
+body[data-view=menu] .frame.mode3d{max-width:none!important}
+body[data-view=menu] .view3d-controls{justify-content:center}
+.home-panel{padding:22px!important}
+.menu-heading{margin-bottom:14px}
+.menu-heading h1{margin:4px 0;font-size:clamp(30px,3.7vw,45px)}
+.menu-heading .subtitle{margin:0}
+.menu-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border:1px solid #7b78954d;background:#171937;border-radius:12px;margin-bottom:15px}
+.menu-tabs button{font-size:14px;font-weight:800;min-height:43px;margin:0;padding:8px 3px;border-radius:9px;background:transparent;border:1px solid transparent;color:#c8c5e0}
+.menu-tabs button[aria-selected=true]{border-color:#cfaa6a88;background:#e5bf77;color:#211c28;box-shadow:0 2px 7px #0c0d25aa}
+.menu-content{display:grid;gap:10px}
+.menu-content[hidden]{display:none}
+.menu-card{display:flex;align-items:center;gap:12px;text-align:left!important;justify-content:flex-start;border:1px solid #a298d63d;border-radius:13px;padding:12px!important;margin:0!important;min-height:69px;font-size:16px!important;background:linear-gradient(140deg,#42416e,#35345b);color:#fff6e1}
+.menu-card b{display:block;font-size:16px;line-height:1.2;color:inherit}.menu-card small{display:block;text-align:left;font-size:12px!important;font-weight:500;opacity:.9;margin-top:4px;line-height:1.25}
+.menu-icon{display:grid;place-items:center;flex:0 0 37px;height:40px;font-family:system-ui;font-size:32px;line-height:1;border-radius:9px;background:#191b3c66;color:#ffdc8c}
+.menu-card.main-choice{background:linear-gradient(130deg,#e8bd73,#f9d88b);color:#26243b;border-color:#ffe3ac!important}
+.menu-card.main-choice .menu-icon{color:#f9d88b;background:#292b45}
+.card-tag{font-size:9px;letter-spacing:.05em;margin-left:auto;color:#55432e;font-weight:800;border:1px solid #5e4a3c50;border-radius:5px;padding:4px;white-space:nowrap}
+.online-card{background:#222341;border:1px solid #8882ab35;border-radius:14px;padding:13px}
+.online-heading b,.online-heading small{display:block}.online-heading b{font-size:16px;color:#f6e9ce}.online-heading small{font-size:12px;color:#c3c1de;margin:3px 0 7px}
+.online-card .time-label{margin:8px 0 4px}.online-card .primary{margin:8px 0;font-size:16px;min-height:43px}.online-card .join{margin-top:3px}.online-card .lobby-opt{font-size:12px;margin:6px 0 0}
+.test-connect{border-top:1px solid #8882ab35;margin-top:13px;padding-top:12px}.test-connect[hidden]{display:none}.test-connect label{font-size:12px;color:#dfd8ee}.home-panel #menuNote{font-size:11px;margin:9px 0 0}
+body:not([data-menu-tab=compete]) .standings,body:not([data-view=menu]) .standings{display:none}
+body[data-view=menu][data-menu-tab=compete] .standings{display:block}
+.profile-toggle{font-size:12px!important}
+@media(max-width:550px){
+ body[data-view=menu] main{gap:8px;padding-top:8px}
+ body[data-view=menu] .table{padding:8px}
+ body[data-view=menu] .scene-hero{height:99px!important;margin-bottom:4px}
+ body[data-view=menu] .frame{max-width:175px!important;margin:0 auto 4px}
+ body[data-view=menu] .frame.mode3d{max-width:none!important}
+ body[data-view=menu] .view3d-controls{margin:3px 0}
+ .home-panel{padding:13px!important}.menu-heading{margin-bottom:7px}.menu-heading h1{font-size:30px}.menu-tabs{margin-bottom:9px}.menu-tabs button{min-height:39px}
+ .menu-content{gap:8px}.menu-card{min-height:59px;padding:8px!important}.menu-card b{font-size:15px}.menu-card small{font-size:11px!important}.menu-icon{height:34px;flex-basis:34px;font-size:27px}
+ .online-card{padding:10px}
+ header .badge{display:none}.profile-toggle{padding:6px 8px}
+}
+/* Override the legacy common panel button rule with the selected tab and CTA contrast. */
+.home-panel .menu-tabs button:not(.primary):not(.ranked-btn){background:transparent;color:#d5d0ed}
+.home-panel .menu-tabs button[aria-selected=true]:not(.primary):not(.ranked-btn){background:#e5bf77;color:#211c28;border-color:#ffe4aa}
+.home-panel .menu-card:not(.primary):not(.ranked-btn){background:linear-gradient(140deg,#42416e,#35345b);color:#fff6e1}
+.home-panel .menu-card.main-choice:not(.primary):not(.ranked-btn){background:linear-gradient(130deg,#e8bd73,#f9d88b);color:#26243b}
+.home-panel .menu-card.main-choice small{color:#3c3542}
+.home-panel .quick-view:not(.primary):not(.ranked-btn){width:auto;background:#263b46;color:#fff0c8;border:1px solid #bc9f6e65;margin:10px 0 0;padding:6px 10px;font-size:12px;min-height:36px}
+.home-panel .quick-view[aria-pressed=true]:not(.primary):not(.ranked-btn){background:#25534d;border-color:#8bd2c1;color:#e3fff7}
+#quickViewMessage{display:block;color:#f5cc8a;font-size:11px;margin-top:4px}#quickViewMessage[hidden]{display:none}
+.profile-toggle{margin-left:0!important}
+@media(max-width:760px){
+ body[data-view=menu] aside{order:-1}
+ body[data-view=menu] .table{order:0}
+ body[data-view=menu] .menu-heading h1{font-size:32px}
+ body[data-view=menu] .quick-view{min-height:38px}
+}
+body[data-view=result].ranked-result .standings{display:block}

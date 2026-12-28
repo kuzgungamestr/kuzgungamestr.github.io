@@ -17,7 +17,6 @@ with sync_playwright() as p:
  tap(a,'e2');print('selected',a.locator('[data-square=e2]').get_attribute('class'));assert 'selected' in a.locator('[data-square=e2]').get_attribute('class')
  tap(a,'e4');moves(a,1);moves(z,1)
  z.locator('[data-square=d7]').click();z.locator('[data-square=d5]').click();moves(z,2);moves(a,2)
- a.wait_for_function("document.querySelector('#board3d').dataset.animating !== 'true'")
  tap(a,'e4');assert 'selected' in a.locator('[data-square=e4]').get_attribute('class')
  tap(a,'d5');moves(a,3);moves(z,3);a.wait_for_function("document.querySelector('#board3d').dataset.animationKind === 'capture'")
  a.wait_for_timeout(450);a.screenshot(path='/tmp/kuzgo-3d-battle.png')

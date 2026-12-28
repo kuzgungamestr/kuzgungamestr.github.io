@@ -8,7 +8,7 @@ try:
   a=b.new_page(viewport={'width':390,'height':760});z=b.new_page(viewport={'width':1100,'height':850});errors=[]
   for pg in [a,z]:
    pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080');pg.locator('#profileOpen').click();pg.locator('#newProfile').click();pg.wait_for_function("document.querySelector('#profileSummary').textContent.includes('Elo')");pg.locator('#profileClose').click()
-   pg.locator('#socialOpen').click();pg.locator('[data-hub=friends]').click();pg.wait_for_function("document.querySelector('#friendCode').textContent.includes('Arkadaş kodun')")
+   pg.locator('#tab-compete').click();pg.locator('#socialOpen').click();pg.locator('[data-hub=friends]').click();pg.wait_for_function("document.querySelector('#friendCode').textContent.includes('Arkadaş kodun')")
   code=z.locator('#friendCode').inner_text().split(': ')[1];a.locator('#friendInput').fill(code);a.locator('#friendAdd').click();a.wait_for_function("document.querySelector('#socialNote').textContent.includes('Tamamlandı')")
   z.locator('#socialRefresh').click();z.locator('#friendRequests button').first.click();z.wait_for_function("document.querySelector('#friendList').textContent.includes('Gezgin')")
   a.locator('[data-hub=clubs]').click();a.locator('#clubTitle').fill('Ankara Satranç');a.locator('#clubCreate').click();a.wait_for_function("document.querySelector('#clubList').textContent.includes('Ankara Satranç')");code=a.locator('#clubList').inner_text().split('Kod ')[1].split(' · ')[0].strip()
@@ -25,7 +25,7 @@ try:
   z.locator('[data-square=e7]').click();z.locator('[data-square=e5]').click();a.wait_for_function("document.querySelector('#moves').textContent.includes('e5')")
   a.wait_for_timeout(300);a.evaluate('scrollTo(0,0)');z.evaluate('scrollTo(0,0)');a.screenshot(path='v6-play-mobile.png');z.screenshot(path='v6-play-desktop.png')
   a.on('dialog',lambda d:d.accept());a.locator('#matchToggle').click();a.locator('#resign').click();a.locator('#result').wait_for();z.locator('#result').wait_for()
-  z.locator('#resultHome').click();z.locator('#socialOpen').click();z.locator('[data-hub=tournament]').click();z.wait_for_function("document.querySelector('#tournamentStandings').textContent.includes('maç')")
+  z.locator('#resultHome').click();z.locator('#tab-compete').click();z.locator('#socialOpen').click();z.locator('[data-hub=tournament]').click();z.wait_for_function("document.querySelector('#tournamentStandings').textContent.includes('maç')")
   assert not errors,errors
   print('Actual browser friends, club join, week tournament pair, persisted contrast and markers, mouse drag + tap synchronized PASS')
   b.close()

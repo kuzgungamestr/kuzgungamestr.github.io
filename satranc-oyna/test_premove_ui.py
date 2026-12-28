@@ -6,7 +6,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN',os.path.abspath('chromium-bin')),args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-proxy-server'])
   a=b.new_page(viewport={'width':390,'height':760});z=b.new_page(viewport={'width':1100,'height':850});errors=[]
-  for pg in [a,z]:pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080');pg.locator('#ranked').click();pg.locator('#acceptRank').click()
+  for pg in [a,z]:pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080');pg.locator('#tab-compete').click();pg.locator('#ranked').click();pg.locator('#acceptRank').click()
   a.locator('#playing').wait_for(timeout=10000);z.locator('#playing').wait_for(timeout=10000)
   z.locator('#settingsOpen').click();z.locator('#premoveEnabled').check();z.locator('#settingsClose').click()
   for _ in [0]:
