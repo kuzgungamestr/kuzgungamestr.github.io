@@ -16,7 +16,8 @@ export const lessons=[
 {group:'Taktik ve strateji',fen:'4k3/8/2n5/8/B7/8/8/4K3 w - - 0 1',from:'a4',to:'b5',title:'14 · Açmaz',hint:'Fili b5’e taşı. c6’daki at şahının önünde kalacak.',goal:'Atı filin çaprazında şaha bağla.',explain:'At ayrılırsa arkasındaki şah tehdit altında kalır; bu yüzden hareket edemez.'},
 {group:'Taktik ve strateji',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',choices:[['e2','e4'],['d2','d4']],title:'15 · Merkezi tut',hint:'Merkezdeki d ve e piyonlarından birini iki kare ilerlet.',goal:'Merkezi kontrol etmeye başla.',explain:'Merkez kontrolü ve taşlarını erkenden geliştirmek açılışın temel prensiplerindendir.'}
 ];
+export const forkChallenge={fen:"k3r3/8/8/3N4/8/8/8/3K4 w - - 0 1",rule:"fork",title:"Yardımsız tekrar · At çatalı",goal:"Şah ve kaleyi aynı anda tehdit et.",hint:"İpucu: Atın L hareketini ve iki hedefin konumunu karşılaştır.",explain:"c7 üzerindeki at, a8 şahını ve e8 kalesini eşzamanlı tehdit ediyor."};
 export function lessonAccept(lesson,move){
  const g=new Chess(lesson.fen);let m;try{m=g.move(move)}catch{return false}
- if(!m)return false;if(lesson.rule==='mate')return g.isCheckmate();if(lesson.rule==='escape')return m.from===lesson.from;if(lesson.rule==='promotion')return m.from===lesson.from&&m.to===lesson.to&&!!m.promotion;if(lesson.choices)return lesson.choices.some(([f,t])=>f===m.from&&t===m.to);return m.from===lesson.from&&m.to===lesson.to
+ if(!m)return false;if(lesson.rule==='fork')return m.piece==='n'&&g.isCheck()&&g.attackers('e8','w').includes(m.to);if(lesson.rule==='mate')return g.isCheckmate();if(lesson.rule==='escape')return m.from===lesson.from;if(lesson.rule==='promotion')return m.from===lesson.from&&m.to===lesson.to&&!!m.promotion;if(lesson.choices)return lesson.choices.some(([f,t])=>f===m.from&&t===m.to);return m.from===lesson.from&&m.to===lesson.to
 }

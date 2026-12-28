@@ -21,8 +21,8 @@ try:
   a.wait_for_timeout(3000);assert a.locator('#playing').is_visible() and z.locator('#playing').is_visible();assert a.locator('#hint').is_hidden() and z.locator('#hint').is_hidden();assert len(engine)==0
   for pg,f,t in [(a,'f2','f3'),(z,'e7','e5'),(a,'g2','g4'),(z,'d8','h4')]:
    pg.locator('[data-square='+f+']').click();pg.locator('[data-square='+t+']').click();pg.wait_for_timeout(1300)
-  z.locator('#result').wait_for();assert len(engine)==0;z.locator('#review').click();z.locator('#prevReview').click();z.locator('#engineAnalyze').click();z.wait_for_function("document.querySelector('#engineOutput').textContent.includes('Önerilen hamle:')",timeout=20000);t=z.locator('#engineOutput').inner_text();print(t,flush=True);assert 'Qh4#' in t and 'mat' in t
-  assert any('.wasm' in x for x in engine),engine;z.screenshot(path='v3-engine-analysis.png',full_page=True);assert not errors,errors
+  z.locator('#result').wait_for();assert len(engine)==0;z.locator('#review').click();z.locator('#prevReview').click();cold=time.monotonic();z.locator('#engineAnalyze').click();z.wait_for_function("document.querySelector('#engineOutput').textContent.includes('Önerilen hamle:')",timeout=20000);cold=time.monotonic()-cold;t=z.locator('#engineOutput').inner_text();print(t,flush=True);assert 'Qh4#' in t and 'mat' in t
+  warm=time.monotonic();z.locator('#engineAnalyze').click();z.wait_for_function("document.querySelector('#engineOutput').textContent.includes('Önerilen hamle:')",timeout=20000);warm=time.monotonic()-warm;print(f'Local Chromium cold/warm wall time: {cold:.3f}s / {warm:.3f}s',flush=True);assert any('.wasm' in x for x in engine),engine;z.screenshot(path='v3-engine-analysis.png',full_page=True);assert not errors,errors
   print('Stockfish actual WASM, Qh4# on prior position, lazy load only after ranked game PASS',flush=True)
   b.close()
 finally:srv.terminate()
