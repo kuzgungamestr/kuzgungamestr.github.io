@@ -1,4 +1,4 @@
-"""python3 dolmus-oyunu/v4.browser.py (Playwright + Chromium).
+"""python3 dolmus-oyunu/v4.desktop.py (Playwright + Chromium).
 Dış ağa çıkmadan depo kaynaklarını çalıştırır. Kayıtlar geçici profildedir.
 """
 import os

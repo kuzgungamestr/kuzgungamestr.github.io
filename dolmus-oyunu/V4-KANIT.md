@@ -103,11 +103,15 @@ Sonraki adımlar: active-only plan and dynamic queue PASS
 Ortak ajan görevleri: şema, çakışma, pano, escaping, bozuk kayıt fallback PASS
 [game-touch]
 PASS: 41 game pages, editable controls and non-game scope
-[arama]
+[arama ilk tarama]
       /dolmus-oyunu/  [51/96 harf, 118 kelime, 253 KB]
     UYARI JavaScript olmadan 118 kelime var (en az 120)
     UYARI "nasil oynanir" h2 basligi yok
     UYARI 1 site ici baglanti (en az 3)
 
 0 hata, 3 uyari
+[arama son tarama, Nasıl oynanır ve eski sürüm bağlantıları eklendi]
+TAMAM /dolmus-oyunu/  [51/96 harf, 137 kelime, 253 KB]
+
+0 hata, 0 uyari
 ~~~
