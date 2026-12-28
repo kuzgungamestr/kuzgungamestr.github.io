@@ -10,7 +10,7 @@ class Element{
  getContext(){return {clearRect(){},save(){},scale(){},restore(){},drawImage(){}}}
 }
 
-const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),nodes={};for(const m of html.matchAll(/<([a-z]+)[^>]*id="([^"]+)"[^>]*>/g)) {const e=nodes[m[2]]=new Element(m[1]);e.hidden=m[0].includes(' hidden');}
+const html=fs.readFileSync(path.join(__dirname,'../v5-klasik.html'),'utf8'),nodes={};for(const m of html.matchAll(/<([a-z]+)[^>]*id="([^"]+)"[^>]*>/g)) {const e=nodes[m[2]]=new Element(m[1]);e.hidden=m[0].includes(' hidden');}
 const data=new Map(),events={},body=new Element();let now=0,nextFrame;const mem={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};
 const ctx=vm.createContext({console,URL,location:{href:'https://example.test/kazi-var/',hash:''},document:{body,baseURI:'https://example.test/kazi-var/',hidden:false,getElementById:id=>{if(!nodes[id])throw Error('Missing #'+id);return nodes[id]},querySelectorAll:()=>[],createElement:t=>new Element(t),addEventListener:(k,v)=>events[k]=v},localStorage:mem,performance:{now:()=>now},requestAnimationFrame:f=>{nextFrame=f;return 1},scrollTo(){},addEventListener(){},navigator:{},crypto:{getRandomValues:a=>a[0]=42},Image:class{constructor(){this.complete=false}},Kazi5Scene:{create:()=>({draw(){},project(){return{x:180,y:60}},metrics(){return {}},burst(){}})}});ctx.window=ctx;
 for(const f of ['../eserler.js','fizik.js','kayit.js','oyun.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx,{filename:f});
