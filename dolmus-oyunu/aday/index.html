@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="dolmus">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#192341">
+<meta name="robots" content="noindex">
+<title>Mahalle Dolmuşu • Kuzgun Games</title>
+<link rel="stylesheet" href="/portal/home-fonts.css">
+<link rel="stylesheet" href="/portal/game-touch.css?v=1">
+<link rel="stylesheet" href="stil.css">
+<body>
+<canvas aria-label="Ankara yokuşunda dolmuş sürüşü"></canvas>
+<main>
+<section id="home">
+ <header><small>ANKARA &nbsp; • &nbsp; 06</small><h1>Mahalle<br><em>Dolmuşu</em></h1></header>
+ <footer><div id="line"></div>
+ <button id="go" class="gold">Sefere çık</button>
+ <div class="row"><button id="routes">Hatlar</button><button id="learn">Sürüş dersi</button><button id="options">Ayarlar</button></div></footer>
+</section>
+<section id="play" hidden>
+ <div id="dash"><div><strong id="speed"></strong><small>KM/SA</small></div><div><b id="stop"></b><progress max="1"></progress><span id="stat"></span></div><button id="pause" aria-label="Duraklat">Ⅱ</button></div>
+ <div id="hint" role="status"></div>
+ <button id="skip">Dersi geç</button>
+ <button id="guest" data-key="accept">Atkılıyı al · +50</button>
+ <nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button data-key="door">Kapı</button><button data-key="brake">Fren</button><button data-key="gas" class="gold">Gaz</button></nav>
+</section>
+<section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
+<section class="sheet" id="settings" hidden><article>
+ <h2 id="settingsTitle"></h2><div class="row"><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button></div>
+ <p>A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
+ <p>Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
+ <button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
+</article></section>
+<section id="end" hidden><header><small id="routeEnd"></small><h2 id="title"></h2><div id="stars"></div><strong id="points"></strong><p id="best"></p></header>
+<footer><div id="report"></div><button class="gold" id="again">Tekrar sür</button><div class="row"><button id="next">Sonraki hat</button><button id="share">Paylaş</button><button id="menu">Menü</button></div><input hidden readonly aria-label="Sonuç metni" id="copy"></footer></section>
+</main>
+<script src="/portal/audio-profiles.js"></script><script src="/portal/game-audio.js"></script>
+<script src="/portal/oyun/ses.js"></script><script src="/portal/oyun/kuzgo.js"></script>
+<script src="surus-motoru.js"></script><script src="sahne.js"></script><script src="oyun.js"></script>
+</body></html>
