@@ -1,15 +1,17 @@
 /* Kuzgo Kalesi: original, optional 3D presentation. Chess state stays authoritative in app.mjs. */
 import * as T from './three/three.module.min.js';
 import {makeActor,releaseModels} from './chess3d-models.mjs';
+import {makeWarrior,createDuelArena} from './chess3d-warriors.mjs';
 const files='abcdefgh', pos=s=>new T.Vector3(files.indexOf(s[0])-3.5,.15,8-Number(s[1])-3.5);
 const mat=(color,roughness=.86,metalness=.05)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const ease=t=>t*t*(3-2*t), clamp=t=>Math.max(0,Math.min(1,t));
-export function createBoard3D(stage,{onSquare,onFailure,onAnimation}){
+export function createBoard3D(stage,{onSquare,onFailure,onAnimation,warriors=null}){
  let disposed=false,raf=0,latest=null,battle=null,black=false,top=false,motion=true,projectionDirty=true;
  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setClearColor(0x101921);
  renderer.info.autoReset=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;
  const canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');stage.append(canvas);
+ const arena=warriors?createDuelArena(warriors):null;
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-5,5,5,-5,.1,80), closeup=new T.PerspectiveCamera(43,1,.1,40);
  scene.add(new T.HemisphereLight(0xd6e6ff,0x493b2b,1.4));
  const sun=new T.DirectionalLight(0xffd5a0,4.2);sun.position.set(-5,6,6);scene.add(sun);
@@ -67,28 +69,29 @@ export function createBoard3D(stage,{onSquare,onFailure,onAnimation}){
  function resize(){if(disposed)return;let w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,w<430?1.15:1.35));renderer.setSize(w,h,false);let a=w/h,half=5.15;camera.left=-half*Math.max(1,a);camera.right=-camera.left;camera.top=half*Math.max(1,1/a);camera.bottom=-camera.top;camera.updateProjectionMatrix();cameraPose();draw()}
  const ro=new ResizeObserver(resize);ro.observe(stage);
  function project(v){let p=v.clone().project(camera);return{x:(p.x+1)*stage.clientWidth/2,y:(1-p.y)*stage.clientHeight/2}}
- function draw(){if(disposed||!stage.clientWidth||!stage.clientHeight)return;renderer.info.reset();renderer.setScissorTest(false);renderer.setViewport(0,0,stage.clientWidth,stage.clientHeight);renderer.render(scene,camera);
+ function draw(){if(disposed||!stage.clientWidth||!stage.clientHeight)return;renderer.info.reset();renderer.setScissorTest(false);renderer.setViewport(0,0,stage.clientWidth,stage.clientHeight);if(battle?.capture&&arena){arena.render(renderer,stage.clientWidth,stage.clientHeight);stage.dataset.calls=renderer.info.render.calls;stage.dataset.triangles=renderer.info.render.triangles;stage.dataset.cinematic='true';return}stage.dataset.cinematic='false';renderer.render(scene,camera);
  if(battle?.capture&&battle.focus){let size=Math.floor(stage.clientWidth*.49),height=Math.floor(size*.68),x=stage.clientWidth-size-8,y=stage.clientHeight-height-8,focus=battle.focus;closeup.aspect=size/height;let d=battle.direction;closeup.position.set(focus.x+d.z*1.9-d.x*.68,1.35,focus.z-d.x*1.9-d.z*.68);closeup.lookAt(focus.x,.53,focus.z);closeup.updateProjectionMatrix();renderer.setViewport(x,y,size,height);renderer.setScissor(x,y,size,height);renderer.setScissorTest(true);renderer.clear();renderer.render(scene,closeup);renderer.setScissorTest(false);renderer.setViewport(0,0,stage.clientWidth,stage.clientHeight)}
  stage.dataset.calls=renderer.info.render.calls;stage.dataset.triangles=renderer.info.render.triangles;if(!projectionDirty)return;projectionDirty=false;let centres={};for(let s of files)for(let r=1;r<=8;r++)centres[s+r]=project(pos(s+r));stage.dataset.squares=JSON.stringify(centres);
  for(let i=0;i<8;i++){let f=black?files[7-i]:files[i],r=black?i+1:8-i,p=project(new T.Vector3(files.indexOf(f)-3.5,.16,black?-4.14:4.14)),q=project(new T.Vector3(black?4.14:-4.14,.16,8-r-3.5));let a=labels.children[i],b=labels.children[i+8];a.textContent=f;a.style.transform='translate('+p.x+'px,'+p.y+'px)';b.textContent=r;b.style.transform='translate('+q.x+'px,'+q.y+'px)'}
  }
- function spawn(p){let actor=makeActor(p.color,p.type),shadow=new T.Mesh(shadowGeom,shadowMat);shadow.rotation.x=-Math.PI/2;scene.add(actor,shadow);actor.userData.square=p.square;return {actor,shadow,color:p.color,type:p.type,square:p.square}}
- function place(o,s){let v=pos(s);o.actor.position.copy(v);o.actor.rotation.set(0,o.color==='w'?Math.PI:0,0);o.actor.scale.setScalar(1);o.shadow.position.set(v.x,.137,v.z);o.shadow.scale.setScalar(1);o.square=s;o.actor.userData.square=s;let a=o.actor.getObjectByName('weapon-arm');if(a)a.rotation.set(0,0,o.type==='n'?-.13:0)}
+ function spawn(p){let actor=warriors?makeWarrior(warriors,p.color,p.type,{mini:true}):makeActor(p.color,p.type),shadow=new T.Mesh(shadowGeom,shadowMat);shadow.rotation.x=-Math.PI/2;scene.add(actor,shadow);actor.userData.square=p.square;return {actor,shadow,color:p.color,type:p.type,square:p.square}}
+ function place(o,s){let v=pos(s);o.actor.position.copy(v);o.actor.rotation.set(0,o.color==='w'?Math.PI:0,0);o.actor.scale.setScalar(1);o.actor.userData.warrior?.pose('Idle',.2);o.shadow.position.set(v.x,.137,v.z);o.shadow.scale.setScalar(1);o.square=s;o.actor.userData.square=s;let a=o.actor.getObjectByName('weapon-arm');if(a)a.rotation.set(0,0,o.type==='n'?-.13:0)}
  function remove(o){scene.remove(o.actor,o.shadow)}
  function reconcile(s){const target=new Map(s.pieces.map(p=>[p.square,p]));for(let [sq,o] of characters){let p=target.get(sq);if(!p||p.color!==o.color||p.type!==o.type){remove(o);characters.delete(sq)}}for(let p of s.pieces){let o=characters.get(p.square);if(!o){o=spawn(p);characters.set(p.square,o)}place(o,p.square)}stage.dataset.position=JSON.stringify([...characters].map(([sq,o])=>[sq,o.color+o.type]).sort())}
  function mark(sq,kind,dot=false){if(!sq)return;let o=new T.Mesh(dot?dotGeom:markerGeom,markerMats[kind]);o.rotation.x=-Math.PI/2;o.position.copy(pos(sq));o.position.y=.143+(kind==='selected'?.004:0);overlay.add(o)}
  function highlights(s){overlay.clear();mark(s.last?.from,'last');mark(s.last?.to,'last');mark(s.premove?.from,'premove');mark(s.premove?.to,'premove');mark(s.preselected,'premove');mark(s.hint,'hint');mark(s.check,'check');mark(s.selected,'selected');for(let m of s.legal)mark(m.to,m.captured?'capture':'legal',!m.captured)}
- function finish(){if(raf)cancelAnimationFrame(raf);raf=0;sparks.visible=slash.visible=magic.visible=false;caption.hidden=true;battle=null;stage.dataset.animating='false';onAnimation(false);if(latest){reconcile(latest);highlights(latest)}draw()}
- function animate(s){let m=s.last,a=characters.get(m.from);if(!a)return false;let target=m.flags?.includes('e')?m.to[0]+m.from[1]:m.to,d=m.captured?characters.get(target):null;if(m.captured&&!d)return false;const from=pos(m.from),to=pos(m.to),dest=to.clone(),delta=to.clone().sub(from),len=delta.length(),dir=delta.clone().normalize(),duration=d?1350:190;
- battle={start:performance.now(),duration,capture:!!d,direction:dir,focus:d?to.clone().addScaledVector(dir,-.30):null};caption.hidden=!d;if(d)caption.textContent=typeName[a.type]+' • '+typeName[d.type]+' ALIŞI';stage.dataset.animating='true';stage.dataset.animationKind=d?'capture':'move';onAnimation(true);
+ function finish(){if(raf)cancelAnimationFrame(raf);raf=0;sparks.visible=slash.visible=magic.visible=false;caption.hidden=true;arena?.clear();battle=null;stage.dataset.animating='false';onAnimation(false);if(latest){reconcile(latest);highlights(latest)}draw()}
+ function animate(s){let m=s.last,a=characters.get(m.from);if(!a)return false;let target=m.flags?.includes('e')?m.to[0]+m.from[1]:m.to,d=m.captured?characters.get(target):null;if(m.captured&&!d)return false;const from=pos(m.from),to=pos(m.to),dest=to.clone(),delta=to.clone().sub(from),len=delta.length(),dir=delta.clone().normalize(),duration=d?(arena?2200:1350):210;
+ battle={start:performance.now(),duration,capture:!!d,direction:dir,focus:d?to.clone().addScaledVector(dir,-.30):null};caption.hidden=!d;if(d){caption.textContent=arena?arena.start(a,d):typeName[a.type]+' • '+typeName[d.type]+' ALIŞI'}stage.dataset.animating='true';stage.dataset.animationKind=d?'capture':'move';onAnimation(true);
  const arm=a.actor.getObjectByName('weapon-arm'),face=Math.atan2(delta.x,delta.z),defFace=face+Math.PI;
  a.actor.rotation.y=face;if(d)d.actor.rotation.y=defFace;
- function tick(now){if(disposed||!battle)return;let t=clamp((now-battle.start)/duration);if(d){let reach=Math.max(.1,len-.52),travel=ease(clamp(t/.42));a.actor.position.copy(from).addScaledVector(dir,reach*travel);if(a.type==='n')a.actor.position.y+=Math.sin(travel*Math.PI)*.16;
+ function tick(now){if(disposed||!battle)return;let t=clamp((now-battle.start)/duration);if(d&&arena){arena.update(t);draw();if(t>=1)finish();else raf=requestAnimationFrame(tick);return}
+ if(d){let reach=Math.max(.1,len-.52),travel=ease(clamp(t/.42));a.actor.position.copy(from).addScaledVector(dir,reach*travel);if(a.type==='n')a.actor.position.y+=Math.sin(travel*Math.PI)*.16;
   let strike=clamp((t-.28)/.34);if(arm){if(a.type==='b')arm.rotation.x=-.8*Math.sin(strike*Math.PI);else if(a.type==='r')arm.rotation.x=-2*Math.sin(strike*Math.PI);else arm.rotation.z=-1.8*Math.sin(strike*Math.PI)}
   if(t>.58){let q=ease(clamp((t-.58)/.42));a.actor.position.copy(from).addScaledVector(dir,reach+(len-reach)*q);d.actor.rotation.z=.85*q;d.actor.scale.setScalar(Math.max(.001,1-q));d.shadow.scale.setScalar(Math.max(.001,1-q))}
   let impact=t>.35&&t<.60;slash.visible=impact&&a.type!=='b'&&a.type!=='r';magic.visible=impact&&(a.type==='b'||a.type==='r');if(impact){let q=clamp((t-.35)/.25);strikeMat.opacity=Math.sin(q*Math.PI)*.9;strikeMat.color.setHex(a.type==='b'?0x9cf4df:a.color==='w'?0xffde99:0xffaa85);slash.position.copy(dest).addScaledVector(dir,-.26);slash.position.y=.58;slash.rotation.set(.30,face,.4+q*2);slash.scale.setScalar(.7+q*.5);magic.position.copy(dest);magic.position.y=a.type==='b'?.46:.20;magic.rotation.set(-Math.PI/2,0,0);magic.scale.setScalar(.6+q*1.6)}
   sparks.visible=t>.39&&t<.81;if(sparks.visible){let p=clamp((t-.39)/.42);sparks.position.copy(dest);for(let i=0;i<sparks.children.length;i++){let a=i*Math.PI*2/12,o=sparks.children[i];o.position.set(Math.cos(a)*p*.55,.45+Math.sin(Math.PI*p)*.54,Math.sin(a)*p*.55);o.scale.setScalar(Math.max(.001,1-p))}}
- }else{a.actor.position.lerpVectors(from,to,ease(t));if(a.type==='n')a.actor.position.y+=Math.sin(t*Math.PI)*.16}
+ }else{a.actor.position.lerpVectors(from,to,ease(t));a.actor.userData.warrior?.pose('Walking_A',t*.75);if(a.type==='n')a.actor.position.y+=Math.sin(t*Math.PI)*.16}
  a.shadow.position.x=a.actor.position.x;a.shadow.position.z=a.actor.position.z;draw();if(t>=1)finish();else raf=requestAnimationFrame(tick)}
  raf=requestAnimationFrame(tick);return true
  }
@@ -107,5 +110,5 @@ export function createBoard3D(stage,{onSquare,onFailure,onAnimation}){
  const lost=e=>{e.preventDefault();onFailure('3D görüntü bağlantısı kesildi. Klasik tahta açık.')};canvas.addEventListener('webglcontextlost',lost);
  const visibility=()=>{if(document.hidden&&battle)finish()};document.addEventListener('visibilitychange',visibility);
  resize();
- return {sync,skip:finish,camera(){top=!top;cameraPose();draw();return top},motion(v){motion=v;if(!motion&&battle)finish()},dispose(){if(disposed)return;disposed=true;if(raf)cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',visibility);canvas.removeEventListener('webglcontextlost',lost);for(let g of geoms)g.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();releaseModels();renderer.dispose();renderer.forceContextLoss();canvas.remove();labels.remove();caption.remove()}}
+ return {sync,skip:finish,camera(){top=!top;cameraPose();draw();return top},motion(v){motion=v;if(!motion&&battle)finish()},dispose(){if(disposed)return;disposed=true;if(raf)cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',visibility);canvas.removeEventListener('webglcontextlost',lost);for(let g of geoms)g.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();arena?.dispose();releaseModels();renderer.dispose();renderer.forceContextLoss();canvas.remove();labels.remove();caption.remove()}}
 }

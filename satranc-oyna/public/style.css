@@ -113,3 +113,39 @@ body[data-view=menu][data-menu-tab=compete] .standings{display:block}
  body[data-view=menu] .quick-view{min-height:38px}
 }
 body[data-view=result].ranked-result .standings{display:block}
+
+/* V9: choose the presentation before playing. Camera and motion are not mode changes. */
+#viewToggle[hidden],.match-view-badge[hidden]{display:none!important}
+.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.home-panel .mode-picker button:not(.primary):not(.ranked-btn){display:flex;align-items:center;text-align:left;gap:7px;padding:9px 7px;margin:0;border:1px solid #9282af66;border-radius:11px;background:#292a49;color:#e9e2d5;min-height:62px;line-height:1.15}
+.home-panel .mode-picker button[aria-pressed=true]:not(.primary):not(.ranked-btn){background:linear-gradient(135deg,#d7ad62,#f3d796);border-color:#fff1b6;color:#211d2d;box-shadow:inset 0 0 0 1px #c39953}
+.mode-picker button b,.mode-picker button small{display:block;text-align:left}.mode-picker button b{font-size:14px}.mode-picker button small{font-size:10px;margin-top:4px;line-height:1.25;color:inherit!important}
+.mode-crest{width:24px;flex:0 0 24px;font:700 22px system-ui}
+.mode-rule{font-size:11px;color:#d4cde8;margin:5px 0 0}
+.match-view-badge{display:inline-flex;background:#282d3b;color:#f3dca0;align-items:center;padding:9px 10px;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.03em}
+body[data-game-mode=arena] .frame.mode3d{border:2px solid #c2a16a;background:#09131e;box-shadow:0 4px 18px #0009}
+body[data-game-mode=arena] .table{background:linear-gradient(155deg,#283345,#172230);border-color:#a88c61}
+body[data-game-mode=arena] .scene-hero{background:linear-gradient(135deg,#182a3c,#354253);border-color:#b69a6c}
+body[data-game-mode=arena] .scene-hero .street{opacity:.35}
+body[data-game-mode=arena] .scene-hero .cafe-sign{background:#24313b;border-color:#c6ac6b}
+body[data-game-mode=arena] .scene-hero .scene-caption{color:#f9dfa0}
+#board3d[data-cinematic=true] .coordinates3d{visibility:hidden}
+#board3d[data-cinematic=true] .battle-caption{width:96%;top:8px;right:2%;text-align:center;font-size:13px;padding:8px;background:#14222ce3;letter-spacing:.09em;border-radius:6px;z-index:5}
+#board3d[data-cinematic=true]{box-shadow:inset 0 0 0 2px #e5bd70}
+body[data-view=menu][data-mode-chosen=false] .menu-tabs,
+body[data-view=menu][data-mode-chosen=false] .menu-content,
+body[data-view=menu][data-mode-chosen=false] #testGate,
+body[data-view=menu][data-mode-chosen=false] #menuNote,
+body[data-view=menu][data-mode-chosen=false] .table,
+body[data-view=menu][data-mode-chosen=false] .standings,
+body[data-view=menu][data-mode-chosen=loading] .menu-tabs,
+body[data-view=menu][data-mode-chosen=loading] .menu-content{display:none!important}
+body[data-view=menu][data-mode-chosen=false] main{display:flex;justify-content:center;max-width:640px}
+body[data-view=menu][data-mode-chosen=false] aside{width:100%;max-width:600px}
+body[data-view=menu][data-mode-chosen=false] .home-panel{padding:30px!important}
+body[data-view=menu][data-mode-chosen=false] .mode-picker{grid-template-columns:1fr;gap:12px;margin-top:20px}
+body[data-view=menu][data-mode-chosen=false] .mode-picker button:not(.primary):not(.ranked-btn){min-height:98px;padding:18px;gap:16px}
+body[data-view=menu][data-mode-chosen=false] .mode-crest{font-size:38px;width:48px;flex-basis:48px}
+body[data-view=menu][data-mode-chosen=false] .mode-picker button b{font-size:21px}
+body[data-view=menu][data-mode-chosen=false] .mode-picker button small{font-size:13px;line-height:1.4}
+body[data-view=menu][data-mode-chosen=false] .mode-rule{font-size:13px;margin-top:12px}

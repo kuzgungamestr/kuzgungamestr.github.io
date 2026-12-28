@@ -4,7 +4,7 @@ exe=os.environ.get('CHROMIUM_BIN',os.path.abspath('../../chess-candidate/chromiu
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=exe,args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-proxy-server'])
  for label,viewport in [('desktop',{'width':1120,'height':880}),('mobile',{'width':390,'height':850})]:
-  a=b.new_page(viewport=viewport);errors=[];a.on('pageerror',lambda e:errors.append(str(e)));a.goto('http://127.0.0.1:8938')
+  a=b.new_page(viewport=viewport);errors=[];a.on('pageerror',lambda e:errors.append(str(e)));a.goto('http://127.0.0.1:8938');a.locator('#modeClassic').click()
   assert a.locator('#practice').is_visible() and a.locator('#create').is_visible() and not a.locator('#lesson').is_visible()
   assert a.locator('#tab-play').get_attribute('aria-selected')=='true'
   a.screenshot(path='/tmp/kuzgo-v8-menu-'+label+'.png',full_page=True)

@@ -7,7 +7,7 @@ with sync_playwright() as p:
  result=a.evaluate('''async()=>{
   const {Chess}=await import('/vendor/chess.mjs'),{createBoard3D}=await import('/chess3d.mjs');
   let stage=document.createElement('div');stage.style.cssText='position:fixed;inset:0;width:550px;height:550px;background:black;z-index:9999';document.body.append(stage);
-  let v=createBoard3D(stage,{onSquare(){},onFailure(m){throw Error(m)},onAnimation(){}}),tested=[];
+  let {loadWarriors}=await import('/chess3d-warriors.mjs'),warriors=await loadWarriors();let v=createBoard3D(stage,{warriors,onSquare(){},onFailure(m){throw Error(m)},onAnimation(){}}),tested=[];
   function state(g,key,last=null){return {key,rev:g.history().length,fen:g.fen(),pieces:g.board().flat().filter(Boolean),orientation:'w',last,selected:null,legal:[],animate:true}}
   function check(g,label){const observed=JSON.parse(stage.dataset.position),wanted=g.board().flat().filter(Boolean).map(x=>[x.square,x.color+x.type]).sort();if(JSON.stringify(observed)!==JSON.stringify(wanted))throw Error(label+' position mismatch');tested.push(label)}
   const cases=[
@@ -26,7 +26,7 @@ with sync_playwright() as p:
  print('PASS',len(result),'renderer position checks:',', '.join(result))
  b.close()
  f=p.chromium.launch(executable_path=exe,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage','--no-proxy-server'])
- a=f.new_page();a.goto('http://127.0.0.1:8938');a.locator('#viewToggle').click();a.wait_for_function("document.querySelector('#status3d').textContent.includes('açılamadı')")
+ a=f.new_page();a.goto('http://127.0.0.1:8938');a.locator('#quickView3d').click();a.wait_for_function("document.querySelector('#status3d').textContent.includes('açılamadı')")
  assert a.locator('#board').is_visible() and a.locator('#board3d').is_hidden();a.locator('#practice').click();a.locator('[data-skill="5"]').click();a.locator('[data-square=e2]').click();a.locator('[data-square=e4]').click();a.wait_for_function("document.querySelector('#moves').textContent.includes('e4')")
  print('PASS WebGL disabled: 2D fallback with real legal move')
  f.close()

@@ -5,7 +5,7 @@ try:
  time.sleep(.4)
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN',os.path.abspath('chromium-bin')),args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-proxy-server'])
-  a=b.new_page(viewport={'width':390,'height':760});errors=[];a.on('pageerror',lambda e:errors.append(str(e)));a.goto('http://127.0.0.1:8080');a.locator('#tab-learn').click();a.locator('#lesson').click()
+  a=b.new_page(viewport={'width':390,'height':760});errors=[];a.on('pageerror',lambda e:errors.append(str(e)));a.goto('http://127.0.0.1:8080');a.locator('#modeClassic').click();a.locator('#tab-learn').click();a.locator('#lesson').click()
   def open_challenge():
    a.locator('#lessonList').click();a.locator('#lessonChoices button').last.click();assert 'Şah ve kaleyi' in a.locator('#coachText').inner_text();assert 'c7' not in a.locator('#coachText').inner_text()
   def move(f,t):

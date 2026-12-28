@@ -8,7 +8,7 @@ try:
   a=b.new_page(viewport={'width':390,'height':760}); z=b.new_page(viewport={'width':1100,'height':850})
   errors=[]
   for pg in [a,z]: pg.on('pageerror',lambda e:errors.append(str(e)))
-  a.goto('http://127.0.0.1:8080');z.goto('http://127.0.0.1:8080')
+  a.goto('http://127.0.0.1:8080');a.locator('#modeClassic').click();z.goto('http://127.0.0.1:8080');z.locator('#modeClassic').click()
   a.screenshot(path='menu-mobile.png',full_page=True);z.screenshot(path='menu-desktop.png',full_page=True)
   a.locator('#tab-learn').click();a.locator('#lesson').click();a.locator('[data-square=e2]').click();a.locator('[data-square=e4]').click();a.wait_for_timeout(1500);assert 'At' in a.locator('#opline').inner_text(); print('lesson piyon → at OK')
   a.locator('#back').click();a.locator('#practice').click();a.locator('[data-skill="0"]').click();a.locator('[data-square=e2]').click();a.locator('[data-square=e4]').click();a.wait_for_function("document.querySelectorAll('#moves span').length===2",timeout=10000);assert a.locator('#moves span').count()==2;print('practice bot 2 plies OK')

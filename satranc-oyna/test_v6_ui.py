@@ -7,7 +7,7 @@ try:
   b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN',os.path.abspath('chromium-bin')),args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-proxy-server'])
   a=b.new_page(viewport={'width':390,'height':760});z=b.new_page(viewport={'width':1100,'height':850});errors=[]
   for pg in [a,z]:
-   pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080');pg.locator('#profileOpen').click();pg.locator('#newProfile').click();pg.wait_for_function("document.querySelector('#profileSummary').textContent.includes('Elo')");pg.locator('#profileClose').click()
+   pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:8080');pg.locator('#modeClassic').click();pg.locator('#profileOpen').click();pg.locator('#newProfile').click();pg.wait_for_function("document.querySelector('#profileSummary').textContent.includes('Elo')");pg.locator('#profileClose').click()
    pg.locator('#tab-compete').click();pg.locator('#socialOpen').click();pg.locator('[data-hub=friends]').click();pg.wait_for_function("document.querySelector('#friendCode').textContent.includes('Arkadaş kodun')")
   code=z.locator('#friendCode').inner_text().split(': ')[1];a.locator('#friendInput').fill(code);a.locator('#friendAdd').click();a.wait_for_function("document.querySelector('#socialNote').textContent.includes('Tamamlandı')")
   z.locator('#socialRefresh').click();z.locator('#friendRequests button').first.click();z.wait_for_function("document.querySelector('#friendList').textContent.includes('Gezgin')")

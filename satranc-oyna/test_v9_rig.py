@@ -1,0 +1,9 @@
+import os
+from playwright.sync_api import sync_playwright
+exe=os.environ.get('CHROMIUM_BIN',os.path.abspath('../../chess-candidate/chromium-bin'))
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=exe,args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ a=b.new_page(viewport={'width':950,'height':700});a.goto('http://127.0.0.1:8943')
+ result=a.evaluate('''async()=>{let T=await import('/three/three.module.min.js'),{loadWarriors,createDuelArena,makeWarrior}=await import('/chess3d-warriors.mjs');let pack=await loadWarriors(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(900,640);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;document.body.replaceChildren(renderer.domElement);renderer.domElement.id='qaRig';let a=createDuelArena(pack),rig=makeWarrior(pack,'w','n');let bone;rig.userData.warrior.model.traverse(o=>{if(o.isBone&&/upperarm.*r$/i.test(o.name))bone=o});if(!bone)throw Error('arm bone missing');let before=bone.quaternion.toArray();rig.userData.warrior.pose('1H_Melee_Attack_Slice_Diagonal',.43);let after=bone.quaternion.toArray();if(JSON.stringify(before)===JSON.stringify(after))throw Error('bone did not animate');a.start({color:'w',type:'n'},{color:'b',type:'r'});a.update(.48);a.render(renderer,900,640);let clips=Object.values(pack).map(x=>x.animations.length);return{riggedAssets:Object.keys(pack),clips,boneChanged:JSON.stringify(before)!==JSON.stringify(after),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}}''')
+ a.locator('#qaRig').screenshot(path='/tmp/kuzgo-v9-rig-arena.png');print(result);assert result['boneChanged'] and len(result['riggedAssets'])==4 and sorted(result['clips'])==[6,6,6,7]
+ b.close()

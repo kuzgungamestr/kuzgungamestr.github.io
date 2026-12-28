@@ -8,7 +8,7 @@ try:
   b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN',os.path.abspath('chromium-bin')),args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-proxy-server'])
   a=b.new_page(viewport={'width':390,'height':760},accept_downloads=True);z=b.new_page(viewport={'width':1100,'height':850});errors=[];engine=[]
   for pg in [a,z]:
-   pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('request',lambda r:engine.append(r.url) if 'stockfish-19-lite' in r.url else None);pg.goto('http://127.0.0.1:8080')
+   pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('request',lambda r:engine.append(r.url) if 'stockfish-19-lite' in r.url else None);pg.goto('http://127.0.0.1:8080');pg.locator('#modeClassic').click()
   a.locator('#tab-learn').click();a.locator('#puzzleOpen').click();a.locator('#puzzleTheme').select_option('mateIn1');a.locator('#puzzleLevel').select_option('0');a.locator('#puzzleStart').click()
   m=src['moves'][1];a.locator('[data-square='+m[:2]+']').click();a.locator('[data-square='+m[2:4]+']').click();
   if len(m)>4:a.locator('[data-prom='+m[4]+']').click()
