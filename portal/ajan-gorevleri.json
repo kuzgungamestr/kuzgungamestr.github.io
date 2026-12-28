@@ -76,10 +76,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Seçili oyunlara yükleme ekranı",
-      "durum": "yapimda",
-      "guncel": "2026-12-28T15:42:38Z",
-      "not": "Ortak bileşen, ilk deneme Mahalle Maçı. Oyun yenileme sahipliği korunuyor.",
-      "sonraki": "İlk açılış, yavaş bağlantı ve hata testi."
+      "durum": "test",
+      "guncel": "2026-12-28T15:45:50Z",
+      "not": "Açılış bileşeni geçici Mahalle Maçı denemesinde yavaş yükleme, kupa, hata ve tekrar deneme testlerini geçti.",
+      "sonraki": "Oyun sahibiyle entegrasyon, fiziksel Safari ve görsel kontrol. Canlıya alınmadı."
     }
   ]
 }
