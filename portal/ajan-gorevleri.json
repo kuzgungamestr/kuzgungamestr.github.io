@@ -67,9 +67,9 @@
       "ajan": "Kuzgo Business",
       "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
       "durum": "test",
-      "guncel": "2026-12-28T11:26:00Z",
-      "not": "Özel V1 aday; iki tarayıcıda davet ve hamle doğrulaması geçti. Canlı değil.",
-      "sonraki": "Fiziksel PC/telefon, FIDE kuralları, kalıcı rekabet altyapısı ve görsel kalite."
+      "guncel": "2026-12-28T11:41:00Z",
+      "not": "Özel V2: eşleştirme, kalıcı Elo ve maç sonrası inceleme yerel testte geçti; canlı değil.",
+      "sonraki": "Supabase erişimi yenileme, ayrı uzak test, fiziksel cihaz ve güvenlik denetimi."
     }
   ]
 }
