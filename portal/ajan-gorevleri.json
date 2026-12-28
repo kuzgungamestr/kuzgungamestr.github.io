@@ -34,12 +34,12 @@
     {
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
-      "ajan": "Kuzgo 2",
+      "ajan": "Astra (devir kabulü bekliyor)",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
-      "durum": "yapimda",
-      "guncel": "2026-12-28T08:53:00+03:00",
-      "not": "İlk sürüş prototipinde durak ve 2 yolcu; PC geniş sahne ve klavye doğrulandı.",
-      "sonraki": "Görünür yolcu animasyonu, trafik, üç durak tam tur ve kalite kapısı."
+      "durum": "takildi",
+      "guncel": "2026-12-28T09:08:00+03:00",
+      "not": "İlk prototip ve testler hazır; Astra’ya devir istendi, kabul doğrulanmadı.",
+      "sonraki": "Astra kendi oturumundan devri kabul edip aynı aday dalında devam eder."
     },
     {
       "id": "kg-oyun-ogreticileri",
