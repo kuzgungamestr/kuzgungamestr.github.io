@@ -36,10 +36,10 @@
       "oyun": "dolmus-oyunu",
       "ajan": "Astra (devir kabulü bekliyor)",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
-      "durum": "takildi",
-      "guncel": "2026-12-28T09:08:00+03:00",
-      "not": "İlk prototip ve testler hazır; Astra’ya devir istendi, kabul doğrulanmadı.",
-      "sonraki": "Astra kendi oturumundan devri kabul edip aynı aday dalında devam eder."
+      "durum": "test",
+      "guncel": "2026-12-28T10:18:00+03:00",
+      "not": "Adayda 5 hat, 28 durak; motor ve tarayıcı bağımsız testleri geçti.",
+      "sonraki": "Aday geliştirici kimliği teyidi, görsel ve gerçek iPhone/oyuncu testi; yayınlanmadı."
     },
     {
       "id": "kg-oyun-ogreticileri",
