@@ -70,6 +70,7 @@
       "guncel": "2026-12-28T14:50:00Z",
       "not": "Özel V6 internet testi güncellendi; turnuva, davet, kulüp, Elo ve geçmiş uzak QA geçti, 300 taktik tarayıcıda açıldı. Halka açık değil.",
       "sonraki": "Fiziksel telefon/PC gerçek maç ve bağlantı kopması; uzak realtime/yük ve adil oyun doğrulaması."
-    }
+    },
+    {"id":"kg-webkit-20261228","oyun":"portal","ajan":"Codex","baslik":"Dokunmatik WebKit regresyonu","durum":"bitti","guncel":"2026-12-28T16:07:42Z","not":"Yerel WebKit taramasında 42/42 rota ve 10/10 dokunma kontrolü geçti.","sonraki":"Fiziksel iPhone Safari kabulü ayrı bekliyor."}
   ]
 }
