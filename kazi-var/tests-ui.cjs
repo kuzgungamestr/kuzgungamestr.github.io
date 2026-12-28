@@ -9,7 +9,7 @@ class Element{
  querySelectorAll(k){return this.children.filter(e=>e.tagName===k.toUpperCase())}
  getContext(){return {clearRect(){},save(){},scale(){},restore(){}}}
 }
-const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),nodes={};for(const m of html.matchAll(/id="([^"]+)"/g))nodes[m[1]]=new Element();
+const html=fs.readFileSync(path.join(__dirname,'klasik.html'),'utf8'),nodes={};for(const m of html.matchAll(/id="([^"]+)"/g))nodes[m[1]]=new Element();
 const data=new Map(),events={},body=new Element();let now=0,nextFrame;const mem={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};
 const ctx=vm.createContext({console,URL,location:{href:'https://example.test/kazi-var/'},document:{body,hidden:false,getElementById:id=>nodes[id],querySelector:()=>null,createElement:t=>new Element(t),createTextNode:t=>t,addEventListener:(k,v)=>events[k]=v},localStorage:mem,matchMedia:()=>({matches:false}),performance:{now:()=>now},requestAnimationFrame:f=>{nextFrame=f;return 1},setTimeout:f=>f(),scrollTo(){},addEventListener(){},navigator:{},crypto:{getRandomValues:a=>a[0]=42},KaziCizim:Object.fromEntries(['object','menu','scene','shop','result'].map(k=>[k,()=>{}]))});ctx.window=ctx;
 for(const f of ['eserler.js','motor.js','kayit.js','motor-v2.js','kayit-v2.js','oyun.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx,{filename:f});
