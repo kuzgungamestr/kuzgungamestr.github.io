@@ -38,3 +38,19 @@ dialog{background:#28254e;color:#fff0cf;border-color:#8d84bc}dialog button:not(.
 @media(max-width:760px){#matchToggle:not([hidden]){display:block;width:100%;min-height:39px;padding:6px}body[data-view=playing] #matchActions:not([hidden]){display:none}body[data-view=playing].match-expanded #matchActions:not([hidden]){display:flex}body[data-view=playing] #playing:has(#matchToggle:not([hidden])) #back{display:none}}
 
 body[data-view=menu] .board,body[data-view=menu] .square{touch-action:pan-y}
+
+/* Optional original 3D view. The classic board remains the default. */
+.view3d-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0 7px}
+.view3d-controls button{width:auto;margin:0;padding:7px 10px;font-size:12px;min-height:37px;background:#253a40;color:#fff0d3;border:1px solid #a58b59}
+.view3d-controls button[aria-pressed=true]{background:#d1a667;color:#1a252c}
+.view3d-controls button[hidden],#board3d[hidden],#status3d[hidden]{display:none!important}
+.frame.mode3d{position:relative;background:#1b2734;padding:5px;border:1px solid #a68b58;box-shadow:0 7px 20px #171d29b3;max-width:none!important}
+.mode3d #board{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;pointer-events:none}
+#board3d{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:5px;background:#16202d;touch-action:none;width:100%}
+#board3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.coordinates3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coordinates3d span{position:absolute;top:-7px;left:-4px;color:#f6dfaa;font:700 12px system-ui;text-shadow:0 1px 2px #000}
+#status3d{font-size:11px;color:#f2d8ab;margin:0 0 2px;line-height:1.35}
+@media(max-width:550px){.view3d-controls{gap:4px}.view3d-controls button{font-size:11px;padding:6px 7px;min-height:38px}.coordinates3d span{font-size:10px}}
+.battle-caption{position:absolute;right:8px;top:8px;width:38%;z-index:2;pointer-events:none;color:#ffdfa1;background:#111e2ac9;border:1px solid #c4a064;text-align:center;font:700 10px system-ui;padding:3px 1px;letter-spacing:.06em}
+.battle-caption[hidden]{display:none!important}
