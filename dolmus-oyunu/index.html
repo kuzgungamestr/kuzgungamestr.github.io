@@ -1,49 +1,37 @@
 <!doctype html><html lang="tr" data-sound-profile="dolmus"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#a9ddea">
-<title>Dolmuş Oyunu – Yokuşta Sür, Durakta Dur | Kuzgun Oyun</title><meta name="description" content="Ankara yokuşlarında dolmuş sürme oyunu: basılı tut, sür; bırak, dur. Durağa tam yanaş, yolcunun sabrı bitmeden ulaştır. 5 hat ve her gün yeni bir hat.">
-<link rel="canonical" href="https://kuzgungames.com.tr/dolmus-oyunu/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="yokus.css?v=3">
-<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Mahalle Dolmuşu | Tam durağında!"><meta property="og:description" content="Gazı bırak, tam yerinde dur, mahalleyi yetiştir."><meta property="og:url" content="https://kuzgungames.com.tr/dolmus-oyunu/"><meta property="og:image" content="https://kuzgungames.com.tr/dolmus-oyunu/paylasim-v3.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mahalle Dolmuşu","url":"https://kuzgungames.com.tr/dolmus-oyunu/","description":"Tek parmakla dolmuşu sür ve Ankara yokuşlarında yolcuları doğru durakta indir.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"genre":["Simülasyon","Beceri"]}</script>
-<script>if(location.hash.startsWith('#meydan='))location.replace('harita.html'+location.hash);</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#192341">
+<title>Mahalle Dolmuşu – Dolmuş Sürme Oyunu | Kuzgun Games</title><meta name="description" content="Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.">
+<link rel="canonical" href="https://kuzgungames.com.tr/dolmus-oyunu/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="mahalle.css?v=79cfd71">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Mahalle Dolmuşu | Tam durağında!"><meta property="og:description" content="Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır."><meta property="og:url" content="https://kuzgungames.com.tr/dolmus-oyunu/"><meta property="og:image" content="https://kuzgungames.com.tr/dolmus-oyunu/paylasim-v3.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mahalle Dolmuşu","url":"https://kuzgungames.com.tr/dolmus-oyunu/","description":"Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"genre":["Simülasyon","Beceri"]}</script>
+
 <link rel="stylesheet" href="/portal/game-touch.css?v=1">
 </head><body>
-<main id="stage" class="stage" data-view="menu">
-<div class="world"><canvas id="scene" aria-label="Ankara yokuşu, içinde koltukları görünen sarı dolmuş, bakkal, okul ve durak"></canvas></div>
-<header class="nav"><a id="back" href="/" aria-label="Oyun salonuna dön">‹</a><div class="nav-right"><button class="sound" data-sound-toggle aria-label="Ses efektleri" aria-pressed="true">Ses</button><button class="sound" data-music-toggle aria-label="Müzik" aria-pressed="true">Müzik</button></div></header>
-<section id="menu" class="view menu">
- <div class="title sign"><span class="route-label">ANKARA • 5 HAT</span><h1>Mahalle<br><em>Dolmuşu</em></h1><p>Bas, sür. Bırak, dur.</p></div>
- <div class="menu-board">
- <button id="start" class="primary"><span id="startLabel">Sefere çık</span><small id="startRoute">Sabah pazarı</small></button>
- <div class="row"><button id="daily" class="secondary"><span>Günün hattı</span><small id="dailyName"></small></button><button id="routes" class="secondary"><span>Hat seç</span><small>5 mahalle</small></button></div>
- <div class="minor"><button id="howTo">Nasıl oynanır?</button><button id="favorite" aria-pressed="false">Favorilere ekle</button><a href="harita.html">Eski harita</a></div>
- </div>
+<canvas aria-label="Ankara yokuşunda dolmuş sürüşü"></canvas>
+<main>
+<section id="home">
+ <header><small>ANKARA &nbsp; • &nbsp; 06</small><h1>Mahalle<br><em>Dolmuşu</em></h1></header>
+ <footer><div id="line"></div>
+ <button id="go" class="gold">Sefere çık</button>
+ <div class="row"><button id="routes">Hatlar</button><button id="learn">Sürüş dersi</button><button id="options">Ayarlar</button></div></footer>
 </section>
-<section id="play" class="view play" hidden>
- <div class="trip-top">
-  <div class="trip-label"><span id="lineName">01 · Çarşı</span><b id="clock" aria-label="Kalan saniye">66</b></div>
-  <div class="stops" id="progress" aria-label="Durak ilerlemesi"></div>
-  <div class="next-stop"><i class="stop-mark">D</i><div><small>Sıradaki durak</small><strong id="nextName">Fırın</strong></div><b id="distance">68 m</b></div>
- </div>
- <div id="message" class="message" aria-live="polite">İlk durağa yaklaş.</div>
- <div class="fork" id="fork" hidden><div class="fork-head"><b>Yol ayrımı</b><button id="scout" class="scout">Kuzgo'ya sor · 2</button></div><div class="row"><button id="short" class="sign-btn">← Ana cadde<small id="shortInfo">Kısa • ışık var</small></button><button id="long" class="sign-btn">Ara sokak →<small id="longInfo">Uzun • 3 yolcu</small></button></div></div>
- <div class="dashboard">
-  <div class="dials"><div><small>HIZ</small><strong id="speed">0<span> km/sa</span></strong></div><div class="seat-meter"><small>YOLCU <b id="seatCount">0/8</b></small><div id="seats" aria-hidden="true"></div></div><div><small>ULAŞAN</small><strong id="delivered">0</strong></div></div>
-  <div id="brakeTrack" class="brake-track" aria-hidden="true"><span id="brakeFill"></span><i></i></div>
-  <button id="gas" class="primary gas" aria-label="Basılı tut: sür, bırak: yavaşla"><span id="gasLabel">BASILI TUT • SÜR</span><small id="gasHint">Bırakınca yavaşlar</small></button>
- </div>
+<section id="play" hidden>
+ <div id="dash"><div><strong id="speed"></strong><small>KM/SA</small></div><div><b id="stop"></b><progress max="1"></progress><span id="stat"></span></div><button id="pause" aria-label="Duraklat">Ⅱ</button></div>
+ <div id="hint" role="status"></div>
+ <button id="skip">Dersi geç</button>
+ <button id="guest" data-key="accept">Atkılıyı al · +50</button>
+ <nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button data-key="door">Kapı</button><button data-key="brake">Fren</button><button data-key="gas" class="gold">Gaz</button></nav>
 </section>
-<section id="result" class="view result" hidden>
- <div class="title result-title"><span id="resultRoute" class="route-label"></span><h2 id="resultTitle">Son durak!</h2><p id="resultSub"></p></div>
- <div class="result-board">
-  <div class="ticket"><div class="ticket-head"><span>MAHALLE HATTI · SEFER BİLETİ</span><b id="ticketStars"></b></div><strong id="points">0</strong><small>puan</small><div class="receipt"><span id="receiptPax"></span><span id="receiptPerfect"></span></div></div>
-  <div class="comments"><img src="/img/kuzgo.webp" alt=""><div><b id="kuzgoComment"></b><span id="paxComments"></span></div></div>
-  <button id="retry" class="primary">Bir sefer daha</button><div class="row"><button id="share" class="secondary">Paylaş</button><button id="menuBack" class="secondary">Menü</button></div>
- </div>
-</section>
-<dialog id="routeDialog"><header><h2>Mahalle hatları</h2><button class="close" data-close="routeDialog" aria-label="Kapat">×</button></header><div id="routeList"></div><p>Eski harita rekorların olduğu gibi saklanır.</p></dialog>
-<dialog id="howDialog" aria-labelledby="how-title"><header><h2 id="how-title">Dolmuş oyunu nasıl oynanır?</h2><button class="close" data-close="howDialog" aria-label="Kapat">×</button></header><p>Mahalle Dolmuşu, Ankara yokuşlarında geçen ücretsiz bir dolmuş oyunudur. Sefere çık düğmesine dokun ve ilk durağa doğru ilerle. Gaz düğmesini basılı tutunca dolmuş hızlanır; parmağını kaldırınca yavaşlar. Yokuş yukarı ve aşağı fren mesafesi değişir. Durağın yaklaşma göstergesine bak, doğru yerde dur ve kapının açılmasını bekle.</p><p>Yolcu sayısı ve sıradaki durağı göstergelerden takip edebilirsin. Sekiz koltuğun dolduğunda herkesi alamazsın; bekleyen yolcuların sabrı tükenmeden ulaşmaya çalış. Yol ayrımında ana cadde veya ara sokak seçilir. Kısa yol her zaman en iyi yol değildir: trafik ışıklarını ve bekleyen yolcuları düşün. Kuzgo'ya bir seferde en fazla iki kez yol sorabilirsin.</p><p>Beş farklı mahalle hattı var; Hat seç ile birini, Günün hattı ile herkese aynı gün sunulan rotayı seç. Zamanında ulaştırdığın yolcular ve tam duruşlar yıldız kazandırır. Sonuç biletini paylaşabilir ve eski harita rekorlarına yine ulaşabilirsin.</p><p>Bunları da dene: <a href="/serit-kacisi/">Şerit Kaçışı</a> · <a href="/cati-kuryesi/">Çatı Kuryesi</a> · <a href="/gunun-nobeti/">Günün Nöbeti</a></p></dialog>
-<dialog id="pauseDialog"><h2>Bir mola?</h2><p>Yolcular seni bekliyor.</p><button id="resume" class="primary">Sefere dön</button><button id="exitTrip" class="secondary">Menüye dön</button></dialog>
-<div id="toast" class="toast" role="status" hidden></div>
+<section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
+<section class="sheet" id="settings" hidden><article>
+ <h2 id="settingsTitle"></h2><div class="row"><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button></div>
+ <p>A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
+ <p>Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
+ <p><a style="color:#ffdc66" href="/">Oyun salonu</a> · <a style="color:#ffdc66" href="yokus.html">Eski sürüm</a> · <a style="color:#ffdc66" href="harita.html">Harita</a></p><button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
+</article></section>
+<section id="end" hidden><header><small id="routeEnd"></small><h2 id="title"></h2><div id="stars"></div><strong id="points"></strong><p id="best"></p></header>
+<footer><div id="report"></div><button class="gold" id="again">Tekrar sür</button><div class="row"><button id="next">Sonraki hat</button><button id="share">Paylaş</button><button id="menu">Menü</button></div><input hidden readonly aria-label="Sonuç metni" id="copy"></footer></section>
 </main>
-<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script><script src="yokus-cizim.js?v=3"></script><script src="yokus-motor.js?v=3"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script src="yokus-ui.js?v=metrics1"></script><script src="/portal/sayac.js?v=4" defer></script>
-</body></html>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script>
+<script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script>
+<script src="surus-motoru.js?v=79cfd71"></script><script src="sahne.js?v=79cfd71"></script><script src="mahalle.js?v=79cfd71"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>

@@ -34,12 +34,12 @@
     {
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
-      "ajan": "Astra (devir kabulü bekliyor)",
+      "ajan": "Codex",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-28T10:18:00+03:00",
-      "not": "Adayda 5 hat, 28 durak; motor ve tarayıcı bağımsız testleri geçti.",
-      "sonraki": "Aday geliştirici kimliği teyidi, görsel ve gerçek iPhone/oyuncu testi; yayınlanmadı."
+      "guncel": "2026-12-28T09:27:26.215Z",
+      "not": "Mahalle Dolmuşu herkese açık test sürümü. Eski sürüm ve harita korunuyor.",
+      "sonraki": "Fiziksel iPhone koyu mod, görsel onay, yazısız ilk hareket ve gönüllü tekrar gözlemi."
     },
     {
       "id": "kg-oyun-ogreticileri",
