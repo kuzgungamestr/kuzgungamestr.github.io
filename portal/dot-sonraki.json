@@ -1,11 +1,11 @@
 {
-  "oyun": "fener-ve-poyraz",
+  "oyun": "dolmus-oyunu",
   "adimlar": [
-    "Fener ve Poyraz V13.1: oyuncu geri bildirimi olumlu; kalan yayın kapısı kanıtlarını doğrula.",
-    "Mahalle Dolmuşu: A’dan Z’ye yeni sürüş, yolcular ve duraklar (Dot).",
-    "Kazı Var: A’dan Z’ye yenileme Astra’ya verilecek; Dot paralel düzenlemeyecek.",
-    "Mahalle Maçı: diğer ajan başladığı çalışmaya devam edecek; kullanım limiti bekleniyor.",
-    "Şehir, Salkım, Tavla, Şekerci, Bilgi ve Mangala: PC uyarlamalarını tek tek doğrula.",
-    "Başlangıç öğreticileri: önce Mangala, Okey, Tavla; ardından karmaşık oyunlarda uygulamalı eğitim, basitlerde kısa ipucu."
+    "Mahalle Dolmuşu: özgün sürüş sahnesi, yolcu ve durak mekaniği.",
+    "Mobil ve PC kontrolleri, yolcu konforu, trafik ve Kuzgo karşı hamlesi.",
+    "Gerçek tur, eski kayıt, ses ve SEO kontrolü; sekiz yayın ölçütü.",
+    "Kazı Var: Astra sorumluluğunda; Mahalle Maçı: diğer ajanın açık işi.",
+    "Şehir, Salkım, Tavla, Şekerci, Bilgi ve Mangala PC uyumu.",
+    "Başlangıç öğreticileri: Mangala, Okey, Tavla öncelikli."
   ]
 }
