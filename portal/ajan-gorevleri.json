@@ -70,6 +70,16 @@
       "guncel": "2026-12-28T14:50:00Z",
       "not": "Özel V6 internet testi güncellendi; turnuva, davet, kulüp, Elo ve geçmiş uzak QA geçti, 300 taktik tarayıcıda açıldı. Halka açık değil.",
       "sonraki": "Fiziksel telefon/PC gerçek maç ve bağlantı kopması; uzak realtime/yük ve adil oyun doğrulaması."
+    },
+    {
+      "id": "kg-oyun-acilis-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Seçili oyunlara yükleme ekranı",
+      "durum": "yapimda",
+      "guncel": "2026-12-28T15:42:38Z",
+      "not": "Ortak bileşen, ilk deneme Mahalle Maçı. Oyun yenileme sahipliği korunuyor.",
+      "sonraki": "İlk açılış, yavaş bağlantı ve hata testi."
     }
   ]
 }
