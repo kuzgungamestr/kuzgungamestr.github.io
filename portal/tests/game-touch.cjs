@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const pages=[
+  "satranc-aksam-masasi/index.html",
   "bilgi-yarismasi/index.html",
   "bilgi-yarismasi/tur.html",
   "bilgi-yarismasi/yayin.html",

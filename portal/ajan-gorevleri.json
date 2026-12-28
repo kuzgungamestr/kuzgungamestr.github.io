@@ -72,6 +72,7 @@
       "sonraki": "Fiziksel telefon/PC gerçek maç ve bağlantı kopması; uzak realtime/yük ve adil oyun doğrulaması."
     },
     {"id":"kg-webkit-20261228","oyun":"portal","ajan":"Codex","baslik":"Dokunmatik WebKit regresyonu","durum":"bitti","guncel":"2026-12-28T16:07:42Z","not":"Yerel WebKit taramasında 42/42 rota ve 10/10 dokunma kontrolü geçti.","sonraki":"Fiziksel iPhone Safari kabulü ayrı bekliyor."},
-    {"id":"kg-oyun-acilis-20261228","oyun":"portal","ajan":"Codex","baslik":"Seçili oyunlara yükleme ekranı","durum":"bitti","guncel":"2026-12-28T19:29:09.343Z","not":"Mahalle Maçı ilk uygulama. Yayın doğrulandı.","sonraki":"Diğer oyunlar yalnız ihtiyaç hâlinde."}
+    {"id":"kg-oyun-acilis-20261228","oyun":"portal","ajan":"Codex","baslik":"Seçili oyunlara yükleme ekranı","durum":"bitti","guncel":"2026-12-28T19:29:09.343Z","not":"Mahalle Maçı ilk uygulama. Yayın doğrulandı.","sonraki":"Diğer oyunlar yalnız ihtiyaç hâlinde."},
+    {"id":"kg-aksam-masasi-20261228","oyun":"satranc-aksam-masasi","ajan":"Codex","baslik":"Kuzgun Satranç · Akşam Masası","durum":"test","guncel":"2026-12-28T20:09:33.249Z","not":"Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.","sonraki":"Site ve fiziksel cihaz kontrolü."}
   ]
 }
