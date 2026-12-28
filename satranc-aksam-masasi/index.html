@@ -120,6 +120,20 @@ body[data-view=menu] .table{display:none}
 dialog #creditsClose{position:sticky;top:0}
 #playing #hint[hidden]+#back{grid-column:1/-1}
 #playing .split:has(#hint[hidden]):has(#back){display:flex}
+@media (orientation:landscape) and (max-height:540px) and (min-width:550px){
+ body:not([data-view=menu]) header{display:none}
+ body:not([data-view=menu]) main{width:98%;display:grid;grid-template-columns:minmax(0, min(54vw,98svh)) minmax(0,1fr);align-items:start;gap:10px;margin:0 auto;padding:1svh 0}
+ body:not([data-view=menu]) .table{width:100%;position:sticky;align-self:start;top:1svh}
+ body:not([data-view=menu]) .player{display:none}
+ body:not([data-view=menu]) .frame{padding:3px;border-radius:8px}
+ body:not([data-view=menu]) aside{padding:0}
+ body:not([data-view=menu]) .panel{padding:10px;gap:6px}
+ body:not([data-view=menu]) .coach{padding:6px;min-height:46px}
+ body:not([data-view=menu]) .moves{max-height:40px}
+ body:not([data-view=menu]) .panel h2{font-size:22px}
+ body:not([data-view=menu]) #modeLabel{font-size:11px}
+ body:not([data-view=menu]) .panel button{min-height:42px;font-size:14px;padding:7px}
+}
 </style></head>
 <body data-offline><div class="room" aria-hidden="true"><div class="window"><i></i><i></i><i></i><i></i></div><div class="lamp"></div><div class="wallart">K</div><div class="shelf"></div></div>
 <header><a href="#" id="home" aria-label="Ana menü"><svg viewBox="0 0 48 48" width="35" fill="currentColor"><path d="M6 38L20 26 11 28 4 21 14 12 25 10 24 4C39 9 42 25 39 37H26Q36 24 29 17Q28 28 19 38ZM6 40H41V44H6Z"/><circle cx="17" cy="17" r="2" fill="#132321"/></svg></a><div class="brand"><span>KUZGUN</span><b>Satranç</b></div><button id="soundToggle" class="sound-toggle" aria-pressed="true" aria-label="Ses efektleri açık">Ses açık</button><button id="settingsOpen" class="sound-toggle settings-toggle" aria-label="Görünüm ve kontrol ayarları">Ayar</button><span class="badge">YEREL V6</span></header>
