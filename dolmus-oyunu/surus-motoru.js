@@ -6,22 +6,22 @@
 'use strict';
 const DT=1/60, CAP=8, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lines=[
- ['Sabah pazarı','07.20','Fırın|Pazar|Saat Kulesi|Çarşı',[80,110,90,95],[2,2,3,0],'·TIS'],
- ['Okul çıkışı','15.10','Okul|Park|Kütüphane|Spor Salonu|Mahalle',[72,120,95,125,100],[4,2,3,2,0],'·SITB'],
- ['Aktarma saati','18.05','Eczane|Meydan|Köprü|Ulus|Gar|İstasyon',[85,98,115,106,120,95],[3,4,3,4,2,0],'STITBI'],
- ['Son sefer','22.40','Hastane|Bakkal|Sinema|Kale|Depo|Garaj',[105,100,125,110,95,135],[3,2,4,3,3,0],'ITBIST'],
- ['Pazar dönüşü','16.45','Pazar|Sağlık Ocağı|Postane|Han|Çeşme|Çınar|Meydan',[80,110,128,105,130,100,140],[4,4,6,4,6,4,0],'·TBSIBT']
+ ['Keçiören','07.20','Etlik|İncirli|Dışkapı|Ulus',[80,110,90,95],[2,2,3,0],'·TIS'],
+ ['Cebeci','15.10','Dikimevi|Cebeci|Kurtuluş|Kolej|Kızılay',[72,120,95,125,100],[4,2,3,2,0],'·SITB'],
+ ['Dikmen','18.05','Keklik|Dikmen|Öveçler|Balgat|Emek|AŞTİ',[85,98,115,106,120,95],[3,4,3,4,2,0],'STITBI'],
+ ['Kale','22.40','Kale|Samanpazarı|Opera|Ulus|Gar|Maltepe',[105,100,125,110,95,135],[3,2,4,3,3,0],'ITBIST'],
+ ['Hamamönü','16.45','Hamamönü|Hacettepe|Kurtuluş|Kolej|Kızılay|Bakanlıklar|Kuğulu',[80,110,128,105,130,100,140],[4,4,6,4,6,4,0],'·TBSIBT']
 ].map(([name,time,names,lengths,counts,traffic],id)=>{
  let at=0;
  const stops=names.split('|').map((name,i)=>{
   const start=at;at+=lengths[i];
   return {at,name,start,board:counts[i],optional:!!(counts[i]&&i%2),kind:traffic[i],lane:(id+i)%2?.76:.24,mark:start+lengths[i]*.43};
  });
- return {id,name,time,stops};
+ return {id,name,time,stops,weather:['Güneşli','Açık','Yağmur','Gece','Gün batımı'][id]};
 });
 function create(id=0){
  return {id:lines[id].id,time:0,position:0,speed:0,accel:0,lane:.35,steer:0,spring:0,lift:0,grip:id===2?.81:1,index:0,comfort:100,people:[],delivered:0,
-  missed:0,served:0,exact:0,bonus:0,waiting:0,phase:'drive',door:0,optional:false,events:[],queue:[],elapsed:0,
+  change:0,safe:0,baseline:100,missed:0,served:0,exact:0,bonus:0,waiting:0,phase:'drive',door:0,optional:false,events:[],queue:[],elapsed:0,
   faults:{brake:0,traffic:0,bump:0},hit:false,hard:false,blocked:false};
 }
 const current=s=>lines[s.id].stops[s.index];
@@ -52,7 +52,7 @@ function timing(s,i){return (s.elapsed-.48-i*interval)/walk}
 function step(s,c={},dt=DT){
  if(s.phase==='done')return [];
  dt=clamp(Number.isFinite(dt)?dt:DT,0,.05);
- const a=current(s),r=road(s),ev=s.events=[],end=()=>{s.index++;s.elapsed=0;s.optional=s.blocked=s.hit=s.hard=false;
+ const a=current(s),r=road(s),ev=s.events=[],end=()=>{s.index++;s.baseline=s.comfort;s.elapsed=0;s.optional=s.blocked=s.hit=s.hard=false;
   if(!current(s)){s.phase='done';ev.push('finished')}else s.phase='drive'};
  s.time+=dt;s.elapsed+=dt;
  if(s.phase==='boarding'){
@@ -101,16 +101,23 @@ function step(s,c={},dt=DT){
  if(c.door&&u.can){
   s.steer=s.lift=s.spring=s.speed=s.accel=s.elapsed=0;s.phase='boarding';s.queue=riders(s);
   s.waiting+=a.board+Number(s.optional)-s.queue.filter(p=>!p.out).length;
-  if(Math.abs(u.delta)<=2)s.exact++;
+  if(Math.abs(u.delta)<=2){s.exact++;if(s.comfort===s.baseline)s.safe++}
+  const price=15+5*((s.index+s.id)%3);
+  s.fare=s.queue.some(p=>!p.out)?{price,paid:50,answer:null}:null;
   ev.push('door');
  }else if(u.delta < -5){s.missed++;ev.push('missed');end()}
  else if(c.door)ev.push('locked');
  return ev;
 }
 function finishedScore(s){
- return Math.max(0,Math.round(s.served*100+s.delivered*30+s.comfort*2+s.exact*25+s.bonus*50-s.missed*110-s.waiting*25-s.time));
+ return Math.max(0,Math.round(s.served*100+s.delivered*30+s.comfort*2+s.exact*25+s.safe*30+s.change*15+s.bonus*50-s.missed*110-s.waiting*25-s.time));
 }
 const stars=s=>!s.delivered?0:s.missed?1:s.comfort>=85&&s.exact>=Math.ceil(s.served/2)?3:2;
 function grade(x,id){return .077*Math.sin(x/29+id*1.8)}
-return {grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
+function pay(s,amount){
+ if(s.phase!=='boarding'||!s.fare||s.fare.answer!==null)return;
+ s.fare.answer=amount;
+ if(amount===s.fare.paid-s.fare.price)s.change++;
+}
+return {pay,grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
 });

@@ -1,0 +1,37 @@
+<!doctype html><html lang="tr" data-sound-profile="dolmus"><head><meta name="robots" content="noindex"><base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#192341">
+<title>Mahalle Dolmuşu – Dolmuş Sürme Oyunu | Kuzgun Games</title><meta name="description" content="Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.">
+<link rel="canonical" href="https://kuzgungames.com.tr/dolmus-oyunu/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="klasik/mahalle.css?v=79cfd71">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Mahalle Dolmuşu | Tam durağında!"><meta property="og:description" content="Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır."><meta property="og:url" content="https://kuzgungames.com.tr/dolmus-oyunu/"><meta property="og:image" content="https://kuzgungames.com.tr/dolmus-oyunu/paylasim-v3.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mahalle Dolmuşu","url":"https://kuzgungames.com.tr/dolmus-oyunu/","description":"Ankara’da beş hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"genre":["Simülasyon","Beceri"]}</script>
+
+<link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head><body>
+<canvas aria-label="Ankara yokuşunda dolmuş sürüşü"></canvas>
+<main>
+<section id="home">
+ <header><small>ANKARA &nbsp; • &nbsp; 06</small><h1>Mahalle<br><em>Dolmuşu</em></h1></header>
+ <footer><div id="line"></div>
+ <button id="go" class="gold">Sefere çık</button>
+ <div class="row"><button id="routes">Hatlar</button><button id="learn">Sürüş dersi</button><button id="options">Ayarlar</button></div></footer>
+</section>
+<section id="play" hidden>
+ <div id="dash"><div><strong id="speed"></strong><small>KM/SA</small></div><div><b id="stop"></b><progress max="1"></progress><span id="stat"></span></div><button id="pause" aria-label="Duraklat">Ⅱ</button></div>
+ <div id="hint" role="status"></div>
+ <button id="skip">Dersi geç</button>
+ <button id="guest" data-key="accept">Atkılıyı al · +50</button>
+ <nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button data-key="door">Kapı</button><button data-key="brake">Fren</button><button data-key="gas" class="gold">Gaz</button></nav>
+</section>
+<section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
+<section class="sheet" id="settings" hidden><article>
+ <h2 id="settingsTitle"></h2><div class="row"><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button></div>
+ <p>A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
+ <p>Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
+ <p><a style="color:#ffdc66" href="/">Oyun salonu</a> · <a style="color:#ffdc66" href="yokus.html">Eski sürüm</a> · <a style="color:#ffdc66" href="harita.html">Harita</a></p><button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
+</article></section>
+<section id="end" hidden><header><small id="routeEnd"></small><h2 id="title"></h2><div id="stars"></div><strong id="points"></strong><p id="best"></p></header>
+<footer><div id="report"></div><button class="gold" id="again">Tekrar sür</button><div class="row"><button id="next">Sonraki hat</button><button id="share">Paylaş</button><button id="menu">Menü</button></div><input hidden readonly aria-label="Sonuç metni" id="copy"></footer></section>
+</main>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script>
+<script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script>
+<script src="klasik/surus-motoru.js?v=79cfd71"></script><script src="klasik/sahne.js?v=79cfd71"></script><script src="klasik/mahalle.js?v=79cfd71"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>

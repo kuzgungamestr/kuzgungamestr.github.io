@@ -20,14 +20,14 @@
  <div id="hint" role="status"></div>
  <button id="skip">Dersi geç</button>
  <button id="guest" data-key="accept">Atkılıyı al · +50</button>
- <nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button data-key="door">Kapı</button><button data-key="brake">Fren</button><button data-key="gas" class="gold">Gaz</button></nav>
+ <aside hidden id="fare"><div id="ask"></div><div class="row"><button>25 ₺</button><button>30 ₺</button><button>35 ₺</button></div></aside><nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button data-key="door">Kapı</button><button data-key="brake">Fren</button><button data-key="gas" class="gold">Gaz</button></nav>
 </section>
 <section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
 <section class="sheet" id="settings" hidden><article>
  <h2 id="settingsTitle"></h2><div class="row"><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button></div>
- <p>A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
- <p>Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
- <p><a style="color:#ffdc66" href="/">Oyun salonu</a> · <a style="color:#ffdc66" href="yokus.html">Eski sürüm</a> · <a style="color:#ffdc66" href="harita.html">Harita</a></p><button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
+ <h2 style="font-size:19px">Nasıl oynanır?</h2><p>Gazı basılı tut. Durak yaklaşınca yavaşla ve sağdaki işarete yanaş. Kasisleri geçerken hızını 18 km/sa altında tut.</p><p>A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
+ <p>Ücretler ve hatlar oyun için kurgulandı. Para üstünü seç (1–3) +15, kusursuz yanaş +30. Her 5 güvenli duruşta bir rütbe, 15’te usta.</p><p>Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
+ <p><a style="color:#ffdc66" href="/">Oyun salonu</a> · <a style="color:#ffdc66" href="/dolmus-oyunu/klasik/">V3</a> · <a href="/dolmus-oyunu/yokus.html">V2</a> · <a style="color:#ffdc66" href="/dolmus-oyunu/harita.html">Harita</a></p><button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
 </article></section>
 <section id="end" hidden><header><small id="routeEnd"></small><h2 id="title"></h2><div id="stars"></div><strong id="points"></strong><p id="best"></p></header>
 <footer><div id="report"></div><button class="gold" id="again">Tekrar sür</button><div class="row"><button id="next">Sonraki hat</button><button id="share">Paylaş</button><button id="menu">Menü</button></div><input hidden readonly aria-label="Sonuç metni" id="copy"></footer></section>
