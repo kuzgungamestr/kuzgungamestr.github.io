@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const M=DolmusAday,$=id=>document.getElementById(id),draw=mahalle(document.querySelector('canvas'),M);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),file=location.protocol==='file:';
+const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),file=location.protocol==='file:';
 const hash=location.hash;
 if(!file&&/^#(sefer=2-|meydan=)/.test(hash)){location.replace((hash.startsWith('#meydan')?'../harita.html':'../')+hash);return}
 const key='kuzgun-dolmus-mahalle-v3';
@@ -9,10 +9,10 @@ function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return
 const records=M.lines.map((_,i)=>Number(read(key).best?.[i])||0);
 const old=M.lines.map((_,i)=>Math.max(...['kuzgun-dolmus-yokus-v2','kuzgun-dolmus-v1'].map(k=>Number(read(k).best?.[i]?.points)||0)));
 const challenge=/^#sefer=3-([1-5])-(\d{1,4})$/.exec(hash);
-let id=challenge?+challenge[1]-1:0,mode,s,lesson=false,taught=!!read(key).taught,notify='',until=0,shake=0,muted=false;
+let id=challenge?+challenge[1]-1:0,mode,s,lesson=false,taught=!!read(key).taught,notify='',until=0,shake=0;
 const held=new Map(),buttons=[...document.querySelectorAll('[data-key]')],sound=n=>window.Ses?.cal(n);
 const actions={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowRight:'right',KeyD:'right',ArrowLeft:'left',KeyA:'left',KeyQ:'accept',KeyE:'door'};
-function press(code,k){if(mode==='play'&&k)held.set(code,k)}
+function press(code,k){if(mode==='play'&&s.phase==='drive'&&k)held.set(code,k)}
 function clear(){held.clear();buttons.forEach(b=>b.classList.remove('pressed'))}
 buttons.forEach(b=>{
  b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);press(e.pointerId,b.dataset.key)};
@@ -78,12 +78,12 @@ $('share').onclick=async()=>{
 function message(t){notify=t;until=s.time+1.55}
 function update(cmd){
  let r=M.road(s);
- if(lesson&&s.index===0){
+ if(lesson&&s.index===0&&s.phase==='drive'){
   if(r.delta<52&&s.lane<.65)cmd={right:cmd.right,left:cmd.left,brake:true};
   if(s.speed>8.7)cmd={...cmd,gas:false};
   if((s.speed>.4&&r.delta<=r.warn+1)||r.delta<=2)cmd={...cmd,gas:false,brake:cmd.brake||r.delta<2.5};
   
-  if(r.delta<=r.warn+.2&&s.speed>.45&&!heldHas('brake'))return;
+  if(r.delta<=r.warn+.2&&s.speed>.45&&!heldHas('brake')){s.time+=M.DT;return}
  }
  const events=M.step(s,cmd);
  for(const e of events){
@@ -110,16 +110,22 @@ function hud(cmd){
  }else if(r.can){hint='Kapıyı aç · E';focus='door'}
  else if((r.delta<=r.warn+1||near)&&s.speed>.4){hint='Frenle · S';focus='brake'}
  else if(near&&s.lane<.65){hint='Sağa yanaş · D';focus='right'}
+ else if(r.amber&&dist>=3&&dist<32){hint='Sarı ışık · Yavaşla';focus='brake'}
  else if(r.red&&dist>=2.9&&dist<40){hint='Kırmızı ışık · '+Math.ceil(3.8-r.t)+' sn';focus='brake'}
  else if(r.car!=null&&r.car>s.position&&r.car-s.position<23&&Math.abs(s.lane-a.lane)<.32){focus=a.lane>.5?'left':'right';hint='Yavaş araç · '+(focus==='left'?'Sola':'Sağa')+' geç'}
+ else if(a.kind==='B'&&dist>0&&dist<35){hint='Araç ve kasis · 18 km/sa altına in'}
  else if(r.bump&&dist>0&&dist<35){hint='Kasis · '+((a.kind==='B'?1-a.lane:a.lane)<.5?'Sağdan':'Soldan')+' geç veya 18 km/sa altına in'}
  else if(lesson&&!s.index&&s.position>3&&s.lane<.65||r.delta<38&&s.lane<.65){hint='Sağa yanaş · D';focus='right'}
  else if(!s.speed||lesson&&!s.index&&s.speed<7){hint='Gazı basılı tut · W';focus='gas'}
- else if(r.offer){hint='Kuzgo bir yolcu buldu · Q ile çağır';focus='accept'}
+ else if(r.offer){hint='Kuzgo yolcu buldu · 3 durak yer ayır';focus='accept'}
+ else if(s.optional&&r.delta>26)hint='Atkılı yolcu · Varışta +50 puan';
  else if(s.speed>11){hint='Gazı bırak · Yumuşak fren için 39 km/sa'}
+ if(!parked&&lesson&&r.offer&&!s.optional&&r.delta>27){focus='accept';hint='Kuzgo yolcu buldu · Q ile çağır'}
+ if(touch.matches)hint=hint.replace(/ · [WSDE]$/,'').replace('Q ile çağır','Atkılıyı al');
  set('hint',!parked&&until>s.time?notify:hint);
  set('speed',String(Math.round(s.speed*3.6)));set('stop',(s.index+1)+'/'+M.lines[id].stops.length+' '+a.name+' · '+Math.max(0,Math.round(r.delta))+' m');
  set('stat',s.people.length+'/8 yolcu  •  %'+s.comfort+' konfor');
+ $('stat').style.color=s.comfort<85?'#ffb08f':'#f8f2dc';
  const bar=document.querySelector('progress');bar.value=(s.position-a.start)/(a.at-a.start);
  $('guest').hidden=parked||!r.offer;$('skip').hidden=!lesson||parked;
  document.querySelector('nav').hidden=parked;
@@ -127,7 +133,7 @@ function hud(cmd){
   const k=b.dataset.key;b.classList.toggle('ready',r.can&&k==='door');b.classList.toggle('focus',focus===k&&!parked);b.classList.toggle('pressed',!!cmd[k]);
  }
 }
-let last=0,bank=0,engine=0;
+let last=0,bank=0,engine=0,lastPaint=-1;
 function frame(now){
  const dt=Math.min(.12,(now-last)/1000);last=now;
  const cmd=Object.fromEntries([...held.values()].map(k=>[k,true]));
@@ -139,7 +145,8 @@ function frame(now){
    if(now>engine){engine=now+170;window.Ses?.dongu('idle',.85+s.speed*.038,.45)}
   }
  }else bank=0;
- shake*=.84;
+ if(mode!=='play'&&now-lastPaint<60){requestAnimationFrame(frame);return}
+ lastPaint=now;shake*=.84;
  draw(s,reduced.matches?0:mode==='home'?now/1000:s.time,mode,cmd.brake,reduced.matches?0:Math.sin(now*.06)*shake);
  requestAnimationFrame(frame);
 }

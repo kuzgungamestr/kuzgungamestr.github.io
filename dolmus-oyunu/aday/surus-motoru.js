@@ -10,7 +10,7 @@ const lines=[
  ['Okul çıkışı','15.10','Okul|Park|Kütüphane|Spor Salonu|Mahalle',[72,120,95,125,100],[4,2,3,2,0],'·SITB'],
  ['Aktarma saati','18.05','Eczane|Meydan|Köprü|Ulus|Gar|İstasyon',[85,98,115,106,120,95],[3,4,3,4,2,0],'STITBI'],
  ['Son sefer','22.40','Hastane|Bakkal|Sinema|Kale|Depo|Garaj',[105,100,125,110,95,135],[3,2,4,3,3,0],'ITBIST'],
- ['Pazar dönüşü','16.45','Pazar|Sağlık Ocağı|Postane|Han|Çeşme|Çınar|Meydan',[80,110,128,105,130,100,140],[4,4,5,4,5,4,0],'·TBSIBT']
+ ['Pazar dönüşü','16.45','Pazar|Sağlık Ocağı|Postane|Han|Çeşme|Çınar|Meydan',[80,110,128,105,130,100,140],[4,4,6,4,6,4,0],'·TBSIBT']
 ].map(([name,time,names,lengths,counts,traffic],id)=>{
  let at=0;
  const stops=names.split('|').map((name,i)=>{
@@ -29,7 +29,7 @@ function road(s){
  const a=current(s);if(!a)return {};
  const t=(s.time+s.index*1.7)%7;
  const car=a.start+23+4.1*s.elapsed;
- return {delta:a.at-s.position,signal:a.kind==='I',red:a.kind==='I'&&t<3.8,t,
+ return {delta:a.at-s.position,signal:a.kind==='I',red:a.kind==='I'&&t<3.8,amber:a.kind==='I'&&t>5.1,t,
   car:('TB'.includes(a.kind)&&car<a.at-12)?car:null,bump:'SB'.includes(a.kind),
   warn:s.speed*.33+s.speed**2/8.4,can:s.speed<.45&&s.lane>=.65&&Math.abs(a.at-s.position)<=5,
   offer:a.optional&&!s.optional&&a.at-s.position<60&&a.at-s.position>=-5};
@@ -76,7 +76,7 @@ function step(s,c={},dt=DT){
  s.accel+=clamp(desired-s.accel,-18*dt,10*dt);
  s.speed=clamp(s.speed+s.accel*dt,0,14);
  if(!s.speed)s.accel=0;
- if(c.brake&&s.speed>11&&!s.hard){s.hard=true;hurt('brake',s.people.length?6:3)}
+ if(c.brake&&(s.speed>11||c.gas&&s.speed>6)&&!s.hard){s.hard=true;hurt('brake',s.people.length?6:3)}
  if(!c.brake)s.hard=false;
  s.position+=dt*s.speed;
  const gap=r.car===null?Infinity:r.car-prev;
@@ -100,7 +100,7 @@ function step(s,c={},dt=DT){
  return ev;
 }
 function finishedScore(s){
- return Math.max(0,Math.round(s.served*100+s.delivered*30+s.comfort*2+s.exact*25+s.bonus*50-s.missed*110-s.waiting*15-s.time));
+ return Math.max(0,Math.round(s.served*100+s.delivered*30+s.comfort*2+s.exact*25+s.bonus*50-s.missed*110-s.waiting*25-s.time));
 }
 const stars=s=>!s.delivered?0:s.missed?1:s.comfort>=85&&s.exact>=Math.ceil(s.served/2)?3:2;
 return {lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};

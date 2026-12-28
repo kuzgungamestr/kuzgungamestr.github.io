@@ -24,3 +24,20 @@ for(let i=0;i<5;i++)for(let guest of [false,true]){
  assert.equal(!!s.bonus,guest);assert.equal(s.served,M.lines[i].stops.length);
  console.log(i+1,guest?'Kuzgo':'normal',s.served,s.delivered,s.bonus,s.comfort,s.exact,M.finishedScore(s),Math.round(s.time)+'s');
 }
+// Şerit ve ışık kurallarına uyan sürücü, her hatta üç yıldız alabilmeli.
+for(let id=0;id<5;id++){
+ const s=M.create(id);
+ for(let j=0;j<24000&&s.phase!=='done';j++){
+  const a=M.current(s),r=M.road(s),d=a.mark-s.position;
+  let lane=.76;
+  if(a.kind==='S'&&d>=0||a.kind==='T'&&r.car!==null&&r.car>=s.position-3||a.kind==='B'&&r.car!==null&&r.car>=s.position-3)lane=1-a.lane;
+  const stopLight=r.signal&&(r.red||r.amber)&&d>=3&&d-3<=r.warn+1;
+  const slow=a.kind==='B'&&d<23&&d>=0;
+  const c=drive(s,true);
+  if(stopLight||slow){c.gas=!stopLight&&s.speed<4.4;c.brake=stopLight||s.speed>4.7}
+  c.right=s.lane<lane-.01;c.left=s.lane>lane+.01;
+  M.step(s,c);
+ }
+ console.log('Usta',id+1,s.phase,s.comfort,s.missed,M.stars(s),s.waiting,s.faults,s.exact);
+ assert.equal(s.phase,'done');assert.equal(M.stars(s),3);assert.equal(s.comfort,100);
+}
