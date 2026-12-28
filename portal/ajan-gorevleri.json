@@ -34,12 +34,12 @@
     {
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
-      "ajan": "Astra (devir kabulü bekliyor)",
+      "ajan": "Codex",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-28T10:18:00+03:00",
-      "not": "Adayda 5 hat, 28 durak; motor ve tarayıcı bağımsız testleri geçti.",
-      "sonraki": "Aday geliştirici kimliği teyidi, görsel ve gerçek iPhone/oyuncu testi; yayınlanmadı."
+      "guncel": "2026-12-28T07:42:00Z",
+      "not": "Beş hat ve 28 durak test edildi. Ortak görev kaydı eşleştirildi. Oyun aday dalında.",
+      "sonraki": "Fiziksel iPhone koyu mod, görsel değerlendirme ve gerçek oyuncunun gönüllü tekrarını doğrula."
     },
     {
       "id": "kg-oyun-ogreticileri",
