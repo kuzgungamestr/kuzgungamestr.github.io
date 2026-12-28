@@ -66,10 +66,10 @@
       "oyun": "satranc-oyna",
       "ajan": "Kuzgo Business",
       "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
-      "durum": "onay",
-      "guncel": "2026-12-28T11:52:00Z",
-      "not": "Supabase bağlantısı sağlıklı; özel uzak test adaptörü ve yerel erişim/CAS testleri hazır. Canlı değil.",
-      "sonraki": "Özel test onayı ve ücretsiz kullanım doğrulaması; iki gerçek cihaz."
+      "durum": "test",
+      "guncel": "2026-12-28T12:20:00Z",
+      "not": "Özel internet test alanı açık; uzak eşleştirme, Elo ve davet testleri geçti. Halka açık oyun değil.",
+      "sonraki": "Gerçek PC ve telefon oynanışı, FIDE/bağımsız QA ve görsel kalite."
     }
   ]
 }
