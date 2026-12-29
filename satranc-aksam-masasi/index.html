@@ -6696,6 +6696,11 @@ Public License instead of this License.  But first, please read
     }
   };
   start("menu");
+  if (location.hash==="#devam") {
+    try { history.replaceState(null,"",location.pathname+location.search) } catch {}
+    if (!$("continueGame").hidden) $("continueGame").click();
+    else $("menuNote").textContent="Bu tarayıcıda devam edebileceğin bir maç bulunamadı.";
+  }
   for (let link of document.querySelectorAll(".viewLicense")) link.onclick = (e) => {
     e.preventDefault();
     $("credits").showModal();

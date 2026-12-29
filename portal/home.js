@@ -2,10 +2,11 @@
 (()=>{
 const en=document.documentElement.lang==='en';
 const kok=document.documentElement,dugme=document.getElementById('vakit'),kaydir=document.getElementById('kaydir');
-// Sokak, ziyaretcinin saatine gore gunduz ya da gece acilir.
-const saat=new Date().getHours();let gece=saat<7||saat>=19;
-function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.textContent=en?(gece?'Day mode':'Night mode'):gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content=gece?'#1b2360':'#7fd0f2'}}
-dugme.onclick=()=>{gece=!gece;boya()};boya();
+// İlk açılış gece. Sonraki açılışlarda ziyaretçinin seçimini koru.
+let gece=true;
+try{gece=localStorage.getItem('kg.street.light')!=='day'}catch{}
+function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.textContent=en?(gece?'Day mode':'Night mode'):gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content='#080f1c'}}
+dugme.onclick=()=>{gece=!gece;boya();try{localStorage.setItem('kg.street.light',gece?'night':'day')}catch{}};boya();
 const tarih=document.getElementById('bugunTarih');
 if(tarih)tarih.textContent=new Intl.DateTimeFormat(en?'en-GB':'tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(new Date())+(en?'. Four fresh challenges every day.':'. Bu dördü her gün yenilenir.');
 // Arama yazilinca sonuc gorunsun.
@@ -32,6 +33,8 @@ function yeriAc(e,ad,adres){
 const istenen=new Set();
 function hazirla(adres){if(!sesAcik()||istenen.has(adres))return;istenen.add(adres);const l=document.createElement('link');l.rel='prefetch';l.href=adres;document.head.append(l)}
 window.addEventListener('pageshow',()=>{clearTimeout(gidiyor);gidiyor=0});
+const shuttleLink=document.getElementById('shuttle');
+shuttleLink?.addEventListener('click',e=>yeriAc(e,'dolmus',shuttleLink.getAttribute('href')));
 const yerler=[...document.querySelectorAll('.spot')].map(y=>({y,id:y.id.slice(4),adres:y.getAttribute('href'),ad:y.getAttribute('aria-label').replace(' oyununu aç','').replace(/^Play /,'').replace(/^.*: /,'')}));
 for(const o of yerler){o.y.addEventListener('pointerdown',()=>hazirla(o.adres));o.y.addEventListener('click',e=>yeriAc(e,o.id,o.adres))}
 // Kuzgo: basinca oter ve rastgele bir oyun onerir. Hepsi cikmadan ayni oyun tekrar gelmez.
@@ -57,4 +60,62 @@ function kapat(){if(!secili)return;const odak=oneri.contains(document.activeElem
 for(const d of [kuzgo,baska]){d.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('click',oner);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)oner()}})}
 ac.addEventListener('pointerdown',()=>secili&&hazirla(secili.adres));ac.addEventListener('click',e=>yeriAc(e,secili.id,secili.adres));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
+})();
+
+(()=>{
+ const street=document.getElementById('kaydir');
+ const stops=[...document.querySelectorAll('.stops button')];
+ const picks=[...document.querySelectorAll('#spotlight article')];
+ const dots=[...document.querySelectorAll('#spotlight .pager button')];
+ if(!street||!stops.length)return;
+ const less=matchMedia('(prefers-reduced-motion: reduce)');
+ let current=1;
+ function center(i){
+  const box=document.getElementById('yer-'+stops[i].dataset.stop).getBoundingClientRect();
+  const offset=i===1?-box.width*.45:0;
+  return box.left+box.width/2+offset-street.getBoundingClientRect().left+street.scrollLeft;
+ }
+ function sync(){
+  if(!street.clientWidth)return;
+  const x=street.scrollLeft+street.clientWidth/2;
+  current=stops.map((_,i)=>Math.abs(center(i)-x)).reduce((j,v,i,d)=>v<d[j]?i:j,0);
+  if(street.scrollLeft<=1)current=0;else if(street.scrollLeft+street.clientWidth>=street.scrollWidth-1)current=stops.length-1;
+  stops.forEach((el,i)=>el.setAttribute('aria-pressed',current===i));
+ }
+ function go(i,animated){
+  street.scrollTo({left:center(i)-street.clientWidth/2,behavior:animated&&!less.matches?'smooth':'instant'});
+ }
+ stops.forEach((btn,i)=>btn.onclick=()=>go(i,true));
+ street.addEventListener('scroll',sync,{passive:true});
+ go(1,false);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(street.clientWidth)go(current,false)}).observe(street);
+ dots.forEach((d,i)=>d.onclick=()=>{
+  picks.forEach((p,j)=>{p.hidden=j!==i; dots[j].setAttribute('aria-pressed',i===j)});
+ });
+})();
+
+(()=>{
+ const street=document.querySelector('.avenue'), btn=document.getElementById('motion');
+ if(!street||!btn)return;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const en=document.documentElement.lang==='en';
+ let stopped=!!navigator.connection?.saveData, visible=false, leaving=false;
+ try {stopped=stopped||localStorage.getItem('kg.street.pause')==='1'}catch{}
+ function update(){
+  street.classList.toggle('moving',!media.matches);
+  street.classList.toggle('hold',stopped||!visible||document.hidden||leaving);
+  btn.setAttribute('aria-pressed',String(stopped));
+  btn.title=stopped?(en?'Resume motion':'Hareketi başlat'):(en?'Pause motion':'Hareketi durdur');
+  btn.setAttribute('aria-label',btn.title);
+ }
+ btn.onclick=()=>{stopped=!stopped;update();try{localStorage.setItem('kg.street.pause',stopped?'1':'0')}catch{}};
+ if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()});
+  obs.observe(document.getElementById('kaydir'));
+ }else visible=true;
+ document.addEventListener('visibilitychange',update);
+ window.addEventListener('pagehide',()=>{leaving=true;update()});
+ window.addEventListener('pageshow',()=>{leaving=false;update()});
+ media.addEventListener?.('change',update);
+ update();
 })();
