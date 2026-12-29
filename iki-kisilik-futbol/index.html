@@ -24,6 +24,12 @@
 @keyframes kg-shadow{to{transform:scaleX(.71);opacity:.45}}
 @media(prefers-reduced-motion:reduce){#kg-open,#kg-open *{animation:none!important;transition:none!important}}
 @media(max-height:425px){#kg-open progress{margin:13px auto 8px}#kg-open .ball{width:46px}#kg-open button{margin-top:7px}#kg-open a{margin-top:0}}
+
+/* Measurement belongs to the menu flow, not over its navigation links. */
+#actions nav{flex-wrap:wrap;gap:0 12px;align-items:center}
+#actions nav a[lang]{min-width:44px}
+#actions nav #hrafelSessionSettings{position:static!important;flex:none;min-height:44px;max-width:100%;font:600 13px system-ui;text-shadow:none;box-shadow:none;white-space:nowrap}
+@media(max-width:430px){#actions nav{column-gap:6px}#actions nav button:not(#hrafelSessionSettings),#actions nav a{font-size:14px}}
 </style>
 <div id="kg-open" data-kg-loading>
  <div class="pitch"></div>
@@ -70,4 +76,4 @@
 <div id="audio" hidden><button data-sound-toggle>Efekt</button><button data-music-toggle>Müzik</button><label>Müzik seviyesi<input type="range" min="0" max="100" data-music-volume></label></div>
 </dialog></main>
 <script src="/portal/audio-profiles.js?v=182"></script><script>{const p=window.KuzgunAudioProfiles;window.KuzgunAudioProfiles=Object.freeze({...p,football:{...p.football,music:'tribun.mp3',loop:[0,64]}})}</script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script>
-<script src="derbi.js?v=42"></script><script src="saha.js?v=acilis43"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script src="mac.js?v=acilis43"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
+<script src="derbi.js?v=42"></script><script src="saha.js?v=acilis43"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script>{const measurement=document.getElementById("hrafelSessionSettings");if(measurement)document.querySelector("#actions nav").append(measurement)}</script><script src="mac.js?v=acilis43"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
