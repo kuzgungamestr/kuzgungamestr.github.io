@@ -1,0 +1,2 @@
+/* Uses the original, already-published artwork in this repository. The private QA build tests an embedded-image variant; do not merge until approved and revalidated. */
+:root{--kazi-scene:url('../sanat/kazi-saha.webp');--kazi-atlas:url('../sanat/eserler.webp')}
