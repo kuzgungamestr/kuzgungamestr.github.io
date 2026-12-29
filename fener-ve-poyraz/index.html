@@ -102,7 +102,7 @@ function ciz(c,x,y,boy,t,{yon=1,kanat=9,egim=0}={}){
 }
 window.Kuzgo={kur,bildir,bildirSus,ciz,sec,gak,BAS,RESIM};
 })();
-</script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=1"></script><script>/* Kuzgun oyunlarinin ortak efekt sesleri. Sesler gercek kayitlardir (portal/audio/SOURCES.md),
+</script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/game-session-metrics.js?v=2"></script><script>/* Kuzgun oyunlarinin ortak efekt sesleri. Sesler gercek kayitlardir (portal/audio/SOURCES.md),
    oyun basina tek mp3 dosyasi iner. Efektler acik baslar; tercih sitenin geri kalaniyla ayni yerde durur. */
 'use strict';
 (()=>{
@@ -1151,7 +1151,7 @@ function updatePad(){
 }
 function press(id,r,a,b){
  if(paused||s.finish||held.has(id))return;
- if(overview)look(false);started=true;held.set(id,{r,a,b});if(a==='jump'||a==='wind')pulses.set(id,{r,a});b?.classList.add('down')
+ if(overview)look(false);if(!started&&!level)message('Fener’i altın halkada beklet.');started=true;held.set(id,{r,a,b});if(a==='jump'||a==='wind')pulses.set(id,{r,a});b?.classList.add('down')
 }
 function unpress(id,cancel=false){let v=held.get(id);held.delete(id);if(cancel)pulses.delete(id);if(v?.b&&![...held.values()].some(x=>x.b===v.b))v.b.classList.remove('down')}
 for(let el of [C,$('pad')])el.oncontextmenu=e=>e.preventDefault();
@@ -1182,11 +1182,11 @@ function pause(won=false){
  $('change').textContent=mode==='solo'?'İki kişiyle başla':'Tek kişiyle başla';
  $('menu').showModal()
 }
-function play(reset){
- look(false);if(reset){window.HrafelGameSession?.restart();s=fresh(level);refresh();started=false;active=0;cam=null;updatePad()}
- $('menu').close();last=acc=0;paused=false;Ses.musicPause(false);clearInput()
+function play(reset,reason){
+ look(false);if(reset){window.HrafelGameSession?.restart(reason);s=fresh(level);refresh();started=false;active=0;cam=null;updatePad()}
+ $('menu').close();last=acc=0;paused=false;Ses.musicPause(false);clearInput();if(reset&&!level)message('Fener’i altın halkada beklet.')
 }
-$('resume').onclick=()=>{if(s.finish){if(level===19)return atlas();level++}play(!!s.finish)};$('again').onclick=()=>play(true);$('change').onclick=()=>{mode=mode==='solo'?'duo':'solo';play(true)};
+$('resume').onclick=()=>{if(s.finish){if(level===19)return atlas();level++;return play(true,'next_room')}play(false)};$('again').onclick=()=>play(true);$('change').onclick=()=>{mode=mode==='solo'?'duo':'solo';play(true)};
 $('menu').oncancel=e=>{e.preventDefault();play(!!s.finish)};
 $('pause').onclick=()=>pause();$('help').onclick=()=>message(s.index?goal(s)[3]:!s.latch?s.held?'Poyraz’ı çarka götür ve üfle.':'Fener’i soldaki altın halkada beklet.':!s.flight?'Fener sol kulede sağa baksın.':!s.drop?'Poyraz sağ kuleden sola üflesin.':!s.key?'Anahtar sağdaki asma geçitte.':'Avluya dön. Halka Fener’in, baklava Poyraz’ın.');
 window.onblur=clearInput;window.addEventListener('pagehide',clearInput);window.addEventListener('orientationchange',clearInput);screen.orientation?.addEventListener?.('change',clearInput);
@@ -1225,13 +1225,13 @@ function draw(t){
 }
 function frame(now){
  if(!paused&&!document.hidden){
-  if(now>notice)$('hint').hidden=true;
+  if(now>notice&&(started||level!==0||overview))$('hint').hidden=true;
   if(started&&!overview){
    acc=Math.min(.1,acc+(last?(now-last)/1000:0));
    while(acc+1e-10>=step){
     let cmd=[{},{}];for(let map of [held,pulses])for(let v of map.values())cmd[v.r][v.a]=true;pulses.clear();
     tick(s,cmd);acc-=step;
-    for(let e of s.events){Ses.cal(e);if(s.index&&e==='gakMerak')Ses.cal('kanat');if(s.index){if(e==='gakMerak')message('Kuzgo konunca altından üfle.');continue}if(e==='levha'&&mode==='solo')message(active?'Çarka git ve üfle.':'Poyraz’a geç. Çarkı üfle.');if(e==='cark')message('Fener’i sol kuleye çıkar.');if(e==='kapi')message('Anahtar sende. Avluya dön.');if(e==='gakMerak')message('Kuzgo kaçtı. Sağ kuleden sola üfle!')}
+    for(let e of s.events){Ses.cal(e);if(s.index&&e==='gakMerak')Ses.cal('kanat');if(s.index){if(e==='gakMerak')message('Kuzgo konunca altından üfle.');continue}if(e==='levha')message(mode==='duo'?'Poyraz’la çarkı üfle.':active?'Çarka git ve üfle.':'Poyraz’a geç. Çarkı üfle.');if(e==='cark')message('Fener’i sol kuleye çıkar.');if(e==='kapi')message('Anahtar sende. Avluya dön.');if(e==='gakMerak')message('Kuzgo kaçtı. Sağ kuleden sola üfle!')}
     if(s.phase==='won'){pause(true);break}
    }
   }
@@ -1240,5 +1240,5 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 window.HrafelGameSession?.watch(()=>({phase:s.finish?'result':paused?'pause':'play',mode,active:started&&!paused&&!overview&&!s.finish,stage:level+1,turnBased:false}));
-refresh();updatePad();requestAnimationFrame(frame)
+refresh();updatePad();if(!level)message('Fener’i altın halkada beklet.');requestAnimationFrame(frame)
 })();</script><script src="/portal/sayac.js?v=4" defer></script></body></html>
