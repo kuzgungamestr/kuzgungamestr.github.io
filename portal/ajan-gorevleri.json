@@ -1,6 +1,7 @@
 {
   "surum": 1,
   "gorevler": [
+    {"id":"kg-yayin-takip-20261229","oyun":"portal","ajan":"Codex","baslik":"Oyun kataloğu ve yayın kalite takibi","durum":"test","guncel":"2026-12-29T18:42:03.465Z","not":"Ayrı takip panelinde oyun kayıtları, kontrol sırası ve platform ayrımı sınandı.","sonraki":"Kullanıcı kabulü ve pano eşitlemesi."},
     {
       "id": "kg-fener-v13-1",
       "oyun": "fener-ve-poyraz",
