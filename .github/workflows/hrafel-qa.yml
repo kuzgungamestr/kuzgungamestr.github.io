@@ -1,0 +1,54 @@
+name: HRAFEL QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'qa/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hrafel-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Static and guard tests
+        run: |
+          node portal/tests/game-touch.cjs
+          node --test portal/tests/game-touch-guards.cjs
+          node portal/tests/game-touch-webkit.cjs --check
+      - name: Isolated browser tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund playwright@1.56.1 pngjs@7.0.0
+          echo "NODE_PATH=$RUNNER_TEMP/tools/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit chromium
+      - name: Compare with first parent
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+          QA_ROOT="$RUNNER_TEMP/base" QA_OUT=qa-before node portal/tests/hrafel-qa.cjs webkit || echo "Review baseline errors in the log"
+      - name: Candidate
+        run: |
+          rc=0
+          for profile in webkit android desktop; do
+            node portal/tests/hrafel-qa.cjs "$profile" || rc=1
+          done
+          node portal/tests/qa-report.cjs || rc=1
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrafel-qa-${{ github.sha }}
+          path: qa-out/
+          retention-days: 5
+          if-no-files-found: error
