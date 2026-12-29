@@ -12,6 +12,7 @@ const prefs=()=>{save(key,cfg);$('street').innerHTML=E.clubs[cfg.street]+'<small
 function view(n){app.dataset.scene=scene=n;$('back').setAttribute('aria-label',n==='home'?'Oyun salonuna dön':'Geri');$('pause').setAttribute('aria-label',n==='replay'?'Tekrarı bitir':'Duraklat')}
 function clear(){pressed.clear();edges[0]={};edges[1]={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 function home(){
+ leaveRoom();
  window.HrafelGameSession?.exit();box.close();music(false);window.Ses?.sustur();clear();view('home');paused=false;clock=acc=0;prefs()
 }
 function dialog(t,h,body,audio=false){
@@ -20,11 +21,14 @@ function dialog(t,h,body,audio=false){
 }
 function btn(label,act,cls=''){return '<button class="'+cls+'" data-go="'+act+'">'+label+'</button>'}
 function pause(){
+ if(net&&scene==='play'){if(!box.open){clear();net.hold=true;music(false);dialog('onlinePause','Online mola',btn('Maça dön','return','cta')+btn('Maçtan ayrıl','home'),true)}return}
  if(scene!=='play'||paused)return;paused=true;clear();music(false);window.Ses?.sustur();
  dialog('pause','Mola',btn('Maça dön','return','cta')+btn('Kontroller','help')+btn('Ana menü','home'),true)
 }
 function resume(){idle=0;box.close();paused=false;clear();clock=acc=0;music(true)}
 function close(){
+ if(type==='onlinePause'&&net){net.hold=false;box.close();music(true);return}
+ if(type.startsWith('online')){home();return}
  if(type==='result'){home();return}
  if(paused&&type==='help'){paused=false;pause();return}
  if(paused)resume();else box.close()
@@ -35,6 +39,10 @@ function select(){dialog('select','Rakip sokaklar', '<div class="row">'+E.botNam
 function stats(){dialog('stats','Maç defteri','<p>'+Number(cfg.cups)+' kupa · '+Number(cfg.total||0)+' maç · '+Number(cfg.goals||0)+' gol</p><p>'+cfg.history.slice(0,8).map(r=>(r.duo?'İki kişi':E.clubs[Number(r.street)])+'　'+Number(r.a)+' – '+Number(r.b)).join('<br>')+'</p>'+(cfg.history.length?'':'<p>İlk düdük henüz çalmadı.</p>')+'<a href="klasik.html">Klasik maç kayıtlarına git</a>')}
 function controls(){
  let unit=i=>'<div class="unit">'+['left','right','jump','shoot'].map((a,n)=>'<button data-i="'+i+'" data-a="'+a+'" aria-label="'+(i?'Kırmızı ':'Mavi ')+['sol','sağ','zıpla','şut'][n]+'">'+['‹','›','↑','ŞUT'][n]+'</button>').join('')+'</div>';
+ if(net){
+   $('pads').className=net.host?'':'red';$('pads').innerHTML=unit(net.host?0:1);
+   $('keys').textContent=(net.host?'Mavi':'Kırmızı')+'   ← →   ↑ Zıpla   Boşluk Şut   •   Esc Mola';return
+ }
  $('pads').className=s.duo?'two':'';$('pads').innerHTML=unit(0)+(s.duo?unit(1):'');
  $('keys').textContent='Mavi   ← →   ↑ Zıpla   Boşluk Şut'+(s.duo?'       •       Kırmızı   A D   W Zıpla   F Şut':'       •       Esc  Mola')
 }
@@ -60,6 +68,7 @@ function finish(){
  cfg.total=(+cfg.total||0)+1;cfg.goals=(+cfg.goals||0)+s.score[0]+s.score[1];if(s.cup&&round===2&&!s.winner)cfg.cups++;save(key,cfg);showResult()
 }
 function handle(action){
+ if(action.startsWith('net-')){onlineAction(action.slice(4));return}
  if(action==='return')close();if(action==='help')help();if(action==='bird'){cfg.bird=!cfg.bird;prefs();settings()}
  if(action==='home')home();if(action==='solo')start('solo');
  if(/^[ls][0-4]$/.test(action)){cfg[action[0]==='l'?'level':'street']=+action[1];prefs();select()}
@@ -88,13 +97,13 @@ window.addEventListener('keydown',e=>{if(app.hasAttribute('inert'))return;
  if(e.ctrlKey||e.metaKey||e.altKey||box.open||scene!=='play')return;
  if(e.repeat){if(keys[e.code])e.preventDefault();return}
  if(e.code==='Escape'){e.preventDefault();pause();return}
- let k=keys[e.code];if(k){e.preventDefault();down(e.code,...k)}
+ let k=keys[e.code];if(k){e.preventDefault();down(e.code,net?(net.host?0:1):k[0],k[1])}
 });
 window.addEventListener('keyup',e=>up(e.code));
 $('pads').onpointerdown=e=>{let b=e.target.closest('button');if(!b||e.button!==0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}down(e.pointerId,+b.dataset.i,b.dataset.a,b)};
 $('pads').oncontextmenu=e=>e.preventDefault();
 for(let k of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(k,e=>up(e.pointerId));
-for(let k of ['blur','pagehide','orientationchange'])window.addEventListener(k,()=>{clear();pause()});
+for(let k of ['blur','pagehide','orientationchange'])window.addEventListener(k,()=>{clear();if(!net||k==='pagehide')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}clock=0});
 function command(i){
  let c=edges[i],axis=0,heldShot=false;for(let v of pressed.values())if(v.i===i){axis+=v.a==='left'?-1:v.a==='right'?1:0;if(v.a==='shoot')heldShot=true}
@@ -112,11 +121,147 @@ function event(e){
  if(e.type==='peak')shout('ZİRVE KAFASI!','',510);if(e.type==='volley')shout('VOLE!','',390);
  if(e.type==='post')shout('DİREK!','',370);
  if(e.type==='bird')shout('','Kuzgo topu sektirir!',1150);if(e.type==='extra')shout('ALTIN GOL','İlk gol kazanır',1600)
- if(e.type==='end')finish()
+ if(e.type==='end'&&!net)finish()
 }
+let net=null;
+$('online').onclick=()=>onlineMenu();
+function leaveRoom(){
+ const old=net;net=null;clearInterval(old?.retry);old?.room.close();$('netstatus').textContent='';
+}
+function onlineMenu(invite=''){
+ if(typeof MacOda==='undefined'||!window.crypto?.subtle||!window.WebSocket){
+   dialog('online','Online maç','<p>Bağlantı kurulamadı. Sayfayı yenile veya yerel maça dön.</p>'+btn('Menü','home'));return
+ }
+ dialog('online','Online maç','<p>Arkadaşınla iki cihazda teke tek oyna. İlk 5 gol veya 60 saniye.</p>'+
+ (invite?'':btn('Oda kur','net-create','cta'))+
+ '<label for="ticket">Davet bağlantısı veya kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+ btn('Maça katıl','net-join',invite?'cta':'')+'<p class="notice" id="notice" role="status"></p><p>Maçı kuran cihaz yönetir. Oyun verileri Supabase üzerinden iletilir. Sıralama yok.</p>');
+ $('ticket').value=invite;
+ $('ticket').onkeydown=e=>{if(e.key==='Enter')onlineAction('join')};
+}
+function onlineAction(action){
+ if(action==='retry'){onlineMenu();return}
+ if(action==='copy'){
+   const field=$('ticket');field.focus();field.select();
+   const note=$('notice');navigator.clipboard?.writeText(field.value).then(()=>note.textContent='Davet kopyalandı.').catch(()=>note.textContent='Seçili bağlantıyı kopyala.');return
+ }
+ if(action==='again'&&net&&scene==='result'){
+   net.again=true;net.room.send('again',net.round);
+   $('content').querySelector('[data-go="net-again"]').disabled=true;
+   $('notice').textContent='Arkadaşının rövanş kararı bekleniyor.';rematch();return
+ }
+ if(net||!['create','join'].includes(action))return;
+ const host=action==='create', code=host?MacOda.invite():MacOda.parse($('ticket').value,location.origin);
+ if(!code){$('notice').textContent='Geçerli bir maç daveti gir.';return}
+ const n=net={host,round:0,remote:{},events:[],sent:0};
+ dialog('online','Online maç','<p>Bağlanıyor…</p>'+btn('Vazgeç','home'));
+ n.room=MacOda.open(code,host,(kind,data)=>{
+   if(net!==n)return;
+   if(kind==='error'){
+     const ended=scene==='result',score=ended?s.score.join(' – '):'';
+     home();dialog('online',ended?'Maç bitti':'Oda kapandı','<p>'+score+'</p><p id="notice"></p>'+btn('Yeni oda veya davet','net-retry','cta')+btn('Menü','home'));
+     $('notice').textContent=data;return
+   }
+   if(kind==='open'){
+     dialog('online',host?'Arkadaşını çağır':'Odaya katılıyorsun',host?
+       '<p>Bağlantıyı yalnız arkadaşına gönder. Katılınca maç başlar.</p><input id="ticket" class="ticket" aria-label="Davet bağlantısı" readonly>'+btn('Daveti kopyala','net-copy','cta')+'<p id="notice" class="notice" role="status">Arkadaş bekleniyor · 5 dakika</p>'+btn('Odayı kapat','home'):
+       '<p>Ev sahibinden yanıt bekleniyor…</p>'+btn('Vazgeç','home'));
+     if(host){$('ticket').value=location.origin+location.pathname+'#mac='+code;$('ticket').onclick=()=> $('ticket').select()}
+   }
+   if(kind==='paired'&&host&&!n.round)onlineStart(1);
+   if(kind==='input'&&host&&data?.r===n.round&&scene==='play'){
+     n.remote={axis:[-1,1].includes(data.a)?data.a:0,jump:!!data.j||n.remote.jump,shoot:!!data.k,lob:data.a>0};
+     n.remoteHold=!!data.h;n.ack=true;n.lastInput=performance.now()
+   }
+   if(kind==='done'&&host&&data===n.round)clearInterval(n.retry);
+   if(kind==='state'&&!host&&validState(data)){
+     if(data.s.phase==='end'&&data.r===n.round)n.room.send('done',n.round);
+     if(data.r!==n.round){
+       if(data.r!==n.round+1||n.round&&(!n.again||scene!=='result'))return;
+       onlineStart(data.r);n.room.confirmed()
+     }
+     if(scene!=='play')return;
+     n.remoteHold=!!data.h;
+     n.previous=s.phase==='play'&&data.s.phase==='play'?s:null;
+     n.arrival=performance.now();s=data.s;s.localSeat=1;
+     for(const e of data.events)if(e&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&[-1,0,1].includes(e.i)&&typeof e.type==='string')event(e);
+     hud();if(s.phase==='end'){A.draw(s,performance.now());onlineEnd()}
+   }
+   if(kind==='again'&&data===n.round){n.theirAgain=true;if(scene==='result'){$('notice').textContent='Arkadaşın rövanş istiyor.';rematch()}}
+ });
+}
+function validState(d){
+ const x=d?.s,num=Number.isFinite;
+ return x&&Number.isInteger(d.r)&&['ready','goal','play','end'].includes(x.phase)&&num(x.time)&&
+ [x.score,x.shots,x.saves].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isSafeInteger))&&
+ Array.isArray(x.p)&&x.p.length===2&&x.p.every((p,i)=>p?.i===i&&num(p.x)&&num(p.y))&&num(x.b?.x)&&num(x.b?.y)&&
+ Array.isArray(x.goals)&&x.goals.every(g=>typeof g?.kind==='string'&&/^[a-zA-ZğĞıİşŞçÇöÖüÜ ]{0,32}$/.test(g.kind))&&Array.isArray(d.events)&&d.events.length<100
+}
+function rematch(){
+ if(net.host&&net.again&&net.theirAgain)onlineStart(net.round+1)
+}
+function onlineStart(r){
+ const n=net;
+ clearInterval(n.retry);Object.assign(n,{signature:'',previous:null,round:r,again:false,theirAgain:false,events:[],sent:0,ack:false,hold:false,remoteHold:false,remote:{},lastInput:0});
+ window.HrafelGameSession?.restart();box.close();document.activeElement?.blur();clear();
+ s=E.fresh({duo:true,street:cfg.street,bird:cfg.bird,seed:crypto.getRandomValues(new Uint32Array(1))[0]});
+ s.wait=2;mode='duel';paused=false;acc=clock=count=until=0;ring=[];lastGoal=[];prevScore='';
+ A.reset();view('play');controls();hud();music(true);sound('basla');
+ $('badge').textContent=n.host?'Online · Sen mavisin →':'Online · Sen kırmızısın ←';
+ $('event').textContent='';$('netstatus').textContent='';
+}
+function onlineEnd(){
+ music(false);sound('macBitis');clear();view('result');window.HrafelGameSession?.complete();
+ $('netstatus').textContent='';
+ dialog('onlineResult',s.winner===(net.host?0:1)?'Kazandın!':'Arkadaşın kazandı',
+ '<div class="result"><img src="head0.webp" alt="Mavi"><strong>'+s.score.join(' – ')+'</strong><img src="head1.webp" alt="Kırmızı"></div>'+
+ '<p>'+s.shots[0]+'　Şut　'+s.shots[1]+'</p>'+btn('Rövanş','net-again','cta')+btn('Menü','home')+'<p id="notice" role="status"></p>')
+}
+function onlineFrame(now,delta){
+ const n=net,blocked=n.room.lagging||n.host&&(!n.ack||now-n.lastInput>1600);
+ const hold=n.hold||n.remoteHold||blocked;
+ $('netstatus').textContent=blocked?'Bağlantı bekleniyor…':n.remoteHold?'Arkadaşın molada':'';
+ if(n.host){
+   if(!hold){
+     acc+=Math.max(0,delta);
+     while(acc>=E.dt&&s.phase!=='end'){
+       E.tick(s,[command(0),n.remote]);n.remote.jump=false;acc-=E.dt;
+       for(const e of s.events){event(e);n.events.push(e)}
+     }
+   }
+   if(now-n.sent>=62||s.phase==='end'){
+     n.sent=now;
+     const {p,b,phase,wait,score,shots,saves,time,extra,target,scorer,winner,street,bird,goals,age}=s;
+     const snapshot={p,b,phase,wait,score,shots,saves,time,extra,target,scorer,winner,street,bird,goals,age,duo:true};
+     const update={r:n.round,s:snapshot,events:n.events.splice(0),h:n.hold};
+     n.room.send('state',update);
+     if(phase==='end'){
+       let retries=0;
+       n.retry=setInterval(()=>{if(++retries>15)clearInterval(n.retry);else n.room.send('state',update)},600)
+     }
+   }
+   hud()
+ }else if(now-n.sent>=48||edges[1].jump||edges[1].shoot){
+   const c=command(1);edges[1]={};n.sent=now;
+   const input={r:n.round,a:hold?0:Math.sign(c.axis),j:!hold&&!!c.jump,k:!hold&&!!c.shoot,h:n.hold};
+   const signature=JSON.stringify(input);
+   if(signature!==n.signature||input.j||now-n.inputSent>=200){
+     n.signature=signature;n.inputSent=now;n.room.send('input',input)
+   }
+ }
+ const blend=Math.min(1,(now-n.arrival)/65);
+ if(!n.host&&n.previous&&blend>=0&&blend<1){
+   const mix=(a,b)=>({...b,x:a.x+(b.x-a.x)*blend,y:a.y+(b.y-a.y)*blend});
+   A.draw({...s,p:s.p.map((p,i)=>mix(n.previous.p[i],p)),b:mix(n.previous.b,s.b)},now)
+ }else A.draw(s,now);
+ if(s.phase==='ready')$('event').textContent='Hazır!';
+ else if(now>until&&$('event').textContent)$('event').textContent='';
+ if(n.host&&s.phase==='end')onlineEnd()
+}
+
 function frame(now){
  let delta=clock?Math.min(.09,(now-clock)/1000):0;clock=now;
- if(scene==='play'&&!paused&&!document.hidden){
+ if(net&&scene==='play'){onlineFrame(now,delta)}else if(scene==='play'&&!paused&&!document.hidden){
   if(!s.duo&&s.phase==='play'&&!pressed.size){idle+=delta;if(idle>12){pause();requestAnimationFrame(frame);return}}
   acc+=Math.max(0,delta);
   while(acc>=E.dt&&s.phase!=='end'){
@@ -133,9 +278,9 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-window.HrafelGameSession?.watch(()=>({phase:scene==='home'?'menu':scene==='play'?(paused?'pause':'play'):'result',mode:mode==='duo'?'duo':mode==='cup'?'cup':'solo',stage:mode==='cup'?round+1:1,active:scene==='play'&&!paused&&s.phase==='play',turnBased:false}));
+window.HrafelGameSession?.watch(()=>({phase:scene==='home'?'menu':scene==='play'?(paused?'pause':'play'):'result',mode:net?'duel':mode==='duo'?'duo':mode==='cup'?'cup':'solo',stage:mode==='cup'?round+1:1,active:scene==='play'&&!paused&&s.phase==='play'&&!net?.hold&&!net?.remoteHold&&!net?.room.lagging,turnBased:false}));
 window.KuzgunAcilis?.({
  app, images:[...A.images,...app.querySelectorAll('img')],
- start:()=>{prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');}
+ start:()=>{prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');else if(location.hash.startsWith('#mac=')){const invite=location.href;history.replaceState(null,'',location.pathname+location.search);onlineMenu(invite)}}
 });
 })();
