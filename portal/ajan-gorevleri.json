@@ -16,10 +16,10 @@
       "oyun": "kazi-var",
       "ajan": "Astra",
       "baslik": "Kazı Var — baştan sona yenileme",
-      "durum": "yapimda",
-      "guncel": "2026-12-28T07:53:42.585Z",
-      "not": "Astra kabul etti. Mevcut kayıtlar ve sesler korunarak ayrı aday dalında çalışılıyor.",
-      "sonraki": "390 genişlikte referanslar, sahne ve oynanış denemesi."
+      "durum": "test",
+      "guncel": "2026-12-29T19:06:11.983Z",
+      "not": "Kazı Var V8 kullanıcı onayıyla canlıda. Yeni tasarım, 3D kanca, müze, ses ve kayıt uyumluluğu doğrulandı.",
+      "sonraki": "Fiziksel telefon/GPU ve gönüllü tekrar testi açık."
     },
     {
       "id": "kg-mac-yenileme",
