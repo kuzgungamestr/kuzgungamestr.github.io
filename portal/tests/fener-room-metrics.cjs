@@ -60,4 +60,28 @@ for(const game of GAMES) for(const lang of EN.has(game)?['tr','en']:['tr']){
 }
 check('GPC opt-out blocks capture',()=>{let x=mock('/fener-ve-poyraz/',true,true);assert(x.dialog.querySelector('button').disabled);x.step(state(2));assert.equal(x.out.length,0)});
 check('production separation and aggregate field',()=>{let x=mock('/fener-ve-poyraz/',false);x.dialog.querySelector('button').onclick();x.step(state(20));assert.equal(x.out[0].properties.environment,'production');assert.equal(x.out[0].properties.round,20)});
+check('real room-one deterministic input and actual next-button handler',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../../fener-ve-poyraz/index.html'),'utf8');
+ const begin=html.indexOf('const rooms=['),endmark="if(typeof module!=='undefined')module.exports={fresh,tick,step,rooms};",end=html.indexOf(endmark);
+ assert(begin>=0&&end>begin);
+ const engine={module:{exports:{}}};vm.runInNewContext(html.slice(begin,end+endmark.length),engine);
+ const {fresh,tick}=engine.module.exports,s=fresh(0);
+ const step=(role,cmd={})=>{const inputs=[{},{}];inputs[role]=cmd;tick(s,inputs)};
+ const wait=n=>{for(let i=0;i<n;i++)step(0)};
+ function move(role,x,limit=600){const a=s.players[role];for(let i=0;i<limit;i++){const dx=x-a.x;if(Math.abs(dx)<4&&Math.abs(a.vx)<4)return;step(role,Math.abs(dx)<13?{}:dx>0?{right:true}:{left:true})}assert.fail('move timeout')}
+ function jump(role,x,target){const a=s.players[role];for(let i=0;i<200;i++){const dx=x-a.x,c=Math.abs(dx)<13?{}:dx>0?{right:true}:{left:true};if(i===0)c.jump=true;step(role,c);if(i>15&&a.ground&&a.on===target&&Math.abs(dx)<28){move(role,x,160);return}}assert.fail('jump timeout')}
+ function wind(){step(1,{wind:true});wait(65)}
+ move(0,245);wait(60);move(1,727);wind();assert(s.latch);
+ jump(0,350,3);jump(0,183,4);jump(0,334,5);wait(300);assert.equal(s.flight,1);
+ jump(1,867,6);jump(1,1029,7);step(1,{left:true});step(1);wind();assert(s.drop>0);
+ jump(1,868,6);wait(150);assert(s.key);move(0,521);wait(90);move(1,651);wait(100);wait(240);
+ assert.equal(s.phase,'won');assert.equal(s.falls,0);
+ const match=html.split('\n').find(l=>l.startsWith("$('resume').onclick="));
+ assert(match,'real UI binding');const nodes={},calls=[];const t=h();t.tick(state(1));t.session.stop('complete');
+ const scope={s,level:0,mode:'solo',$:id=>nodes[id]??(nodes[id]={}),atlas:()=>calls.push('map'),play:(reset,reason)=>{calls.push({reset,reason});if(reset)t.session.restart(reason)}};
+ vm.runInNewContext(match,scope);nodes.resume.onclick();assert.equal(scope.level,1);assert.equal(calls.at(-1).reason,'next_room');t.tick(state(2));assert.equal(t.out.at(-1).start_reason,'next_room');assert.equal(t.out.at(-1).round,2);
+ nodes.again.onclick();t.tick(state(2));assert.equal(t.out.at(-1).start_reason,undefined);
+ scope.level=19;nodes.resume.onclick();assert.equal(calls.at(-1),'map');
+ console.log('Room 1 input simulation',s.time.toFixed(3),'seconds, zero falls; UI binding next/retry/map verified');
+});
 console.log(cases+' cases passed; no network requests performed.');
