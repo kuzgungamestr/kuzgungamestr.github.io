@@ -1,0 +1,172 @@
+/* Kazı Var V9 — Kuzgun Oyun: scene first, no dashboard. Gameplay and projected geometry unchanged. */
+:root{--bg:#1b1846;--ink:#fff7e7;--muted:#bdbbd8;--panel:#252254;--border:#403b70;--gold:#ffd23f;--orange:#ff9b4a;--mint:#9fe29e;--black:#12102e;background:var(--bg);color:var(--ink)}
+html,body{background:var(--bg);min-height:100%;color:var(--ink);font-family:Rubik,system-ui,sans-serif}
+body{background:var(--bg)}
+#app{max-width:1440px;padding:0 clamp(10px,2vw,26px) max(12px,env(safe-area-inset-bottom))}
+.header{height:54px;border:0;margin:0 0 6px;gap:8px}
+.return,.return>span,.brand-light{color:#e3def7}.return{min-width:36px}
+.wordmark{font-size:24px;transform:none;color:#fff7e7;text-shadow:none;letter-spacing:-.6px}
+.wordmark em,.sidebar h1 em{color:var(--gold)}
+.head-right{gap:5px}
+.plain,#museum-top{background:#2b285c;color:#fff7e7;border:0;border-bottom:3px solid #11102e;box-shadow:none;border-radius:9px;min-height:42px}
+#top-count{color:#ffd23f}
+.primary,.secondary,.menu-modes button,.quick-controls #quick-release{border:0;border-radius:12px;box-shadow:none;border-bottom:4px solid #11102e;font-family:'Paytone One',Rubik,sans-serif;font-weight:400;background:#35316b;color:#fff7e7}
+.primary,.menu-modes #arcade{background:#ffd23f;color:#26213a;border-bottom-color:#af7d20}
+.primary small{color:#4e4023}
+.secondary small,.menu-modes button small{color:#c9c6e6;font:500 11px/1.25 Rubik,sans-serif}
+.primary small,.menu-modes #arcade small{color:#52432e;font:500 12px/1.25 Rubik,sans-serif}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stage,body[data-view=menu] .stage,body[data-view=play] .stage{border:0;outline:0;border-radius:12px;box-shadow:none;background-color:#84452c;background-image:var(--kazi-scene,url('../sanat/kazi-saha.webp'));background-position:center;background-size:100% 100%;background-repeat:no-repeat;aspect-ratio:840/640;position:relative}
+.stage #world{background:transparent;z-index:0}
+.stage:after{box-shadow:inset 0 0 24px #2414314a;z-index:1}
+#dede{filter:drop-shadow(2px 4px 2px #321a12a0);width:clamp(44px,12%,120px)}
+.menu-scene-title{display:none;position:absolute;z-index:3;pointer-events:none;left:0;right:0;top:4%;text-align:center;color:#fff7e7}
+.menu-scene-title h1{font:400 clamp(44px,5vw,82px)/1 'Paytone One',Rubik,sans-serif;letter-spacing:-2px;color:#fff8df;text-shadow:0 3px #302346,0 5px #19162e,2px 0 #302346,-2px 0 #302346,0 0 16px #14122e9e;margin:0}
+.menu-scene-title em{font-style:normal;color:#ffd23f}
+.menu-scene-title p{font-size:12px;font-weight:700;color:#fff7e7;text-shadow:0 1px 4px #151027,0 2px 6px #151027}
+body[data-view=menu] .menu-scene-title{display:block}
+body[data-view=menu] .stage-top{display:none}
+body[data-view=menu] .wordmark{visibility:hidden}
+body[data-view=menu] #workbench{grid-template-columns:minmax(0,1.5fr) minmax(320px,.85fr);gap:clamp(16px,3vw,40px);max-width:1260px;margin:auto;padding:0;align-items:center}
+body[data-view=menu] #field{grid-column:1;grid-row:1;max-width:100%;width:100%}
+body[data-view=menu] .sidebar{grid-column:2;grid-row:1;align-self:center}
+body[data-view=menu] .stage{max-height:none;min-height:0}
+body[data-view=menu] #menu-view{gap:11px}
+.menu-intro{font-size:16px;font-weight:500;color:#e2dff2}
+.collection{background:none;box-shadow:none;border:0;border-radius:0;padding:0 0 3px;color:#c7c4e1;font-size:12px}
+.collection strong{color:#fff7e7;font-size:18px}
+.progress{background:#100e31;border-radius:99px}.progress i{background:#ffd23f}
+.menu-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.menu-modes #arcade{grid-column:1/-1;border-radius:13px;min-height:76px;color:#211b35;font-size:25px;padding:12px 43px 12px 17px;justify-content:center}
+.menu-modes #arcade:after{color:#211b35;top:50%;transform:translateY(-50%);right:18px;font-size:22px}
+.menu-modes #daily,.menu-modes #practice,.menu-modes #duel{background:#35316b;color:#fff7e7;border-color:#11102e;min-height:77px;text-align:center;align-items:center;padding:10px 6px;line-height:1.12;font-size:14px}
+.menu-modes #daily:before,.menu-modes #practice:before,.menu-modes #duel:before{font:600 19px/1 Rubik,sans-serif;color:#e2def7;margin-bottom:3px}
+.menu-modes #daily:before{content:'◷'}.menu-modes #practice:before{content:'⌖'}.menu-modes #duel:before{content:'⚑'}
+.menu-modes #daily small,.menu-modes #practice small,.menu-modes #duel small{font-size:10px}
+.menu-modes #museum-menu,.menu-modes #training{background:none;border:0;border-radius:6px;color:#d3d0e7;font:600 12px/1.2 Rubik,sans-serif;min-height:44px;padding:5px;text-align:center;align-items:center;grid-column:auto}
+.menu-modes #museum-menu{grid-column:1/2}.menu-modes #training{grid-column:2/4}.menu-modes #training small{display:none}
+.menu-more{color:#bcb9dc;font-size:11px}
+.menu-more summary{width:max-content;padding:7px 0;cursor:pointer}
+.menu-links{border-color:#454175;gap:0 12px}.legacy,#music-menu{color:#d3d0e7}
+body[data-view=play] #workbench{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;max-width:1220px;margin:auto;align-items:start}
+body[data-view=play] #field{width:100%;max-width:min(100%,calc((100dvh - 155px)*1.3125));min-width:0;justify-self:end;gap:6px}
+body[data-view=play] #field .stage{width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:840/640}
+.field-hud{display:grid;grid-template-columns:.8fr .95fr 1.5fr .55fr;background:#252254;border:0;border-radius:9px;padding:5px 8px;box-shadow:none;gap:4px}
+.field-hud>div,.field-hud>div:first-child{background:none;border:0;box-shadow:none;border-radius:0;padding:3px 7px;gap:2px;border-right:1px solid #464279}
+.field-hud>div:last-child{border-right:0}
+.field-hud small,.field-hud>div:first-child small{color:#bdbbd8;font-size:10px;letter-spacing:.2px}
+.field-hud strong,.field-hud>div:first-child strong{color:#fff7e7;text-shadow:none;font:400 clamp(19px,2.7vw,28px)/1.05 'Paytone One',Rubik,sans-serif}
+.field-hud>div:nth-child(3) strong{color:#ffd23f;font-size:clamp(15px,2vw,22px)}
+.field-hud .progress{height:4px;margin-top:1px}
+.field-hud.urgent>div:first-child{background:#8a3048;border-radius:6px}
+.field-hud.urgent>div:first-child strong,.field-hud.urgent>div:first-child small{color:white}
+.stage-bottom{bottom:8px;left:8px;right:52px}
+.stage-bottom span,.site-label,.stage-hint{background:#171532e8;color:white;border:0;box-shadow:none;border-radius:6px;padding:7px 9px}
+.camera-controls button{background:#211e48c9;border:0;box-shadow:none;color:white;border-radius:8px}
+.quick-controls{margin:0;gap:7px;grid-template-columns:1.75fr 1fr}
+.quick-controls button{min-height:58px;border-radius:11px}
+.quick-controls strong{font-size:19px;font-weight:400}
+.quick-controls #quick-release{background:#35316b;border-color:#11102e;color:#fff7e7}
+.quick-controls #quick-release small{color:#c9c6e6}
+.quick-controls #quick-release strong{font-size:17px;font-weight:400}
+body[data-view=play] .sidebar{background:transparent;border:0;padding:0}
+body[data-view=play] #play-view{gap:10px}
+.mission{padding:0}
+.mission .eyebrow{color:#bdbbd8;font-size:10px;letter-spacing:.4px}
+.mission h2{color:#fff7e7;font-size:22px;margin-top:2px}
+.objectives h3{color:#c7c4e1;font-size:11px;margin-bottom:5px}
+.objectives #goals{gap:5px}
+.goal-btn{background:#2b285c;border:0;border-radius:8px;box-shadow:none;min-height:50px;padding:5px 7px}
+.goal-btn .art-icon{background:none;border-radius:0;padding:0;width:41px;height:41px}
+.goal-btn strong{color:#fff7e7;font-weight:600;font-size:12px}
+.goal-btn small{color:#ffd23f;font-size:11px}
+.goal-btn.done{background:#2a5649;border:0;color:#c7f8d7}
+.load-panel{background:#252254;border:0;border-radius:8px;box-shadow:none;padding:9px}
+.load-panel small,.load-panel p,.help{color:#bdbbd8}
+.load-panel .live-gear{color:#ffd23f;border-color:#454175}
+.help kbd{border-color:#5c5787;color:#eeecff}
+.tutorial-bar,.tutorial-bar button{background:#35316b;color:#fff7e7;border-color:#565184}
+.tutorial-bar #tutorial-next{background:#ffd23f;border-color:#af7d20;color:#211b35}
+.shop-story,.shop-counter,.result-hero,.result-actions,.museum,.museum-group,.modal{background:#252254;color:#fff7e7;border:0;box-shadow:none;border-radius:12px}
+.shop-art{border:0}.shop-art:after{background:linear-gradient(transparent,#19162eb0)}
+.shop-stats,.credit-card,.relic.locked,.relic-detail,.modal textarea{background:#171533;border:0;color:#fff7e7;box-shadow:none}
+.shop-stats div{border-color:#403b70}.shop-stats small,.museum p,.modal p,#shop-status{color:#c7c4e1}
+.shop-item{background:#39346f;color:#fff7e7;border:0;border-bottom:3px solid #171533;box-shadow:none}
+.shop-item small{color:#d4d1ec}.shop-item b{background:#1b193e;color:#ffd23f;border:0}
+.shop-item .gear-art{background:#252254;box-shadow:none;border:0}
+.skip-item{background:#171533;color:#fff7e7;border:0;box-shadow:none}
+.relic{background:#39346f;color:#fff7e7;border:0;border-bottom:3px solid #171533;box-shadow:none}
+.relic .art-large,.relic.locked .art-large{background:transparent;border:0;box-shadow:none}
+.overlay{background:#100e2ace}
+.howto{border-color:#403b70;color:#c7c4e1;margin-top:14px}.howto summary{color:#c7c4e1;font-size:12px}.related-links a,footer a{color:#c7c4e1}
+@media(max-width:760px) and (orientation:portrait){
+ #app{padding:0 8px max(10px,env(safe-area-inset-bottom))}
+ .header{height:48px;margin:0 0 3px;gap:3px}
+ .wordmark{font-size:21px}.head-right{gap:4px}.plain{min-height:39px;padding:5px 8px;font-size:11px}.plain.icon{width:40px}.return{min-width:34px}
+ body[data-view=menu] #workbench{display:flex;flex-direction:column;gap:9px;align-items:stretch;padding:0}
+ body[data-view=menu] #field{width:100%;max-width:none;align-self:stretch}
+ body[data-view=menu] .stage{width:100%;max-height:none;border-radius:10px}
+ .menu-scene-title{top:3%}.menu-scene-title h1{font-size:clamp(36px,12vw,61px);letter-spacing:-1.5px}.menu-scene-title p{font-size:10px}
+ body[data-view=menu] .sidebar{width:100%;padding:0 3px;align-self:stretch}
+ body[data-view=menu] #menu-view{gap:7px}
+ .menu-intro{font-size:12px;text-align:center}
+ .collection{padding:0;font-size:11px}.collection strong{font-size:15px}
+ .menu-modes{gap:5px}.menu-modes #arcade{min-height:59px;font-size:21px;padding:10px 42px 10px 13px}
+ .menu-modes #arcade small{font-size:10px}
+ .menu-modes #daily,.menu-modes #practice,.menu-modes #duel{font-size:12px;min-height:65px;gap:2px;padding:6px 3px}
+ .menu-modes #daily small,.menu-modes #practice small,.menu-modes #duel small{font-size:9px}
+ .menu-modes #museum-menu,.menu-modes #training{min-height:35px;font-size:11px}
+ .menu-more summary{padding:3px 0}.howto{margin-top:7px}
+ body[data-view=play] #workbench{display:flex;flex-direction:column;gap:8px;padding:0;align-items:stretch}
+ body[data-view=play] #field{width:100%;max-width:none;min-width:0;align-self:stretch;gap:5px}
+ body[data-view=play] #field .stage{height:auto;aspect-ratio:840/640;border-radius:8px}
+ .field-hud{padding:4px;gap:0}.field-hud>div,.field-hud>div:first-child{padding:2px 4px;gap:2px}
+ .field-hud small,.field-hud>div:first-child small{font-size:8px}.field-hud strong,.field-hud>div:first-child strong{font-size:20px}.field-hud>div:nth-child(3) strong{font-size:15px}
+ .quick-controls{gap:6px}.quick-controls button{min-height:52px;padding:5px}
+ .quick-controls strong{font-size:18px}.quick-controls #quick-release strong{font-size:15px}.quick-controls small{font-size:9px}
+ body[data-view=play] .sidebar{padding:0 2px;border:0}
+ body[data-view=play] #play-view{gap:6px}
+ .mission h2{font-size:17px;margin:1px 0}.mission .eyebrow{font-size:9px}
+ .objectives h3{font-size:10px;margin:0 0 4px}
+ .objectives #goals{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .goal-btn{display:grid;grid-template-columns:31px minmax(0,1fr);gap:2px 4px;padding:5px;min-height:42px}
+ .goal-btn .art-icon{width:30px;height:30px;grid-row:1/3}
+ .goal-btn strong{font-size:10px}.goal-btn small{font-size:9px}
+ .load-panel{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:10px;padding:5px 7px}
+ .load-panel>div:first-child{flex:1;min-width:45%}.load-panel strong{font-size:12px}.load-panel small{font-size:9px}
+ .load-panel .load-meter{order:3;width:100%;height:4px;margin:0}.load-panel p{display:none}.load-panel .live-gear{display:block;border:0;padding:0;margin:0;font-size:9px}
+ .help{display:none}
+ .stage-bottom{bottom:5px;left:5px;right:49px}.stage-bottom span{font-size:10px;padding:5px 6px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #app{padding:0 7px}.header{height:43px;margin-bottom:3px}
+ body[data-view=play] #workbench{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:7px}
+ body[data-view=play] #field{display:grid;grid-template-columns:minmax(0,1fr) 125px;grid-template-rows:auto 1fr;gap:5px;max-width:none;min-width:0}
+ body[data-view=play] #field .stage{grid-column:1;grid-row:1/3;width:min(100%,calc((100dvh - 52px)*1.3125));height:auto;max-height:none;justify-self:center;align-self:start;aspect-ratio:840/640}
+ body[data-view=play] .field-hud{grid-column:2;grid-row:1;grid-template-columns:1fr 1fr;gap:3px;padding:3px}
+ .field-hud>div,.field-hud>div:first-child{padding:4px;border:0}.field-hud small{font-size:9px}.field-hud strong{font-size:18px}.field-hud>div:nth-child(3) strong{font-size:16px}
+ body[data-view=play] .quick-controls{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:start}
+ body[data-view=play] .quick-controls button{min-height:53px}
+ body[data-view=play] .sidebar{max-height:calc(100dvh - 50px);overflow:auto}.mission h2{font-size:17px}
+ body[data-view=menu] #workbench{display:grid;grid-template-columns:1fr .85fr;gap:12px;align-items:center}
+ body[data-view=menu] .stage{width:min(100%,calc((100dvh - 54px)*1.3125));max-height:none;justify-self:center}
+ .menu-scene-title h1{font-size:43px}
+ body[data-view=menu] #menu-view{gap:5px}.menu-modes{gap:5px}.menu-modes #arcade{min-height:48px;font-size:19px;padding:6px 34px 6px 10px}
+ .menu-modes #daily,.menu-modes #practice,.menu-modes #duel{min-height:50px;font-size:11px;padding:4px}.menu-modes #daily small,.menu-modes #practice small,.menu-modes #duel small{font-size:9px}
+ .menu-modes #museum-menu,.menu-modes #training{min-height:32px}.menu-more summary{padding:3px}
+}
+/* Screenshot QA: leave the worker's face clear, and keep equipment names readable. */
+.menu-scene-title{top:1.5%}
+.menu-scene-title h1{font-size:clamp(36px,4.5vw,64px)}
+.menu-scene-title p{display:none}
+.shop-item strong{color:#fff7e7}
+.menu-intro{display:none}
+@media(max-width:760px) and (orientation:portrait){
+ .menu-scene-title{top:1.5%}.menu-scene-title h1{font-size:clamp(32px,10.7vw,48px)}
+ .menu-modes #daily,.menu-modes #practice,.menu-modes #duel{min-height:67px}
+}
+/* The scene logo must never cover the animated digger. */
+.menu-scene-title{left:3%;right:auto;top:3%;text-align:left}
+.menu-scene-title h1{font-size:clamp(31px,3.8vw,56px);letter-spacing:-1px}
+@media(max-width:760px) and (orientation:portrait){.menu-scene-title h1{font-size:clamp(25px,8vw,38px)}}
+@media(orientation:landscape) and (max-height:560px){.menu-scene-title h1{font-size:clamp(26px,3.6vw,38px)}}
