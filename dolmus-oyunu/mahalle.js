@@ -138,8 +138,8 @@ function update(cmd){
     message(s.speed>=.45?'Önce dur':Math.abs(M.road(s).delta)>5?'Durağa yaklaş':'Sağa yanaş');break;
    case 'ticket':MaviSes.coin?.();break;
    case 'step':MaviSes.foot?.();break;
-   case 'door':MaviSes.hiss();sound('door');clear();break;
-   case 'close':MaviSes.hiss();sound('doorClose');break;
+   case 'door':if(!MaviSes.hiss())sound('door');clear();break;
+   case 'close':if(!MaviSes.hiss(true))sound('doorClose');break;
    case 'guest':sound('gakMerak');message('Kuzgo haber verdi! Atkılı yolcu sırada.');break;
    case 'missed':message('Durak kaçtı · Sıradakine yetiş');break;
    case 'brake':case 'signal':case 'following':case 'bump':
