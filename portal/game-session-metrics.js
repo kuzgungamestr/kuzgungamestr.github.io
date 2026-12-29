@@ -6,11 +6,12 @@ const EN=new Set(['cati-kuryesi','fener-ve-poyraz','iki-kisilik-futbol','tavla-o
 const MODES=new Set(['standard','daily','level','practice','challenge','solo','duo','duel','cup','career','marathon','hard','transfer']);
 function route(path){const m=/^\/(en\/)?([a-z-]+)\/$/.exec(path);if(!m||!GAMES.has(m[2])||(m[1]&&!EN.has(m[2])))return null;return{game:m[2],language:m[1]?'en':'tr'}}
 function normalizeMode(v){return MODES.has(v)?v:'standard'}
+function validStage(v){return Number.isInteger(v)&&v>=1&&v<=10000}
 function makeSession({clock,visible,allowed,uuid,emit,checkpoint=30000}) {
- let id=null,mode='',stage=1,ms=0,previous=clock(),playing=false,threshold=checkpoint,prior=false,seen='menu',lastInput=clock();
+ let id=null,mode='',stage=1,ms=0,previous=clock(),playing=false,threshold=checkpoint,prior=false,seen='menu',lastInput=clock(),pendingNextRoom=false;
  const event=(action,extra={})=>{if(id&&allowed())try{emit('kuzgun_game_'+action,{run_id:id,game_mode:mode,round:stage,active_ms:Math.floor(ms),...extra})}catch{}};
- function stop(reason){if(id)event(reason==='complete'?'complete':'exit',reason==='complete'?{}:{exit_reason:reason});id=null;playing=false;previous=clock()}
- function start(next){if(id||!allowed()||!visible())return;try{id=uuid()}catch{return}if(!id)return;mode=normalizeMode(next);stage=1;ms=0;threshold=checkpoint;previous=clock();playing=false;event('start',{repeat_in_visit:prior});prior=true}
+ function stop(reason){if(id)event(reason==='complete'?'complete':'exit',reason==='complete'?{}:{exit_reason:reason});id=null;playing=false;previous=clock();pendingNextRoom=false}
+ function start(next,initialStage){if(id||!allowed()||!visible())return;try{id=uuid()}catch{return}if(!id)return;mode=normalizeMode(next);stage=validStage(initialStage)?initialStage:1;ms=0;threshold=checkpoint;previous=clock();playing=false;event('start',{repeat_in_visit:prior,...(pendingNextRoom?{start_reason:'next_room'}:{})});pendingNextRoom=false;prior=true}
  function sample(active){const now=clock(),delta=now-previous;previous=now;
   if(!id||!allowed()||!visible()){playing=false;return}
   if(playing&&active&&delta>=0&&delta<=350){ms+=delta;if(ms>=threshold){event('checkpoint');threshold=ms+checkpoint}}
@@ -21,13 +22,13 @@ function makeSession({clock,visible,allowed,uuid,emit,checkpoint=30000}) {
   const phase=state.phase;
   if(phase==='result'){sample(false);stop('complete');seen=phase;return}
   if(phase==='menu'){sample(false);stop('exit');seen=phase;return}
-  if(!allowed()){id=null;playing=false;seen=phase;return}
-  if(phase==='play'&&!id&&state.active!==false)start(state.mode);
-  if(id&&Number.isInteger(state.stage)&&state.stage>=1&&state.stage<=10000)stage=state.stage;
+  if(!allowed()){id=null;playing=false;pendingNextRoom=false;seen=phase;return}
+  if(phase==='play'&&!id&&state.active!==false)start(state.mode,state.stage);
+  if(id&&validStage(state.stage))stage=state.stage;
   sample(phase==='play'&&(state.active!==false)&&(!state.turnBased||clock()-lastInput<=90000));
   seen=phase;
  }
- return {sync,stop,pause:()=>sample(false),input:()=>{lastInput=clock()},restart:()=>{stop('exit');seen='menu';lastInput=clock()},disable:()=>{id=null;playing=false;previous=clock();ms=0;prior=false},get phase(){return seen},get running(){return id!==null}};
+ return {sync,stop,pause:()=>sample(false),input:()=>{lastInput=clock()},restart:(reason)=>{stop('exit');seen='menu';lastInput=clock();pendingNextRoom=reason==='next_room'&&allowed()},disable:()=>{id=null;playing=false;previous=clock();ms=0;prior=false;pendingNextRoom=false},get phase(){return seen},get running(){return id!==null}};
 }
 function payload(config,visit,r,environment,event,props){
  return {api_key:config.token,distinct_id:visit,event,properties:{...props,app_id:'kuzgun_oyun',game_id:r.game,language:r.language,environment,'$process_person_profile':false,'$geoip_disable':true}};
@@ -69,7 +70,7 @@ function consent(){
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else if(!dialog.open)select(false);
 }
 settings=doc.createElement('button');settings.id='hrafelSessionSettings';settings.type='button';settings.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10000;min-height:44px;background:#171c46;color:#fff;border:1px solid #ffd23f;border-radius:10px;padding:8px 12px;font:600 13px system-ui';settings.textContent=optIn?(en?'Measurement: on':'Ölçüm: açık'):(en?'Measurement: off':'Ölçüm: kapalı');settings.onclick=()=>{if(optIn)select(false);consent()};doc.body.append(settings);
-root.HrafelGameSession={watch(fn){if(read)return;read=fn;timer=root.setInterval(poll,100);poll()},restart(){session.restart()},complete(){session.stop('complete')},exit(){session.stop('exit')}};
+root.HrafelGameSession={watch(fn){if(read)return;read=fn;timer=root.setInterval(poll,100);poll()},restart(reason){session.restart(r.game==='fener-ve-poyraz'&&r.language==='tr'&&reason==='next_room'?'next_room':undefined)},complete(){session.stop('complete')},exit(){session.stop('exit')}};
 if(!optIn&&(qa||decision!=='no')&&!blocked())consent();
 else if(qa&&!optIn)consent();
 for(const e of ['pointerdown','keydown','touchstart'])doc.addEventListener(e,ev=>{if(ev.isTrusted)session.input()},{passive:true});
