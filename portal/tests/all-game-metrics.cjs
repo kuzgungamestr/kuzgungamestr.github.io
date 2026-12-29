@@ -12,7 +12,7 @@ const play={phase:'play',mode:'daily',stage:2,active:true,turnBased:true};
 const advance=(ms,s=play)=>{for(let i=0;i<ms/100;i++){now+=100;x.sync(s)}};
 x.sync(play);advance(1000);assert.equal(out.length,0);consent=true;
 x.sync({phase:'menu'});advance(1000,{...play,active:false});assert.equal(out.length,0,'intro not played');
-x.input();x.sync(play);advance(31000);assert.equal(out[0].event,'kuzgun_game_start');assert.equal(out[1].event,'kuzgun_game_checkpoint');assert.equal(out[1].active_ms,30000);
+x.input();x.sync(play);advance(31000);assert.equal(out[0].event,'kuzgun_game_start');assert.equal(out[0].round,2,'initial stage on start');assert.equal(out[1].event,'kuzgun_game_checkpoint');assert.equal(out[1].active_ms,30000);
 advance(5000,{...play,phase:'pause'});visible=false;advance(5000);visible=true;x.sync(play);advance(3000);x.sync({phase:'result'});
 assert.equal(out.at(-1).event,'kuzgun_game_complete');assert.equal(out.at(-1).active_ms,34000);assert.equal(out.at(-1).round,2);
 const after=out.length;x.sync({phase:'result'});assert.equal(out.length,after);
@@ -25,12 +25,24 @@ const expected=[
 ...GAMES].flatMap(game=>[game,...(EN.has(game)?['en/'+game]:[])]);
 for(const page of expected){
  const html=fs.readFileSync(page+'/index.html','utf8');
- const loc=html.indexOf('/portal/game-session-metrics.js?v=1');
+ const loc=html.indexOf('/portal/game-session-metrics.js?v='+(page==='fener-ve-poyraz'?'2':'1'));
  assert(loc>=0,page);assert(html.indexOf('/portal/posthog-config.js?v=1')<loc,page);
  assert.equal(html.split('/portal/game-session-metrics.js').length,2,page);assert(html.includes('/portal/sayac.js?v=4'));
  const rest=html.slice(loc),entry=rest.match(/<script(?: defer)? src="([^"]+\?v=metrics1)"(?: defer)?><\/script>/);
- assert(entry,page+' entry');const file=entry[1].split('?')[0];const target=path.resolve(page,file.startsWith('/')?'../'.repeat(page.split('/').length)+file.slice(1):file);
- const code=fs.readFileSync(target,'utf8');new vm.Script(code,{filename:target});
+ // Three existing rebuilds use distinct, explicit adapters; retain strict checks
+ // on all other pages, including their original script version and lifecycle.
+ let target,code;
+ if(page==='fener-ve-poyraz'){
+   const inline=[...rest.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].filter(m=>m[1].includes('HrafelGameSession?.watch'));
+   assert.equal(inline.length,1,page+' inline adapter');target=page+'/index.html#inline';code=inline[0][1];
+ }else{
+   const rebuilt=page==='dolmus-oyunu'?'mahalle.js':page==='iki-kisilik-futbol'?'mac.js':null;
+   let file;
+   if(rebuilt){assert(rest.match(new RegExp('<script[^>]*src="'+rebuilt.replace('.','\\.')+'\\?v=[^"]+"')),page+' rebuilt adapter');file=rebuilt;}
+   else{assert(entry,page+' entry');file=entry[1].split('?')[0];}
+   target=path.resolve(page,file.startsWith('/')?'../'.repeat(page.split('/').length)+file.slice(1):file);code=fs.readFileSync(target,'utf8');
+ }
+ new vm.Script(code,{filename:target});
  assert(code.includes('HrafelGameSession?.watch'),page+' state hook');
  assert(code.includes('HrafelGameSession?.restart'),page+' restart hook');
  // Source assertions: the actual game scripts supply approved state, never user data.
