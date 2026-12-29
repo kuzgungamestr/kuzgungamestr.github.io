@@ -64,3 +64,20 @@ p{font-size:15px;line-height:1.5;margin:0}
 [data-key=left]::after{content:"A"}[data-key=right]::after{content:"D"}[data-key=gas]::after{content:"W"}[data-key=brake]::after{content:"S"}[data-key=door]::after{content:"E"}}
 @media(max-height:700px) and (orientation:portrait){#end header{padding:6px}#end h2{margin:2px}#end #stars{font-size:22px}#end #points{font-size:21px}#report{font-size:12px;padding:6px}#end footer{gap:8px}}
 @media(max-height:530px) and (orientation:landscape){#end header{width:38vw}#end #report{max-width:38vw}#end small{font-size:11px}}
+#garageBtn{min-height:44px;background:#142844ed;color:#ffdf87;border:1px solid #ffdf8760}
+#garage article{background:linear-gradient(155deg,#253e58,#11182f)}
+#balance{font-size:18px;color:#ffd063}
+#jobs,#daily{padding:12px;background:#101a32;border-radius:14px;line-height:1.7;font-size:14px}
+#jobs{text-align:left}#list button:disabled{opacity:.62}
+#talk:not(:empty){background:#fff2ca;color:#172443;border-radius:15px 15px 15px 3px;padding:7px 12px;margin-top:5px;font-size:14px}
+#end,#home{overflow-y:auto;justify-content:space-between}
+#end footer,#home footer,#end header,#home header{flex-shrink:0}
+#report{font-size:14px;line-height:1.35}
+#guest{font-size:15px;width:max-content;max-width:95%}
+@media(min-aspect-ratio:6/5){#home,#end{justify-content:safe center}}
+@media(max-height:540px){#report,#talk:not(:empty){font-size:12px;line-height:1.2}#guest{font-size:13px;min-height:44px}#home footer{gap:6px}}
+@media(max-height:700px) and (orientation:portrait){#home footer{gap:7px}#report{font-size:12px}}
+.icons #dash b,.icons #stat,.icons #dash small,.icons nav button::after{display:none}
+.icons nav button[data-key=gas],.icons nav button[data-key=brake],.icons nav button[data-key=door],.icons #guest{font-size:0}
+.icons [data-key=gas]::before,.icons [data-key=door]::before,.icons [data-key=brake]::before,.icons #guest::before{font:700 24px system-ui}
+.icons [data-key=gas]::before{content:"▲"}.icons [data-key=brake]::before{content:"■"}.icons [data-key=door]::before{content:"⇄"}.icons #guest::before{content:"＋"}

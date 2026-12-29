@@ -5,18 +5,26 @@ const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-
 const hash=location.hash;
 if(!file&&/^#(sefer=2-|meydan=)/.test(hash)){location.replace((hash.startsWith('#meydan')?'harita.html':'yokus.html')+hash);return}
 if(!file&&hash.startsWith('#sefer=3-')){location.replace('klasik/'+hash);return}
-const key='kuzgun-dolmus-mahalle-v4',v3=read('kuzgun-dolmus-mahalle-v3');
-let career=Number(read(key).career)||0;
+const key='kuzgun-dolmus-mahalle-v5',previous=read('kuzgun-dolmus-mahalle-v4'),profile={...previous,...read(key)},v3=read('kuzgun-dolmus-mahalle-v3');
+let career=Number(profile.career)||0;
 const rank=()=>['Çırak','Kalfa','Şoför','Usta'][Math.min(3,Math.floor(career/5))];
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
-const records=M.lines.map((_,i)=>Number(read(key).best?.[i])||0);
+const book=M.account(profile.book);
+const paints=[['#0879ce',0],['#02857e',100],['#b43754',150]];
+const vehicle=()=>Object.assign(M.create(id),{paint:paints[book.paint][0]});
+const records=M.lines.map((_,i)=>Number(profile.best?.[i])||0);
 const old=M.lines.map((_,i)=>Math.max(...['kuzgun-dolmus-yokus-v2','kuzgun-dolmus-v1'].map(k=>Number(read(k).best?.[i]?.points)||0)));
-const challenge=/^#sefer=4-([1-5])-(\d{1,4})$/.exec(hash);
-let id=challenge?+challenge[1]-1:0,mode,s,lesson=false,taught=!!(read(key).taught||v3.taught),notify='',until=0,shake=0;
+const challenge=/^#sefer=[45]-([1-6])-(\d{1,4})$/.exec(hash);
+let id=challenge&&(book.open||challenge[1]!=='6')?+challenge[1]-1:0,mode,s,lesson=false,taught=!!(profile.taught||v3.taught),notify='',until=0,shake=0;
+let visualOnly=!!profile.visualOnly;
+function guideLabel(){$('guide').textContent='İlk 10 saniye · '+(visualOnly?'Sadece simgeler':'Yazılı ipucu')}
+$('guide').onclick=()=>{visualOnly=!visualOnly;guideLabel();save()};
+guideLabel();
+const taps=new Set();
 const held=new Map(),buttons=[...document.querySelectorAll('[data-key]')],sound=n=>window.Ses?.cal(n);
 const actions={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowRight:'right',KeyD:'right',ArrowLeft:'left',KeyA:'left',KeyQ:'accept',KeyE:'door'};
-function press(code,k){if(mode==='play'&&s.phase==='drive'&&k)held.set(code,k)}
-function clear(){held.clear();buttons.forEach(b=>b.classList.remove('pressed'))}
+function press(code,k){if(mode==='play'&&s.phase==='drive'&&k){held.set(code,k);if(k==='door'||k==='accept')taps.add(k)}}
+function clear(){taps.clear();held.clear();buttons.forEach(b=>b.classList.remove('pressed'))}
 buttons.forEach(b=>{
  b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);press(e.pointerId,b.dataset.key)};
  b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>held.delete(e.pointerId);
@@ -26,7 +34,7 @@ buttons.forEach(b=>{
 addEventListener('keydown',e=>{
  if(mode==='play'&&/^Digit[123]$/.test(e.code)&&!e.repeat)M.pay(s,20+5*Number(e.code.at(-1)));
  if(e.code==='Escape'&&!e.repeat){if(mode==='play')pause();else if(mode==='settings')$('resume').click();return}
- if(mode==='play'&&actions[e.code]){e.preventDefault();press(e.code,actions[e.code])}
+ if(mode==='play'&&actions[e.code]){e.preventDefault();if(e.repeat)return;press(e.code,actions[e.code])}
 });
 addEventListener('keyup',e=>held.delete(e.code));
 function show(name){
@@ -41,108 +49,168 @@ function settings(driving){
  $('reset').hidden=$('exit').hidden=!driving;$('resume').textContent=driving?'Devam et':'Geri';
  show('settings');
 }
-function save(){try{localStorage.setItem(key,JSON.stringify({best:records,taught,career}));return true}catch{return false}}
+function save(){try{localStorage.setItem(key,JSON.stringify({best:records,taught,career,book,visualOnly}));return true}catch{return false}}
 const label=i=>'0'+(i+1)+' · '+M.lines[i].name;
 function target(){return challenge&&id===+challenge[1]-1?+challenge[2]:0}
+function garage(){
+ show('garage');
+ book.day=M.account(book).day;
+ const d=book.day;
+ $('balance').textContent=rank()+' · '+book.rep+' itibar · Kasa '+book.cash+' ₺';
+ $('daily').innerText='Bugün   +'+d.gross+' ₺ bilet   −'+d.cost+' ₺ mazot   +'+d.bonus+' ₺ görev\nNet '+(d.gross+d.bonus-d.cost)+' ₺';
+ $('jobs').innerText=M.goals.map(([name,n,prize],i)=>name+'   '+d.count[i]+'/'+n+'   '+(d.count[i]===n?'✓':prize+' ₺')).join('\n')+'\n'+(book.open?'06 Bahçelievler açık':'Durak kaçırmadan bitir → 06 Bahçelievler');
+ document.querySelectorAll('#paints button').forEach((b,i)=>{
+  const [color,cost]=paints[i],owned=book.owned.includes(i);
+  b.style.borderTop='8px solid '+color;
+  b.textContent=['Gök mavi','Petrol','Bordo'][i]+' '+(i===book.paint?'✓':owned?'Seç':cost+' ₺');
+  b.onclick=()=>{
+   if(!book.owned.includes(i)){
+    if(book.cash<cost){$('receipt').textContent='Eksik bakiye '+(cost-book.cash)+' ₺';return}
+    book.cash-=cost;book.owned.push(i);
+   }
+   book.paint=i;$('receipt').textContent=save()?'Boya uygulandı':'Cihaza kaydedilemedi';garage();
+  };
+ });
+}
+$('garageBtn').onclick=()=>{$('receipt').textContent='Gövde boyası seç';garage()};
+$('leave').onclick=home;
 function home(){
- s=M.create(id);lesson=false;show('home');
+ s=vehicle();lesson=false;show('home');
  $('go').textContent=taught||id?'Sefere çık':'Sürerek öğren';
- $('line').textContent=label(id) +' → '+M.lines[id].stops.at(-1).name+'  •  '+(target()?'Hedef '+target():records[id]?'En iyi '+records[id]:rank()+' · '+career);
+ $('line').textContent=label(id) +' → '+M.lines[id].stops.at(-1).name+'  •  '+(target()?'Hedef '+target():(records[id]?'En iyi '+records[id]+' · ':'')+rank()+(career<15?' '+career%5+'/5':''));
 }
 function start(tutorial=false){
  window.HrafelGameSession?.restart();
- $('fare').hidden=true;s=M.create(id);lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
+ $('fare').hidden=true;s=vehicle();lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
 }
 function pick(){
  $('list').replaceChildren(...M.lines.map((a,i)=>{
   let b=document.createElement('button'),sub=document.createElement('span');
   b.textContent=label(i)+'  •  '+a.time+' · '+a.weather;
   sub.textContent=a.stops.map(x=>x.name).join(' → ')+' · '+a.stops.length+' durak'+(records[i]?' · '+records[i]+' p':'')+(v3.best?.[i]?' · V3 '+v3.best[i]:'')+(old[i]?' · Eski '+old[i]:'');
+  if(i===5&&!book.open){b.disabled=true;sub.textContent='Kilitli · Bir hattı yolcuyla ve durak kaçırmadan tamamla'}
+  if(book.comfort[i]!=null)sub.textContent+=' · En iyi konfor %'+book.comfort[i];
   b.append(sub);b.onclick=()=>{id=i;home()};return b;
  }));show('pick')
 }
 $('learn').onclick=()=>{id=0;start(true)};$('go').onclick=()=>start(!taught&&!id&&!target());$('routes').onclick=pick;
 $('back').onclick=$('exit').onclick=$('menu').onclick=home;$('options').onclick=()=>settings(false);
 $('pause').onclick=pause;$('resume').onclick=()=>show($('reset').hidden?'home':'play');
-$('reset').onclick=()=>start(lesson);$('again').onclick=()=>start();$('next').onclick=()=>{id=(id+1)%5;start()};
+$('reset').onclick=()=>start(lesson);$('again').onclick=()=>start();$('next').onclick=()=>{id=(id+1)%(book.open?6:5);start()};
 $('skip').onclick=()=>{lesson=false;taught=true;save()};
 function result(){
  const score=M.finishedScore(s),before=records[id],stars=M.stars(s),f=s.faults;
- if(stars&&!s.missed)career+=s.safe;
+ const earned=stars&&!s.missed?s.safe:0;
+ career+=earned;
+ const bill=M.settle(book,s);
  if(stars)records[id]=Math.max(before,score);
+ const advice=s.missed?'Tüm duraklarda dur':s.comfort<85?'Konfor hedefi %85':s.exact<Math.ceil(s.served/2)?'3★ için '+(Math.ceil(s.served/2)-s.exact)+' tam duruş daha':'';
  const saved=save();show('end');$('copy').hidden=true;
  $('routeEnd').textContent=label(id);$('title').textContent=stars?s.missed?'Sefer bitti':'Son durak!':'Yolcu kalmış';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('points').textContent=score+' puan';
  $('best').textContent=!saved?'Cihaza kaydedilemedi':!stars?'Yolcuları varışa ulaştır':(before<score?'Yeni rekor!  ':'En iyi '+before+'  ')+(target()?'Hedefe fark '+(score-target()):before?'Fark '+(score-before):'');
- $('report').innerText=rank()+' · '+s.safe+' güvenli duruş · '+s.change+' doğru üst\n'+s.delivered+' yolcu · %'+s.comfort+' konfor · '+Math.floor(s.time)+' sn\n'+s.exact+' tam duruş · '+s.bonus+' atkılı · '+s.missed+' kaçan durak\n'+f.brake+' sert fren · '+f.traffic+' yakın takip/ışık · '+f.bump+' kasis'+(s.waiting?' · '+s.waiting+' bekleyen':'');
- $('next').textContent=id===4?'İlk hat':'Sonraki hat';$('share').hidden=!stars;sound(stars?'perfect':'brake');
+ $('report').innerText=rank()+(career<15?' '+career%5+'/5':'')+' · +'+earned+' ilerleme · '+s.change+' doğru üst\n'+s.delivered+' yolcu · %'+s.comfort+' konfor · '+Math.floor(s.time-s.skipped)+' sn\n'+s.exact+' tam duruş · '+s.bonus+' atkılı · '+s.missed+' kaçan durak\n'+f.brake+' sert fren · '+f.following+' takip · '+f.signal+' ışık · '+f.bump+' kasis'+(s.waiting?' · '+s.waiting+' bekleyen':'');
+ $('report').innerText+='\nMemnuniyet %'+bill.satisfaction+' · İtibar '+book.rep+'\nBilet '+s.revenue+' − mazot '+bill.cost+' + görev '+bill.bonus+' = '+bill.net+' ₺'+(bill.unlock?'\n06 Bahçelievler açıldı!':'');
+ if(saved&&stars&&!advice)$('best').textContent+=' · Hedef '+(records[id]+1)+' p';
+ if(saved&&stars&&advice)$('best').textContent+=' · '+advice;
+ $('next').textContent=id===(book.open?5:4)?'İlk hat':'Sonraki hat';$('share').hidden=!stars;sound(stars?'perfect':'brake');
 }
 $('share').onclick=async()=>{
- const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=4-'+(id+1)+'-'+M.finishedScore(s));
+ const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=5-'+(id+1)+'-'+M.finishedScore(s));
  try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('best').textContent='Kopyalandı'}catch(e){if(e.name!=='AbortError'){$('copy').hidden=false;$('copy').value=text;$('copy').select()}}
 };
 function message(t){notify=t;until=s.time+1.55}
 function update(cmd){
  let r=M.road(s);
  if(lesson&&s.index===0&&s.phase==='drive'){
-  if(r.delta<52&&s.lane<.65)cmd={right:cmd.right,left:cmd.left,brake:true};
+  if(r.delta<52&&r.delta>5&&s.lane<.65&&s.speed>1.8)cmd={right:cmd.right,left:cmd.left,brake:true};
   if(s.speed>8.7)cmd={...cmd,gas:false};
   if((s.speed>.4&&r.delta<=r.warn+1)||r.delta<=2)cmd={...cmd,gas:false,brake:cmd.brake||r.delta<2.5};
   
-  if(r.delta<=r.warn+.2&&s.speed>.45&&!heldHas('brake')){s.time+=M.DT;return}
+  if(r.delta<=r.warn+.2&&s.speed>.45&&!cmd.brake){
+   cmd={...cmd,gas:false,brake:true};message('Ders · Fren desteği');
+  }
  }
  const events=M.step(s,cmd);
  for(const e of events){
   switch(e){
+   case 'locked':
+    message(s.speed>=.45?'Önce dur':Math.abs(M.road(s).delta)>5?'Durağa yaklaş':'Sağa yanaş');break;
+   case 'ticket':MaviSes.coin?.();break;
+   case 'step':MaviSes.foot?.();break;
    case 'door':MaviSes.hiss();sound('door');clear();break;
    case 'close':MaviSes.hiss();sound('doorClose');break;
    case 'guest':sound('gakMerak');message('Kuzgo haber verdi! Atkılı yolcu sırada.');break;
    case 'missed':message('Durak kaçtı · Sıradakine yetiş');break;
-   case 'brake':case 'traffic':case 'bump':
-    shake=7;sound('brake');message({traffic:'Güvenlik freni',brake:'Sert fren',bump:'Kasis!'}[e]+' · Konfor %'+s.comfort);break;
+   case 'brake':case 'signal':case 'following':case 'bump':
+    shake=7;sound('brake');message({signal:'Kırmızı ışık',following:'Yakın takip',brake:'Sert fren',bump:'Kasis!'}[e]+' · −'+(e==='brake'?(s.people.length?6:3):e==='bump'?8:9)+' konfor');break;
    case 'finished':result();break;
   }
  }
  if(lesson&&(s.index>1||s.optional)){taught=true;lesson=false;save()}
 }
-function heldHas(k){return [...held.values()].includes(k)}
+
 const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
 const coins=[...document.querySelectorAll('#fare button')];
 coins.forEach((b,i)=>b.onclick=()=>{if(mode==='play')M.pay(s,25+5*i)});
+function distanceText(delta){
+ // Avoid rounding a locked door into the parking band.
+ if(delta>10)return Math.round(delta)+' m';
+ const d=delta>5?Math.max(5.1,Math.ceil(delta*10-1e-9)/10):Math.abs(delta);
+ return (delta<-.05?'+':'')+d.toFixed(1).replace('.',',')+' m';
+}
 function hud(cmd){
- const r=M.road(s),a=M.current(s),dist=a.mark-s.position,near=r.delta<5,parked=s.phase!=='drive';
+ const r=M.road(s),a=M.current(s),dist=a.mark-s.position,near=r.delta<=5,parked=s.phase!=='drive';
  let hint='',focus='';
  const f=s.fare;
  $('fare').hidden=!f||s.phase!=='boarding';
  if(!$('fare').hidden){
-  set('ask',f.answer===null?'50 ₺ verdi · Ücret '+f.price+' ₺ · Üstü?':f.answer===50-f.price?'Tam para üstü! +15':'Para üstü '+(50-f.price)+' ₺');
+  set('ask',f.answer===null?'50 ₺ − '+f.price+' ₺ · Para üstü?':f.answer===50-f.price?'Tam para üstü! +15':'Yanlış · Doğrusu '+(50-f.price)+' ₺');
   coins.forEach(b=>b.disabled=f.answer!==null)
  }
+ let talk='';
  if(parked){
   const p=s.queue.find(p=>!p.done);
+  if(p)talk=p.out?(s.comfort<80?'Biraz yavaş kaptan…':'Sağ ol kaptan!'):p.guest?'Yer ayırdığın için sağ ol!':['Hayırlı işler kaptan.','Pazara yetişir miyiz?','Derse geç kaldım!','Çantama dikkat lütfen.','İleride ineceğim.','Bir tam lütfen.','Evladım, yavaş gidelim.'][(p.id*3+s.id)%7];
   hint=p?p.out?'İnenlere yol ver':'Biniş · '+M.lines[id].stops[p.to].name:'Kapı kapanıyor';
  }else if(r.can){hint='Kapıyı aç · E';focus='door'}
  else if((r.delta<=r.warn+1||near)&&s.speed>.4){hint='Frenle · S';focus='brake'}
  else if(near&&s.lane<.65){hint='Sağa yanaş · D';focus='right'}
+ else if(r.delta>5&&r.delta<8&&s.speed<.45){hint='Biraz daha ilerle';focus='gas'}
  else if(r.amber&&dist>=3&&dist<32){hint='Sarı ışık · Yavaşla';focus='brake'}
  else if(r.red&&dist>=2.9&&dist<40){hint='Kırmızı ışık · '+Math.ceil(3.8-r.t)+' sn';focus='brake'}
- else if(r.car!=null&&r.car>s.position&&r.car-s.position<23&&Math.abs(s.lane-a.lane)<.32){focus=a.lane>.5?'left':'right';hint='Yavaş araç · '+(focus==='left'?'Sola':'Sağa')+' geç'}
+ else if(r.car!=null&&r.car>s.position&&r.car-s.position<23&&Math.abs(s.lane-a.lane)<.32){focus=a.lane>.5?'left':'right';hint='Önde araç · '+Math.ceil(r.car-s.position)+' m · '+(focus==='left'?'Sola':'Sağa')+' geç'}
  else if(a.kind==='B'&&dist>0&&dist<35){hint='Araç ve kasis · 18 km/sa altına in'}
  else if(r.bump&&dist>0&&dist<35){hint='Kasis · '+((a.kind==='B'?1-a.lane:a.lane)<.5?'Sağdan':'Soldan')+' geç veya 18 km/sa altına in'}
- else if(lesson&&!s.index&&s.position>3&&s.lane<.65||r.delta<38&&s.lane<.65){hint='Sağa yanaş · D';focus='right'}
+ else if((lesson&&!s.index&&s.position>3||r.delta<38)&&s.lane<.65&&s.speed>0){hint='Sağa yanaş · D';focus='right'}
+ else if(lesson&&!s.index&&s.position>3&&s.lane<.65){hint='Gaz ve sağ yön';focus='right'}
  else if(!s.speed||lesson&&!s.index&&s.speed<7){hint='Gazı basılı tut · W';focus='gas'}
  else if(r.offer){hint='Kuzgo yolcu buldu · 3 durak yer ayır';focus='accept'}
  else if(s.optional&&r.delta>26)hint='Atkılı yolcu · Varışta +50 puan';
+ else if(s.speed>9&&Math.abs(M.curve(s.position,s.id))>.72)hint='Viraj · Gazı bırak';
  else if(s.speed>11){hint='Gazı bırak · Yumuşak fren için 39 km/sa'}
  if(!parked&&lesson&&r.offer&&!s.optional&&r.delta>27){focus='accept';hint='Kuzgo yolcu buldu · Q ile çağır'}
  if(touch.matches)hint=hint.replace(/ · [WSDE]$/,'').replace('Q ile çağır','Atkılıyı al');
- if(!hint&&r.delta<48&&s.people.some(p=>p.to===s.index))hint=a.name+'’da inecek var!';
- set('hint',!parked&&until>s.time?notify:hint);
- set('speed',String(Math.round(s.speed*3.6)));set('stop',(s.index+1)+'/'+M.lines[id].stops.length+' '+a.name+' · '+Math.max(0,Math.round(r.delta))+' m');
+ if(!hint&&r.delta<48&&s.people.some(p=>p.to===s.index))hint=a.name+' · İnecek var!';
+ if(!parked&&s.people.length&&until>s.time&&notify.includes('konfor'))talk='Biraz sakin kaptan!';
+ if(!parked&&!talk&&r.delta<44&&r.delta>28&&s.people.some(p=>p.to===s.index))talk='Müsait bir yerde kaptan!';
+ set('talk',talk);
+ if(r.offer)set('guest','Atkılı +50 · '+r.room+' boş / '+a.board+' bekleyen'+(a.board>=r.room?' · biri kalır':''));
+ if(!parked&&r.car!=null&&r.car>s.position&&r.car-s.position<20&&Math.abs(s.lane-a.lane)<.32&&r.bump&&dist>0){
+   hint='Önde araç ve kasis · 18 km/sa altına in';focus='brake'
+ }
+ set('hint',!parked&&!r.can&&until>s.time?notify:hint);
+ const icons=visualOnly&&!parked&&s.time<10;
+ $('play').classList.toggle('icons',icons);
+ if(icons){
+  set('hint',({gas:'▲',brake:'■',left:'◀',right:'▶',door:'⇄',accept:'＋'})[focus]||'');
+  set('talk','');
+ }
+ set('speed',String(Math.round(s.speed*3.6)));set('stop',(s.index+1)+'/'+M.lines[id].stops.length+' '+a.name+' · '+distanceText(r.delta));
  set('stat',s.people.length+'/8 yolcu  •  %'+s.comfort+' konfor');
  $('stat').style.color=s.comfort<85?'#ffb08f':'#f8f2dc';
  const bar=document.querySelector('progress');bar.value=(s.position-a.start)/(a.at-a.start);
- $('guest').hidden=parked||!r.offer;$('skip').hidden=!lesson||parked;
+ $('guest').hidden=parked||!r.offer;$('skip').hidden=!lesson||parked||icons;
  document.querySelector('nav').hidden=parked;
  for(let b of buttons){
   const k=b.dataset.key;b.classList.toggle('ready',r.can&&k==='door');b.classList.toggle('focus',focus===k&&!parked);b.classList.toggle('pressed',!!cmd[k]);
@@ -151,10 +219,15 @@ function hud(cmd){
 let last=0,bank=0,engine=0,lastPaint=-1;
 function frame(now){
  const dt=Math.min(.12,(now-last)/1000);last=now;
- const cmd=Object.fromEntries([...held.values()].map(k=>[k,true]));
+ const cmd=Object.fromEntries([...held.values()].filter(k=>k!=='door'&&k!=='accept').map(k=>[k,true]));
  if(mode==='play'){
   bank+=dt;
-  while(bank>=M.DT&&mode==='play'){update(cmd);bank-=M.DT}
+  while(bank>=M.DT&&mode==='play'){
+   if(taps.size){
+    const oneShot={...cmd};for(const k of taps)oneShot[k]=true;
+    taps.clear();update(oneShot);
+   }else update(cmd);
+   bank-=M.DT}
   if(mode==='play'){
    hud(cmd);MaviSes.run(s,cmd);
    if(now>engine){engine=now+170;window.Ses?.dongu('idle',.85+s.speed*.038,.45)}
