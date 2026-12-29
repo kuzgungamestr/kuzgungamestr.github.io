@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="kazi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>Kazı Var 3D — Kuzgun Oyun</title><meta name="description" content="3D vinçle mahalle kazısına katıl, tarihi eserleri açığa çıkar, fizik kurallarına göre güvenle kaldır ve müzeye teslim et.">
+<link rel="canonical" href="https://kuzgungames.com.tr/kazi-var/"><meta property="og:title" content="Kazı Var 3D | Kuzgun Oyun"><meta property="og:description" content="Vinçle 3 boyutlu kazıda 40 eseri kurtar."><meta property="og:image" content="https://kuzgungames.com.tr/kazi-var/paylasim.jpg"><meta property="og:url" content="https://kuzgungames.com.tr/kazi-var/">
+<link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png"><link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="v4/arayuz.css?v=44">
+<script>if(/^kazi-[dp][12]-/.test(new URLSearchParams(location.search).get('seed')||''))location.replace(new URL('klasik.html'+location.search+location.hash,document.baseURI));</script>
+</head><body>
+<div id="app">
+<header class="header"><a class="return" href="/" aria-label="Kuzgun Oyun ana sayfası">‹ <span>KUZGUN<span class="brand-light"> OYUN</span></span></a><div class="wordmark">KAZI <em>VAR!</em><span>3D</span></div><div class="head-right"><button data-ses class="plain icon" aria-label="Ses"><span aria-hidden="true">♪</span></button><button class="plain" id="pause-btn" hidden>Ⅱ <span>Mola</span></button><button class="plain" id="museum-top">Müze <span id="top-count">0/40</span></button></div></header>
+<main id="workbench">
+ <section class="stage" aria-label="Üç boyutlu kazı sahnesi">
+ <canvas id="world" tabindex="0" aria-label="Kazı alanı. Nesneyi seç veya fareyle vinci yönlendir."></canvas>
+ <div class="stage-top"><div class="site-label"><span class="live-dot"></span><span id="layer-label">MAHALLE KAZI ALANI</span></div><span class="stage-hint" id="stage-hint">3D önizleme</span></div>
+ <div id="depot-label" class="depot-label" hidden>TESLİM ALANI</div>
+ <div id="object-label" class="object-label" hidden></div>
+ <div class="camera-controls"><button id="left-camera" title="Kamerayı sola döndür (Q)" aria-label="Kamera sola">↶</button><button id="right-camera" title="Kamerayı sağa döndür (E)" aria-label="Kamera sağa">↷</button><button id="fullscreen" title="Tam ekran" aria-label="Tam ekran">⛶</button></div>
+ <div class="stage-bottom"><span id="toast" role="status">Gerçek 3D sahne · Kamerayı çevirebilirsin.</span></div>
+ <div class="stage-failure" id="gl-error" hidden><h2>3D grafik desteği bulunamadı</h2><p>Donanım hızlandırmasını etkinleştir veya klasik sürümde devam et.</p><a class="primary" href="klasik.html">Klasik Kazı Var</a></div>
+ </section>
+ <aside class="sidebar">
+ <section id="menu-view">
+ <p class="eyebrow">KUZGUN GAMES · MAHALLE MÜZESİ</p>
+ <h1>KAZI <em>VAR!</em></h1><p class="intro">Kazı alanını yönet. Tarihi katmanları keşfet, eserleri kaldır ve müzeye ulaştır.</p>
+ <div class="collection"><span>Mahalle koleksiyonu</span><strong id="menu-count">0/40</strong><div class="progress"><i id="menu-progress"></i></div></div>
+ <button class="primary large" id="daily"><span id="daily-label">Günlük kazıya başla</span><small id="daily-sub">5 tarih katmanı · aynı günlük saha</small></button>
+ <button class="secondary" id="practice"><span id="practice-label">Serbest kazı</span><small>Farklı sahalarda ustalaş</small></button>
+ <button class="secondary" id="duel"><span id="duel-label">İki kişilik yarış</span><small>Aynı sahada sırayla kapış</small></button>
+ <button class="secondary" id="museum-menu">Mahalle müzesi <span class="arrow">›</span></button>
+ <button class="legacy" id="favorite" aria-pressed="false">Favorilere ekle <span>☆</span></button><a class="legacy" href="klasik.html">Klasik sürüm ve eski kayıtlar <span>›</span></a>
+ </section>
+ <section id="play-view" hidden>
+ <div class="mission"><div><p class="eyebrow" id="round-label">KATMAN 1/5</p><h2 id="era">Annenin gençliği</h2></div><div class="timer"><small>SÜRE</small><strong id="timer">75</strong></div></div>
+ <div class="progress time-progress"><i id="time-progress"></i></div>
+ <div class="score-row"><div><small>PUAN</small><strong id="score">0</strong></div><div><small>TESLİM</small><strong id="finds">0</strong></div><div><small>HEDEF</small><strong id="goal-count">0/3</strong></div></div>
+ <div class="objectives"><h3>Müzenin istedikleri</h3><div id="goals"></div></div>
+ <div class="load-panel"><div><small id="load-caption">VİNÇ DURUMU</small><strong id="load-name">Kanca hazır</strong></div><span id="load-mass">—</span><div class="load-meter"><i id="tension"></i></div><p id="load-detail">Sahadaki bir nesneye dokun.</p></div>
+ <div class="controls">
+ <button class="primary large" id="action"><strong>Kancayı indir</strong><small>BOŞLUK / DOKUN</small></button>
+ <button class="secondary" id="haul" disabled>Teslim alanına git <span>↵</span></button>
+ <div class="duo"><button class="secondary" id="brush" disabled>Toprağı temizle <span>F</span></button><button class="secondary" id="drop" disabled>Yükü bırak <span>X</span></button></div>
+ </div>
+ <div class="help"><span class="desktop-controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / oklar: vinç · <kbd>Q</kbd><kbd>E</kbd>: kamera</span><span class="mobile-controls">Nesneye veya zemine dokun: vinci yönlendir.</span></div>
+ </section>
+ <section id="upgrade-view" hidden><p class="eyebrow">KATMAN TAMAMLANDI</p><h2 id="upgrade-title">Yeni katmana geç</h2><p id="round-summary" class="intro"></p><div class="upgrade-list" id="upgrades"></div></section>
+ <section id="result-view" hidden><p class="eyebrow">KAZI TAMAMLANDI</p><h2 id="result-title">Müze doluyor!</h2><div class="result-score" id="result-score">0</div><p id="result-summary" class="intro"></p><div id="results"></div><button class="primary large" id="repeat">Tekrar oyna</button><button class="secondary" id="share">Bağlantıyı paylaş</button><button class="secondary" id="go-menu">Ana menü</button></section>
+ </aside>
+</main>
+<section id="museum-view" hidden class="museum"><div class="museum-heading"><div><h2>Mahalle müzesi</h2><p id="museum-summary"></p></div><button class="secondary" id="museum-back">‹ Kazıya dön</button></div><div id="museum-grid"></div><p class="footnote">Temsili oyun koleksiyonu. Klasik sürüm ve 3D kazılarındaki bulunan eserler birlikte gösterilir.</p></section>
+<footer><span>Kuzgun Oyun · Temsili tarih ve arkeoloji oyunu</span><a href="klasik.html">Klasik sürüm</a><a href="/#gizlilik">Gizlilik</a></footer>
+</div>
+<div class="overlay" id="pause" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Mola"><h2>Mola</h2><p>Kazın bu cihazda saklanıyor.</p><button class="primary large" id="resume">Devam et</button><button class="secondary" id="quit">Menüye dön</button></div></div>
+<div class="overlay" id="duel-next" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="İkinci oyuncu"><h2>Sıra ikinci oyuncuda</h2><p id="duel-first"></p><button class="primary large" id="duel-start">2. oyuncuyu başlat</button><button class="secondary" id="duel-menu">Menüye dön</button></div></div>
+<div class="overlay" id="share-box" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Kazıyı paylaş"><h2>Kazıyı paylaş</h2><textarea id="share-text" readonly></textarea><button class="primary" id="copy">Kopyala</button><button class="secondary" id="share-close">Kapat</button></div></div>
+<script src="/portal/oyun/ses.js?v=15"></script><script src="eserler.js?v=1"></script><script src="v4/fizik.js?v=44"></script><script src="v4/sahne.js?v=45"></script><script src="v4/kayit.js?v=44"></script><script src="v4/oyun.js?v=44"></script>
+</body></html>
