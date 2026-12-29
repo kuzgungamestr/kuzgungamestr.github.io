@@ -27,9 +27,9 @@
       "ajan": "Codex",
       "baslik": "Mahalle Maçı — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-28T19:29:09.343Z",
-      "not": "Mahalle Maçı açılışı yayında. Saha ve oyuncular hazır olmadan giriş açılmıyor.",
-      "sonraki": "Fiziksel iPhone kontrolü ve oyuncu geri bildirimi. Geniş yenileme kapsamı ayrı değerlendirilecek."
+      "guncel": "2026-12-29T09:23:48.873Z",
+      "not": "Mobil ölçüm/dil bağlantısı çakışması için menü akışı düzeltildi; canlı yayın ve masaüstü bağlantı/maça giriş doğrulandı.",
+      "sonraki": "320/390 mobil tarayıcı ve fiziksel iPhone doğrulaması, 7 günlük oyuncu geri bildirimi."
     },
     {
       "id": "kg-dolmus-yenileme",
