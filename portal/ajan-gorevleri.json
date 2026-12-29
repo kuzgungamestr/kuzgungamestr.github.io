@@ -37,9 +37,9 @@
       "ajan": "Codex",
       "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-28T09:27:26.215Z",
-      "not": "Mahalle Dolmuşu herkese açık test sürümü. Eski sürüm ve harita korunuyor.",
-      "sonraki": "Fiziksel iPhone koyu mod, görsel onay, yazısız ilk hareket ve gönüllü tekrar gözlemi."
+      "guncel": "2026-12-29T10:57:02.196Z",
+      "not": "Mavi Ankara V4 herkese açık testte. V3 Klasik bağlantısında korunuyor.",
+      "sonraki": "Fiziksel Safari koyu mod, oyuncu gözlemleri, görsel ve ses onayı."
     },
     {
       "id": "kg-oyun-ogreticileri",
@@ -71,8 +71,35 @@
       "not": "V10 ayrı aday: 38/38 mobil 3D ilk seçim, 0 px kayma, bekleyen okuma ve mat/PGN testleri geçti; görsel ve ses yenilendi. Yayında değil.",
       "sonraki": "Özel V10 kullanıcı onayı; fiziksel iPhone/PC, gerçek ağ ve gönüllü oyuncu testi."
     },
-    {"id":"kg-webkit-20261228","oyun":"portal","ajan":"Codex","baslik":"Dokunmatik WebKit regresyonu","durum":"bitti","guncel":"2026-12-28T16:07:42Z","not":"Yerel WebKit taramasında 42/42 rota ve 10/10 dokunma kontrolü geçti.","sonraki":"Fiziksel iPhone Safari kabulü ayrı bekliyor."},
-    {"id":"kg-oyun-acilis-20261228","oyun":"portal","ajan":"Codex","baslik":"Seçili oyunlara yükleme ekranı","durum":"bitti","guncel":"2026-12-28T19:29:09.343Z","not":"Mahalle Maçı ilk uygulama. Yayın doğrulandı.","sonraki":"Diğer oyunlar yalnız ihtiyaç hâlinde."},
-    {"id":"kg-aksam-masasi-20261228","oyun":"satranc-aksam-masasi","ajan":"Codex","baslik":"Kuzgun Satranç · Akşam Masası","durum":"test","guncel":"2026-12-28T20:09:33.249Z","not":"Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.","sonraki":"Site ve fiziksel cihaz kontrolü."}
+    {
+      "id": "kg-webkit-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Dokunmatik WebKit regresyonu",
+      "durum": "bitti",
+      "guncel": "2026-12-28T16:07:42Z",
+      "not": "Yerel WebKit taramasında 42/42 rota ve 10/10 dokunma kontrolü geçti.",
+      "sonraki": "Fiziksel iPhone Safari kabulü ayrı bekliyor."
+    },
+    {
+      "id": "kg-oyun-acilis-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Seçili oyunlara yükleme ekranı",
+      "durum": "bitti",
+      "guncel": "2026-12-28T19:29:09.343Z",
+      "not": "Mahalle Maçı ilk uygulama. Yayın doğrulandı.",
+      "sonraki": "Diğer oyunlar yalnız ihtiyaç hâlinde."
+    },
+    {
+      "id": "kg-aksam-masasi-20261228",
+      "oyun": "satranc-aksam-masasi",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Satranç · Akşam Masası",
+      "durum": "test",
+      "guncel": "2026-12-28T20:09:33.249Z",
+      "not": "Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.",
+      "sonraki": "Site ve fiziksel cihaz kontrolü."
+    }
   ]
 }

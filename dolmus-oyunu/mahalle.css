@@ -56,3 +56,11 @@ p{font-size:15px;line-height:1.5;margin:0}
  #dash{min-width:252px}#skip{position:absolute;right:6%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#fare{position:absolute;bottom:calc(6% + var(--pad));left:50%;transform:translateX(-50%);padding:12px;background:#12213df5;border-radius:16px;width:min(94%,340px)}
+#ask{margin-bottom:9px;font-size:15px}#fare button{color:#ffe598}
+#list{gap:8px}#list span{line-height:1.4}
+@media(max-height:530px){#fare{bottom:var(--pad);padding:6px}#ask{font-size:13px;margin:0 0 4px}#end{gap:5px}#report{line-height:1.25}}
+@media(pointer:fine){nav button::after{display:block;font:700 13px Rubik,sans-serif;opacity:.86}
+[data-key=left]::after{content:"A"}[data-key=right]::after{content:"D"}[data-key=gas]::after{content:"W"}[data-key=brake]::after{content:"S"}[data-key=door]::after{content:"E"}}
+@media(max-height:700px) and (orientation:portrait){#end header{padding:6px}#end h2{margin:2px}#end #stars{font-size:22px}#end #points{font-size:21px}#report{font-size:12px;padding:6px}#end footer{gap:8px}}
+@media(max-height:530px) and (orientation:landscape){#end header{width:38vw}#end #report{max-width:38vw}#end small{font-size:11px}}

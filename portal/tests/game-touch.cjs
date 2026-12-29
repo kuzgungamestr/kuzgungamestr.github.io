@@ -8,6 +8,7 @@ const pages=[
   "cati-kuryesi/index.html",
   "en/cati-kuryesi/index.html",
   "dolmus-oyunu/index.html",
+  "dolmus-oyunu/klasik/index.html",
   "dolmus-oyunu/yokus.html",
   "fener-ve-poyraz/dikey.html",
   "fener-ve-poyraz/eski.html",
