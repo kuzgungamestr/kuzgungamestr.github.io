@@ -31,3 +31,15 @@ Doğrudan kaynak sayfaları 29 Aralık 2026'da CC0 olduğuna dair yeniden okundu
 - Yüksek frekanslı salım, açılış kaydının yaklaşık 5.6–8.7 s bölgesinde ölçüldü. En yüksek bankadaki net tepe −4.25 dBFS; tanımlı olay düzeyi, stüdyo 200 ms K-ağırlıklı ölçümüne göre ayarlandı. V5.1'de ses üretimi değil, kayıt kırpma/fade/filtre/seviye işlemleri kullanıldı.
 
 **Eksik:** Tam Ankara dolmuşunun kendi pnömatik kapı donanımına ait ses kaydı kesinleşmedi; #409230 gerçek otobüs kapısı kaydıdır, basınç mekanizmasının fiziksel modeli belirtilmemiştir. Kapanışa mevcut gerçek banka kaydı kullanıldı. Kulakla son miks ve fiziksel iPhone Safari kabulü henüz yapılmadı; ölçüm bunların yerine geçmez.
+
+## V6 · 06 FM · 30 Aralık 2026
+
+Sürüş başlayınca oyuncu etkileşimiyle tek bir ses oynatıcı çalışır. Mola, görünürlük kaybı ve sefer sonu radyoyu durdurur. Ortak portal müziği bu oyunda devre dışıdır. Efektler V5.1 bankasından gelir. Radyo ayarları ve son parça ankara-fm-6 altında saklanır.
+
+Özgün enstrümantal Ankara süiti oyun için Sound ile üretildi. Bölümler sessizlik aralarından ayrılıp kısaca yumuşatıldı. 44,1 kHz stereo MP3, 96 kb/sn, hedef −21 LUFS.
+
+| Parça | Dosya | Süre |
+|---|---|---|
+| Ulus Oyun Havası | radyo/ulus.mp3 | 46,1 sn |
+| Seğmenler Akşamı | radyo/segmenler.mp3 | 18,8 sn |
+| Gece Yokuşu | radyo/yokus.mp3 | 35,6 sn |

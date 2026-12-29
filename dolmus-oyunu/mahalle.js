@@ -40,7 +40,7 @@ addEventListener('keyup',e=>held.delete(e.code));
 function show(name){
  clear();mode=name;document.querySelectorAll('section').forEach(b=>b.hidden=b.id!==name);
  if(name!=='play'){window.Ses?.dongu(null);MaviSes.stop()}
- window.KuzgunMusic?.setActive(name!=='settings');
+ window.AnkaraFM?.scene(name);
 }
 function pause(){if(mode==='play'){settings(true)}else clear()}
 addEventListener('blur',pause);addEventListener('orientationchange',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
@@ -63,14 +63,21 @@ function garage(){
   const [color,cost]=paints[i],owned=book.owned.includes(i);
   b.style.borderTop='8px solid '+color;
   b.textContent=['Gök mavi','Petrol','Bordo'][i]+' '+(i===book.paint?'✓':owned?'Seç':cost+' ₺');
-  b.onclick=()=>{
-   if(!book.owned.includes(i)){
-    if(book.cash<cost){$('receipt').textContent='Eksik bakiye '+(cost-book.cash)+' ₺';return}
-    book.cash-=cost;book.owned.push(i);
-   }
-   book.paint=i;$('receipt').textContent=save()?'Boya uygulandı':'Cihaza kaydedilemedi';garage();
-  };
+  b.onclick=()=>preview(i);
  });
+ preview(book.paint);
+}
+function preview(i){
+ const cost=book.owned.includes(i)?0:paints[i][1],apply=$('applyPaint');
+ document.querySelectorAll('#paints button').forEach((b,n)=>b.style.outline=n===i?'2px solid #ffdf87':'none');
+ draw.preview?.($('preview'),s,paints[i][0]);
+ apply.disabled=i===book.paint||book.cash<cost;
+ apply.textContent=i===book.paint?'Kullanımda':book.cash<cost?'Eksik bakiye '+(cost-book.cash)+' ₺':cost?'Satın al ve uygula · '+cost+' ₺':'Uygula';
+ apply.onclick=()=>{
+  if(i===book.paint||book.cash<cost)return;
+  if(!book.owned.includes(i)){book.cash-=cost;book.owned.push(i)}
+  book.paint=i;s.paint=paints[i][0];$('receipt').textContent=save()?'Boya uygulandı':'Cihaza kaydedilemedi';garage();
+ };
 }
 $('garageBtn').onclick=()=>{$('receipt').textContent='Gövde boyası seç';garage()};
 $('leave').onclick=home;
@@ -165,6 +172,9 @@ function hud(cmd){
  const f=s.fare;
  $('fare').hidden=!f||s.phase!=='boarding';
  if(!$('fare').hidden){
+  const left=M.fareSeconds(s);
+  set('clock',f.answer===null?'Kalan '+left.toFixed(1).replace('.',',')+' sn':'');
+  $('clock').style.color=left<2?'#ffac89':'#94f4d5';
   set('ask',f.answer===null?'50 ₺ − '+f.price+' ₺ · Para üstü?':f.answer===50-f.price?'Tam para üstü! +15':'Yanlış · Doğrusu '+(50-f.price)+' ₺');
   coins.forEach(b=>b.disabled=f.answer!==null)
  }
@@ -201,7 +211,7 @@ function hud(cmd){
  }
  set('hint',!parked&&!r.can&&until>s.time?notify:hint);
  const icons=visualOnly&&!parked&&s.time<10;
- $('play').classList.toggle('icons',icons);
+ $('play').classList.toggle('icons',icons);$('radio').hidden=icons;
  if(icons){
   set('hint',({gas:'▲',brake:'■',left:'◀',right:'▶',door:'⇄',accept:'＋'})[focus]||'');
   set('talk','');

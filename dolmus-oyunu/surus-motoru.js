@@ -53,6 +53,11 @@ const walk=2.1, interval=2.12;
 function timing(s,i){return (s.elapsed-.48-i*interval)/walk}
 // Keep V4 scoring and signal phases on the original clock. Only compress
 // otherwise passive queue frames, never input, the first two walks or closing.
+function fareSeconds(s){
+ const remain=.7+(s.queue.length-1)*interval+walk-s.elapsed;
+ const accelerated=Math.max(0,Math.min(remain-.22,.48+(s.queue.length-1)*interval+walk-Math.max(.48+2*interval,.48+s.fare.first*interval+walk)));
+ return Math.max(0,remain-accelerated*.5);
+}
 function step(s,c={},dt=DT){
  const fast=s.phase==='boarding'&&s.queue.length>2&&s.elapsed>=.48+2*interval
    &&s.elapsed<.48+(s.queue.length-1)*interval+walk;
@@ -175,5 +180,5 @@ function settle(a,s,date=today()){
  const net=s.revenue-cost+bonus;a.cash+=net;
  return {satisfaction,bonus,cost,net,unlock};
 }
-return {account,settle,goals,curve,pay,grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
+return {fareSeconds,account,settle,goals,curve,pay,grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
 });

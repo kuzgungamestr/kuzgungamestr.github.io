@@ -81,3 +81,14 @@ p{font-size:15px;line-height:1.5;margin:0}
 .icons nav button[data-key=gas],.icons nav button[data-key=brake],.icons nav button[data-key=door],.icons #guest{font-size:0}
 .icons [data-key=gas]::before,.icons [data-key=door]::before,.icons [data-key=brake]::before,.icons #guest::before{font:700 24px system-ui}
 .icons [data-key=gas]::before{content:"▲"}.icons [data-key=brake]::before{content:"■"}.icons [data-key=door]::before{content:"⇄"}.icons #guest::before{content:"＋"}
+#preview{position:static;width:100%;height:auto;background:linear-gradient(#49667d,#1f384e 78%,#132035 78%);border-radius:16px}
+#applyPaint{background:#ffca46;color:#162036}#applyPaint:disabled{background:#324660;color:#cfe4f4}
+#garage article{grid-template-rows:repeat(10,max-content)}
+#clock{font-size:13px;min-height:16px;font-variant-numeric:tabular-nums}
+#radio{display:flex;align-items:center;gap:2px;background:#0f1d35f2;border-radius:14px;margin-top:5px;padding:0 3px}
+#radio button{background:none;box-shadow:none;color:#ffcf56;font-size:24px;padding:2px}
+#radio #station{font-size:13px;min-width:146px;color:#fff4db}
+#station:before{content:"06 FM  ";font-weight:900;color:#69e1c6}
+#fmName{font-size:13px;align-self:center}
+@media(min-aspect-ratio:6/5){#radio{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}#skip{top:58px}}
+@media(max-height:500px){#fare{width:265px;left:auto;right:max(10px,env(safe-area-inset-right));transform:none}#talk:not(:empty){max-width:32vw}}

@@ -39,7 +39,7 @@ Object.assign(last,{phase:'closing',elapsed:.47,index:3,served:4,delivered:8,rev
 frame(clock+=100);
 assert.equal(store.career,10);assert(store.best[0]>=500);assert(store.taught);assert(store.book.open);
 el('menu').onclick();el('garageBtn').onclick();const balance=store.book.cash;
-el('b').onclick();el('b').onclick();assert.equal(store.book.cash,balance-100);
+el('b').onclick();assert.equal(store.book.cash,balance);el('applyPaint').onclick();el('b').onclick();el('applyPaint').onclick();assert.equal(store.book.cash,balance-100);
 load();frame(clock+=100);assert.equal(last.paint,'#02857e');
 el('routes').onclick();assert(!el('list').children[5].disabled);
 console.log('V5 PASS · Yeni hat, biniş sırası, bilet, görev, tarih, ceza, V4 aktarımı, garaj ve kayıt',bill);
