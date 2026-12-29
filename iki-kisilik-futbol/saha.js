@@ -91,7 +91,7 @@ function draw(s,now){
  }
  if(!reduce&&b.hot>0){trail.push([b.x,-b.y]);if(trail.length>8)trail.shift();for(let i=1;i<trail.length;i++)line(...trail[i-1],...trail[i],i*4,b.kind==='Zirve kafası'?'#ffe146d0':b.last?'#ff8348af':'#89eeffac')}else trail=[];
  for(let p of s.p)boy(p,t,s.phase==='goal'&&s.scorer===p.i,portrait);
- if(b.y<93&&Math.abs(b.x-s.p[0].x)<96&&s.p[0].lock===0&&s.phase==='play'){
+ if(b.y<93&&Math.abs(b.x-s.p[s.localSeat||0].x)<96&&s.p[s.localSeat||0].lock===0&&s.phase==='play'){
  c.save();c.strokeStyle='#ffdc4d';c.lineWidth=3.5;c.beginPath();c.arc(b.x,-b.y,31,0,tau);c.stroke();c.restore()
  }
  if(s.bird&&bird.naturalWidth){let k=s.bird;glow(k.x,-k.y,62,'#ffa921');c.drawImage(bird,k.x-45,-k.y-48-(1-Math.min(1,k.t/.7))*200,90,90)}
