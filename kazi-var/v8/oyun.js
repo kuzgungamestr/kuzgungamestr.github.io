@@ -26,7 +26,7 @@ function menu(){tutorial=-1;mode='daily';fav();const data=S.read(mem);date=day()
 set('daily-label',challenge?'Meydan okumaya katıl':d?'Günlük kazıya devam et':'Günlük kazıya başla');set('daily-sub',challenge?fmt(challenge.score)+' puanı geç':d?(d.state.pit+1)+'. katman · '+fmt(d.state.score)+' puan':data.days[date]?'Günlük rekor '+fmt(data.days[date].best)+' · yeniden oyna':'5 tarih katmanı · aynı günlük saha');
 set('practice-label',p?'Serbest kazıya devam et':'Serbest kazı');set('duel-label',u?'İki kişilik yarışa devam et':'İki kişilik yarış');state=M.game(M.dailySeed(date));display('menu');set('layer-label','MAHALLE KAZI ALANI');say('Kancanın doğru açıya gelmesini bekle.',1e9);if(sceneError)for(const id of ['daily','practice','duel','arcade'])$(id).disabled=true;}
 function store(){if(['play','upgrade'].includes(screen)&&mode!=='challenge'&&mode!=='tutorial')S.save(mem,mode,date,state,{duel,duelTurn})}
-function begin(kind,repeat=null){if(sceneError)return;const p=pref();p.recent=['kazi',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='kazi')].slice(0,8);putPref(p);mode=kind;date=day();const d=repeat||kind==='challenge'?null:S.draft(mem,kind,date);duel=d?.extra?.duel||null;duelTurn=d?.extra?.duelTurn||1;
+function begin(kind,repeat=null){if(sceneError)return;window.HrafelGameSession?.restart();const p=pref();p.recent=['kazi',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='kazi')].slice(0,8);putPref(p);mode=kind;date=day();const d=repeat||kind==='challenge'?null:S.draft(mem,kind,date);duel=d?.extra?.duel||null;duelTurn=d?.extra?.duelTurn||1;
 state=d?.state||M.game(repeat||(kind==='daily'?M.dailySeed(date):kind==='challenge'?challenge.seed:newSeed()),{mode:kind==='challenge'?(challenge.arcade?'arcade':'daily'):kind});paused=false;$('pause').hidden=true;display('play');last=performance.now();saved=0;events();update();sound('dokun');say(state.started?'Kaldığın yerden devam.':'Süre ilk atışta başlar. Kanca hedefle aynı hizaya gelsin.');if(state.status!=='playing')nextScreen();else store()}
 // Each lesson runs the actual swing and collision engine in an isolated practice state.
 const lessons=[
@@ -84,4 +84,11 @@ const frame=now=>{requestAnimationFrame(frame);const dt=Math.min(.25,Math.max(0,
 try{scene=Kazi6Scene.create(canvas);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('gl-error').hidden=false;sceneError=true;scene=null;pause()})}catch(e){console.error(e);sceneError=true;$('gl-error').hidden=false}
 const percentile=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]:0;window.Kazi6Diagnostics=()=>({samples:frames.length,p95:percentile(frames,.95),p99:percentile(frames,.99),avgFps:frames.length?1000/(frames.reduce((a,b)=>a+b,0)/frames.length):0,scene:scene?.metrics()||null,phase:state.phase,score:state.score,mode,pit:state.pit,level:state.level,credit:state.credit,releases:state.releases,started:state.started,angle:state.angle,bird:state.bird?{stage:state.bird.stage,x:state.bird.x,y:state.bird.y}:null,remaining:state.remaining,paused,fx:window.Kazi7FX?.metrics(),audio:window.Kazi7Audio?.metrics()});
 menu();requestAnimationFrame(frame);
+// Keep the live game's existing opt-in measurement contract. Tutorial is not a run;
+// no scores, saves or identifiers are passed to the shared consent-gated adapter.
+window.HrafelGameSession?.watch(()=>({
+ phase:mode==='tutorial'?'menu':screen==='upgrade'?'pause':screen==='result'?'result':screen==='play'?(paused?'pause':'play'):'menu',
+ mode:mode==='arcade'?'marathon':mode,active:mode!=='tutorial'&&state.started===true,
+ stage:Math.max(1,(state.level??state.pit??0)+1),turnBased:false
+}));
 })();

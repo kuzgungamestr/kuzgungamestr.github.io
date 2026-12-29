@@ -16,3 +16,5 @@
 
 ## Yayın sınırı
 Kullanıcının görsel yönü onaylaması, ana dal/canlı yayın onayı sayılmaz. Sadece aday dal ve özel test sitesi; diğer oyunlar ve canlı oyun değişmez. Canlıya geçmeden önce kullanıcıdan açık onay beklenir.
+
+29 Aralık yayın hazırlığı: kullanıcının açık yayın isteğiyle, mevcut ortak dokunmatik CSS sürüm etiketi üç sayfada tamamlandı; eski canlı oyunun izinli oyun ölçümü ve sayacı V8 girişine geri bağlandı. Eğitim ve ilk atış öncesi ölçüm dışı. Gerçek canlı dağıtım ve doğrulama ayrı kaydedilir.
