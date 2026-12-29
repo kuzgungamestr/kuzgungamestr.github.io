@@ -5,13 +5,13 @@ const MacOda = (() => {
  const encode=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
  const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
  const random=n=>crypto.getRandomValues(new Uint8Array(n));
- const invite=()=>encode(random(24));
+ const invite=()=>encode(random(32));
  function parse(value,origin){
    let code=value.trim();
    if(code.includes('#')){
      try{const u=new URL(code);if(u.origin!==origin||u.pathname!=='/iki-kisilik-futbol/'||!u.hash.startsWith('#mac='))return null;code=u.hash.slice(5)}catch{return null}
    }
-   return /^[a-zA-Z0-9_-]{32}$/.test(code)?code:null
+   return /^[a-zA-Z0-9_-]{43}$/.test(code)?code:null
  }
  function open(code,host,notify){
    let socket,topic,key,timer,connected=false,closed=false,peer='',seq=0,lastSeq=0,ref=1;
