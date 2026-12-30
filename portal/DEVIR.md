@@ -635,3 +635,11 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Sesler sitedeki gerçek kayıtlardan kesildi: çay bardağı Plaka paketinden, telsiz sesleri Nöbet paketinden. `portal/oyun/ses/sohbet-v1.mp3`.
 - Düzeltme: Fener online odası "Oda yüklenemedi" diyordu, çünkü `online/stage.html` Fener sayfasının parmak izini bekliyor ve sayfa ölçüm satırıyla değişmişti. Yeni iz eklendi.
 - Denendi: gerçek sunucuyla iki ayrı Chromium ve WebKit penceresi, telefon dikey ve yatay ekran. Fiziksel iPhone'da denenmedi.
+
+
+## 31 Aralık 2026 · Kapaklar V3 (Claude)
+- Batuhan'ın isteği ve yayın onayıyla. Kapak yolu `/kapaklar/v3/<oyun-klasoru>.webp` (840×600), paylaşım resmi `/kapaklar/v3/paylasim/<oyun-klasoru>.jpg` (1200×630).
+- Kural: kapak oyunun kendi çizim kodundan ve resimlerinden kurulur, oyunda olmayan bir şeyi göstermez. Kuzgo oyunda varsa kapakta da vardır. Telefonda "Online" rozeti kapağın sol üstünü örter, oraya yüz koyma.
+- Oyunun görünüşü değişirse kapağı ve paylaşım resmini yeni ad ile yenile. Eski `kapaklar/v2` geri dönüş için duruyor, sayfalar kullanmıyor.
+- Dolmuş'un oyun dosyalarına ve paylaşım resmine dokunulmadı; öteki oyunlarda yalnız paylaşım etiketleri değişti.
+- Sınama: `portal/tests/kapaklar-v3.cjs`. Gerçek iPhone'da denenmedi.
