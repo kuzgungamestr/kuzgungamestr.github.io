@@ -10,3 +10,13 @@
 .stage #quality{font-size:11px}
 .stage #population,.stage #health:has(#quality:empty){display:none}
 @media(max-width:460px){.games{gap:6px}.games small{font-size:11px}.art{width:46px;height:42px}.ball{font-size:34px}h1{font-size:21px}.games button{padding:10px 2px}}
+
+.games{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:650px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.games .plateIcon,.quiz .plate{color:#121c32;background:#fff;border:3px solid #101928;border-left:12px solid #205fcc;outline:2px solid white;border-radius:6px;font-weight:900;box-shadow:0 5px 0 #0a1125}
+.games .plateIcon{font-size:22px}
+.quiz .plate{display:inline-block;font-size:clamp(20px,5vw,34px);padding:6px 12px;margin:4px 0 20px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{min-width:0;min-height:58px;font-size:clamp(14px,4vw,20px);padding:6px;overflow-wrap:anywhere}
+.quiz p{color:#aff6e8;margin-bottom:0}
+@media(max-width:410px){.choices{grid-template-columns:1fr}.choices button{min-height:46px}}
