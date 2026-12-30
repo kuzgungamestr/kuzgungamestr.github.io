@@ -13,18 +13,19 @@ const Tayfa=(()=>{
  const emoji=['👏','😂','🔥','😱','🐦','Haydi!'],colors=['Mavi','Kırmızı','Yeşil','Mor','Turuncu','Siyah'];
  const btn=(a,t,c='')=>'<button data-act="'+a+'" class="'+c+'">'+t+'</button>';
  const select=(id,label,obj,v)=>'<label>'+label+'<select id="'+id+'">'+Object.entries(obj).map(([k,t])=>'<option value="'+k+'" '+(String(v)===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
- const profile=p=>({name:clean(p?.name)||'Misafir',no:clamp(p?.no,100),face:clamp(p?.face,2),col:clamp(p?.col,6)});
+ const profile=p=>({stripe:clamp(p?.stripe,3),boot:clamp(p?.boot,4),dance:clamp(p?.dance,3),hat:clamp(p?.hat,4),name:clean(p?.name)||'Misafir',no:clamp(p?.no,100),face:clamp(p?.face,2),col:clamp(p?.col,6)});
  let kit=profile(read('kit',{name:'Oyuncu',no:6})), code='',room,me,owner,host=false,offline=false,live=false;
  let state,s,screen='',token=0,last=0,acc=0,tx=0,lastInput=0,lastHost=0,heartbeat=0,joined=false;
  let ring=[],clip=[],replay=0,previous,received=0,held=new Map(),edge={},now=()=>performance.now();
  let inputs={},seen={},taps={},nextReaction=0,notice='',mute=read('mute',false),recents=read('history',[]);
- let lastEvent=0,queued=[],bannerTimer,transition=0;
+ let disconnected=false,video=null,recorder=null,exporting=null,queued=[],bannerTimer,transition=0;
  function view(key,html){
-   screen=key;root.hidden=false;root.className=key;root.innerHTML=html;
+   screen=key;root.hidden=false;root.scrollTop=0;root.className=key;root.innerHTML=html;
    $('app').dataset.scene='tayfa';clear()
  }
  function clear(){held.clear();edge={};root.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
  function leave(){
+   stopVideo();
    room?.send('leave');room?.close();room=null;live=false;token++;state=null;s=null;owner=null;joined=false;screen='';clear();
    root.hidden=true;root.innerHTML='';$('app').dataset.scene='home';window.KuzgunMusic?.setActive(false)
  }
@@ -32,17 +33,22 @@ const Tayfa=(()=>{
  function open(invite=''){
    leave();code=invite;
    view('setup',frame('Bizim Mahalle',
-    '<div class="kit"><img src="head'+kit.face+'.webp" alt="" id="portrait">'+
+    '<div class="banner"><div><b>06</b><strong id="badgeName"></strong></div><img id="portrait" src="head'+kit.face+'.webp" alt=""></div><div class="kit">'+
     '<label>Lakap<input id="nick" maxlength="12" value="'+kit.name+'"></label><label>No<input id="number" type="number" min="0" max="99" value="'+kit.no+'"></label></div>'+
-    '<div class="grid">'+select('face','Futbolcu',['Kaptan','Golcü'],kit.face)+select('shirt','Forma',colors,kit.col)+'</div>'+
+    '<details><summary>Formamı tasarla</summary><div class="grid">'+select('face','Futbolcu',['Kaptan','Golcü'],kit.face)+select('shirt','Forma',colors,kit.col)+select('stripe','Desen',['Düz','Çubuklu','Çapraz'],kit.stripe)+select('boot','Krampon',['Portakal','Buz','Limon','Mercan'],kit.boot)+select('hat','Saç bandı',['Yok','Beyaz','Sarı','Yeşil'],kit.hat)+select('dance','Gol sevinci',['Zıpla','Dön','Dans'],kit.dance)+'</div></details>'+
     (invite?btn('join','Tayfaya katıl','go'):'<label>Mahalle adı<input id="hood" maxlength="12" value="'+clean(read('hood','Keçiören'))+'"></label>'+
-     btn('create','Arkadaş odası kur','go')+btn('local','Antrenman • Bilgisayara karşı')+btn('history','Rekabet defteri'))+
+     btn('create','Arkadaş odası kur','go')+btn('local','Antrenman • Bilgisayara karşı')+(location.protocol==='file:'?'<input id="portable" placeholder="#tayfa=…">'+btn('portable','Davet koduyla gir'):'')+btn('history','Rekabet defteri'))+
      '<p>2–8 kişi · Sıralamasız · Odayı kuran cihaz yönetir. Lakap ve forma odada görünür. Sonuçlar bu cihazda saklanır. Online maçlar Supabase üzerinden iletilir.</p>'));
-   $('face').onchange=()=>$('portrait').src='head'+$('face').value+'.webp'
+   function refresh(){
+    $('portrait').src='head'+$('face').value+'.webp';
+    $('badgeName').textContent=clean($('nick').value)+' • '+String(clamp($('number').value,100)).padStart(2,'0');
+    root.querySelector('.banner').style.setProperty('--shirt',['#126cee','#d22f4c','#0a887e','#7935d3','#db580e','#202947'][$('shirt').value]);
+   }
+   for(let id of ['face','number','nick','shirt'])$(id).oninput=refresh;refresh()
  }
  function setup(action){
-   kit=profile({name:$('nick').value,no:$('number').value,col:$('shirt').value,face:$('face').value});save('kit',kit);
-   host=action!=='join';offline=action==='local';live=true;
+   kit=profile({name:$('nick').value,no:$('number').value,col:$('shirt').value,stripe:$('stripe').value,boot:$('boot').value,hat:$('hat').value,dance:$('dance').value,face:$('face').value});save('kit',kit);
+   host=action!=='join';offline=action==='local';live=true;disconnected=false;
    if(host)code=MacOda.invite();
    let hood=clean($('hood')?.value)||'Mahalle';if(host)save('hood',hood);
    state={hood,phase:'lobby',mode:'series',rule:'classic',field:1,players:[],ids:[],series:[0,0],fixtures:[],winners:[],results:[],round:0,champ:'',paused:false};
@@ -54,7 +60,10 @@ const Tayfa=(()=>{
     room=MacOda.open(code,host,(type,m)=>{
      if(stamp!==token)return;
      if(type==='error')return fail(m);
-     if(type==='open'){
+     if(type==='retrying'){disconnected=true;clear();tip('Bağlantı yeniden kuruluyor…');return}
+     if(type==='resumed'&&owner){disconnected=false;tip('Bağlantı yenilendi.');if(host)sendState();else room.send(joined?'ping':'hello',joined?null:kit,owner);return}
+     if(type==='open'||type==='resumed'){
+      disconnected=false;
       if(host){owner=me;add(me,kit);lobby()}else room.send('hello',kit);
      }else if(type==='party')receive(m)
     },true);me=room.me;
@@ -64,7 +73,7 @@ const Tayfa=(()=>{
  function fail(msg){leave();view('error',frame('Oda kapandı','<p>'+msg+'</p>'+btn('againSetup','Yeni oda','go')))}
  function add(id,p){
    if(state.players.some(x=>x.id===id))return;
-   let k=profile(p);if(state.players.some(x=>x.name===k.name))k.name=k.name.slice(0,8)+' '+(state.players.length+1);
+   let k=profile(p),base=k.name,count=2;while(state.players.some(x=>x.name===k.name))k.name=base.slice(0,8)+' '+count++;
    state.players.push({...k,id,wins:0,gf:0,ga:0});seen[id]=now()
  }
  const name=id=>clean(state.players.find(p=>p.id===id)?.name)||'Ayrıldı';
@@ -72,6 +81,7 @@ const Tayfa=(()=>{
  const sides=()=>[0,1].map(i=>label(state.ids.filter((_,j)=>j%2===i)));
  const sendState=()=>room?.send('room',state);
  function lobby(){
+   stopVideo();
    state.phase='lobby';s=null;window.KuzgunMusic?.setActive(false);
    let cfg=host?'<div class="grid">'+select('format','Maç biçimi',offline?{series:formats.series,single:formats.single}:formats,state.mode)+select('field','Saha',fields,state.field)+'</div>'+select('rule','Kural',rules,state.rule):
      '<p>'+formats[state.mode]+' · '+fields[state.field]+' · '+rules[state.rule]+'</p>';
@@ -84,6 +94,7 @@ const Tayfa=(()=>{
    roster()
  }
  function roster(){
+   if(!$('count'))return;
    $('count').textContent=state.players.length+' / 8 · '+(host?'Kaptansın':'Oda açık');
    $('people').innerHTML=state.players.map(p=>'<span>'+clean(p.name)+' #'+p.no+(p.id===me?' ★':'')+'</span>').join('');
    $('desc').textContent=({series:'İlk iki galibiyet kupayı getirir. 2 oyuncu.',king:'30 sn • 3 gol. Üç galibiyette taç ve sıra değişimi. 3–8 kişi.',team:'1 ve 3 mavi, 2 ve 4 kırmızı. Pas için E. 4 kişi.',cup:'4 veya 8 kişi. Kazananlar finale ilerler.',league:'Herkes bir kez karşılaşır. Galibiyet 3 puan. 3–8 kişi.',single:'60 sn • 5 gol. 2 kişi.'})[state.mode]+' '+(state.rule==='head'?'Yalnız kafa vuruşları gol olur.':state.rule==='post'?'Rakibin üst direğini vur.':state.rule==='penalty'?'Üçer atış. Şut alçak, ↑ yüksek. Kalede ↑ ile sıçra.':'')
@@ -115,13 +126,14 @@ const Tayfa=(()=>{
    begin();sendState()
  }
  function begin(){
-   inputs={};acc=0;tx=0;lastInput=0;ring=[];clip=[];queued=[];previous=null;lastEvent=0;replay=0;
+   stopVideo();
+   inputs={};acc=0;tx=0;lastInput=0;ring=[];clip=[];queued=[];previous=null;video=null;replay=0;
    Saha.reset();window.KuzgunMusic?.setActive(true);
    const i=state.ids.indexOf(me),[a,b]=sides();
    const pad=(k,t)=>'<button data-key="'+k+'">'+t+'</button>';
    view('match','<div class="strip">'+btn('exit','Çık')+'<div><b>'+a+'</b><strong id="goals">0 – 0</strong><b>'+b+'</b></div>'+btn(host?'pause':'mute',host?'Ⅱ':'♪')+'</div>'+
    '<div id="status"></div><div id="call" role="status"></div><div class="pad">'+
-   (i<0?emoji.map((e,j)=>btn('react'+j,e)).join(''):pad('left','◀︎')+pad('right','▶︎')+'<i></i>'+pad('jump','↑')+(state.mode==='team'?pad('pass','Pas'):'')+pad('shoot','Şut'))+'</div>');
+   (i<0?emoji.map((e,j)=>btn('react'+j,e)).join(''):pad('left','‹')+pad('right','›')+'<i></i>'+pad('jump','↑')+(state.mode==='team'?pad('pass','Pas'):'')+pad('shoot','Şut'))+'</div>');
    shout(state.final?'Kupa finali!':i<0?'Tribündesin':i%2?'Kırmızı • Sola hücum':'Mavi • Sağa hücum')
  }
  function shout(msg){
@@ -132,6 +144,7 @@ const Tayfa=(()=>{
  function end(){
    let w=s.winner,m=state.mode,ids=state.ids,win=ids[w],lost=ids[1-w];
    state.phase='result';state.score=s.score;state.shots=s.shots;state.saves=s.saves;state.winner=w;
+   state.highlights=s.goals.map((g,i)=>(i+1)+'. '+(g.i?'Kırmızı':'Mavi')+' · '+(g.kind||'Gol')).slice(-10);
    state.lastGoal=s.goals.at(-1)?.kind||'Gol';state.assists=s.goals.filter(g=>g.assist!=null).length;
    state.series[w]++;state.results.push([...ids,...s.score]);state.results=state.results.slice(-32);
    for(let j=0;j<ids.length;j++){let p=state.players.find(p=>p.id===ids[j]);p.wins+=+(j%2===w);p.gf+=s.score[j%2];p.ga+=s.score[1-j%2]}
@@ -154,19 +167,40 @@ const Tayfa=(()=>{
    showResult();sendState()
  }
  const ranking=()=>[...state.players].sort((a,b)=>b.wins-a.wins||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+ function comment(){
+   if(state.champ)return 'Kupa sahibini buldu! Bu geceyi deftere yazdım.';
+   if(state.assists)return 'O pası gördünüz mü? '+state.assists+' asist!';
+   if(state.lastGoal==='Röveşata')return 'Bu röveşatayı mahalle bir hafta konuşur!';
+   if(state.series[0]===1&&state.series[1]===1)return 'Bir bir! Son maç kupayı belirleyecek.';
+   if(state.score.includes(0))return 'Kaleye kilidi kim vurdu?';
+   if(Math.abs(state.score[0]-state.score[1])===1)return 'Bir gol fark! Şu son pozisyonu tekrar izleyelim.';
+   return 'Son sözü '+clean(state.lastGoal).toLocaleLowerCase('tr')+' söyledi.'
+ }
+ function votes(){
+   if(!$('votes'))return;
+   const options=state.highlights||[],counts=options.map((_,i)=>Object.values(state.votes).filter(j=>j===i).length);
+   $('votes').innerHTML=state.players.length<=state.ids.length||!options.length?'':'<summary>Tribünün golü • '+Object.keys(state.votes).length+' oy</summary>'+options.map((x,i)=>btn('vote'+i,String(x).replace(/[<>&]/g,'')+' ('+counts[i]+')')).join('')
+ }
  function showResult(){
+   stopVideo();
    window.KuzgunMusic?.setActive(false);
    const [a,b]=sides(),m=state.mode,score=state.score.join(' – '),title=state.champ?'🏆 '+state.champ:state.crown?'👑 '+clean(state.crown):sides()[state.winner]+' kazandı';
    if(screen==='match'&&state.ids.includes(me)){
-    recents.unshift({a,b,score,date:new Date().toLocaleDateString('tr'),goal:clean(state.lastGoal),mode:m,won:state.ids.indexOf(me)%2===state.winner,op:sides()[1-state.ids.indexOf(me)%2]});
+    recents.unshift({a,b,score,date:new Date().toLocaleDateString('tr'),goal:clean(state.lastGoal),mode:m,won:state.ids.indexOf(me)%2===state.winner,op:sides()[1-state.ids.indexOf(me)%2],gf:state.score[state.ids.indexOf(me)%2],ga:state.score[1-state.ids.indexOf(me)%2],hood:clean(state.hood)});
     recents=recents.slice(0,80);save('history',recents)
+   }
+   if(screen==='match'&&state.champ){
+    const titles=read('titles',[]);
+    if(Array.isArray(titles))save('titles',[{hood:clean(state.hood),champ:clean(state.champ),mode:m,date:new Date().toLocaleDateString('tr')}].concat(titles).slice(0,20))
    }
    let next=m==='king'?state.next:state.fixtures[0];
    let stats=['league','cup','king'].includes(m)?'<ol>'+ranking().map(p=>'<li>'+clean(p.name)+' · '+p.wins*3+' puan · '+p.gf+'–'+p.ga+'</li>').join('')+'</ol>':'<p>Seri　'+state.series.join(' – ')+'</p>';
-   view('result',frame(title.replace(/[<>&]/g,''),'<div class="score">'+a+'　'+score+'　'+b+'</div><p>Şut '+state.shots.join(' / ')+'　Kurtarış '+state.saves.join(' / ')+'　Asist '+state.assists+'</p>'+stats+
+   view('result',frame(title.replace(/[<>&]/g,''),'<div class="finish"><img src="head'+state.players.find(x=>x.id===state.ids[0]).face+'.webp" alt=""><b>'+score+'</b><img src="head'+state.players.find(x=>x.id===state.ids[1]).face+'.webp" alt=""></div><div class="captions"><b>'+a+'</b><b>'+b+'</b></div>'+
+    '<div class="numbers">'+[['Şut',state.shots],['Kurtarış',state.saves]].map(([label,v])=>'<div>'+v[0]+'<b>'+label+'</b>'+v[1]+'</div>').join('')+'</div>'+
+    '<div class="comment"><img src="/img/kuzgo.webp" alt="Kuzgo"><span>'+comment()+'</span></div>'+stats+
     (next?'<p>Sırada　'+label(next)+'</p>':'')+
     (state.champ?(host?btn('return','Odaya dön','go'):'<p>Kaptan odayı açacak.</p>'):next&&!host?'<small>Kaptan maçı başlatacak.</small>':btn('next',next?'Sıradaki maç':'Rövanş','go'))+
-    '<div class="grid">'+(clip.length?btn('replay','Son golü izle'):'')+btn('card','Skoru paylaş')+'</div>'+btn('history','Rekabet defteri')))
+    '<div class="grid">'+(clip.length?btn('replay','Son golü izle'):'')+btn('card','Skoru paylaş')+'</div>'+(clip.length&&window.MediaRecorder&&$('arena').captureStream?btn('video',video?'Klibi kaydet / paylaş':'Dikey klip oluştur'):'')+btn('history','Rekabet defteri')+'<details id="votes"></details>'));votes()
  }
  function next(id){
    if(state.phase!=='result'||state.champ)return;
@@ -193,6 +227,7 @@ const Tayfa=(()=>{
      if(!state.players.some(p=>p.id===id))return;
      seen[id]=now();
      if(type==='leave')return remove(id);
+     if(type==='vote'&&state.phase==='result'&&!state.ids.includes(id)&&Number.isInteger(d)&&d>=0&&d<state.highlights.length){state.votes[id]=d;sendState();votes();return}
      if(type==='next'&&d===state.round)return next(id);
      if(type==='input'&&d?.r===state.round&&state.ids.includes(id)){
        const old=inputs[id]||{};
@@ -207,7 +242,7 @@ const Tayfa=(()=>{
    if(!captain||owner&&owner!==id)return;
    if(type==='full')return fail('Oda dolu veya maç başladı.');
    if(type==='room'&&Array.isArray(d?.players)&&d.players.some(p=>p.id===me)){
-    if(!Number.isInteger(d.field)||!fields[d.field]||![d.score,d.shots,d.saves,d.series].every(a=>a===undefined||Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))||!d.players.every(p=>p&&[p.no,p.wins,p.ga,p.gf].every(Number.isFinite))||!Number.isInteger(d.round)||!Number.isInteger(d.assists??0)||!Object.hasOwn(formats,d.mode)||!Object.hasOwn(rules,d.rule)||!Array.isArray(d.ids)||d.players.length>8)return;
+    if(!['lobby','match','result'].includes(d.phase)||d.phase==='result'&&(!Array.isArray(d.highlights)||d.highlights.length>10||!d.votes||!d.score||!d.shots||!d.saves||!Array.isArray(d.ready))||!Number.isInteger(d.field)||!fields[d.field]||![d.score,d.shots,d.saves,d.series].every(a=>a===undefined||Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))||!d.players.every(p=>p&&[p.no,p.wins,p.ga,p.gf].every(Number.isFinite))||!Number.isInteger(d.round)||!Number.isInteger(d.assists??0)||!Object.hasOwn(formats,d.mode)||!Object.hasOwn(rules,d.rule)||!Array.isArray(d.ids)||d.players.length>8)return;
     owner=id;joined=true;lastHost=now();
     d.players=d.players.map(p=>({...p,...profile(p)}));
     const configChange=state.field!==d.field||state.mode!==d.mode||state.rule!==d.rule;
@@ -218,6 +253,7 @@ const Tayfa=(()=>{
      else lobby()
     }else if(screen==='lobby'&&$('count').textContent.split(' ')[0]!==String(d.players.length))roster();
     else if(screen==='result'&&state.ready.length)tip(state.ready.length+' / '+state.ids.length+' rövanşa hazır');
+    if(screen==='result')votes();
     return
    }
    if(id!==owner)return;lastHost=now();
@@ -232,7 +268,7 @@ const Tayfa=(()=>{
  function remove(id){
     state.players=state.players.filter(p=>p.id!==id);delete seen[id];
     if(state.phase!=='lobby'){
-      state.results=[];lobby();tip('Bir oyuncu ayrıldı. Oda açık.')
+      stopVideo();state.results=[];lobby();tip('Bir oyuncu ayrıldı. Oda açık.')
     }else if(screen==='lobby')roster();
     sendState()
  }
@@ -240,7 +276,7 @@ const Tayfa=(()=>{
    Saha.event(e);
    let fx={kick:'sut',volley:'sut',save:'kurtaris',bird:'kuzgoKon',goal:'gol',head:'topAl',post:'duvar'};
    if(fx[e.type])window.Ses?.cal(fx[e.type]);
-   if(e.type==='goal'){clip=ring.slice();shout((e.i?'Kırmızı':'Mavi')+' • '+(e.kind||'Gol')+'!')}
+   if(e.type==='goal'){clip=ring.concat([structuredClone(packet())]);shout((e.i?'Kırmızı':'Mavi')+' • '+(e.kind||'Gol')+'!')}
    if(e.type==='bird')shout('Kuzgo topu sektirir!');
    if(e.type==='post')shout('Direkten döndü!');
    if(e.type==='save')shout('Kurtardı!');
@@ -268,7 +304,8 @@ const Tayfa=(()=>{
      room.send('input',input,owner);lastInput=t;transition=input.axis;edge={}
     }
    }
-   if(host&&!state.paused){
+   const missing=disconnected||host&&!offline&&state.ids.some(id=>id!==me&&t-seen[id]>2400);
+   if(host&&!state.paused&&!missing){
     acc+=delta;
     while(acc>=Derbi.dt&&s.phase!=='end'){
      const data=state.ids.map(id=>id==='bot'?Derbi.bot(s,1):inputs[id]&&!(t-inputs[id].at>350)?inputs[id]:{});
@@ -289,7 +326,7 @@ const Tayfa=(()=>{
    }
    draw(show,t);
    $('goals').textContent=s.score.join(' – ');
-   $('status').textContent=state.paused?'Mola':!host&&t-lastHost>1500?'Bağlantı bekleniyor…':s.rule==='penalty'?((s.attempt||0)%2?'Kırmızı':'Mavi')+' vuruyor • '+Math.ceil(s.time)+' sn • '+(index===((s.attempt||0)%2)?'Şut / ↑+Şut':'↑ Kaleci') :Math.ceil(s.time)+' sn　·　'+fields[state.field].split(' •')[0]+'　·　'+(index<0?'Tribün':rules[state.rule])
+   $('status').textContent=missing?'Bağlantı yenileniyor…':state.paused?'Mola':!host&&t-lastHost>1500?'Bağlantı bekleniyor…':s.rule==='penalty'?((s.attempt||0)%2?'Kırmızı':'Mavi')+' vuruyor • '+Math.ceil(s.time)+' sn • '+(index===((s.attempt||0)%2)?'Şut / ↑+Şut':'↑ Kaleci') :Math.ceil(s.time)+' sn　·　'+fields[state.field].split(' •')[0]+'　·　'+(index<0?'Tribün':rules[state.rule])
  }
  function loop(t,stamp){
    if(stamp!==token||!live)return;
@@ -305,16 +342,55 @@ const Tayfa=(()=>{
      }
    }
    if(screen==='watch'){
-     const i=Math.floor((t-replay)/94);
-     if(i>=clip.length)showResult();else if(i>=0)draw(clip[i],t)
+     const i=Math.floor((t-replay)/(exporting?5900/clip.length:94));
+     if(i>=clip.length)showResult();else if(i>=0){draw(clip[i],t);exporting?.()}
    }else if(state.phase==='match')simulate(t,dt);
    requestAnimationFrame(v=>loop(v,stamp))
+ }
+ function stopVideo(){
+   if(recorder?.state==='recording')recorder.stop();
+   recorder=null;exporting=null
+ }
+ function makeVideo(){
+   if(!clip.length)return;
+   const canvas=document.createElement('canvas');canvas.width=540;canvas.height=960;
+   const ctx=canvas.getContext('2d'),round=state.round,generation=token;
+   try{
+     const stream=canvas.captureStream(25);
+     const rec=new MediaRecorder(stream,{videoBitsPerSecond:2400000}),pieces=[];
+     rec.ondataavailable=e=>{if(e.data.size)pieces.push(e.data)};
+     rec.onstop=()=>{
+       stream.getTracks().forEach(t=>t.stop());
+       if(token!==generation||round!==state?.round||!pieces.length||screen!=='result')return;
+       const type=rec.mimeType.split(';')[0];
+       video=new File(pieces,['mahalle-gol.',type.includes('mp4')?'mp4':'webm'].join(''),{type});
+       const button=root.querySelector('[data-act=video]');if(button)button.textContent='Klibi kaydet / paylaş'
+     };
+     exporting=()=>{
+       const arena=$('arena'),h=Math.min(960,540*arena.height/arena.width);
+       ctx.fillStyle='#0a1738';ctx.fillRect(0,0,540,960);ctx.drawImage(arena,0,(960-h)/2,540,h);
+       ctx.fillStyle='#071838e6';ctx.fillRect(0,0,540,155);ctx.fillRect(0,830,540,130);
+       ctx.textAlign='center';ctx.fillStyle='#ffdc51';ctx.font='900 39px sans-serif';ctx.fillText('MAHALLE MAÇI',270,74);
+       ctx.fillStyle='white';ctx.font='700 25px sans-serif';ctx.fillText(sides().join('  '+state.score.join(' – ')+'  '),270,121,505);
+       ctx.fillText(clean(state.lastGoal)+'  •  '+fields[state.field],270,882,510);
+       ctx.fillStyle='#88dffa';ctx.fillText('Kuzgun Games',270,925)
+     };
+     recorder=rec;rec.start();replay=now();view('watch','<b>Klip hazırlanıyor…</b>')
+   }catch{stopVideo();tip('Bu tarayıcıda video kaydı desteklenmiyor.')}
+ }
+ async function shareVideo(){
+   if(!video)return makeVideo();
+   if(navigator.canShare?.({files:[video]})){
+    try{await navigator.share({files:[video]});return}catch(e){if(e.name==='AbortError')return}
+   }
+   const a=document.createElement('a');a.download=video.name;a.href=URL.createObjectURL(video);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  function history(){
    let rows=recents.slice(0,16).map(r=>'<p>'+clean(r.a)+'　'+String(r.score).replace(/[^0-9 –]/g,'')+'　'+clean(r.b)+'<br><small>'+clean(r.goal)+' · '+String(r.date).replace(/[^0-9.]/g,'')+'</small></p>').join('');
    const opponents=new Set(recents.map(x=>x.op));
-   let stats=[...opponents].map(op=>{const list=recents.filter(x=>x.op===op),wins=list.filter(x=>x.won).length;return '<p>'+clean(op)+' · '+wins+' galibiyet / '+(list.length-wins)+' yenilgi</p>'}).join('');
-   view('history',frame('Rekabet defteri',btn('closeHistory','Geri','go')+'<p>Bu cihazdaki son 80 maç · Aynı lakaplar birlikte sayılır.</p>'+stats+(rows||'İlk maçını oyna.')))
+   let stats=[...opponents].map(op=>{const list=recents.filter(x=>x.op===op),wins=list.filter(x=>x.won).length;return '<p>'+clean(op)+' · '+wins+'G / '+(list.length-wins)+'M · Goller '+list.reduce((n,r)=>n+(Number(r.gf)||0),0)+'–'+list.reduce((n,r)=>n+(Number(r.ga)||0),0)+'</p>'}).join('');
+   let titles=read('titles',[]);let medals=Array.isArray(titles)?titles.map(t=>'<p>🏆 '+clean(t.hood)+' · '+clean(t.champ)+' · '+clean(formats[t.mode])+'</p>').join(''):'';
+   view('history',frame('Rekabet defteri',btn('closeHistory','Geri','go')+'<p>Bu cihazdaki son 80 maç · Aynı lakaplar birlikte sayılır.</p>'+medals+stats+(rows||'İlk maçını oyna.')))
  }
  async function share(text,copy){
    try{if(!copy&&navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);tip('Kopyalandı.')}}catch(e){
@@ -327,8 +403,13 @@ const Tayfa=(()=>{
    if(a==='againSetup')return open();
    if(a==='history')return history();
    if(a==='closeHistory')return !state?open():state.phase==='result'?showResult():lobby();
+   if(a==='portable'){
+     const id=$('portable').value.trim().split('#tayfa=').pop();
+     if(!/^[A-Za-z0-9_-]{43}$/.test(id))return tip('Davet kodunu kontrol et.');
+     code=id;return setup('join')
+   }
    if(['local','create','join'].includes(a))return setup(a);
-   if(a==='invite'||a==='share')return share(location.origin+location.pathname+'#tayfa='+code,a==='invite');
+   if(a==='invite'||a==='share')return share((location.protocol==='file:'?'':location.origin+location.pathname)+'#tayfa='+code,a==='invite');
    if(a==='card')return share('Mahalle Maçı • '+sides().join(' – ')+' • '+state.score.join(' – ')+' • '+clean(state.lastGoal)+' • Rövanş var mı? '+location.origin+location.pathname);
    if(a==='start'&&host)return start();
    if(a==='pause'&&host){state.paused=!state.paused;clear();sendState();return}
@@ -338,6 +419,11 @@ const Tayfa=(()=>{
     if(['cup','league','king'].includes(state.mode))return tip('Sıradaki maçı kaptan başlatır.');
     room.send('next',state.round,owner);tip('Rövanş istedin.');return
    }
+   if(a.startsWith('vote')){
+    if(state.ids.includes(me))return tip('Golü tribün seçiyor.');
+    let index=Number(a.slice(4));if(host){state.votes[me]=index;sendState();votes()}else room.send('vote',index,owner);return
+   }
+   if(a==='video')return shareVideo();
    if(a==='replay'){replay=now();view('watch',btn('stop','Tekrarı bitir'));return}
    if(a==='stop')return showResult();
    if(a==='mute'){mute=!mute;save('mute',mute);shout(mute?'Tribün sessiz':'Tribün açık');return}
