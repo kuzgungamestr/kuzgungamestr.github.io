@@ -11,11 +11,11 @@ function glow(x,y,r,rgb){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorSto
 function shoe(x,y,r){
  c.save();c.translate(x,y);c.rotate(r);rect(-12,-9,35,19,8,dark);rect(-10,-7,31,12,6,'#ff7727');line(-6,5,17,5,3,'#fff5d7');line(2,-5,7,-2,3,'#fff5d7');c.restore()
 }
-function boy(p,t,win,portrait,kit){
+function boy(p,t,win,portrait,kit,team){
  let i=p.i%2,col=i?'#e52c40':'#126cee',shade=i?'#972639':'#164388',skin=i?'#c37544':'#fab574';
  if(kit)col=['#147cf8','#e32d4a','#169980','#8b53dc','#ed761d','#202947'][kit.col]||col;
  let air=p.y>2,k=Math.sin(p.kick/.22*Math.PI),step=Math.sin(p.step)*Math.min(1,Math.abs(p.v)/290),hop=win?Math.abs(Math.sin(t*9))*36:0;
- c.save();c.translate(p.x,-p.y-hop);c.scale(p.d*(portrait?1.22:1),portrait?1.12:1);c.lineCap='round';
+ c.save();c.translate(p.x,-p.y-hop);if(team)c.scale(.76,.76);c.scale(p.d*(portrait?1.22:1),portrait?1.12:1);c.lineCap='round';
  let crouch=p.land*45,dy=crouch+(air?0:Math.abs(step)*-4),lean=(p.v*p.d/322)*7-k*7;
  if(k>.15&&air){c.translate(0,-51);c.rotate(-.64*k);c.translate(0,51)}
  if(p.flip&&!reduce){c.translate(0,-70);c.rotate((.28-p.flip)*tau/.28);c.translate(0,70)}
@@ -123,7 +123,7 @@ function draw(s,now){
  if(!reduce&&b.hot>0){trail.push([b.x,-b.y]);if(trail.length>8)trail.shift();for(let i=1;i<trail.length;i++)line(...trail[i-1],...trail[i],i*4,b.kind==='Zirve kafası'?'#ffe146d0':b.last?'#ff8348af':'#89eeffac')}else trail=[];
  for(let p of s.p){
    const kit=s.kits?.[p.i];
-   boy(p,t,s.phase==='goal'&&s.scorer===p.i%2,portrait&&!s.team,kit);
+   boy(p,t,s.phase==='goal'&&s.scorer===p.i%2,portrait&&!s.team,kit,s.team);
    if(kit){
      let y=-p.y-175-(s.team&&p.i>1?35:0);
      rect(p.x-52,y-20,104,32,9,p.i%2?'#95142d':'#074395');

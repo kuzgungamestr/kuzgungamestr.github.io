@@ -53,17 +53,32 @@ click(p,'start')
 for t in pages:t.wait_for_selector('#status')
 p.wait_for_timeout(2350);shot(p,'multi');shot(q,'guest');print([x.inner_text('#status') for x in pages])
 if sys.argv[2]=='king':click(q,'react1');p.wait_for_timeout(250);print('reaction',p.inner_text('#call'))
-p.keyboard.down('ArrowRight')
-for j in range(225):
- if p.locator('.result').count():break
- if j%6==0:p.keyboard.press('ArrowUp')
- p.keyboard.press('Space');p.wait_for_timeout(155)
-p.keyboard.up('ArrowRight');print('final',p.locator('#tayfa').inner_text()[:190],errors)
-assert p.locator('.result').count()
-for t in pages:t.wait_for_selector('.result')
+def play():
+ active=[t for t in pages if t.locator('[data-key=shoot]').count()]
+ for i,t in enumerate(active):
+  t.evaluate("""i=>{
+    let n=0;
+    const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}));
+    const step=()=>{
+       if(!document.querySelector('.match')||n>350){clearInterval(timer);return}
+       if(n%17===0||n%17===12){let right=(n%17===0)!==!!(i%2);key('ArrowLeft',!right);key('ArrowRight',right)}
+       if(n%(7+i)===0){key('ArrowUp',true);key('ArrowUp',false)}
+       key('Space',true);key('Space',false);n++;
+    };let timer=setInterval(step,165+i*28);step()
+  }""",i)
+ for t in pages:t.wait_for_selector('.result',timeout=98000)
+ print('final',p.locator('#tayfa').inner_text()[:190],errors)
+play()
 if sys.argv[2] in ('series','team'):
  for t in pages[::-1]:click(t,'next')
 else:click(p,'next')
 for t in pages:t.wait_for_selector('.match')
+if sys.argv[2] in ('cup','league'):
+ for j in range(2):
+  play()
+  if j==0:
+   click(p,'next')
+   for t in pages:t.wait_for_selector('.match')
+ assert '🏆' in p.locator('.result').inner_text()
 print('PASS',sys.argv[2],len(pages));assert not errors
 b.close();pw.stop()
