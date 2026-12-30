@@ -24,6 +24,20 @@ with sync_playwright() as p:
   assert 'privacy.html' in q.locator('#accountPrivacy').get_attribute('href')
   q.close()
  print('PASS privacy link before login; Google-only and provider-disabled screens do not display email signup',flush=True)
+ # Exercise production callback URLs locally, never send a Google request.
+ for suffix,expected in [('?provider=google&error=server_error&error_code=unexpected_failure&error_description=PRIVATE_SENTINEL','tamamlanamadı'),('?provider=google#error=access_denied&error_description=PRIVATE_SENTINEL','iptal edildi')]:
+  q=b.new_page(viewport={'width':390,'height':760})
+  q.add_init_script("sessionStorage.setItem('kzg-chess-login-intent','{\"intent\":{\"action\":\"rank\"}}')")
+  q.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
+  q.goto(url+suffix);q.locator('#accountDialog').wait_for(timeout=15000)
+  assert expected in q.locator('#accountFeedback').inner_text()
+  assert 'PRIVATE_SENTINEL' not in q.locator('body').inner_text() and 'PRIVATE_SENTINEL' not in q.url
+  assert 'provider=google' in q.url and 'error=' not in q.url
+  assert q.evaluate("sessionStorage.getItem('kzg-chess-login-intent')") is None
+  assert q.locator('#accountGoogle').is_enabled()
+  q.locator('#accountClose').click();q.locator('#modeClassic').click();q.locator('#tab-compete').click();q.locator('#ranked').click();q.locator('#rankBot').click();q.locator('#playing').wait_for()
+  q.close()
+ print('PASS local OAuth error callbacks: query and fragment sanitized; retry dialog; stale intent removed; guest bot available',flush=True)
  a=page();a.locator('#ranked').click();a.locator('#rankSearchDialog').wait_for();assert a.locator('#rankBot').is_visible() and a.locator('#testGate').is_hidden()
  a.locator('#rankBot').click();a.locator('#playing').wait_for();assert 'PUANSIZ' in a.locator('#modeLabel').inner_text()
  a.locator('#home').click();a.locator('#tab-compete').click()
