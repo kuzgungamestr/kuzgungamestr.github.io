@@ -8,7 +8,7 @@
     const yer = document.querySelector('[data-imza],#menu .alt-dugmeler,#menu-view .world-links,#menu .links,footer:not([class])');
     if (!yer) return;
     const a = document.createElement('a');
-    a.href = 'https://hrafel.com/';
+    a.href = document.documentElement.lang === 'en' ? 'https://hrafel.com/en/' : 'https://hrafel.com/';
     a.dataset.hrafel = '';
     a.textContent = document.documentElement.lang === 'en' ? 'By Hrafel Studio' : 'Hrafel Studio yapımı';
     if (yer.classList.contains('alt-dugmeler')) { a.className = 'duz'; a.style.cssText = 'display:inline-flex;align-items:center'; }

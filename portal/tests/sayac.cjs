@@ -8,8 +8,17 @@ for(const d of fs.readdirSync(K,{withFileTypes:true}))if(d.isDirectory()&&!d.nam
 for(const d of fs.readdirSync(path.join(K,"en"),{withFileTypes:true}))if(d.isDirectory()&&fs.existsSync(path.join(K,"en",d.name,"index.html")))sayfa.push("en/"+d.name+"/index.html");
 function calistir(host,yol,asil,search=''){const ek=[],w={};vm.runInNewContext(kod,{window:w,URL,location:{hostname:host,pathname:yol,search},document:{title:'baslik',querySelector:()=>asil?{href:asil}:null,createElement:()=>({dataset:{}}),head:{append:x=>{if(String(x.src).startsWith("/portal/imza.js"))imza++;else ek.push(x)}}}});return{ek,g:w.goatcounter}}
 let imza=0;const adlar=new Set();
-const publicPages=sayfa.filter(s=>s!=='mangala-oyna/online.html');
-const privateRoom=fs.readFileSync(path.join(K,'mangala-oyna/online.html'),'utf8');assert(privateRoom.includes('content="noindex"'));assert(!privateRoom.includes('/portal/sayac.js'));
+// Oda ekranları ve harici ağ erişimi kapalı satranç sayfası ayrı denetlenir.
+const rooms=['mangala-oyna/online.html','online/index.html','online/stage.html'];
+const chess='satranc-aksam-masasi/index.html';
+for(const name of [...rooms,chess]){
+ const html=fs.readFileSync(path.join(K,name),'utf8');
+ assert(!/portal\/sayac\.js|gc\.zgo\.at|goatcounter\.com/.test(html),name);
+ if(name===chess){
+  assert(html.includes("default-src 'none'")&&html.includes("connect-src 'self' data: blob:")&&html.includes("script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';"),name);
+ }else assert(/name="robots" content="noindex"/.test(html),name);
+}
+const publicPages=sayfa.filter(name=>!rooms.includes(name)&&name!==chess);
 for(const s of publicPages){const h=fs.readFileSync(path.join(K,s),'utf8');
  assert.strictEqual(h.split('/portal/sayac.js').length-1,1,s+': sayac satiri bir kez olmali');
  const c=(h.match(/<link rel="canonical"[^>]*href="([^"]+)"/)||[])[1];assert(c,s+': canonical yok');

@@ -6,7 +6,7 @@
   if (window.kuzgunChangingLanguage) return;
   // Oyun menulerindeki Hrafel Studio imzasi (portal/imza.js) her sayfada zaten olan bu dosyadan gelir.
   const imza = document.createElement('script');
-  imza.src = '/portal/imza.js?v=2';
+  imza.src = '/portal/imza.js?v=3';
   document.head.append(imza);
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
   // QA link does not increment real visitor counts. Production pages are unchanged.
