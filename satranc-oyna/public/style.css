@@ -307,3 +307,4 @@ body[data-view=playing] #localActions{margin-top:6px}
 #rankSearchTitle{font-size:24px;margin:4px 0 8px}#rankSearchMessage{line-height:1.5;font-size:14px;min-height:42px}#rankSearchElapsed{font-variant-numeric:tabular-nums;color:#ffd23f;font-weight:700}
 #rankSearchDialog button{width:100%;min-height:44px;margin-top:8px}
 #rankSearchDialog button[hidden]{display:none!important}
+#accountDialog form{display:grid;gap:.65rem}#accountDialog label{font-size:.85rem;color:var(--muted,#b1b7b2)}#accountDialog input{width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid #728076;border-radius:8px;background:#17221e;color:#fff;box-sizing:border-box}#accountDialog button,#accountPanel button{min-height:44px}#accountFeedback{min-height:1.5em;color:#ffe09c}#accountPanel[hidden],#accountDialog [hidden],#transferGroup[hidden]{display:none!important}
