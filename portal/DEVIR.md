@@ -626,3 +626,20 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Yeni oyuncunun menüsünde Garaj, Mamak ve Sürüş dersi düğmeleri ilk iki duraktan sonra görünür.
 - `yedek.js` açılıştan 20 saniye sonra gelir, o gelene dek `radyo/*.mp3` çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
 - `portal/tests/qa-play.cjs` Dolmuş senaryosu artık ilk yolcunun 30 saniyeden önce bindiğini ve ders yazısının başka kutuya binmediğini de sınar. Fiziksel iPhone'da denenmedi.
+
+
+## 31 Aralık 2026 · Online odalarda sohbet (Claude)
+- Batuhan'ın isteği ve yayın onayıyla. `online/sohbet.js` ve `online/sohbet.css` oyunun koduna dokunmaz: WebSocket'i yalnız dinler, `app.js`'ten önce yüklenir. Sayfada tek satırdır; geri almak için o satır silinir.
+- `ACIK={yazi,ses}` bayrakları yazışmayı ve mikrofonu ayrı ayrı açar. Yabancıyla eşleşmede (`random_match`) yalnız hazır söz, tepki ve çay vardır; sunucu da reddeder.
+- Sunucu ayrı: `kuzgun-sohbet-v1` ile `ks_talk` şeması. `kuzgun-online-v1` ve tabloları değişmedi. Her oyuncunun kendi gizli Realtime kanalı vardır, kanala yalnız sunucu yazar. Mesaj metni saklanmaz.
+- Sesler sitedeki gerçek kayıtlardan kesildi: çay bardağı Plaka paketinden, telsiz sesleri Nöbet paketinden. `portal/oyun/ses/sohbet-v1.mp3`.
+- Düzeltme: Fener online odası "Oda yüklenemedi" diyordu, çünkü `online/stage.html` Fener sayfasının parmak izini bekliyor ve sayfa ölçüm satırıyla değişmişti. Yeni iz eklendi.
+- Denendi: gerçek sunucuyla iki ayrı Chromium ve WebKit penceresi, telefon dikey ve yatay ekran. Fiziksel iPhone'da denenmedi.
+
+
+## 31 Aralık 2026 · Kapaklar V3 (Claude)
+- Batuhan'ın isteği ve yayın onayıyla. Kapak yolu `/kapaklar/v3/<oyun-klasoru>.webp` (840×600), paylaşım resmi `/kapaklar/v3/paylasim/<oyun-klasoru>.jpg` (1200×630).
+- Kural: kapak oyunun kendi çizim kodundan ve resimlerinden kurulur, oyunda olmayan bir şeyi göstermez. Kuzgo oyunda varsa kapakta da vardır. Telefonda "Online" rozeti kapağın sol üstünü örter, oraya yüz koyma.
+- Oyunun görünüşü değişirse kapağı ve paylaşım resmini yeni ad ile yenile. Eski `kapaklar/v2` geri dönüş için duruyor, sayfalar kullanmıyor.
+- Dolmuş'un oyun dosyalarına ve paylaşım resmine dokunulmadı; öteki oyunlarda yalnız paylaşım etiketleri değişti.
+- Sınama: `portal/tests/kapaklar-v3.cjs`. Gerçek iPhone'da denenmedi.
