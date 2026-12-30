@@ -9,6 +9,7 @@
 <script>if(/^kazi-[dp][12]-/.test(new URLSearchParams(location.search).get('seed')||''))location.replace(new URL('klasik.html'+location.search+location.hash,document.baseURI));if(/^kazi-[dp]4-/.test(new URLSearchParams(location.search).get('seed')||''))location.replace(new URL('vinc.html'+location.search+location.hash,document.baseURI));if(/^kazi-[dp]5-/.test(new URLSearchParams(location.search).get('seed')||''))location.replace(new URL('v5-klasik.html'+location.search+location.hash,document.baseURI));</script>
 <link rel="stylesheet" href="video-intro.css?v=1">
 <link rel="stylesheet" href="immersive.css?v=1">
+<link rel="stylesheet" href="menu-draft.css?v=1">
 </head><body>
 <div id="app">
 <header class="header"><a class="return" href="/" aria-label="Kuzgun Oyun ana sayfası">‹ <span>KUZGUN<span class="brand-light"> OYUN</span></span></a><div class="wordmark">KAZI <em>VAR!</em><span>3D</span></div><div class="head-right"><button data-ses class="plain icon" aria-label="Ses"><span aria-hidden="true">♪</span></button><button class="plain" id="pause-btn" hidden>Ⅱ <span>Mola</span></button><button class="plain" id="museum-top">Müze <span id="top-count">0/40</span></button></div></header>
@@ -16,7 +17,7 @@
  <div id="field">
  <div id="field-hud" class="field-hud" hidden><div><small>SÜRE</small><strong id="field-time">45</strong></div><div><small>PUAN</small><strong id="field-score">0</strong></div><div><small>KATMAN HEDEFİ</small><strong id="field-quota">0 / 600</strong><div class="progress"><i id="field-goalbar"></i></div></div><div><small>SERİ</small><strong id="field-streak">0×</strong></div></div>
  <section class="stage" aria-label="Üç boyutlu kazı sahnesi">
- <div class="menu-scene-title"><h1>KAZI <em>VAR!</em></h1><p>Mahallenin kayıp hazineleri</p></div><canvas id="world" tabindex="0" aria-label="Kazı alanı. Doğru anda tıkla veya boşluk tuşuna bas."></canvas>
+ <div class="menu-scene-title"><h1>KAZI <em>VAR!</em></h1><p>Mahallenin kayıp hazineleri</p></div><canvas id="world" tabindex="0" aria-label="Kazı alanı. Doğru anda tıkla veya boşluk tuşuna bas."></canvas><div class="menu-cast" aria-hidden="true"><img class="menu-dede" src="sanat/dede.webp" alt=""><img class="menu-kuzgo" src="/portal/brand/kuzgo-gamer.webp" alt=""></div>
  <div class="stage-top"><div class="site-label"><span class="live-dot"></span><span id="layer-label">MAHALLE KAZI ALANI</span></div><span class="stage-hint" id="stage-hint">ALTIN VE ESER AVI</span></div>
  <img id="dede" src="sanat/dede.webp" alt="" draggable="false"><div id="kazifx" aria-hidden="true"></div><div id="combo-flash" hidden aria-hidden="true"></div>
  <div id="object-label" class="object-label" hidden></div><div id="catch-pop" class="catch-pop" hidden aria-hidden="true"></div>
@@ -33,12 +34,12 @@
  
  <p class="intro menu-intro">Kancanı hazırla, geçmişin izini sür.</p>
  <div class="collection"><span>Müze koleksiyonu</span><strong id="menu-count">0/40</strong><div class="progress"><i id="menu-progress"></i></div></div>
- <div class="menu-modes"><button class="primary large" id="arcade"><span id="arcade-label">Ustalık seferi</span><small id="arcade-sub">15 katman · hedefi geç, nalburdan güçlen</small></button>
+ <div class="menu-modes"><button class="primary large" id="arcade"><strong class="menu-primary-cta">Oyuna başla</strong><span id="arcade-label">Ustalık seferi</span><small id="arcade-sub">15 katman · hedefi geç, nalburdan güçlen</small></button>
  <button class="secondary" id="daily"><span id="daily-label">Günlük kazıya başla</span><small id="daily-sub">5 tarih katmanı · aynı günlük saha</small></button>
  <button class="secondary" id="practice"><span id="practice-label">Serbest kazı</span><small>Farklı sahalarda ustalaş</small></button>
  <button class="secondary" id="duel"><span id="duel-label">İki kişilik yarış</span><small>Aynı sahada sırayla kapış</small></button>
  <button class="secondary" id="museum-menu">Mahalle müzesi <span class="arrow">›</span></button>
- <button class="secondary" id="training">Nasıl oynanır?<small>Uygulamalı eğitim</small></button></div><details class="menu-more"><summary>Diğer seçenekler</summary><div class="menu-links"><button class="legacy" id="music-menu" aria-pressed="true">Müzik açık ♫</button><a class="legacy" href="v5-klasik.html">V5 sürümü ve önceki taslaklar <span>›</span></a><button class="legacy" id="favorite" aria-pressed="false">Favorilere ekle <span>☆</span></button><a class="legacy" href="klasik.html">Klasik sürüm ve eski kayıtlar <span>›</span></a><a class="legacy" href="vinc.html">3D vinç deneyi (V4) <span>›</span></a></div></details>
+ <button class="secondary" id="training">Nasıl oynanır?<small>Uygulamalı eğitim</small></button></div><details class="menu-more"><summary>Ayarlar ve diğerleri</summary><div class="menu-links"><button class="legacy" id="music-menu" aria-pressed="true">Müzik açık ♫</button><a class="legacy" href="v5-klasik.html">V5 sürümü ve önceki taslaklar <span>›</span></a><button class="legacy" id="favorite" aria-pressed="false">Favorilere ekle <span>☆</span></button><a class="legacy" href="klasik.html">Klasik sürüm ve eski kayıtlar <span>›</span></a><a class="legacy" href="vinc.html">3D vinç deneyi (V4) <span>›</span></a></div></details>
  </section>
  <section id="play-view" hidden>
  <div class="tutorial-bar" id="tutorial-bar" hidden><div><strong id="tutorial-step">Eğitim</strong><span id="tutorial-text"></span></div><button id="tutorial-next" disabled>İleri</button><button id="tutorial-skip">Çık</button></div>
