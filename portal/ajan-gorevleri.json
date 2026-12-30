@@ -260,6 +260,16 @@
       "guncel": "2026-12-30T17:05:53Z",
       "not": "Canlıda (PR #34). Oyunlar penceresiz açılıyor, soru ilk tur bitince küçük bir satırda geliyor. Kural portal/ALL-GAME-METRICS.md başında.",
       "sonraki": "Yeni oyunda olcum-izni.js etiketini ve data-imza satırını ekle. Fiziksel iPhone denemesi yapılmadı."
+    },
+    {
+      "id": "kg-qa2-20261230",
+      "oyun": "portal",
+      "ajan": "Astra",
+      "baslik": "HRAFEL QA · üç profil ve etkileşim",
+      "durum": "test",
+      "guncel": "2026-12-30T21:28:43.348Z",
+      "not": "Geniş ekranda M kısayolu, mobilde görünüm düğmesi ve gömülü efektler sınanıyor.",
+      "sonraki": "İzole test ve rapor doğrulaması. Yayın ayrı."
     }
   ]
 }
