@@ -4,40 +4,32 @@
   "yontem": "Türkiye Google Ads aylık arama hacmi tahminleri (DataForSEO, 2026 Kasım dahil son 12 ay), tarihsel doğrulanmış oyuncu/indirme kayıtları ve tarayıcı uyumu. Markalı/büyük genel aramaları özgün oyuna ait trafik sayma; benzer mevcut oyunları ayır. Öncelik editoryal tahmin, gerçek Kuzgun trafiği değil.",
   "sira": [
     {
-      "id": "salkim-sacak",
+      "id": "tabela-karisti",
       "sira": 1,
-      "not": "Balon patlatma oyunu: 90.500/ay; Bubble Witch Saga Türkiye 2012'de 4. sırada. Mobil tarayıcıya tam uyan niyet.",
+      "not": "Batuhan'ın kararı (30 Aralık): yeni oyunların ilki. İl bulma oyunu 5.400/ay; harita verisi elimizde hazır.",
       "terimler": [
         {
-          "terim": "balon patlatma oyunu",
-          "aylik": 90500
+          "terim": "il bulma oyunu",
+          "aylik": 5400
         },
         {
-          "terim": "bubble shooter",
-          "aylik": 12100
+          "terim": "türkiye iller haritası oyunu",
+          "aylik": 390
         },
         {
-          "terim": "renkli balon oyunu",
-          "aylik": 50
+          "terim": "81 il oyunu",
+          "aylik": 260
         }
       ]
     },
     {
-      "id": "sekerci-dukkani",
+      "id": "isim-sehir",
       "sira": 2,
-      "not": "Candy Crush Saga 2014 Şubat 97 milyon günlük aktif kullanıcı; Türkiye'de marka 27.100/ay, şeker patlatma 1.600/ay.",
+      "not": "Batuhan'ın kararı (30 Aralık): Tabela Karıştı'dan sonra. İsim şehir oyunu 12.100/ay. Planı ortak ajan kaydında.",
       "terimler": [
         {
-          "terim": "şeker patlatma oyunu",
-          "aylik": 1600
-        },
-        {
-          "terim": "candy crush",
-          "aylik": 27100
-        },
-        {
-          "terim": "3 eşleme oyunu",
-          "aylik": 10
+          "terim": "isim şehir oyunu",
+          "aylik": 12100
         }
       ]
     },
@@ -856,6 +848,44 @@
         {
           "terim": "happy island",
           "aylik": 40
+        }
+      ]
+    },
+    {
+      "id": "salkim-sacak",
+      "sira": 49,
+      "not": "Balon patlatma oyunu: 90.500/ay; Bubble Witch Saga Türkiye 2012'de 4. sırada. Mobil tarayıcıya tam uyan niyet.",
+      "terimler": [
+        {
+          "terim": "balon patlatma oyunu",
+          "aylik": 90500
+        },
+        {
+          "terim": "bubble shooter",
+          "aylik": 12100
+        },
+        {
+          "terim": "renkli balon oyunu",
+          "aylik": 50
+        }
+      ]
+    },
+    {
+      "id": "sekerci-dukkani",
+      "sira": 50,
+      "not": "Candy Crush Saga 2014 Şubat 97 milyon günlük aktif kullanıcı; Türkiye'de marka 27.100/ay, şeker patlatma 1.600/ay.",
+      "terimler": [
+        {
+          "terim": "şeker patlatma oyunu",
+          "aylik": 1600
+        },
+        {
+          "terim": "candy crush",
+          "aylik": 27100
+        },
+        {
+          "terim": "3 eşleme oyunu",
+          "aylik": 10
         }
       ]
     }

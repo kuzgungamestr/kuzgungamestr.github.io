@@ -2,7 +2,9 @@
 
 Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
 
-Kedi Kuyruğu tamamlandı. Bu sıra yalnız Dot'a ait bekleyen 48 özgün fikirdir. Claude/Astra işleri dışarıda. Önce en yüksek, bir oyun yayına girip canlı test ve karşılaştırma gönderilmeden diğerine başlanmaz.
+**Batuhan'ın kararı, 30 Aralık 2026:** Yeni oyunların tek sırası budur. Önce ortak panoda testte duran yedi iş biter, sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından tablonun kalanı aynen. Yayına giren Salkım Saçak ve Şekerci Dükkânı sıradan çıktı, kayıtları tablonun sonunda.
+
+Kedi Kuyruğu tamamlandı. Bu sıra bekleyen 48 özgün fikirdir. Claude/Astra işleri dışarıda. Önce en yüksek, bir oyun yayına girip canlı test ve karşılaştırma gönderilmeden diğerine başlanmaz.
 
 ## Ölçüm ve sınırlar
 - DataForSEO Google Ads keyword search volume, ülke kodu 2792 (Türkiye), dil tr; 129 ayrı sorgu, 2026 Kasım dahil son 12 ayın bildirilen ortalaması. Bunlar arama hacmi tahminleridir, Kuzgun ziyaretçisi veya oyuncu sayısı değildir. Terim hacimleri toplanmadı: eş anlamlı ve markalı aramalar çakışabilir. Null, ölçüm yok demektir.
@@ -23,8 +25,8 @@ Kedi Kuyruğu tamamlandı. Bu sıra yalnız Dot'a ait bekleyen 48 özgün fikird
 ## Sıra
 | # | Oyun yolu | Türkiye arama terimleri (aylık tahmin) | Öncelik gerekçesi |
 |---:|---|---|---|
-| 1 | salkim-sacak | balon patlatma oyunu: 90.500; bubble shooter: 12.100; renkli balon oyunu: 50 | Balon patlatma oyunu: 90.500/ay; Bubble Witch Saga Türkiye 2012'de 4. sırada. Mobil tarayıcıya tam uyan niyet. |
-| 2 | sekerci-dukkani | şeker patlatma oyunu: 1.600; candy crush: 27.100; 3 eşleme oyunu: 10 | Candy Crush Saga 2014 Şubat 97 milyon günlük aktif kullanıcı; Türkiye'de marka 27.100/ay, şeker patlatma 1.600/ay. |
+| 1 | tabela-karisti | il bulma oyunu: 5.400; türkiye iller haritası oyunu: 390; 81 il oyunu: 260 | Batuhan'ın kararı (30 Aralık): yeni oyunların ilki. İl bulma oyunu 5.400/ay; harita verisi elimizde hazır. |
+| 2 | isim-sehir | isim şehir oyunu: 12.100 | Batuhan'ın kararı (30 Aralık): Tabela Karıştı'dan sonra. İsim şehir oyunu 12.100/ay. Planı ortak ajan kaydında. |
 | 3 | kuzgo-ciftligi | çiftlik oyunu: 4.400; farmville: 4.400; bizim çiftlik: 1.600 | FarmVille 2, Mayıs 2013 Türkiye'de 4,5 milyon kullanıcıyla birinci. Çiftlik oyunu 4.400/ay. |
 | 4 | bilardo-salonu | bilardo oyunu: 2.400; 8 ball pool: 9.900; bilardo oyna: 22.200 | Bilardo oyna 22.200/ay; 8 Ball Pool'un 796,7 milyon mobil indirmesi 2021'de doğrulandı. |
 | 5 | dostlari-kurtar | hayvan kurtarma oyunu: 210; pet rescue saga: 1.900 | Pet Rescue Saga Şubat 2014 15 milyon günlük aktif; Türkiye Mayıs 2013 ikinci. Marka 1.900/ay. |
@@ -71,4 +73,6 @@ Kedi Kuyruğu tamamlandı. Bu sıra yalnız Dot'a ait bekleyen 48 özgün fikird
 | 46 | sokak-vuruslari | beyzbol oyunu: 480; baseball heroes: 20 | Beyzbol oyunu 480/ay; Baseball Heroes 20/ay. Türkiye'de geniş spor talebi değildir. |
 | 47 | hazine-adasi | hazine bulma oyunu: 40; treasure isle: 40 | Hazine bulma oyunu 40/ay, Treasure Isle 40/ay. Talep düşük ve tarihsel tekil veri eksik. |
 | 48 | tatil-koyu | tatil köyü oyunu: 10; happy island: 40 | Happy Island 40/ay; tatil köyü oyunu 10/ay. İlk adaylar içinde en zayıf güncel sinyal. |
+| 49 (yayında) | salkim-sacak | balon patlatma oyunu: 90.500; bubble shooter: 12.100; renkli balon oyunu: 50 | Balon patlatma oyunu: 90.500/ay; Bubble Witch Saga Türkiye 2012'de 4. sırada. Mobil tarayıcıya tam uyan niyet. |
+| 50 (yayında) | sekerci-dukkani | şeker patlatma oyunu: 1.600; candy crush: 27.100; 3 eşleme oyunu: 10 | Candy Crush Saga 2014 Şubat 97 milyon günlük aktif kullanıcı; Türkiye'de marka 27.100/ay, şeker patlatma 1.600/ay. |
 

@@ -12,6 +12,8 @@
 
 **Pano sonraki adımlar (Batuhan 16:55):** Her anlamlı adım değişiminde `portal/dot-sonraki.json` dosyasına yalnız aktif Dot oyununun `oyun` ve tamamlanmamış en çok altı kısa `adimlar` dizisini yaz. `dot-simdi.json` dört alan kuralı aynen. Pano eski oyunun planını yeni oyunda göstermez; sonraki üç oyunu mevcut talep sırasından kendisi çeker. Biten adımı listeden kaldır. Claude/Astra dosyalarına ve sırasına dokunma.
 
+**Yeni oyunların tek sırası (Batuhan'ın kararı, 30 Aralık 19:30):** Önce `portal/ajan-gorevleri.json` içinde testte duran yedi iş biter. Sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından `portal/TALEP-SIRASI.md` sırasının kalanı aynen. Sırayı tek yerde tutan dosya `portal/dot-oncelik.json`; pano da oradan okur. Yeni oyun fikri bu dosyaya girmeden sıraya girmiş sayılmaz. `main` korumalı: değişiklik dal ve PR ile girer, `quality` denetimi geçmeden birleşmez.
+
 ---
 
 **Dot, her çalışmanın başında önce `portal/gorevler.json` dosyasını oku.** Claude'un sana vereceği bütün işler artık orada. (Batuhan'ın isteği, 26 Aralık 2026)
