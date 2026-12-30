@@ -15,4 +15,6 @@ const verifyUser=async(jwt:string)=>{
 };
 // Candidate remains closed until exact authorized origin and verified release gates are set.
 const origins:string[]=[];
-Deno.serve(createAccountHandler({rpc,verifyUser,allowedOrigins:origins}));
+// Private QA is closed to arbitrary authenticated identities. Only explicit approved user IDs may play.
+const allowUser=async(id:string)=>await rpc('kuzgun_chess_account_allowed_v1',{p_user_id:id})===true;
+Deno.serve(createAccountHandler({rpc,verifyUser,allowedOrigins:origins,allowUser}));
