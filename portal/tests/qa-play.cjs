@@ -26,7 +26,6 @@ const scenarios = {
     await p.keyboard.down('w');
     await p.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>0);
     await motion(p,row);
-    row.audioPeak=await p.evaluate(()=>window.qaPeak());
     await p.keyboard.up('w');
     await p.keyboard.down('d');
     await p.waitForSelector('[data-key=right].pressed',{state:'attached'});
@@ -44,6 +43,8 @@ const scenarios = {
     await toggle(p,hit,'#overview');
     await toggle(p,hit,'#sound');
     row.toggles=true;
+    await p.waitForFunction(()=>window.qaPeak()>0.0001,null,{timeout:1200}).catch(e=>{if(e.name!=='TimeoutError')throw e});
+    row.audioPeak=await p.evaluate(()=>window.qaPeak());
     await hit('#pause');
     await p.waitForSelector('#menu[open]');
     await hit('#resume');
@@ -61,7 +62,7 @@ const scenarios = {
   }
 };
 async function isolate(ctx,route) {
-  if(route==='dolmus-oyunu/index.html') await ctx.addInitScript(observeSound);
+  if(route==='fener-ve-poyraz/index.html') await ctx.addInitScript(observeSound);
   if (route==='mangala-oyna/online.html') await ctx.addInitScript(()=>{
     window.qaReads=0;
     window.fetch=async (_,options)=>{
