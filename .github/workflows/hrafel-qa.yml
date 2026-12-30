@@ -35,6 +35,14 @@ jobs:
           "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit chromium
       - name: Reject a deliberately broken test page
         run: node portal/tests/qa-negative.cjs
+      - name: Measurement consent line
+        run: |
+          node portal/tests/olcum-izni.cjs
+          rc=0
+          for profile in webkit small desktop; do
+            node portal/tests/olcum-izni-browser.cjs "$profile" || rc=1
+          done
+          exit "$rc"
       - name: Compare with first parent
         run: |
           git worktree add --detach "$RUNNER_TEMP/base" HEAD^1

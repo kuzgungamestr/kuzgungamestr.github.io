@@ -25,20 +25,21 @@ const expected=[
 ...GAMES].flatMap(game=>[game,...(EN.has(game)?['en/'+game]:[])]);
 for(const page of expected){
  const html=fs.readFileSync(page+'/index.html','utf8');
- const loc=html.indexOf('/portal/game-session-metrics.js?v='+(page==='fener-ve-poyraz'?'2':'1'));
+ const loc=html.indexOf('/portal/game-session-metrics.js?v=3');
  assert(loc>=0,page);assert(html.indexOf('/portal/posthog-config.js?v=1')<loc,page);
+ const izin=html.indexOf('/portal/olcum-izni.js?v=1');assert(izin>=0&&izin<loc,page+' consent line');
  assert.equal(html.split('/portal/game-session-metrics.js').length,2,page);assert(html.includes('/portal/sayac.js?v=4'));
  const rest=html.slice(loc),entry=rest.match(/<script(?: defer)? src="([^"]+\?v=metrics1)"(?: defer)?><\/script>/);
- // Three existing rebuilds use distinct, explicit adapters; retain strict checks
+ // Existing rebuilds use distinct, explicit adapters; retain strict checks
  // on all other pages, including their original script version and lifecycle.
  let target,code;
  if(page==='fener-ve-poyraz'){
    const inline=[...rest.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].filter(m=>m[1].includes('HrafelGameSession?.watch'));
    assert.equal(inline.length,1,page+' inline adapter');target=page+'/index.html#inline';code=inline[0][1];
  }else{
-   const rebuilt=page==='dolmus-oyunu'?'mahalle.js':page==='iki-kisilik-futbol'?'mac.js':null;
+   const rebuilt=page==='dolmus-oyunu'?'mahalle.js':page==='iki-kisilik-futbol'?'mac.js':page==='kazi-var'?'v9/oyun.js':null;
    let file;
-   if(rebuilt){assert(rest.match(new RegExp('<script[^>]*src="'+rebuilt.replace('.','\\.')+'\\?v=[^"]+"')),page+' rebuilt adapter');file=rebuilt;}
+   if(rebuilt){assert(rest.match(new RegExp('<script[^>]*src="'+rebuilt.replaceAll('.','\\.')+'\\?v=[^"]+"')),page+' rebuilt adapter');file=rebuilt;}
    else{assert(entry,page+' entry');file=entry[1].split('?')[0];}
    target=path.resolve(page,file.startsWith('/')?'../'.repeat(page.split('/').length)+file.slice(1):file);code=fs.readFileSync(target,'utf8');
  }
@@ -60,43 +61,33 @@ for(const page of [...expected,'refleks-testi','en/refleks-testi']){
  assert.equal(w.goatcounter,undefined,page);assert(calls.every(x=>!String(x.src).includes('gc.zgo.at')));
 }
 console.log('PASS 20 new game IDs, 24 localized pages, 26 total QA routes, no-consent/host/config, active time, checkpoint, pause, hidden, terminal/restart/abrupt exit, revocation and payload separation');
-// Script runs against a mock native dialog and capture endpoint, no external requests.
-function mockBrowser(page,qa,store=new Map(),privacy=false){
- const requests=[],timers=[],winListeners={},docListeners={},nodes=[];
- let ct=0;
- const mk=tag=>{
-  const el={tag,style:{},children:[],hidden:false,open:false,disabled:false,textContent:'',id:'',
-   append(...c){this.children.push(...c)},setAttribute(){},addEventListener(k,v){this[k]=v},
-   querySelector(sel){return this.children.find(x=>sel==='button'?x.tag==='button':sel==='#hrafelSessionNotice'?x.id==='hrafelSessionNotice':false)},
-   showModal(){this.open=true},close(){this.open=false}};
-  return el;
- };
- const root={location:{pathname:page,hostname:'kuzgungames.com.tr',protocol:'https:',search:qa?'?hrafel_qa=1':'',assign(){}},
-  document:{body:{append(x){nodes.push(x)}},hidden:false,hasFocus:()=>true,createElement:mk,addEventListener:(k,v)=>docListeners[k]=v},
+// Runs the real page script with a stand-in for the shared consent line; no external requests.
+function mockBrowser(page,{qa=false,yes=false,privacy=false,line=true}={}){
+ const requests=[],timers=[],winListeners={},ticks=[];let ct=0,options=null;
+ const root={location:{pathname:page,hostname:'kuzgungames.com.tr',protocol:'https:',search:qa?'?hrafel_qa=1':''},
+  document:{hidden:false,hasFocus:()=>true,addEventListener(){}},
   navigator:{globalPrivacyControl:privacy},crypto:{randomUUID:()=>String(++uuid)},performance:{now:()=>ct},
-  localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},
   HRAFEL_POSTHOG_CONFIG:config,
+  HrafelConsent:line?{create(o){options=o;return {yes,tick:(phase,active)=>ticks.push([phase,active])}}}:undefined,
   fetch:(u,opts)=>{requests.push({url:u,options:opts,body:JSON.parse(opts.body)});return Promise.resolve({ok:true})},
   setInterval(fn){timers.push(fn);return timers.length-1},clearInterval(i){timers[i]=null},addEventListener:(k,v)=>winListeners[k]=v};
  vm.runInNewContext(src,{window:root,URLSearchParams});
- const find=(id)=>nodes.find(n=>n.id===id);
- let snapshot={phase:'menu'};
- root.HrafelGameSession.watch(()=>snapshot);
- return {root,requests,find,store,winListeners,docListeners,step(next,ms=100){snapshot=next;ct+=ms;timers.forEach(fn=>fn?.())}};
+ let snapshot={phase:'menu'};root.HrafelGameSession.watch(()=>snapshot);
+ return {requests,ticks,get options(){return options},winListeners,step(next,ms=100){snapshot=next;ct+=ms;timers.forEach(fn=>fn?.())}};
 }
-const store=new Map();
-const b=mockBrowser('/cati-kuryesi/',false,store);
-assert(b.find('hrafelSessionConsent').open);b.step(play);assert.equal(b.requests.length,0);
-b.find('hrafelSessionConsent').children.filter(n=>n.tag==='button')[1].onclick();
-assert(!b.find('hrafelSessionConsent').open);b.step(play);assert.equal(b.requests.length,0);
-b.step({phase:'menu'});b.find('hrafelSessionSettings').onclick();b.find('hrafelSessionConsent').querySelector('button').onclick();
-assert(!b.find('hrafelSessionConsent').open);b.step(play);b.step(play);b.step(play);b.winListeners.pagehide();
+const b=mockBrowser('/cati-kuryesi/');
+b.step(play);b.step(play);b.step({phase:'result'});assert.equal(b.requests.length,0,'nothing is sent before a yes');
+assert.deepEqual(b.ticks.at(-1),['result',true],'the line learns that the round ended');
+b.options.change(true);assert.equal(b.requests.length,0,'the round played before the yes is never sent');
+b.step(play);b.step(play);b.step(play);b.winListeners.pagehide();
 assert.deepEqual(b.requests.map(x=>x.body.event),['kuzgun_game_start','kuzgun_game_exit']);
 assert(b.requests.every(x=>x.options.credentials==='omit'&&x.options.referrerPolicy==='no-referrer'&&x.body.properties.environment==='production'&&x.body.properties.game_id==='cati-kuryesi'));
-const qa=mockBrowser('/en/cati-kuryesi/',true,store);assert(qa.find('hrafelSessionConsent').open);qa.step(play);assert.equal(qa.requests.length,0);
-qa.find('hrafelSessionConsent').querySelector('button').onclick();qa.step(play);qa.step(play);qa.step({phase:'result'});
+b.options.change(false);b.step(play);assert.equal(b.requests.length,2,'a withdrawn yes stops at once');
+const again=mockBrowser('/dolmus-oyunu/',{yes:true});again.step(play);assert.equal(again.requests[0].body.event,'kuzgun_game_start','a saved yes counts from the first round');
+const qa=mockBrowser('/en/cati-kuryesi/',{qa:true});assert.equal(qa.options.qa,true);assert.equal(qa.options.language,'en');qa.options.change(true);qa.step(play);qa.step(play);qa.step({phase:'result'});
 assert.deepEqual(qa.requests.map(x=>x.body.event),['kuzgun_game_start','kuzgun_game_complete']);
 assert(qa.requests.every(x=>x.body.properties.environment==='test'&&x.body.properties.language==='en'));
-const other=mockBrowser('/dolmus-oyunu/',false,store);assert(other.find('hrafelSessionConsent').open);
-const gpc=mockBrowser('/tavla-oyna/',true,new Map(),true);assert(gpc.find('hrafelSessionConsent').querySelector('button').disabled);gpc.step(play);assert.equal(gpc.requests.length,0);
-console.log('PASS mocked browser: explicit accept/decline, modal closes, per-game and QA separation, capture payload, GPC, no synthetic live events');
+const gpc=mockBrowser('/tavla-oyna/',{yes:true,privacy:true});assert.equal(gpc.options.available(),false);gpc.step(play);assert.equal(gpc.requests.length,0);
+const stale=mockBrowser('/tavla-oyna/',{line:false});stale.step(play);assert.equal(stale.requests.length,0,'an old cached page without the line stays silent');
+assert(!/showModal|createElement\('dialog'\)/.test(src),'no window over the game');
+console.log('PASS mocked browser: no window, nothing before a yes, withdrawal, saved yes, QA separation, GPC, stale page');

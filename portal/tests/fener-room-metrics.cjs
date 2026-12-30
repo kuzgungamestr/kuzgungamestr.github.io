@@ -40,26 +40,25 @@ check('pause/hidden/checkpoint existing lifecycle',()=>{
 });
 const cfg={enabled:true,token:'phc_'+ 'x'.repeat(32),host:'https://us.i.posthog.com'};
 function mock(page,qa=false,privacy=false){
- let clock=0,id=0,out=[],nodes=[],snapshot={phase:'menu'},ticks=[],listeners={},store=new Map();
- const mk=tag=>({tag,style:{},children:[],open:false,hidden:false,disabled:false,id:'',append(...x){this.children.push(...x)},setAttribute(){},addEventListener(){},querySelector(sel){return this.children.find(n=>sel==='button'?n.tag==='button':sel==='#hrafelSessionNotice'?n.id==='hrafelSessionNotice':false)},showModal(){this.open=true},close(){this.open=false}});
- const w={location:{pathname:page,hostname:'kuzgungames.com.tr',protocol:'https:',search:qa?'?hrafel_qa=1':'',assign(){}},document:{body:{append(x){nodes.push(x)}},hidden:false,hasFocus:()=>true,createElement:mk,addEventListener(){}},navigator:{globalPrivacyControl:privacy},crypto:{randomUUID:()=>String(++id)},performance:{now:()=>clock},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},HRAFEL_POSTHOG_CONFIG:cfg,fetch:(_u,o)=>{out.push(JSON.parse(o.body));return Promise.resolve({ok:true})},setInterval(f){ticks.push(f);return ticks.length-1},clearInterval(i){ticks[i]=null},addEventListener(k,v){listeners[k]=v}};
+ let clock=0,id=0,out=[],snapshot={phase:'menu'},ticks=[],options=null;
+ const w={location:{pathname:page,hostname:'kuzgungames.com.tr',protocol:'https:',search:qa?'?hrafel_qa=1':''},document:{hidden:false,hasFocus:()=>true,addEventListener(){}},navigator:{globalPrivacyControl:privacy},crypto:{randomUUID:()=>String(++id)},performance:{now:()=>clock},HRAFEL_POSTHOG_CONFIG:cfg,HrafelConsent:{create(o){options=o;return {yes:false,tick(){}}}},fetch:(_u,o)=>{out.push(JSON.parse(o.body));return Promise.resolve({ok:true})},setInterval(f){ticks.push(f);return ticks.length-1},clearInterval(i){ticks[i]=null},addEventListener(){}};
  vm.runInNewContext(src,{window:w,URLSearchParams});
  const api=w.HrafelGameSession;api.watch(()=>snapshot);
- return {api,out,dialog:nodes.find(n=>n.id==='hrafelSessionConsent'),button:nodes.find(n=>n.id==='hrafelSessionSettings'),step(s){clock+=100;snapshot=s;ticks.forEach(fn=>fn?.())},listeners};
+ return {api,out,answer:v=>options.change(v),available:()=>options.available(),step(s){clock+=100;snapshot=s;ticks.forEach(fn=>fn?.())}};
 }
 for(const game of GAMES) for(const lang of EN.has(game)?['tr','en']:['tr']){
  const page='/'+(lang==='en'?'en/':'')+game+'/';
  check('mock opt-in/out and route '+page,()=>{
   const x=mock(page,true);x.step(state(2));assert.equal(x.out.length,0);
-  x.dialog.querySelector('button').onclick();x.step({...state(2),active:false});assert.equal(x.out.length,0);
+  x.answer(true);x.step({...state(2),active:false});assert.equal(x.out.length,0);
   x.api.restart('next_room');x.step(state(2));assert.equal(x.out[0].properties.round,2);assert.equal(x.out[0].properties.environment,'test');assert.equal(x.out[0].properties.language,lang);assert.equal(x.out[0].properties.game_id,game);
   assert.equal(x.out[0].properties.start_reason,game==='fener-ve-poyraz'&&lang==='tr'?'next_room':undefined);assert.equal(x.out[0].properties.$process_person_profile,false);
   x.api.complete();assert.equal(x.out.at(-1).event,'kuzgun_game_complete');
-  x.button.onclick();x.step(state(3));assert.equal(x.out.length,2);
+  x.answer(false);x.step(state(3));assert.equal(x.out.length,2);
  });
 }
-check('GPC opt-out blocks capture',()=>{let x=mock('/fener-ve-poyraz/',true,true);assert(x.dialog.querySelector('button').disabled);x.step(state(2));assert.equal(x.out.length,0)});
-check('production separation and aggregate field',()=>{let x=mock('/fener-ve-poyraz/',false);x.dialog.querySelector('button').onclick();x.step(state(20));assert.equal(x.out[0].properties.environment,'production');assert.equal(x.out[0].properties.round,20)});
+check('GPC opt-out blocks capture',()=>{let x=mock('/fener-ve-poyraz/',true,true);assert.equal(x.available(),false);x.answer(true);x.step(state(2));assert.equal(x.out.length,0)});
+check('production separation and aggregate field',()=>{let x=mock('/fener-ve-poyraz/',false);x.answer(true);x.step(state(20));assert.equal(x.out[0].properties.environment,'production');assert.equal(x.out[0].properties.round,20)});
 check('real room-one deterministic input and actual next-button handler',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../../fener-ve-poyraz/index.html'),'utf8');
  const begin=html.indexOf('const rooms=['),endmark="if(typeof module!=='undefined')module.exports={fresh,tick,step,rooms};",end=html.indexOf(endmark);
