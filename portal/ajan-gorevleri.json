@@ -7,9 +7,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2026-12-30T10:32:20.354Z",
-      "not": "Online filtresi, rozetler, üç menü, ortak maç motoru, bağlı oyuncu ve gecikme göstergeleri.",
-      "sonraki": "Yayın onaylandı. Canlı istemci testleri ve fiziksel cihaz geri bildirimi."
+      "guncel": "2026-12-30T15:55:41.960Z",
+      "not": "Dört oyunlu lobi, Plaka Kapışması, bağlantı kurtarma ve davet. Yayın onaylandı.",
+      "sonraki": "Canlı oda, rövanş ve fiziksel cihaz doğrulaması."
     },
     {
       "id": "kg-fener-v13-1",
@@ -121,6 +121,15 @@
       "not": "5 format yeni stüdyo ekranında güncel 4 motorla çalışıyor; klasik ve solo rotalar korunuyor. 75 tam motor turu, 200 temalı dedektif oturumu ve arayüz bağlantı testi geçti.",
       "sonraki": "Gerçek masaüstü/mobil tarayıcı ve OBS görsel kabulü, HRAFEL OS eşitleme bekliyor. Main/yayın yok."
     },
-    {"id":"kg-qa-20261230","oyun":"portal","ajan":"Kuzgo 3","baslik":"HRAFEL QA · 49 rota ilk doğrulama","durum":"bitti","guncel":"2026-12-30T12:21:21Z","not":"9ab3897 adayında 147/147 kontrol geçti. Yayın ve cihaz kabulü ayrıdır.","sonraki":"Yeni rotalar ve sürümler için aynı denetimleri tekrarla. Ana dal koruması bekliyor."}
+    {
+      "id": "kg-qa-20261230",
+      "oyun": "portal",
+      "ajan": "Kuzgo 3",
+      "baslik": "HRAFEL QA · 49 rota ilk doğrulama",
+      "durum": "bitti",
+      "guncel": "2026-12-30T12:21:21Z",
+      "not": "9ab3897 adayında 147/147 kontrol geçti. Yayın ve cihaz kabulü ayrıdır.",
+      "sonraki": "Yeni rotalar ve sürümler için aynı denetimleri tekrarla. Ana dal koruması bekliyor."
+    }
   ]
 }
