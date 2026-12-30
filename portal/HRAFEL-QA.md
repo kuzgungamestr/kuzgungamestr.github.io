@@ -4,7 +4,7 @@ GitHub Actions içindeki quality işi yalnızca okur ve test eder. Canlıya dağ
 
 ## Kanıt
 
-Çalıştırma sayfasındaki hrafel-qa paketini açın. index.html yerel filtreleme sunar. summary.json sürüm, zaman, hatalar ve profil bazlı sonuçlar içerir. Saklama süresi beş gündür. PR koşusunda ilk ebeveyn ana dalı temsil eder. WebKit ekran görüntülerinde piksel başına renk kanallarından en az birinde 32 birimi aşan değişimler sayılır. Yüzde 5 fark inceleme işaretidir. Animasyon ve içerik değişikliği de bu eşiği aşabilir. Mobil genişlikler 390 ve 412, masaüstü 1366 pikseldir. Android etiketi Chromium mobil emülasyonudur.
+Çalıştırma sayfasındaki hrafel-qa paketini açın. index.html yerel filtreleme sunar. summary.json sürüm, zaman, hatalar ve profil bazlı sonuçlar içerir. Saklama süresi beş gündür. PR koşusunda ilk ebeveyn ana dalı temsil eder. Üç profilin ekran görüntülerinde piksel başına renk kanallarından en az birinde 32 birimi aşan değişimler sayılır. Yüzde 5 fark inceleme işaretidir. Animasyon ve içerik değişikliği de bu eşiği aşabilir. Mobil genişlikler 390 ve 412, masaüstü 1366 pikseldir. Android etiketi Chromium mobil emülasyonudur.
 
 ## Sınırlar
 
@@ -15,6 +15,16 @@ Oyun betikleri yalnızca Dolmuş ana sayfası, Fener ana sayfası ve Mangala onl
 ## Yayın
 
 Ana dalda PR ve güncel aday için GitHub Actions kaynaklı quality kontrolü zorunlu olmalıdır. Yöneticinin etkin kuralı doğrulaması gerekir. Test sonucu yayın onayı vermez. Batuhan kararından önce cihazda uzun basma, kopyalama, ses, gerçek bağlantı ve oynanış ayrıca incelenir. HRAFEL OS görevine aday SHA, koşu bağlantısı ve açık bulgular kaydedilir. Bu iş akışında OS erişim anahtarı ya da otomatik onay yoktur.
+
+## İkinci aşama
+
+Üç profili de aynı test koduyla önce ilk ebeveynde, sonra adayda çalıştırın. İlk turda GITHUB_SHA referans SHA, QA_OUT qa-before, QA_ROOT referans dizinidir. İkinci turda GITHUB_SHA aday SHA, QA_BASE ilk ebeveyn SHA olmalıdır. Yanlış referans SHA veya karşılaştırmasız profil hata verir. Yeni rota için referans yoksa inceleme işareti çıkar.
+
+Dolmuş hızlanırken 64 × 36 örnekte en az 12 pikselin değişmesi gerekir. Fener ve Poyraz'da genel görünüm ve efekt düğmeleri iki yönde sınanır. Web Audio çıkışına paralel ölçümde 0,0001 üstü tepe aranır. Sessizlik inceleme uyarısıdır. Bu ölçüm hoparlörü, doğru sesi veya görsel kaliteyi doğrulamaz. Bozuk düğme, sabit kare, sessiz ve sesli örnekler qa-signals.test.cjs ile ayrıştırılır.
+
+Yükleme en az %50 ve 250 ms birlikte artarsa rapor işaretler. p95, aynı profilde yükleme süresi alınan rotaların 95. yüzdeliğidir. Tek koşu karşılaştırmasıdır. Hata olursa Actions açıklaması koşu bağlantısını gösterir. Dış mesaj gönderilmez.
+
+Paketin hrafel-os.json dosyası hrafel-qa/v2 şemasıyla aday ve referans SHA, koşu kimliği, geçiş sayıları, sorun ve profil özetlerini taşır. OS tarafında salt okunur içe aktarma ayrıca gerekir. Eksik paket, başarısız adım veya uyuşmayan SHA başarı sayılmaz. Sonuç için Actions işinin nihai durumunu kontrol edin.
 
 ## Yerel çalıştırma
 
