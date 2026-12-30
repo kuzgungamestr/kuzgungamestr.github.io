@@ -129,3 +129,4 @@ label input{display:block;width:100%;color:#fff;margin:4px 0 10px;box-sizing:bor
 #station:before{content:attr(data-band) " ";display:block;font-size:11px}
 #settings #fmName{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 #settings #fmToggle{white-space:normal;line-height:1.2}
+.ders #hint:not(:empty){background:linear-gradient(#ffdc66,#ffbb30);color:var(--ink);font:400 clamp(17px,5vw,22px)/1.25 'Paytone One',sans-serif;padding:10px 18px;box-shadow:0 4px #ad5a1a}

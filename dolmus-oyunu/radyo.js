@@ -6,9 +6,11 @@ window.AnkaraFM=(()=>{
  const folk=[['Bozkır Esintisi','bozkir'],['Yayla Yolu','yayla']];
  const labels={fm:'06 FM',ankara:'Ankara',halk:'Türk Halk Müziği',local:'Müziğim'};
  const buttons={fm:'chFM',ankara:'chAnkara',halk:'chHalk',local:'chLocal'};
+ // Müzik açık başlar. Sitede müziği kapatmış oyuncunun seçimi burada da geçerli.
+ const choice=read('kuzgun-portal-music-v1'),musicOn=!(choice.v===2&&choice.enabled===false);
  let band='fm',tracks=bank,personal=[],note='',timer=null;
  const timed=()=>band==='ankara'||band==='halk';
- let index=Number.isInteger(old.index)&&tracks[old.index]?old.index:0,on=!!old.on,rotation=old.rotation||0,
+ let index=Number.isInteger(old.index)&&tracks[old.index]?old.index:0,on=old.on??musicOn,rotation=old.rotation||0,
  preview=false,active=false,loaded=-1,error=false,token=0,local=false,voices=old.voices!==false,level=old.level??.45;
  const baseFav=new Set(old.fav||[]),ownFav=new Set();let fav=baseFav;
  let fmIndex=index,fmRotation=rotation,ownIndex=0,ownRotation=0;

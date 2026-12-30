@@ -37,6 +37,15 @@ const scenarios = {
     await hit('#reset');
     await visible('#play');
     await p.waitForFunction(()=>document.querySelector('#speed').textContent==='0');
+    // Yeni oyuncu yalnız gaza basar: Kuzgo'nun yardımıyla ilk yolcu yarım dakikadan önce binmeli.
+    const begin=Date.now();
+    await p.keyboard.down('w');
+    await p.waitForSelector('[data-key=door].focus',{timeout:25000});
+    await p.keyboard.up('w');
+    await p.keyboard.press('e',{delay:120});
+    await p.waitForFunction(()=>Number(document.querySelector('#stat').textContent.split('/')[0])>0,null,{timeout:9000});
+    row.firstRider=Date.now()-begin;
+    assert(row.firstRider<30000,'First rider took '+row.firstRider+' ms');
     row.drive = true;
   },
   'fener-ve-poyraz/index.html': async (p, hit, row) => {

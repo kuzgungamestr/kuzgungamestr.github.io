@@ -12,7 +12,7 @@ MaviSes:{hiss(){},stop(){},run(){}},addEventListener:(k,f)=>events[k]=f,requestA
 vm.runInNewContext(fs.readFileSync(__dirname+'/mahalle.js','utf8'),ctx);
 function key(k,on){events[on?'keydown':'keyup']({code:'Key'+k,preventDefault(){}})}
 function advance(n){while(n--)frame(now+=1000/60)}
-advance(1);el('go').onclick();key('D',true);advance(100);assert.equal(state.lane,.35);
+advance(1);el('go').onclick();key('D',true);advance(100);assert(state.lane>=.65&&state.speed>0,'Derste yalnız sağ düğmesi de dolmuşu yürütür');
 key('W',true);advance(900);assert.equal(state.speed,0);assert(M.road(state).can);assert.equal(state.index,0);
 console.log('Ders duruşu',M.road(state).delta.toFixed(2),'m');
 key('W',false);key('D',false);
