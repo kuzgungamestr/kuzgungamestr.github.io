@@ -24,3 +24,30 @@ for(let rule of ['penalty','post','double','volley','head']){
  }
  console.log(rule,'PASS')
 }
+assert.deepEqual(s.shots,[0,0],'Pas şut sayılmamalı')
+function startTest(team=false){
+ const m=E.fresh({team,duo:true,bird:false})
+ Object.assign(m,{phase:'play',party:true})
+ Object.assign(m.b,{x:m.p[0].x+62,y:32})
+ return m
+}
+let play=startTest(true)
+play.b.x=play.p[0].x+110
+E.tick(play,[{pass:true,shoot:true}])
+play.b.x=play.p[0].x+64
+E.tick(play,[{}])
+assert.equal(play.b.kind,'Pas')
+assert.equal(play.shots[0],0)
+play=startTest()
+E.tick(play,[{axis:-1,shoot:true}])
+assert.equal(play.b.kind,'Sektirme')
+play=startTest()
+play.p[0].lastDir=1
+E.tick(play,[{axis:-1}])
+assert.equal(play.b.kind,'Çalım')
+play=startTest()
+Object.assign(play.p[0],{x:115})
+Object.assign(play.b,{x:259,v:-550})
+E.tick(play,[{jump:true}])
+assert(play.p[0].dive>0)
+console.log('Gecikmeli pas, şut sayacı, sektirme, çalım ve kaleci refleksi PASS')

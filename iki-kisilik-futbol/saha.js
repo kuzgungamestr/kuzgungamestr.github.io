@@ -21,6 +21,7 @@ function boy(p,t,win,portrait,kit,team){
  let crouch=p.land*45,dy=crouch+(air?0:Math.abs(step)*-4),lean=(p.v*p.d/322)*7-k*7;
  if(k>.15&&air){c.translate(0,-51);c.rotate(-.64*k);c.translate(0,51)}
  if(p.flip&&!reduce){c.translate(0,-70);c.rotate((.28-p.flip)*tau/.28);c.translate(0,70)}
+ if(p.dive&&!reduce){c.translate(0,-49);c.rotate(.76*Math.sin(Math.PI*p.dive/.24));c.translate(0,49)}
  if(p.slide)c.scale(1.15,.7);
  function leg(front){
   let u=front?1:-1,r=front?k:0,footX=10*u+step*u*23+(air?u*11:0)+r*38,footY=-10-(air?(front?18:6):Math.max(0,step*u)*11)-r*40,kn=footX*.54+7+(air?9:0);
