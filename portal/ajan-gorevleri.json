@@ -106,10 +106,10 @@
       "oyun": "yayinci-oyunlari",
       "ajan": "Kuzgo 3",
       "baslik": "Yayıncı Odası — güncel portal tasarımı",
-      "durum": "test",
-      "guncel": "2026-12-30T05:56:47.003Z",
-      "not": "Güncel ortak portal stili, kapaklar ve beş yayın formatı uyarlaması adayda; statik yayın odası testi geçti.",
-      "sonraki": "Tarayıcı/fiziksel ekran QA ve kullanıcı incelemesi. HRAFEL OS eşitleme bekliyor."
+      "durum": "yapimda",
+      "guncel": "2026-12-30T06:01:40.483Z",
+      "not": "Kullanıcı kapsamı netleştirdi: mevcut 5 format, güncel 4 oyun motoru ve özgün yayın stüdyosu; yeni oyunlar sonra.",
+      "sonraki": "Güncel motorlar ile yayıncı seçim/onay akışı; klasik bağlantıları koru, test et."
     }
   ]
 }
