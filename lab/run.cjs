@@ -66,6 +66,33 @@ const son=async(...p)=>{for(const x of p){await x.click('#leave',{timeout:1500})
   ok('telsize gecti',await bekle(a,()=>KsDurum().sesHal==='telsiz',45000)&&await bekle(b,()=>KsDurum().sesHal==='telsiz',20000));for(const p of [a,b])await p.click('[aria-label=Kapat]').catch(()=>{});await a.kare('40-telsiz');
   await a.click('#ks-mik');await a.waitForTimeout(1500);await a.kare('41-telsiz');const k=await a.locator('#ks-mik').boundingBox();await a.mouse.move(k.x+k.width/2,k.y+20);await a.mouse.down();await a.waitForTimeout(2500);await a.kare('42-kayit');await a.mouse.up();
   ok('telsiz geldi',await bekle(b,()=>window.__tel>20000));console.log('ornek',await b.evaluate(()=>window.__tel));await b.kare('43-telsizgeldi');await son(a,b)}),
+ adim('okey',async()=>{
+  const p=[];for(const n of 'ABCD')p.push(await ac(t,n));const [a,b,c,d]=p;await oda(a,b,'satranc').catch(()=>{});await a.click('#leave').catch(()=>{});await a.waitForTimeout(500);
+  await a.goto(O+'/online/?oyun=okey');await a.fill('#name','Masa A');await a.click('#create');await a.waitForSelector('.code',{timeout:20000});const kod=(await a.textContent('.code')).trim();
+  for(const [x,n] of [[b,'Masa B'],[c,'Masa C'],[d,'Masa D']]){await x.goto(O+'/online/#'+kod);await x.fill('#name',n);await x.click('#join button');await x.waitForTimeout(900)}
+  ok('okey dort kisi',await bekle(a,()=>KsDurum?.().bilgi&&/4\/4/.test(document.getElementById('game').textContent)));
+  for(const x of p){await x.evaluate(()=>{localStorage['ks.yas']='15';addEventListener('ks-telsiz',e=>window.__tel=e.detail.n)});await x.context().grantPermissions(['microphone'],{origin:O})}
+  for(const x of [a,b,c]){await x.waitForTimeout(400);await x.click('#ks-soz');await x.click('text=Yazış');await x.click('.ks-ikili .ks-altin')}
+  await a.waitForSelector('#ks-yaz input');await a.fill('#ks-yaz input','Herkese selam');await a.press('#ks-yaz input','Enter');
+  ok('okey yazi acana gitti',await bekle(b,()=>/Herkese selam/.test(document.getElementById('ks-liste')?.textContent||''))&&await bekle(c,()=>/Herkese selam/.test(document.getElementById('ks-liste')?.textContent||'')));await c.kare('60-okey');ok('okey yazi acmayana gitmedi',(await d.evaluate(()=>KsDurum().satir))===0);
+  for(const x of [a,b]){await x.click('[aria-label=Kapat]');await x.click('#ks-mik');await x.click('.ks-ikili .ks-altin');await x.waitForTimeout(500);await x.click('[aria-label=Kapat]').catch(()=>{})}
+  ok('okey telsiz',await bekle(a,()=>KsDurum().sesHal==='telsiz'));await a.click('#ks-mik');await a.waitForTimeout(1200);const k=await a.locator('#ks-mik').boundingBox();await a.mouse.move(k.x+k.width/2,k.y+20);await a.mouse.down();await a.waitForTimeout(1800);await a.mouse.up();ok('okey telsiz geldi',await bekle(b,()=>window.__tel>9000));
+  await a.kare('61-okey');for(const x of p)await x.context().close()}),
+ adim('kucuk yas + yenileme + yorgun',async()=>{
+  const [a,b]=await cift(t,'tavla');await bekle(a,()=>!document.getElementById('ks')?.hidden);await bekle(b,()=>!document.getElementById('ks')?.hidden);
+  await a.click('#ks-soz');await a.click('text=Yazış');await a.click('text=14 ve altı');await a.waitForTimeout(500);ok('14 altinda mikrofon yok',await a.locator('#ks-mik').isHidden());await a.click('#ks-soz');ok('14 altinda yazi yok',!/Yazış/.test(await a.textContent('#ks-panel')));await a.click('[aria-label=Kapat]');
+  await b.click('#ks-soz');await b.click('text=Yazış');await b.click('text=15 ve üstü');await b.click('.ks-ikili .ks-altin');await a.waitForTimeout(1500);ok('kucuk yasa istek gosterilmez',await a.locator('#ks-istek').count()===0);await b.kare('62-bekler');await b.click('[aria-label=Kapat]');
+  await b.reload();ok('yenileyince geri geldi',await bekle(b,()=>window.KsDurum&&!document.getElementById('ks')?.hidden,25000));await b.waitForTimeout(1200);
+  await b.click('#ks-soz');await b.click('text=İyi oyunlar!');ok('yenileme sonrasi soz',await bekle(a,()=>/İyi oyunlar/.test(document.getElementById('ks-sahne').textContent)));
+  for(let i=0;i<8;i++){await a.click('#ks-soz');await a.click('.ks-tepki button >> nth=0',{timeout:2000}).catch(()=>{});await a.waitForTimeout(150)}ok('kuzgo yoruldu',await bekle(a,()=>/kanadım yoruldu/.test(document.getElementById('ks-sahne').textContent)));await a.kare('63-yorgun');
+  await basla(a,b);await a.waitForTimeout(3000);await a.kare('64-tavla');await son(a,b)}),
+ adim('ses yenileme + safari motoru',async()=>{
+  const [a,b]=await cift(t,'plaka');for(const p of [a,b]){await p.context().grantPermissions(['microphone'],{origin:O});await p.evaluate(()=>{localStorage['ks.yas']='15'});await bekle(p,()=>!document.getElementById('ks')?.hidden);await p.click('#ks-mik');await p.click('.ks-ikili .ks-altin')}
+  ok('ses bagli',await bekle(a,()=>KsDurum().pc==='connected',25000));await b.reload();ok('b yenileyince ses geri geldi',await bekle(b,()=>window.KsDurum?.().pc==='connected',40000));await b.click('#ks-mik');ok('yeniden konusuyor',await bekle(a,()=>KsDurum().karsiMik,8000));
+  await a.click('#ks-soz').catch(()=>{});await a.click('[aria-label^=Oyuncular]');await a.click('text=Engelle');await a.waitForTimeout(2500);ok('engelde ses kesildi',(await D(b)).pc===null&&!(await D(b)).mik);console.log(JSON.stringify(await D(b)));await son(a,b);
+  const x=await ac(t,'A'),y=await ac(w,'B');await oda(x,y,'plaka');for(const p of [x,y]){await p.evaluate(()=>{localStorage['ks.yas']='15'});await bekle(p,()=>!document.getElementById('ks')?.hidden);await p.click('#ks-mik');await p.click('.ks-ikili .ks-altin')}
+  ok('chrome-safari motoru ses hatti',await bekle(x,()=>KsDurum().pc==='connected',30000));console.log(JSON.stringify([await D(x),await D(y)]));await son(x,y)}),
+ adim('dar yatay',async()=>{const [a,b]=await cift(t,'mac',{en:740,boy:360});await basla(a,b);await a.waitForTimeout(1500);await a.click('#ks-soz');await a.waitForTimeout(400);await a.kare('65-yatay');await a.click('.ks-tepcay');await b.waitForTimeout(1300);await b.kare('66-yatay');await son(a,b)}),
  adim('webkit',async()=>{
   const [a,b]=await cift(w,'tavla');ok('wk cubuk',await bekle(a,()=>!document.getElementById('ks')?.hidden));await bekle(b,()=>!document.getElementById('ks')?.hidden);await a.click('#ks-soz');await a.waitForTimeout(500);await a.kare('50-wk');await a.click('text=Düşeş gel!');ok('wk soz',await bekle(b,()=>/Düşeş/.test(document.querySelector('.ks-soz')?.textContent||'')));await b.kare('51-wk');console.log('wk rtc',await a.evaluate(()=>typeof RTCPeerConnection));await son(a,b)})
  ]);
