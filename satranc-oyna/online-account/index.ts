@@ -1,4 +1,5 @@
 import {createAccountHandler} from './edge.mjs';
+import {autoAdmission} from './admission.mjs';
 const url=Deno.env.get('SUPABASE_URL');
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 const anon=Deno.env.get('SUPABASE_ANON_KEY');
@@ -15,6 +16,6 @@ const verifyUser=async(jwt:string)=>{
 };
 // Candidate remains closed until exact authorized origin and verified release gates are set.
 const origins:string[]=[];
-// Private QA is closed to arbitrary authenticated identities. Only explicit approved user IDs may play.
-const allowUser=async(id:string)=>await rpc('kuzgun_chess_account_allowed_v1',{p_user_id:id})===true;
+// Existing QA allowlist preserved. Auto-admission is bounded and default-off.
+const allowUser=autoAdmission(rpc);
 Deno.serve(createAccountHandler({rpc,verifyUser,allowedOrigins:origins,allowUser}));
