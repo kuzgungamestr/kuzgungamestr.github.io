@@ -265,7 +265,7 @@ function listele(){
  const l=document.getElementById('ks-liste');if(!l)return;l.replaceChildren();
  if(!ikili('text'))l.append(el('p','ks-bilgi',karsiSayi()>1?'Diğerlerinin de açması bekleniyor.':'Açtın. '+ad(digeri())+' da açınca yazışırsınız.'));
  else if(!satirlar.length)l.append(el('p','ks-bilgi','İlk sözü sen yaz.'));
- for(const m of satirlar){const p=el('p',m.s===bilgi.seat?'ks-ben':'');if(oda.players.length>2&&m.s!==bilgi.seat)p.append(el('b','',ad(m.s)));p.append(document.createTextNode(m.x));if(m.bekle)p.style.opacity=.6;l.append(p);if(m.not)l.append(el('p','ks-bilgi',m.not))}
+ for(const m of satirlar){const p=el('p',m.s===bilgi.seat?'ks-ben':'');if(oda.players.length>2&&m.s!==bilgi.seat)p.append(el('b','',ad(m.s)));p.append(document.createTextNode(m.x));if(m.bekle||m.not)p.style.opacity=.55;l.append(p);if(m.not)l.append(el('p','ks-bilgi',m.not))}
  l.parentNode.scrollTop=1e6
 }
 const digeri=()=>oda.players.findIndex((_,j)=>j!==bilgi.seat),karsiSayi=()=>oda.players.length-1;
@@ -294,7 +294,7 @@ async function engelle(j){
 }
 const govdeTemiz=()=>{const g=panel.querySelector('.ks-govde');g.replaceChildren();panel.querySelector('#ks-yaz')?.remove();return g};
 function sikayet(j){
- const g=govdeTemiz(),d=el('div','ks-sor');d.append(el('h2','',ad(j)+' için şikayet'),el('p','','Sana yazdığı son mesajlar da bize gelir ve 30 gün saklanır. Karşı tarafa haber gitmez.'));
+ const g=govdeTemiz(),d=el('div','ks-sor');d.append(el('h2','',ad(j)+' için şikayet'),el('p','',ACIK.yazi?'Sana yazdığı son mesajlar da bize gelir ve 30 gün saklanır. Karşı tarafa haber gitmez.':'Şikayet bize gelir ve 30 gün saklanır. Karşı tarafa haber gitmez.'));
  const n=el('div','ks-neden');
  for(const [k,t] of NEDEN)n.append(dugme(t,async()=>{
   const r=await iste('sikayet',{seat:j,neden:k,satir:satirlar.filter(x=>x.s===j&&x.sig).slice(-10).map(({x,at,sig})=>({x,at,sig}))});

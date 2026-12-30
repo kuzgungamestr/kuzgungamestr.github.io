@@ -6,7 +6,7 @@
 #ks[hidden],#ks [hidden]{display:none!important}
 #ks button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #ks button:focus-visible,#ks input:focus-visible{outline:3px solid #82ffe2;outline-offset:2px}
-body.ks-var:not(.stage) main{padding-bottom:124px}
+body:not(.stage):has(#ks:not([hidden])) main{padding-bottom:124px}
 /* alt cubuk */
 #ks-cubuk{position:fixed;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px;border-radius:32px;background:#0c1630e8;border:1px solid #4a6390;box-shadow:0 10px 26px #050a1a8c}
 #ks-cubuk button{position:relative;height:50px;border-radius:26px;display:flex;align-items:center;justify-content:center;padding:0;background:#2c4069;transition:transform .12s}
@@ -22,6 +22,7 @@ body.ks-var:not(.stage) main{padding-bottom:124px}
 #ks-mik[data-hal=bagla]{color:var(--al)}
 #ks-mik[data-hal=telsiz]{width:auto!important;padding:0 16px 0 12px!important;gap:8px;touch-action:none!important}
 #ks-mik[data-hal=kayit]{width:auto!important;padding:0 16px 0 12px!important;gap:8px;background:#e2493f;color:#fff;touch-action:none!important}
+@media(max-width:480px){#ks-cubuk:has(#ks-mik[data-hal=telsiz],#ks-mik[data-hal=kayit]) #ks-soz{padding:0!important;width:50px}#ks-cubuk:has(#ks-mik[data-hal=telsiz],#ks-mik[data-hal=kayit]) #ks-soz>span:not(.ks-nokta){display:none}}
 #ks-mik .ks-kapali{display:none}#ks-mik:not([data-hal=acik],[data-hal=kayit],[data-hal=telsiz]) .ks-kapali{display:inline}
 .ks-nokta{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#e2493f;color:#fff;font:800 12px/21px system-ui;text-align:center}
 #ks-soz.ks-yorgun{filter:grayscale(.8)}
@@ -91,7 +92,7 @@ body.ks-var:not(.stage) main{padding-bottom:124px}
 .stage #ks-ses{left:auto;right:58px;bottom:auto;top:50%;translate:0 0}
 .ks-dalga{display:flex;gap:2px;align-items:center;height:16px}.ks-dalga i{width:3px;height:4px;border-radius:2px;background:#5fe0a6;transition:height .1s}
 @media(min-width:700px){.ks-sozler{grid-template-columns:repeat(3,1fr)}#ks-panel{bottom:14px;border-radius:26px}}
-@media(max-height:480px){.ks-var.stage #health{display:none}.stage #ks-cubuk{top:26%}#ks-panel{max-height:88dvh;width:min(100%,680px)}.ks-sozler{grid-template-columns:repeat(4,1fr)}.ks-sozler button{min-height:44px;font-size:14px}.ks-soz{top:calc(8px + env(safe-area-inset-top))}.stage .ks-soz{top:calc(56px + env(safe-area-inset-top))}.stage #ks-bardak{bottom:70px;left:40%}}
+@media(max-height:480px){body.stage:has(#ks:not([hidden])) #health{display:none}.stage #ks-cubuk{top:26%}#ks-panel{max-height:88dvh;width:min(100%,680px)}.ks-sozler{grid-template-columns:repeat(4,1fr)}.ks-sozler button{min-height:44px;font-size:14px}.ks-soz{top:calc(8px + env(safe-area-inset-top))}.stage .ks-soz{top:calc(56px + env(safe-area-inset-top))}.stage #ks-bardak{bottom:70px;left:40%}}
 @media(prefers-reduced-motion:reduce){#ks *{animation-duration:.01s!important}.ks-buhar path{opacity:.5}}
 .stage #ks #ks-panel{max-height:min(56dvh,430px)}
 @media(max-height:480px){.stage #ks #ks-panel{max-height:88dvh}}
