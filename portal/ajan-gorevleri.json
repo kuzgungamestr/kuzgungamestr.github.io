@@ -280,6 +280,16 @@
       "guncel": "2026-12-30T22:56:06Z",
       "not": "Batuhan onayladı. İlk iki durakta Kuzgo yardım eder, fren uyarısı yeni oyuncuya erken gelir, 3,7 MB radyo yedeği açılışı bekletmez, müzik açık başlar. Motor ve çizim değişmedi.",
       "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
+    },
+    {
+      "id": "kg-online-sohbet",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Online odalarda sohbet",
+      "durum": "test",
+      "guncel": "2026-12-30T23:24:18Z",
+      "not": "Hazır söz, tepki ve çay geliyor; oyun sunucusuna dokunmaz. Codex: Fener odası açılmıyordu, stage.html'e yeni sayfa izi eklendi. Fener sayfası değişince iz de değişmeli.",
+      "sonraki": "Arkadaş odasında yazışma, sonra mikrofon. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
     }
   ]
 }
