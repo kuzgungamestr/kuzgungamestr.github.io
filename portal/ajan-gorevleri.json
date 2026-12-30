@@ -130,6 +130,126 @@
       "guncel": "2026-12-30T12:21:21Z",
       "not": "9ab3897 adayında 147/147 kontrol geçti. Yayın ve cihaz kabulü ayrıdır.",
       "sonraki": "Yeni rotalar ve sürümler için aynı denetimleri tekrarla. Ana dal koruması bekliyor."
+    },
+    {
+      "id": "kg-talep-20261230-01",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 01 · Arama ve oyun ölçümü",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Önce mevcut teknik SEO işiyle eşleştir. Oyun sayfalarında Google görünürlüğü ve ilk tur tamamlama ayrı ölçülsün.",
+      "sonraki": "20 oyun adresini kontrol et. İki 28 günlük dönem için sayfa, cihaz, gösterim, tıklama ve izinli oyun ölçümlerini ayır."
+    },
+    {
+      "id": "kg-talep-20261230-02",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 02 · İki kişilik oyunlar",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Fener ve Poyraz, Mahalle Maçı, Mangala, Tavla ve Satranç için aynı cihaz ve çevrim içi seçeneklerini ayır.",
+      "sonraki": "Tek kalıcı kategori belirle. Beş gerçek oyun bağlantısını mobil ve bilgisayarda dene. Çevrim içi modu iki cihazla doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-03",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 03 · Mahalle Dolmuşu arama sayfası",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Ankara minibüsü, yolcu alma ve para üstünü aynı oyun adresinde anlat. Yenileme çalışmasının sahibini koru.",
+      "sonraki": "Mevcut teste bağla. Tek başlık ve açıklama taslağı hazırla. Telefonda ve bilgisayarda ilk durağı doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-04",
+      "oyun": "mangala-oyna",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 04 · Mangala ilk hamle ve arama",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Mevcut kuralları ve öğretici çalışmasını kullan. Son taşı hazineye düşürerek ikinci hamleyi öğret.",
+      "sonraki": "Öğretici sahibine bağla. Kural anlatımından örnek hamleye ve kolay maça geçişi iki ekran boyutunda doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-05",
+      "oyun": "isim-sehir",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 05 · İsim Şehir",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "İlk yeni oyun. Tek kişi beklemeden başlasın. Türkçe harfleri ve itiraz edilen cevapları açıklamalı değerlendir.",
+      "sonraki": "Önce bir oynanabilir tur ve 100 cevaplık doğrulama seti hazırla. Ardından arkadaş odasını dene."
+    },
+    {
+      "id": "kg-talep-20261230-06",
+      "oyun": "isim-sehir",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 06 · İsim Şehir arkadaş odası",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Aynı projeye 2–4 kişilik davetli oyun ekle. Ayrı kategori için yeterli oyun birikmesini bekle.",
+      "sonraki": "Tek kişilik tur kabulünden sonra 2, 3 ve 4 kişilik odalarda katılma, kopma ve puan eşitliğini dene."
+    },
+    {
+      "id": "kg-talep-20261230-07",
+      "oyun": "kedi-kuyrugu",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 07 · Klasik Yılan denemesi",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Kedi Kuyruğu için ayrı klasik modu değerlendir. Kedi toplama deneyimini ve kayıtları koru.",
+      "sonraki": "Sürekli hareket, uzama, çarpışma ve yeniden oynama testlerini geçir. Klasik mod hazır olmadan başlığı değiştirme."
+    },
+    {
+      "id": "kg-talep-20261230-08",
+      "oyun": "sudoku",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 08 · Günlük Sudoku",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Günlük Türkçe bulmaca, üç zorluk ve nedenini anlatan ipucu. Genel aramada güçlü rakipler var.",
+      "sonraki": "Her seviyeden 30 bulmacayı bağımsız çözücüyle kontrol et. Kaydet ve devam et akışını dene."
+    },
+    {
+      "id": "kg-talep-20261230-09",
+      "oyun": "batak",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 09 · Öğreticili Batak",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "İlk sürümde tek kural seti, üç bilgisayar rakibi ve örnek el. Gerçek para ve bahis yok.",
+      "sonraki": "Kural setini yaz. 100 örnek elde sıra, renge uyma ve puan toplamlarını doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-10",
+      "oyun": "kisa-gerilim",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 10 · Kısa Türkçe gerilim",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Web için bağımsız kısa gerilim denemesi. Mevcut büyük korku projesinden içerik taşınmayacak.",
+      "sonraki": "Tek sahne, iki seçim, iki son kur. Sessiz telefonda ve bilgisayarda her iki sona ulaşılabildiğini göster."
+    },
+    {
+      "id": "kg-talep-20261230-11",
+      "oyun": "antik-kartlar",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 11 · Solitaire tür uyumu",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Dot sırasındaki Antik Kartlar fikriyle klasik tek kişilik kart oyununun farkını incele. İkinci üretim işi açma.",
+      "sonraki": "Klasik kurallar ile planlanan oyunu karşılaştır. Farklıysa tek sorguya iki oyunu bağlama."
+    },
+    {
+      "id": "kg-talep-20261230-12",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 12 · Dört haftalık SEO kontrolü",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Yayına alınan değişiklikleri yeniden taramadan sonra değerlendir. Arama hacmi, ziyaret ve oynama sayısı ayrı kalsın.",
+      "sonraki": "Yayın günlerini kaydet. Her sayfada önceki ve sonraki 28 günü karşılaştır. Veri yetersizse karar verme."
     }
   ]
 }
