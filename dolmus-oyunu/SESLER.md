@@ -32,14 +32,13 @@ Doğrudan kaynak sayfaları 29 Aralık 2026'da CC0 olduğuna dair yeniden okundu
 
 **Eksik:** Tam Ankara dolmuşunun kendi pnömatik kapı donanımına ait ses kaydı kesinleşmedi; #409230 gerçek otobüs kapısı kaydıdır, basınç mekanizmasının fiziksel modeli belirtilmemiştir. Kapanışa mevcut gerçek banka kaydı kullanıldı. Kulakla son miks ve fiziksel iPhone Safari kabulü henüz yapılmadı; ölçüm bunların yerine geçmez.
 
-## V6 · 06 FM · 30 Aralık 2026
+## V8 · Radyo
 
-Sürüş başlayınca oyuncu etkileşimiyle tek bir ses oynatıcı çalışır. Mola, görünürlük kaybı ve sefer sonu radyoyu durdurur. Ortak portal müziği bu oyunda devre dışıdır. Efektler V5.1 bankasından gelir. Radyo ayarları ve son parça ankara-fm-6 altında saklanır.
+Ayarlar’da bir kanal seçerek hem önizlemeyi hem sefer radyosunu aç. Sürüşte FM kanalları dolaşır. Parça adına dokunarak sesi açıp kapatabilirsin. İlk açılışta radyo kapalıdır.
 
-Özgün enstrümantal Ankara süiti oyun için Sound ile üretildi. Bölümler sessizlik aralarından ayrılıp kısaca yumuşatıldı. 44,1 kHz stereo MP3, 96 kb/sn, hedef −21 LUFS.
-
-| Parça | Dosya | Süre |
-|---|---|---|
-| Ulus Oyun Havası | radyo/ulus.mp3 | 46,1 sn |
-| Seğmenler Akşamı | radyo/segmenler.mp3 | 18,8 sn |
-| Gece Yokuşu | radyo/yokus.mp3 | 35,6 sn |
+- 06 FM çevrimdışı çalar. Üç kayıt Mamak Yokuşu (36 sn), Akdere Düğünü (38 sn) ve Kale Akşamı (40 sn).
+- Ankara Oyun Havası aynı üç kaydı cihaz saatine göre sırayla çalar. Türk Halk Müziği kanalında Bozkır Esintisi (46 sn) ve Yayla Yolu (50 sn) döner. Beş kayıt da yapay zekâyla üretilmiş özgün enstrümantal demodur.
+- Site kaynaklarında saatli kanallar MP3 dosyalarını oyunun sunucusundan alır. Tek HTML’de hepsi gömülüdür. Tarayıcı çevrimdışı bildirimi verir, kayıt açılamaz veya yükleme 7 saniye takılırsa 06 FM devreye girer. Bağlantı döndüğünde istediğin kanalı yeniden seç.
+- Radyo Seymen ve TRT Türkü bağlantıları ayrı sekme açar. Bu harici yayınlar oyuna aktarılmaz. Oyun bu sekmelerdeki sesi veya kesintiyi yönetemez.
+- Müziğim için cihazdan bir veya daha fazla ses dosyası seç. Tekrar seçim listeyi değiştirir. Parça adları ve dosyalar sunucuya gönderilmez. Sekme yenilenince kişisel liste silinir.
+- WebKit ile 320×568 boyutunda Mamak seferinde çevrimdışı geçiş ve kişisel liste kontrol edildi. test/drop.cjs ses hatasını ve zaman aşımını taklit eder. Fiziksel iPhone doğrulaması yapılmadı.

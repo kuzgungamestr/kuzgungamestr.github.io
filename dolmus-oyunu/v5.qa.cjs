@@ -30,7 +30,7 @@ const els={},el=k=>els[k]??={style:{},classList:{toggle(k,v){this[k]=v}},hidden:
 let clock=0,frame;
 const ctx={DolmusAday:M,location:{protocol:'file:',hash:''},matchMedia:()=>({matches:false}),window:{},
  document:{getElementById:el,querySelector:el,querySelectorAll:q=>q==='#paints button'?[el('a'),el('b'),el('c')]:[],createElement:()=>({append(){}}),addEventListener(){}},
- localStorage:{getItem:k=>k.endsWith(savedV7?'v7':'v5')?JSON.stringify(store):null,setItem:(k,v)=>{assert(k.endsWith("v7"));savedV7=true;store=JSON.parse(v)}},
+ localStorage:{getItem:k=>k.endsWith(savedV7?'v8':'v5')?JSON.stringify(store):null,setItem:(k,v)=>{assert(k.endsWith("v8"));savedV7=true;store=JSON.parse(v)}},
  MaviSes:{hiss(){},stop(){},run(){}},mahalle:()=>s=>last=s,addEventListener(){},requestAnimationFrame:f=>frame=f};
 const load=()=>vm.runInNewContext(fs.readFileSync(__dirname+'/mahalle.js','utf8'),ctx);
 load();el('routes').onclick();assert(el('list').children[5].disabled);
