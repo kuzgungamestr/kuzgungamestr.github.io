@@ -6,7 +6,7 @@
   }));
   const html=files[0].replaceAll('\r\n','\n');
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html))),x=>x.toString(16).padStart(2,'0')).join('');
-  if(!['f80f304c42235d2068ea88316e7360d0798822337ae163318de891d33fe2385e','2a8dbb880d74ef45ac3d92bb530afa860cd351841c0a0b81842a004f388ec0a8','2e4918c00961b4b21ed1a9c70e62b435ce1854c82ec72b97bc7bdaa9185e9125'].includes(hash))throw Error();
+  if(!['f80f304c42235d2068ea88316e7360d0798822337ae163318de891d33fe2385e','2a8dbb880d74ef45ac3d92bb530afa860cd351841c0a0b81842a004f388ec0a8','2e4918c00961b4b21ed1a9c70e62b435ce1854c82ec72b97bc7bdaa9185e9125','d39800b16ed1d94200f14e467652961ecc3ee2e689f4574aa4f0fa050d83a930'].includes(hash))throw Error();
   const out=html.replace(/<button[^>]+id="koFener"[^>]*>Online Oyna<\/button>/,'').replace(/<script[^>]* src="[^"]+"[^>]*><\/script>/g,'')
    .replace(/<link[^>]+language.css[^>]*>/g,'').replace('function frame(now){','function offlineFrame(now){')
    .replace('function swap(){','function swap(){return;')
