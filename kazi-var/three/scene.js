@@ -1,0 +1,120 @@
+import * as T from './three.module.min.js';
+const pi=Math.PI, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), S=(a,b,t)=>{let p=clamp((t-a)/(b-a));return p*p*(3-2*p)}, lerp=(a,b,t)=>a+(b-a)*t;
+export const DURATION=14.4;
+export function createScene(canvas, rendererFactory=null){
+ const r=rendererFactory?rendererFactory():new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});if(!rendererFactory){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;}
+ const scene=new T.Scene();scene.background=new T.Color(0x9bbed5);scene.fog=new T.FogExp2(0xc3c5bc,.027);
+ const camera=new T.PerspectiveCamera(43,1,.1,80);
+ const hemi=new T.HemisphereLight(0xfff5d7,0x596b8d,2.8);scene.add(hemi);
+ const sun=new T.DirectionalLight(0xffd6a0,3.4);sun.position.set(-8,12,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);sun.target.position.set(0,0,2);scene.add(sun.target);
+ const fill=new T.DirectionalLight(0xbac7fa,.7);fill.position.set(5,5,-6);scene.add(fill);
+ const cache=new Map();const mat=(color,roughness=.85,metalness=0)=>{let k=[color,roughness,metalness].join();if(!cache.has(k))cache.set(k,new T.MeshStandardMaterial({color,roughness,metalness}));return cache.get(k)};
+ const group=(parent,x=0,y=0,z=0)=>{let g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
+ function mesh(p,g,m,x=0,y=0,z=0,shadow=true){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;p.add(o);return o}
+ const sphere=new T.SphereGeometry(1,20,14), box=new T.BoxGeometry(1,1,1);
+ function ell(p,m,x,y,z,a,b,c){let o=mesh(p,sphere,m,x,y,z);o.scale.set(a,b,c);return o}
+ function b(p,m,x,y,z,a,h,c){let o=mesh(p,box,m,x,y,z);o.scale.set(a,h,c);return o}
+ function cyl(p,m,x,y,z,r1,r2,h,n=12){return mesh(p,new T.CylinderGeometry(r1,r2,h,n),m,x,y,z)}
+ function bar(p,m,a,bv,radius=.045,r2=radius,n=10){let av=new T.Vector3(...a),bv2=new T.Vector3(...bv),d=bv2.sub(av),o=cyl(p,m,...av.clone().addScaledVector(d,.5).toArray(),r2,radius,d.length(),n);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
+ let seed=8721;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const stone=mat(0x9e8c72), road=mat(0x776f64), edge=mat(0xd0bd99), iron=mat(0x323e46,.6,.3), foliage=[mat(0x607647),mat(0x82954c),mat(0xa5a552)], roof=mat(0x8c4539), panel=mat(0x3a5b62), glass=mat(0x678b96,.25,.1), cream=mat(0xe6cda1), soil=mat(0x8b6545);
+ for(let z=-22;z<24;z+=2)for(let x=-6;x<=6;x+=2)b(scene,road,x,-.12,z,2.01,.22,2.01);
+ for(let i=-20;i<=22;i++){for(let j=0;j<3;j++){let c=[0xb9a58c,0xc6b299,0xab9881,0xd2bda0][Math.floor(rand()*4)]; b(scene,mat(c),-2.45-j*.56,.004,i*.7,.54,.11,.68);b(scene,mat(c),2.45+j*.56,.004,i*.7,.54,.11,.68)}}
+ for(let i=-15;i<16;i++){b(scene,edge,-2.12,.07,i*1.05,.21,.17,1.01);b(scene,edge,2.12,.07,i*1.05,.21,.17,1.01)}
+ // Narrow Ankara lanes: plaster, masonry trim, terracotta eaves, recessed doors, balconies.
+ function house(x,z,w,h,d,col,side){
+  const g=group(scene,x,0,z);g.rotation.y=side;
+  b(g,mat(col),0,h/2,0,w,h,d);b(g,stone,0,.22,0,w+.07,.42,d+.07);
+  b(g,cream,0,h-.09,0,w+.13,.16,d+.16);
+  b(g,roof,0,h+.10,0,w+.16,.22,d+.12);
+  // roof built as two sloped panels
+  for(let s of [-1,1]){let p=b(g,roof,0,h+.35,s*d*.28,w+.45,.15,d*.63);p.rotation.x=s*.42;for(let k=-w/2;k<w/2;k+=.23){let tile=b(g,mat(k%2>.1?0xa95b45:0x9a493c),k,h+.44,s*d*.28,.215,.04,d*.63);tile.rotation.x=s*.42}}
+  let front=d/2+.02;
+  for(let y=1.2;y<h-.35;y+=1.26)for(let xx=-w/2+.65;xx<w/2-.38;xx+=1.15){
+    if(y<1.3&&Math.abs(xx)<.48)continue;
+    b(g,mat(0x806b56),xx,y,front,.78,.91,.085);b(g,cream,xx,y,front+.07,.70,.82,.08);b(g,glass,xx,y,front+.13,.56,.66,.035);
+    b(g,panel,xx,y,front+.16,.04,.69,.04);b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.32);
+    if(y>2.1&&rand()>.65){b(g,cream,xx,y-.5,front+.35,1.05,.10,.64);for(let k=-.45;k<.5;k+=.15)bar(g,iron,[xx+k,y-.47,front+.63],[xx+k,y-.13,front+.63],.018);b(g,iron,xx,y-.12,front+.63,1.04,.035,.035)}
+  }
+  b(g,mat(0x5d4838),0,.8,front,.9,1.58,.1);b(g,mat(0x394e52),0,.82,front+.07,.72,1.45,.09);
+  for(let i=0;i<4;i++)b(g,mat(0x536266),0,.3+i*.36,front+.13,.64,.022,.02);ell(g,mat(0xd4a54e,.4,.6),.23,.81,front+.16,.04,.04,.04);
+  const stoop=b(g,edge,0,.09,front+.26,1.24,.18,.62);
+ }
+ for(let i=0;i<5;i++){house(-5.4,-10+i*4.4,3.9,3.6+rand()*1.4,3.2,[0xcab083,0xc49373,0xaab0aa,0xe1c59a,0xb39881][i],pi/2);if(i<3)house(5.7,-11+i*4.7,4.1,3.7+rand()*1.3,3.7,[0xe1b687,0xc8bc91,0xb6a58b][i],-pi/2)}
+ function tree(x,z,sz=1){let g=group(scene,x,0,z);g.scale.setScalar(sz);cyl(g,mat(0x745541),0,1,0,.13,.21,2);for(let i=0;i<6;i++){let a=i*1.1;bar(g,mat(0x745541),[0,1.4,0],[Math.cos(a)*.7,2.35,Math.sin(a)*.7],.075,.035);ell(g,foliage[i%3],Math.cos(a)*.65,2.5+rand()*.45,Math.sin(a)*.65,.85,.82,.78)}ell(g,foliage[1],0,3.2,0,1,.86,.9)}
+ tree(-3.8,1.1,1.05);tree(3.7,-3.1,1.1);tree(-3.9,-7.5,.85);tree(6,7,1.2); tree(-5,9,1.3);
+ for(let i=0;i<28;i++){let x=(i%2?1:-1)*(3.9+rand()*.6),z=-12+rand()*23;ell(scene,foliage[i%3],x,.22,z,.27+rand()*.18,.25,.32)}
+ // Excavation site and timber fence along right side; open doorway reveals crane.
+ const site=group(scene,4.9,0,5.0);b(site,soil,0,.035,0,5.7,.08,7.4);
+ b(site,mat(0x5b4938),.12,.065,.4,3.7,.07,4.2);
+ for(let i=0;i<90;i++){let x=(rand()-.5)*5.5,z=(rand()-.5)*7.2; if(Math.abs(x)<1.4&&Math.abs(z)<1.7)continue;ell(site,mat([0xa77c53,0xc5a16d,0x755a42][i%3]),x,.09,z,.05+rand()*.13,.045+rand()*.08,.06+rand()*.12)}
+ for(let z=-3.5;z<3.6;z+=.8){if(z>-1.3&&z<.9)continue; b(site,mat(0x90704d),-2.7,.55,z,.13,1.1,.14); b(site,mat(0xb09261),-2.7,.77,z+.4,.08,.16,.85);b(site,mat(0xa47c4b),-2.7,.34,z+.4,.08,.15,.85)}
+ const crane=group(site,.8,0,1.0), mustard=mat(0xd6a33d,.75,.1);
+ b(crane,iron,0,.28,0,1.58,.28,1.4);for(let x of [-.64,.64]){b(crane,mat(0x4d4844),x,.22,0,.44,.44,1.56);for(let z=-.63;z<=.66;z+=.2)b(crane,iron,x,.23,z,.45,.47,.06)}
+ b(crane,mustard,0,.8,0,1.4,.71,1.18);b(crane,glass,-.35,1.03,.49,.57,.45,.04);b(crane,iron,0,1.29,0,1.48,.10,1.25);
+ bar(crane,mustard,[.25,1.0,0],[.3,2.55,-.25],.14,.13);bar(crane,mustard,[.3,2.55,-.25],[-1.4,2.66,-.6],.115,.095);bar(crane,iron,[-1.4,2.66,-.6],[-1.4,.5,-.6],.025);
+ const hook=mesh(crane,new T.TorusGeometry(.15,.045,8,20,pi*1.5),iron,-1.4,.48,-.6);hook.rotation.y=pi/2;
+ b(site,mat(0x96633b),-1.3,.19,1.4,.56,.38,.36);
+ // Batch static repeated meshes by material and geometry to reduce draw overhead.
+ if(!rendererFactory){scene.updateMatrixWorld(true);const groups=new Map();scene.traverse(o=>{if(o.isMesh&&o!==hook){const key=o.geometry.uuid+':'+o.material.uuid;let list=groups.get(key);if(!list)groups.set(key,list=[]);list.push(o)}});for(let list of groups.values()){if(list.length<5)continue;const inst=new T.InstancedMesh(list[0].geometry,list[0].material,list.length);inst.castShadow=true;inst.receiveShadow=true;list.forEach((o,i)=>{inst.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});inst.instanceMatrix.needsUpdate=true;scene.add(inst);}}
+ // Character: stylized hand-crafted Dede, articulated shoulders / elbows, knees and expressive eyes.
+ const skin=mat(0xd49a70), blush=mat(0xb97958), hair=mat(0xe3ded0), hat=mat(0x554f42), vest=mat(0x3f6668), shirt=mat(0xf0d9b7), pants=mat(0x454c53), shoe=mat(0x594432), white=mat(0xfff1db), black=mat(0x2e2929);
+ const dede=group(scene,-.9,0,-3), hips=group(dede,0,.82,0), torso=group(hips,0,0,0);
+ ell(torso,vest,0,.34,0,.37,.47,.24);ell(torso,shirt,0,.40,.16,.24,.35,.12);
+ for(let x of [-.12,.12]){bar(torso,vest,[x,.65,.24],[x*.55,.08,.27],.045);for(let y=.20;y<.59;y+=.14)ell(torso,mat(0x664c36),x,y,.28,.023,.023,.012)}
+ ell(torso,pants,0,.04,0,.31,.17,.22);
+ const neck=group(torso,0,.68,0);cyl(neck,skin,0,.01,0,.13,.13,.18);
+ const head=group(neck,0,.29,0);ell(head,skin,0,0,0,.30,.35,.26);ell(head,blush,-.295,-.02,0,.065,.10,.07);ell(head,blush,.295,-.02,0,.065,.1,.07);
+ ell(head,hair,0,-.19,-.03,.268,.13,.232);ell(head,skin,0,-.09,.18,.213,.16,.12);ell(head,hair,0,-.23,.10,.224,.125,.16);
+ ell(head,skin,0,.012,.245,.073,.086,.09);
+ const eyes=[];for(let x of [-.116,.116]){
+  ell(head,white,x,.073,.226,.071,.072,.038);let eye=ell(head,black,x,.075,.26,.036,.043,.015);eyes.push(eye);ell(head,white,x-.011,.09,.274,.012,.012,.007);
+  let brow=ell(head,hair,x,.16,.23,.086,.027,.027);brow.rotation.z=x>0?-.12:.12;
+ }
+ for(let s of [-1,1]){let m=ell(head,hair,s*.066,-.053,.265,.081,.026,.028);m.rotation.z=s*.25}
+ ell(head,black,0,-.107,.291,.056,.012,.008);
+ ell(head,hair,0,.24,-.05,.30,.15,.24);ell(head,hat,0,.265,-.012,.337,.126,.272);ell(head,hat,0,.215,.195,.31,.047,.20);
+ const limbs=[];for(let s of [-1,1]){
+ let shoulder=group(torso,s*.34,.55,0);ell(shoulder,shirt,0,-.10,0,.11,.17,.115);cyl(shoulder,shirt,0,-.175,0,.105,.093,.27);
+ let elbow=group(shoulder,0,-.31,0);cyl(elbow,shirt,0,-.115,0,.087,.07,.23);ell(elbow,skin,0,-.28,0,.081,.105,.07);
+ let thigh=group(hips,s*.16,-.04,0);cyl(thigh,pants,0,-.20,0,.13,.108,.40);let knee=group(thigh,0,-.4,0);cyl(knee,pants,0,-.16,0,.10,.079,.33);let foot=ell(knee,shoe,0,-.36,.062,.118,.09,.19);limbs.push({s,shoulder,elbow,thigh,knee,foot})}
+ // Opening book: hinged leather covers and individually separated pages.
+ const book=group(scene,-.60,.14,-.32),paper=mat(0xe9d0a3), leather=mat(0x855435), brass=mat(0xd8ab58,.45,.4);
+ b(book,leather,0,0,0,.38,.055,.29);b(book,paper,0,.036,.006,.35,.043,.25);
+ const cover=group(book,-.19,.06,0);b(cover,leather,.19,0,0,.38,.026,.29);b(cover,brass,.19,.017,-.10,.15,.008,.023);b(cover,brass,.19,.016,.10,.15,.008,.023);
+ for(let i=0;i<4;i++)b(book,mat(0x8e754e),.035,.062,-.075+i*.05,.21,.004,.006);
+ // Recognizable Kuzgo with layered black feathers, orange beak, violet accents.
+ const bird=group(scene,2,3,0), birdBody=group(bird);bird.scale.setScalar(.76);const feather=mat(0x252630),feather2=mat(0x44404d),violet=mat(0x7444be), beak=mat(0xf1a021);
+ ell(birdBody,feather,0,.02,0,.31,.39,.26);ell(birdBody,feather2,0,-.07,.15,.22,.23,.16);
+ const bh=group(birdBody,0,.34,.055);ell(bh,feather,0,0,0,.34,.32,.30);
+ for(let i=0;i<3;i++){let o=ell(bh,feather2,-.07+i*.07,.29,-.08,.08,.21,.085);o.rotation.x=-.6;o.rotation.z=-.22}
+ for(let s of [-1,1]){ell(bh,mat(0xf2be37),s*.14,.04,.245,.113,.117,.068);ell(bh,black,s*.14,.04,.30,.059,.065,.024);ell(bh,white,s*.14-.014,.068,.316,.018,.018,.01);ell(bh,violet,s*.315,.035,-.025,.064,.13,.10);}
+ let bill=mesh(bh,new T.ConeGeometry(.15,.35,12),beak,0,-.075,.365);bill.rotation.x=pi/2;ell(bh,beak,0,-.14,.30,.12,.046,.12);
+ const wings=[];for(let s of [-1,1]){let wing=group(birdBody,s*.22,.10,0);ell(wing,feather, s*.24,0,-.02,.35,.12,.22);for(let i=0;i<5;i++){let o=ell(wing,feather2,s*(.16+i*.07),-.035,-.10-i*.04,.145,.06,.24);o.rotation.y=s*-.5}wings.push({s,wing});bar(birdBody,beak,[s*.10,-.30,.05],[s*.10,-.43,.08],.026);for(let j=-1;j<=1;j++)bar(birdBody,beak,[s*.10,-.43,.08],[s*.10+j*.052,-.43,.18],.018)}
+ for(let i=0;i<5;i++){let o=ell(birdBody,feather2,(i-2)*.066,-.13,-.25,.07,.06,.25);o.rotation.x=.28}
+ // Suspended dust motes near the excavation, never obscuring the subjects.
+ const dust=new T.BufferGeometry();const arr=new Float32Array(105);for(let i=0;i<arr.length;i+=3){arr[i]=2+rand()*5;arr[i+1]=.2+rand()*3;arr[i+2]=3+rand()*5}dust.setAttribute('position',new T.BufferAttribute(arr,3));const points=new T.Points(dust,new T.PointsMaterial({color:0xffe3af,size:.035,transparent:true,opacity:.6,depthWrite:false}));scene.add(points);
+ function resize(){const w=canvas.clientWidth||390,h=canvas.clientHeight||760;r.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<.8?50:43;camera.updateProjectionMatrix()}
+ function pose(t){
+  t=clamp(t,0,DURATION);const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
+  const walkStrength=(S(0,.25,t)*(1-S(3.0,3.55,t)))+(S(9,9.4,t)*(1-S(13.5,14.1,t)));
+  dede.position.set(lerp(-.9,-.62,walk1)+walk2*4.3,0,lerp(-3.3,-.67,walk1)+walk2*4.5);
+  dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
+  torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.39*S(6.8,7.5,t)*(1-S(8.7,9.3,t));
+  for(const q of limbs){const swing=Math.sin(phase+q.s*pi*.5)*walkStrength;q.thigh.rotation.x=swing*.5-.57*bend;q.knee.rotation.x=Math.max(0,-swing)*.73+1.04*bend;q.shoulder.rotation.x=-swing*.5 + (q.s===1? -1.0*bend- .42*S(5.2,6.2,t):.18*bend);q.shoulder.rotation.z=q.s*(.10+.18*bend);q.elbow.rotation.x=-.17-.6*bend-(q.s===1?.58*S(5.3,6.7,t):0);}
+  const blink=1-.88*Math.exp(-Math.pow((t-2.15)/.068,2))-.88*Math.exp(-Math.pow((t-7.25)/.068,2));for(let e of eyes)e.scale.y=Math.max(.004,.043*blink);
+  if(t<5.1){scene.attach(book);book.position.set(-.57,.14,-.25);book.rotation.set(0,-.27,0);cover.rotation.z=0;}else{let hand=limbs[1].elbow; hand.add(book);book.position.set(.0,-.30,.125);book.rotation.set(pi*.16,0,-.05);cover.rotation.z=-1.95*S(5.3,6.6,t)+1.65*S(8.5,9.2,t)}
+  let approach=S(6.2,8.1,t),follow=S(9,13.2,t);bird.position.set(lerp(4.0,.43,approach)+follow*4.6,lerp(4.6,1.65,approach)+.3*Math.sin(t*5)*((1-approach)+follow),lerp(-1.8,.05,approach)+follow*4.8);
+  bird.rotation.y=lerp(-.65,.85,S(8.6,9.1,t));let flap=(1-S(7.8,8.2,t)+S(8.8,9.4,t))*.65;for(let {s,wing} of wings)wing.rotation.z=s*(Math.sin(t*18)*flap-.17);birdBody.rotation.x=-.12*Math.cos(t*5);bh.rotation.y=.22*Math.sin(t*3);
+  points.rotation.y=.025*t; hook.rotation.z=.09*Math.sin(t*2);
+  // Three edited shots: street, discovery and shared destination; framing responsive.
+  const portrait=camera.aspect<.85;const widen=portrait?1.13:1;
+  let p,target;
+  if(t<3.75){let k=S(0,3.75,t);p=[2.75*widen,2.0,lerp(2.2,3.0,k)];target=[-.65,1.05,dede.position.z+.15]}
+  else if(t<8.95){let k=S(3.75,8.95,t);p=[1.65*widen,1.62,2.5+ .18*k];target=[lerp(-.34,.02,k),lerp(.95,1.30,k),-.43]}
+  else{let k=S(8.95,14.4,t);p=[lerp(.3,-.2,k),lerp(3.8,7.2,k),lerp(5.9,8.7,k)];target=[lerp(.3,4.1,k),lerp(1.15,1.15,k),lerp(1,5.1,k)]}
+  camera.position.set(...p);camera.lookAt(...target);r.render(scene,camera);
+ }
+ resize();
+ return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();r.dispose?.()},renderer:r};
+}
