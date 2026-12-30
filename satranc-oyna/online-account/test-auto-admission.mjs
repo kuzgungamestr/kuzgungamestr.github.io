@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {googleVerified,autoAdmission} from './admission.mjs';
+import {createAccountHandler} from './edge.mjs';
+const {PGlite}=await import(process.env.PGLITE_MODULE||'@electric-sql/pglite');
+const db=new PGlite();
+const ids=['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc','dddddddd-dddd-4ddd-8ddd-dddddddddddd'];
+const google=id=>({id,email_confirmed_at:'2026-12-31',app_metadata:{providers:['google']},is_anonymous:false});
+assert(googleVerified(google(ids[0])));
+assert(!googleVerified({...google(ids[0]),email_confirmed_at:null}));
+assert(!googleVerified({...google(ids[0]),is_anonymous:true}));
+assert(!googleVerified({id:ids[0],email_confirmed_at:'2026-12-31',user_metadata:{provider:'google'},app_metadata:{providers:['email']}}));
+try{
+ await db.exec('create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);');
+ await db.exec(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('./auto-admission.sql',import.meta.url),'utf8'));
+ for(let id of ids)await db.query('insert into auth.users values($1)',[id]);
+ for(const role of ['anon','authenticated']){
+   await db.exec('set role '+role);
+   await assert.rejects(db.query('select * from kuzgun_chess_account_internal.auto_policy'),/permission denied/);
+   await assert.rejects(db.query('select * from kuzgun_chess_account_internal.auto_admissions'),/permission denied/);
+   await assert.rejects(db.query('select public.kuzgun_chess_account_admit_v2($1,true)',[ids[0]]),/permission denied/);
+   await db.exec('reset role');
+ }
+ const as=async(id,verified)=>{await db.exec('set role service_role');try{return (await db.query('select public.kuzgun_chess_account_admit_v2($1,$2) as ok',[id,verified])).rows[0].ok}finally{await db.exec('reset role')}};
+ const count=async()=>Number((await db.query('select count(*) from kuzgun_chess_account_internal.auto_admissions')).rows[0].count);
+ assert.equal(await as(ids[0],true),false);
+ assert.equal(await count(),0);
+ await db.exec('update kuzgun_chess_account_internal.state set enabled=true,remaining=100 where id=1');
+ assert.equal(await as(ids[0],true),false,'default off even if existing state enabled');
+ await db.exec("update kuzgun_chess_account_internal.auto_policy set enabled=true,window_id=1,max_accounts=2,started_at=now(),expires_at=now()+interval '2 hours' where id=1");
+ assert.equal(await as(ids[0],false),false);
+ assert.equal(await as(ids[0],true),true);
+ assert.equal(await as(ids[0],true),true);
+ assert.equal(await as(ids[1],true),true);
+ assert.equal(await as(ids[2],true),false);
+ assert.equal(await count(),2);
+ assert.equal(await as(ids[0],false),false,'confirmed provider required even existing automatic admission');
+ await db.exec("update kuzgun_chess_account_internal.auto_policy set started_at=now()-interval '2 hours',expires_at=now()-interval '1 second' where id=1");
+ assert.equal(await as(ids[0],true),false,'expired policy denies existing');
+ await db.query("insert into kuzgun_chess_account_internal.qa_allowlist values($1,now()+interval '1 hour')",[ids[3]]);
+ assert.equal(await as(ids[3],false),true,'old explicit QA path preserved');
+ await db.exec("update kuzgun_chess_account_internal.auto_policy set enabled=true,window_id=2,max_accounts=2,started_at=now(),expires_at=now()+interval '2 hours' where id=1");
+ assert.equal(await as(ids[2],true),true,'fresh window scoped');
+ await db.exec("update kuzgun_chess_account_internal.state set enabled=false where id=1");
+ assert.equal(await as(ids[2],true),false,'kill switch');
+ assert.equal(await as(ids[3],true),false,'kill switch also covers manual');
+ let seen=[];const origin='https://private-test.example';
+ const fixture=createAccountHandler({allowedOrigins:[origin],verifyUser:async t=>t==='a.g.c'?google(ids[0]):{...google(ids[1]),app_metadata:{provider:'email'},user_metadata:{provider:'google'}},allowUser:autoAdmission(async(n,args)=>{seen.push(args);return args.p_google_verified}),rpc:async()=>{throw Error('unexpected state touch')}});
+ const request=(token,body)=>fixture(new Request('https://test.example/api',{method:'POST',headers:{origin,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)}));
+ assert.equal((await request('a.g.c',{action:'capabilities',user_id:ids[2],p_google_verified:false})).status,200);
+ assert.equal((await request('a.e.c',{action:'capabilities',user_id:ids[0],p_google_verified:true})).status,403);
+ assert.deepEqual(seen,[{p_user_id:ids[0],p_google_verified:true},{p_user_id:ids[1],p_google_verified:false}]);
+ console.log('PASS: default closed, role isolation, verified Google server claims, repeat idempotency, 2-account cap, no payload spoof, expiry, fresh window, QA compatibility, global kill switch');
+}finally{await db.close()}
