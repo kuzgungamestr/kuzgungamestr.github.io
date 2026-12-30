@@ -8,8 +8,8 @@ A.deepEqual(book.fleet,[0,1,2]);A(book.gear.license);
 const fixture={...M.create(),phase:'done',comfort:77,delivered:1,gear:book.gear,fuel:5.3};
 const bill=M.settle(book,fixture);A.equal(bill.satisfaction,84);A.equal(bill.cost,0);A.equal(book.tank,44);A.equal(book.clean,2);A.equal(bill.fleet,50);
 const cash=book.cash;M.settle(book,fixture);A.equal(cash,book.cash);
-A.equal(M.lines.length,7);
-for(let id=0;id<7;id++)for(const guest of [false,true]){
+A.equal(M.lines.length,8);
+for(let id=0;id<8;id++)for(const guest of [false,true]){
  const s=M.create(id);let ticks=0,wait=0,durations=[],roles=new Set();
  while(s.phase!=='done'&&ticks<24000){
   const r=M.road(s),v=s.speed;
@@ -40,4 +40,4 @@ fm.line('Kaptan');A(radio.volume<.2);utter.onend();A.equal(radio.volume,.7);
 controls.favorite.onclick();controls.rotation.onclick();controls.rotation.onclick();radio.onended();A.equal(radio.src,'blob:deneme2.wav');
 controls.rotation.onclick();controls.nextTrack.onclick();A.equal(radio.src,'blob:deneme1.mp3');
 controls.favorite.onclick();A.equal(controls.rotation.textContent,'Sırayla');A(!JSON.stringify(cache).includes('deneme'));
-console.log('V7 PASS · 14 trips, shop, fleet, satisfaction, local audio, ducking, favorites and shuffle');
+console.log('V8 PASS · 16 trips, shop, fleet, satisfaction, local audio, ducking, favorites and shuffle');
