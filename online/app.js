@@ -42,7 +42,7 @@ function setup(){
 $('name').value=get('name')||'Gezgin';
 for(let i=0;i<20;i++)$('level').add(new Option((i+1)+'. oda',i));
 const selected=new URLSearchParams(location.search).get('oyun');
-if(['mac','fener','plaka'].includes(selected))game=selected;
+if(['mac','fener','plaka',...Object.keys(Masa.titles)].includes(selected))game=selected;
 setup();
 function readInvite(){if(room)return;
 const invite=location.hash.slice(1);
@@ -65,7 +65,7 @@ function connect(){
  clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';
  const ws=socket=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
  const deadline=setTimeout(()=>recover(ws),12000);
- ws.onopen=()=>{if(socket===ws)send({op:'hello',frames:2,token:get('token'),name:$('name').value.trim(),icon})};
+ ws.onopen=()=>{if(socket===ws)send({op:'hello',frames:2,tables:1,token:get('token'),name:$('name').value.trim(),icon})};
  ws.onclose=e=>{
   clearTimeout(deadline);if(socket!==ws)return;
   stage?.contentWindow.postMessage({stop:true},location.origin);
@@ -89,11 +89,11 @@ function connect(){
     $('friends').innerHTML=m.friends.map(x=>'<div class="row"><span>'+nameOf(x)+(x.online?' · Bağlı':'')+'</span><button data-remove="'+x.id+'">Çıkar</button></div>').join('')||'<small>Odadayken karşılıklı arkadaş ekleyebilirsin.</small>';break;
    case 'home':home(m.msg);break;
    case 'invite':
-    if(!room){game=m.game;setup();$('code').value=m.code;say(m.from+' seni '+(m.game==='plaka'?'Plaka Kapışması':m.game==='kutu'?'Kutu Kapışması':m.game==='mac'?'Mahalle Maçı':'Fener ve Poyraz')+' odasına çağırdı. Katıl düğmesine bas.')}
+    if(!room){game=m.game;setup();$('code').value=m.code;say(m.from+' seni '+(Masa.titles[m.game]|| (m.game==='plaka'?'Plaka Kapışması':m.game==='kutu'?'Kutu Kapışması':m.game==='mac'?'Mahalle Maçı':'Fener ve Poyraz'))+' odasına çağırdı. Katıl düğmesine bas.')}
     break;
    case 'info':
    case 'error':say(m.msg);break;
-   case 'room':if(room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
+   case 'room':if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
    case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
   }
  }
@@ -124,6 +124,20 @@ function render(){
  const football=r.game==='mac',quiz=r.game==='plaka',inStage=(football||r.game==='fener')&&r.phase==='play';
  document.body.className=inStage?'stage':'';
  if(!inStage&&stage){stage.remove();stage=null}
+ if(Masa.titles[r.game]){
+  const max=r.game==='okey'?4:2,full=r.players.length===max;
+  $('vs').textContent=(r.seat+1)+'. koltuk · '+nameOf(m)
+  $('friend').hidden=max===4||!p||r.friends
+  if(r.phase==='wait'){
+   const seats=r.players.map((x,j)=>'<p>'+(j+1)+'. '+nameOf(x)+(x.ready?' ✓':'')+'</p>').join('')
+   el.innerHTML='<div class="panel center"><h2>'+Masa.titles[r.game]+' · '+r.players.length+'/'+max+'</h2>'+seats+'<p>'+Masa.help[r.game]+'</p>'+
+    (full?(m.ready?'Diğer oyuncular bekleniyor…':btn('ready','Hazırım','gold')):r.random?'Oyuncu aranıyor…':'<p class="code">'+r.code+'</p>'+btn('copy','Daveti kopyala','gold')+
+    profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
+  }else Masa.show(r,el,action)
+  const away=r.players.find(x=>x.away)
+  if(away&&r.phase!=='done')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
+  return
+ }
  if(r.phase==='wait'){
   const title=quiz?'Plaka Kapışması':football?'Mahalle Maçı':r.game==='kutu'?'Kutu Kapışması':'Fener ve Poyraz · '+(r.level+1)+'. oda';
   el.innerHTML='<div class="panel center"><h2>'+title+'</h2>'+
