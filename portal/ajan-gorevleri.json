@@ -2,6 +2,16 @@
   "surum": 1,
   "gorevler": [
     {
+      "id": "kg-kuzgun-online",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Online",
+      "durum": "test",
+      "guncel": "2026-12-30T10:04:38.804Z",
+      "not": "Kutu Kapışması ve Fener ve Poyraz ortak lobisi. İnternet üzerinden iki istemciyle denendi.",
+      "sonraki": "Canlı rota ve fiziksel cihaz geri bildirimi."
+    },
+    {
       "id": "kg-fener-v13-1",
       "oyun": "fener-ve-poyraz",
       "ajan": "V13.1 geliştiren ajan (teyit bekliyor)",
