@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "yapimda",
-      "guncel": "2026-12-30T21:27:51.602Z",
-      "not": "V2 açık oda listesi, hızlı eşleşme ve ağ dönüşü.",
-      "sonraki": "Gizlilik, doluluk, kopma ve mobil doğrulama."
+      "durum": "onay",
+      "guncel": "2026-12-30T21:31:08.696Z",
+      "not": "V2 açık odalar, hızlı eşleşme ve bağlantı dönüşü yerel testlerden geçti.",
+      "sonraki": "Yayın onayı, üretim doğrulaması ve fiziksel telefon denemesi."
     },
     {
       "id": "kg-fener-v13-1",

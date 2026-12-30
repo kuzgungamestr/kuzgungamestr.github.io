@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=4"><link rel="stylesheet" href="./masa.css?v=1"></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=5"><link rel="stylesheet" href="./masa.css?v=1"></head>
 <body><main>
 <header><img src="/img/kuzgo.webp" alt=""><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
 <div id="health"><small id="population" title="Son 14 saniyede sunucuyla iletişim kuran bağlı misafir profilleri">Oyuncular sayılıyor…</small><small id="quality"></small></div>
@@ -19,7 +19,11 @@
 <div class="panel">
 <label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin">
 <div id="icons" class="row"></div>
-<div class="row"><button class="gold" id="create">Oda kur</button><button id="match">Rakip bul</button></div>
+<div class="row"><button class="gold" id="match">Hızlı eşleş</button><button id="create">Özel oda kur</button></div>
+<small>Hızlı eşleşmede yer yoksa herkese açık bir oda kurulur. Özel odana yalnız kodu olanlar girebilir.</small>
+<details id="directory"><summary>Açık odalar</summary>
+<div id="rooms" aria-live="polite"></div>
+<button id="refreshRooms">Yenile</button></details>
 <form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button>Katıl</button></form>
 <small>Odaya girince takma adın ve avatarın diğer oyuncuya görünür. Arkadaşlar çevrim içi durumunu görebilir. Takma adını kişisel bilgi içermeyecek şekilde seç. Bağlantı ve oyun verileri Supabase üzerinden işlenir. Misafir anahtarın bu tarayıcıda kalır. 30 gün kullanılmayan profiller silinir.</small>
 </div>
@@ -27,4 +31,4 @@
 </section>
 <section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
 <div id="game"></div><div id="overlay" class="panel" hidden></div></section>
-</main><script src="./masa.js?v=1"></script><script src="./app.js?v=4"></script></body></html>
+</main><script src="./masa.js?v=1"></script><script src="./app.js?v=5"></script></body></html>

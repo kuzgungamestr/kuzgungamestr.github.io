@@ -20,3 +20,10 @@
 .choices button{min-width:0;min-height:58px;font-size:clamp(14px,4vw,20px);padding:6px;overflow-wrap:anywhere}
 .quiz p{color:#aff6e8;margin-bottom:0}
 @media(max-width:410px){.choices{grid-template-columns:1fr}.choices button{min-height:46px}}
+#directory{background:#101e35;border:1px solid #3e5c76;border-radius:15px;padding:0 12px;margin:14px 0}
+#directory summary{padding:14px 0;cursor:pointer;color:#9decd5}
+#directory[open]{padding-bottom:12px}
+#rooms{display:grid;gap:8px;color:#f2f5ff;font-size:15px;line-height:1.45}
+#rooms button{background:#116852;border:1px solid #47bb93;color:white;font-size:15px}
+#refreshRooms{font-size:14px;margin:10px 0 0}
+#match,#create{min-width:0;padding:10px 5px;font-size:clamp(14px,3.6vw,17px)}
