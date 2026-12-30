@@ -1,0 +1,158 @@
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),icons=['🦊','🐺','🐼','🦉','🐯','🐸'];
+const get=k=>{try{return localStorage.getItem('ko1.'+k)}catch{}},set=(k,v)=>{try{localStorage.setItem('ko1.'+k,v)}catch{}};
+let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false;
+const nameOf=p=>icons[p.icon]+' '+p.name;
+const number=v=>v.toLocaleString('tr-TR');
+const say=msg=>{$('notice').hidden=!msg;$('notice').textContent=msg};
+function send(m){if(socket?.readyState===1)socket.send(JSON.stringify(m))}
+function action(op,extra={}){send({op,code:room?.code,round:room?.round,rev:room?.rev,...extra})}
+function setup(){
+ $('icons').innerHTML=icons.map((x,i)=>'<button aria-label="Avatar '+(i+1)+'" data-icon="'+i+'" aria-pressed="'+(icon===i)+'">'+x+'</button>').join('');
+ for(const b of document.querySelectorAll('[data-game]'))b.setAttribute('aria-pressed',game===b.dataset.game);
+ $('levelBox').hidden=game!=='fener';$('match').textContent=game==='kutu'?'Rakip bul':'Takım arkadaşı bul'
+}
+$('name').value=get('name')||'Gezgin';
+for(let i=0;i<20;i++)$('level').add(new Option((i+1)+'. oda',i));
+setup();
+function readInvite(){if(room)return;
+const invite=location.hash.slice(1);
+if(/^\d{6}$/.test(invite)){$('code').value=invite;history.replaceState(null,'','/');say('Davet kodu hazır. Takma adını seçip Katıl’a bas.')}
+}
+function home(msg){
+ room=null;stage=null;pending=null;$('game').replaceChildren();$('overlay').hidden=true;
+ document.body.className='';$('home').hidden=false;$('room').hidden=true;say(msg)
+}
+readInvite();window.addEventListener("hashchange",readInvite);
+function connect(){
+ clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';
+ const ws=socket=new WebSocket(location.origin.replace(/^http/,'ws')+'/play');
+ ws.onopen=()=>send({op:'hello',token:get('token'),name:$('name').value.trim(),icon});
+ ws.onclose=e=>{
+  if(socket!==ws)return;
+  stage?.contentWindow.postMessage({stop:true},location.origin);
+  online=false;$('status').textContent='Bağlantı kesildi';
+  if(e.code===4001||e.code===1008){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
+  if(room)modal('Yeniden bağlanılıyor…','60 saniye boyunca yerin korunur.','');
+  retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
+ };
+ ws.onmessage=e=>{
+  if(ws!==socket)return;
+  const m=JSON.parse(e.data);
+  switch(m.t){
+   case 'hello':
+    online=true;delay=500;set('token',m.token);$('status').textContent='Bağlı';
+    if(!m.resume&&room)home('Oda artık açık değil.');
+    if(!m.resume&&pending)send(pending);
+    pending=null;break;
+   case 'profile':
+    profile=m;if(room?.phase==='wait')render();$('count').textContent=m.friends.length;
+    $('friends').innerHTML=m.friends.map(x=>'<div class="row"><span>'+nameOf(x)+(x.online?' · Bağlı':'')+'</span><button data-remove="'+x.id+'">Çıkar</button></div>').join('')||'<small>Odadayken karşılıklı arkadaş ekleyebilirsin.</small>';break;
+   case 'home':home(m.msg);break;
+   case 'invite':
+    if(!room){$('code').value=m.code;say(m.from+' seni '+(m.game==='kutu'?'Kutu Kapışması':'Fener ve Poyraz')+' odasına çağırdı. Katıl düğmesine bas.')}
+    break;
+   case 'info':
+   case 'error':say(m.msg);break;
+   case 'room':room=m;say('');render();break;
+   case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
+  }
+ }
+}
+function enter(op){
+ let name=$('name').value.trim();
+ if(!/^[\p{L}\p{N} _-]{2,16}$/u.test(name))return say('Takma ad için 2–16 harf veya rakam kullan.');
+ set('name',name);set('icon',icon);say('');
+ pending={op,game,level:+$('level').value,code:$('code').value};
+ if(online&&profile?.name===name&&profile.icon===icon){send(pending);pending=null}
+ else{socket?.close();connect()}
+}
+$('create').onclick=()=>enter('create');$('match').onclick=()=>enter('match');
+$('join').onsubmit=e=>{e.preventDefault();enter('join')};
+$('leave').onclick=()=>action('leave');$('friend').onclick=()=>action('friend');
+const btn=(op,label,style='')=>'<button class="'+style+'" data-op="'+op+'">'+label+'</button>';
+function modal(title,sub,buttons){
+ $('overlay').innerHTML='<h2>'+title+'</h2><p>'+sub+'</p>'+buttons+btn('leave','Odadan çık');
+ $('overlay').hidden=false
+}
+function render(){
+ const r=room,m=r.players[r.seat],p=r.players[1-r.seat],el=$('game');
+ $('home').hidden=true;$('room').hidden=false;$('overlay').hidden=true;
+ $('vs').textContent=nameOf(m)+(p?' · '+nameOf(p):'');
+ $('friend').hidden=!p||r.friends;
+ $('friend').textContent=m.request?'İstek gitti':p?.request?'Kabul et':'Arkadaş ekle';
+ $('friend').disabled=m.request;
+ const inStage=r.game==='fener'&&r.phase==='play';
+ document.body.className=inStage?'stage':'';
+ if(!inStage&&stage){stage.remove();stage=null}
+ if(r.phase==='wait'){
+  const title=r.game==='kutu'?'Kutu Kapışması':'Fener ve Poyraz · '+(r.level+1)+'. oda';
+  el.innerHTML='<div class="panel center"><h2>'+title+'</h2>'+
+   (p?'<p>'+nameOf(p)+(p.ready?' hazır.':' odaya katıldı.')+'</p><p>'+(r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
+   r.random?'<p>Eşleşme aranıyor…</p>':'<small>Oda kodu</small><p class="code">'+r.code+'</p>'+btn('copy','Daveti kopyala','gold')+'<p>Bağlantıyı yalnız arkadaşına gönder.</p>')+
+   '<small>İki dakika içinde başlayın.</small></div>';
+  if(!p&&!r.random)el.innerHTML+=profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join('')
+ }else if(r.phase==='done'){
+  const d=r.data,k=r.game==='kutu';
+  const title=k?(d.score===d.opponent?'Berabere':d.score>d.opponent?'Kazandın!':'Rakibin kazandı'):'Odayı birlikte geçtiniz!';
+  el.innerHTML='<div class="panel center"><h2>'+title+'</h2><p class="score">'+(k?number(d.score)+' – '+number(d.opponent):Math.floor(d.time)+' saniye · '+d.falls+' düşüş')+'</p>'+
+   (m.vote?'<p>Tercihin: '+(m.vote==='next'?'Sonraki oda':'Rövanş')+'</p>':'')+
+   (p.vote?'<p>Arkadaşının tercihi: '+(p.vote==='next'?'Sonraki oda':'Rövanş')+'</p>':'')+
+   btn('again','Rövanş','gold')+(!k&&r.level<19?btn('next','Sonraki oda'):'')+'</div>'
+ }else if(inStage){
+  if(!stage){
+   stage=document.createElement('iframe');stage.title='Fener ve Poyraz';
+   stage.src='/stage?seat='+r.seat+'&oda='+(r.level+1);el.replaceChildren(stage);
+   stage.onload=()=>{if(stage){stage.focus();stage.contentWindow.postMessage({world:room.data},location.origin)}}
+  }
+ }else boxes(r.data);
+ if(p?.away||p?.pause||m.pause){
+  stage?.contentWindow.postMessage({stop:true},location.origin);
+  modal(p?.away?'Bağlantı koptu':'Mola',p?.away?'60 saniye içinde geri dönebilir.':p?.pause?'Arkadaşın molada.':'Oyun durdu.',m.pause?btn('resume','Devam et','gold'):'')
+ }else if(stage)stage.focus()
+}
+function boxes(d){
+ const opened=new Map(d.opened),cl=d.clue;
+ const text=cl?({az:'Kutun '+cl.n+' puandan az.',cok:'Kutun en az '+cl.n+' puan.',yok:'Kutunda '+cl.n+' yok.',uc:'Şunlardan biri: '+cl.list?.join(', ')})[cl.type]:'';
+ let info=d.phase==='sec'?'Kendi kutunu seç':d.phase==='ac'?d.left+' kutu aç':d.phase==='teklif'?'Teklif · '+number(d.offer):'Kutunu değiştirecek misin?';
+ if(d.phase==='bitti'){$('game').innerHTML='<div class="panel center"><h2>'+number(d.score)+' puan</h2>Diğer oyuncunun kararı bekleniyor.</div>';return}
+ let out='<small>Tur '+d.round+' · Rakip '+(d.finished?'bitirdi':d.progress+' kutu açtı')+'</small><h2>'+info+'</h2>';
+ if(d.phase==='teklif')out+='<p>Kuzgo: '+text+'<small>Altı ipucundan biri yalan.</small></p><div class="row">'+btn('al','Kabul','gold')+btn('devam','Devam')+(d.deal?'':btn('pazarlik','Pazarlık'))+'</div>';
+ if(d.phase==='son')out+='<div class="row">'+btn('tut','Kutumu tut','gold')+btn('degistir','Değiştir')+'</div>';
+ out+='<div class="grid">';
+ for(let n=0;n<20;n++){
+  const mine=d.mine===n,open=opened.has(n);
+  out+='<button data-box="'+n+'" class="'+(mine?'mine':open?'opened':'')+'" '+(mine||open||!['sec','ac'].includes(d.phase)?'disabled':'')+'>'+(mine?'★ ': '')+(open?number(opened.get(n)):n+1)+'</button>'
+ }
+ const last=d.opened.at(-1);
+ out+='</div><small>★ Senin kutun · Değerler yalnızca oyun puanıdır.</small>';
+ out+='<div class="panel pool"><small>'+(last?'Son açılan · '+(last[0]+1)+'. kutu · '+number(last[1])+' puan':'Seçtiğin kutu sona kadar kapalı kalır.')+'</small><h3>Kalan puanlar</h3><div>'+d.remaining.map(n=>'<span>'+number(n)+'</span>').join('')+'</div></div>';
+ $('game').innerHTML=out
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {game:g,icon:i,op,box,remove}=b.dataset;
+ if(g){game=g;setup()}
+ if(i!=null){icon=+i;setup()}
+ if(b.dataset.invite)action('invite',{id:b.dataset.invite});
+ if(remove)action('forget',{id:remove});
+ if(box!=null&&room)action(room.data.phase,{n:+box});
+ if(!op)return;
+ if(op==='copy'){
+  const url=location.origin+'/#'+room.code;
+  try{await navigator.clipboard.writeText(url);say('Davet kopyalandı.')}catch{say(url)}
+ }else if(op==='resume'){action('pause',{value:false});stage?.focus()}
+ else action(op)
+});
+window.onmessage=e=>{
+ if(e.origin!==location.origin||e.source!==stage?.contentWindow||!room)return;
+ const m=e.data;
+ if(m.op==='input')action('input',{n:m.n});
+ if(m.op==='pause')action('pause',{value:true})
+};
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&room?.game==='fener'&&room.phase==='play')action('pause',{value:true})
+});
+if(get('token'))connect();
+})();

@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "yapimda",
-      "guncel": "2026-12-29T19:30:43.147Z",
-      "not": "Ortak oda servisi ve iki oyun bağlantısı.",
-      "sonraki": "İki istemciyle doğrula."
+      "durum": "test",
+      "guncel": "2026-12-30T03:45:17.042Z",
+      "not": "Kutu ve Fener ortak lobisi, iki yerel tarayıcı oturumu ve motor testleri geçti.",
+      "sonraki": "Sunucu ortamı, fiziksel cihaz ve ağ denemesi."
     },
     {
       "id": "kg-fener-v13-1",
