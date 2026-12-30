@@ -292,3 +292,8 @@ body[data-view=playing] #localActions{margin-top:6px}
  body[data-view=playing][data-game-mode=classic] .match-view-badge{font-size:10px;padding:3px 6px}
  body[data-view=playing][data-game-mode=classic] aside{padding:0 6px}
 }
+
+.gate-note{font-size:12px;line-height:1.4;color:#f5d599;margin:4px 0}
+.gate-note:empty{display:none}
+#reviewSideWrap select{margin:4px 0;width:100%}
+#testGate[data-ready=true]{border-color:#8ed6a8}

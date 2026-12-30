@@ -1,6 +1,6 @@
 const names=['impactWood_light_001','impactWood_light_002','impactWood_light_003','impactWood_medium_003'];
 let ctx=null,loading=null,buffers=[],active=new Set(),index=0,enabled=true;
-try{enabled=localStorage.getItem('kuzgun-chess-sound')!=='off'}catch{}
+try{enabled=(localStorage.getItem('kuzgun-chess-sound')??localStorage.getItem('aksam-sound-v1'))!=='off'}catch{}
 const button=document.getElementById('soundToggle');
 function label(){button.textContent=enabled?'Ses açık':'Ses kapalı';button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',enabled?'Ses efektleri açık':'Ses efektleri kapalı')}
 function stop(){for(const source of active){try{source.stop()}catch{}}active.clear()}
