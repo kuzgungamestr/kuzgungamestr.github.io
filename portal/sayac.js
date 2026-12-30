@@ -10,7 +10,7 @@
   document.head.append(imza);
   if (!/^(www\.)?kuzgungames\.com\.tr$/.test(location.hostname)) return;
   // QA link does not increment real visitor counts. Production pages are unchanged.
-  if (/^\/(en\/)?(bilgi-yarismasi|cati-kuryesi|dolmus-oyunu|fener-ve-poyraz|gunun-nobeti|hafiza-oyunu|iki-kisilik-futbol|isiklari-sondur|kazi-var|kedi-kuyrugu|kozbekci|kelime-bulmaca|kutu-yarismasi|mangala-oyna|okey-oyna|plaka-oyunu|refleks-testi|salkim-sacak|sehir-dedektifi|sekerci-dukkani|serit-kacisi|tavla-oyna)\/$/.test(location.pathname)&&/(?:^|[?&])hrafel_qa=1(?:&|$)/.test(location.search||'')) return;
+  if (/(?:^|[?&])hrafel_qa=1(?:&|$)/.test(location.search || "")) return;
   const ADLAR = {
     '/en/': 'Kuzgun Oyun English',
     '/en/iki-kisilik-futbol/': 'Street Football',
