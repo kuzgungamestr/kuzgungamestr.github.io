@@ -27,7 +27,7 @@ b.onpointerdown(p);b.onpointerup(p);advance(3);assert.equal(state.phase,'boardin
 advance(620);assert.equal(state.people.length,4);assert.equal(state.delivered,1);
 state.position=280;key('E',true);key('E',false);events.blur();el('resume').onclick();advance(3);assert.equal(state.phase,'drive');
 console.log('Giriş, ders, mesafe, kısa E/Q, işaretçi ve odak kontrolleri geçti.');
-const reference=[[888,83,7,0],[911,74,8,0],[1320,65,16,0],[1472,65,18,0],[1734,57,28,0],[1909,66,29,2]];
+const reference=[[851,74,7,0],[930,74,8,0],[1359,65,16,0],[1517,65,18,0],[1860,66,28,0],[2044,66,30,1]];
 for(const id of [0,2,4])for(const guest of [false,true]){
  const s=M.create(id);let ticks=0,stopped=0,stop=[];
  while(s.phase!=='done'&&ticks++<25000){
@@ -40,7 +40,7 @@ for(const id of [0,2,4])for(const guest of [false,true]){
  assert.equal(s.phase,'done');assert.equal(s.people.length,0);assert.equal(s.missed,0);
  assert.deepEqual([M.finishedScore(s),s.comfort,s.delivered,s.waiting],reference[id+Number(guest)]);
  assert.equal(M.stars(s),2);assert(Math.abs(ticks/60-(s.time-s.skipped))<.001);
- assert(Math.max(...stop)/60<15.1);
+ assert(Math.max(...stop)/60<9);
  console.log(M.lines[id].name,guest?'Kuzgo':'normal',Math.round(ticks/60),'sn',Math.round(stopped/60),'sn durak',M.finishedScore(s),'puan');
 }
 // Structural draw checks only. No pixel validation.

@@ -92,3 +92,16 @@ p{font-size:15px;line-height:1.5;margin:0}
 #fmName{font-size:13px;align-self:center}
 @media(min-aspect-ratio:6/5){#radio{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}#skip{top:58px}}
 @media(max-height:500px){#fare{width:265px;left:auto;right:max(10px,env(safe-area-inset-right));transform:none}#talk:not(:empty){max-width:32vw}}
+details{padding:10px;background:#101c34;border-radius:14px;text-align:left}
+summary{color:#ffdc80;cursor:pointer;padding:8px}
+#shop{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#shop button{font-size:13px;border-radius:11px;text-align:left}
+#shop span{display:block;color:#c2deed;font-size:11px;margin-top:4px}
+#shop button:disabled{background:#243250;color:#bac3cf;box-shadow:none}
+#stock{font-size:12px;padding:12px 4px}
+label{display:block;text-align:left;font-size:14px;color:#ffe3ac}
+label input{display:block;width:100%;color:#fff;margin:4px 0 10px;box-sizing:border-box}
+#garage article{grid-template-rows:none;grid-auto-rows:max-content}
+#station,#fmName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(56vw,210px)}
+#radio #station{max-width:min(56vw,210px)}
+@media(max-width:400px){#dash{gap:5px;padding:6px}#dash b,#stat{font-size:11px}#dash button{padding:4px}}
