@@ -1,0 +1,17 @@
+name: Tayfa smoke
+on:
+  push:
+    branches: [codex/kg-mac-test-20261230]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install chromium
+      - run: python -u iki-kisilik-futbol/tayfa-test.py 2 series real
