@@ -297,3 +297,13 @@ body[data-view=playing] #localActions{margin-top:6px}
 .gate-note:empty{display:none}
 #reviewSideWrap select{margin:4px 0;width:100%}
 #testGate[data-ready=true]{border-color:#8ed6a8}
+
+/* Ranked matchmaking is explicit; the fallback is always a separate unranked game. */
+#rankSearchDialog{max-width:min(400px,calc(100vw - 28px));text-align:center;padding:20px}
+.rank-search-art{position:relative;width:110px;height:100px;margin:0 auto 6px;display:grid;place-items:center}
+.rank-search-art img{width:85px;height:85px;object-fit:contain}
+#rankSearchSpinner{position:absolute;inset:0;border-radius:50%;border:3px solid #ffffff20;border-top-color:#ffd23f;animation:rank-spin 1.1s linear infinite}
+@keyframes rank-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rankSearchSpinner{animation:none;border-color:#ffd23f}}
+#rankSearchTitle{font-size:24px;margin:4px 0 8px}#rankSearchMessage{line-height:1.5;font-size:14px;min-height:42px}#rankSearchElapsed{font-variant-numeric:tabular-nums;color:#ffd23f;font-weight:700}
+#rankSearchDialog button{width:100%;min-height:44px;margin-top:8px}
+#rankSearchDialog button[hidden]{display:none!important}
