@@ -56,7 +56,18 @@ async function test(browser,profile,route,out){
     row.controls=result.controls;
     assert.deepEqual(result.errors,[]);
     assert.equal(await p.evaluate(()=>matchMedia('(prefers-color-scheme: dark)').matches),colorScheme==='dark');
+    const edgeControl={
+      'mangala-oyna/eski.html':'#fav',
+      'tavla-oyna/taktik.html':'header [data-music-toggle]'
+    }[route];
+    if(edgeControl) await p.evaluate(async()=>{await document.fonts.ready});
     row.overflow=await p.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
+    if(edgeControl){
+      assert.equal(row.overflow,0,'Horizontal overflow: '+row.overflow+'px');
+      const box=await p.locator(edgeControl).boundingBox();
+      assert(box && box.width>=44 && box.height>=44 && box.x>=0 && box.x+box.width<=width,
+        edgeControl+' must fit horizontally and retain a 44px touch target');
+    }
     const hit=s=>p.locator(s)[mobile?'tap':'click']();
     if(play){
       await play(p,hit,row);

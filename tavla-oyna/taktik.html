@@ -20,6 +20,17 @@
 <meta name="twitter:description" content="Her gün gerçek tahtadan yeni bir konum. En iyi hamleyi bul.">
 <meta name="twitter:image" content="https://kuzgungames.com.tr/tavla-oyna/paylasim-2.jpg">
 <link rel="stylesheet" href="/portal/game-touch.css?v=1">
+<style>
+@media (max-width: 520px) {
+  header .back, header .header-tools { flex: none; white-space: nowrap; }
+  header .brand { white-space: normal; text-align: center; font-size: 16px; }
+  header .brand-mark { display: none; }
+}
+@media (max-width: 355px) {
+  header { flex-wrap: wrap; }
+  header .header-tools { flex-basis: 100%; justify-content: flex-end; }
+}
+</style>
 </head>
 <body data-scene="tactics"><div class="page"><header><a href="/tavla-oyna/" class="back">‹ Tavla</a><span class="brand"><span class="brand-mark">◆</span> Günün Hamlesi</span><div class="header-tools"><button type="button" data-sound-toggle aria-pressed="false">♪ Ses kapalı</button><button type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></div></header>
 <main class="tactic-main"><section class="tactic-head"><div class="eyebrow" id="puzzleMode">GÜNLÜK KONUM</div><h1 id="puzzleTitle">Günün Hamlesi</h1><p id="puzzleGoal"></p><div class="tactic-strip"><span id="puzzleNumber"></span><span id="puzzleStars"></span><span id="puzzleTarget" hidden></span></div></section>
