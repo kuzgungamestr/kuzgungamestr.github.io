@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "test",
-      "guncel": "2026-12-30T10:32:20.354Z",
-      "not": "Online filtresi, rozetler, üç menü, ortak maç motoru, bağlı oyuncu ve gecikme göstergeleri.",
-      "sonraki": "Yayın onaylandı. Canlı istemci testleri ve fiziksel cihaz geri bildirimi."
+      "durum": "yapimda",
+      "guncel": "2026-12-30T11:49:24.743Z",
+      "not": "Ortak lobide bağlantı kurtarma, davet ve Plaka Kapışması.",
+      "sonraki": "Kopma, davet ve 10 soruluk düello testleri."
     },
     {
       "id": "kg-fener-v13-1",
