@@ -27,9 +27,9 @@
       "ajan": "Astra",
       "baslik": "Kazı Var — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-30T03:53:15.258Z",
-      "not": "V9.1 kullanıcı onayıyla canlı; PR #24 yalnız 6 Kazı Var dosyası. Sürümlü canlı adreste sahne, kanca ve 40 eser ikonu doğrulandı.",
-      "sonraki": "Normal URL önbelleği yenilensin; gerçek telefon/GPU ve gönüllü tekrar testi açık."
+      "guncel": "2026-12-30T11:00:00Z",
+      "not": "Three.js açılışı PR #27 ile canlı, 7/7 HTTPS dosyası eşleşti. Fiziksel iPhone, ses, koyu mod ve gönüllü tekrar kullanıcı tarafından onaylandı.",
+      "sonraki": "Anlatıcı seslendirmesi ayrı güncelleme; Astra sahipliği ve mevcut oyun motoru korunuyor."
     },
     {
       "id": "kg-mac-yenileme",
