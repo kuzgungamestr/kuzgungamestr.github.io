@@ -33,13 +33,13 @@ assert.equal(page.description, h.match(/<meta name="description" content="([^"]+
 assert.equal(formats['@id'], page.url + '#formats');
 assert.equal(page.mainEntity['@id'], formats['@id']);
 
-// Pair each visible title with its own links. Preserve query parameters and card order.
+// Pair each format with its new studio, unchanged solo and classic routes; preserve card order.
 const expected = [
-  ['/plaka-oyunu/yayin.html', '/plaka-oyunu/'],
-  ['/sehir-dedektifi/?yayin=1', '/sehir-dedektifi/'],
-  ['/sehir-dedektifi/?tema=lezzet&yayin=1', '/sehir-dedektifi/?tema=lezzet'],
-  ['/bilgi-yarismasi/?yayin=1', '/bilgi-yarismasi/'],
-  ['/kutu-yarismasi/?yayin=1', '/kutu-yarismasi/']
+  ['/yayinci-oyunlari/studio.html?oyun=plaka','/plaka-oyunu/','/plaka-oyunu/yayin.html'],
+  ['/yayinci-oyunlari/studio.html?oyun=miras','/sehir-dedektifi/','/sehir-dedektifi/?yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/?tema=lezzet&yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/?yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1']
 ];
 const section = h.match(/<section id="formats"[^>]*>([\s\S]*?)<\/section>/)[1];
 const articles = [...section.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
@@ -49,7 +49,8 @@ assert.deepEqual(formats.itemListElement, articles.map(([, card], i) => {
   const name = card.match(/<h3>([^<]+)<\/h3>/)[1];
   const launch = card.match(/<a class="launch" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
   const solo = card.match(/<a class="solo" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
-  assert.deepEqual([launch, solo], expected[i], name);
+  const classic = card.match(/<a class="classic" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
+  assert.deepEqual([launch, solo, classic], expected[i], name);
   return { '@type': 'ListItem', position: i + 1, name, url: origin + launch };
 }));
 assert(h.includes('<summary>İlk yayınımda hangi oyunu seçeyim?</summary>'));
@@ -62,5 +63,7 @@ assert(h.includes('Otomatik oy toplama yok'));assert(h.includes('eşzamanlı çe
 const list=graph.find(n=>n['@type']==='ItemList'),cards=[...home.split('id="games">')[1].split('<noscript>')[0].matchAll(/class="tile" href="([^"]+)"/g)].map(m=>m[1]);
 assert(list&&cards.length>=15);assert.equal(list.numberOfItems,cards.length);assert.equal(list.itemListElement.length,cards.length);assert.equal(new Set(cards).size,cards.length);
 function lum(s){let a=s.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]}
-for(const [a,b] of [['12243b','f7f4ec'],['526473','f7f4ec'],['c04424','fffdf7'],['c04424','f7f4ec'],['fff5e5','132a41'],['f8f1df','101b2b'],['bac9db','1b2a40'],['ff9877','1b2a40'],['13263e','ffd18a']]){let l=[lum(a),lum(b)].sort((x,y)=>y-x);assert((l[0]+.05)/(l[1]+.05)>=4.5,a+' / '+b+' '+(l[0]+.05)/(l[1]+.05))}
+for(const [a,b] of [['f6f8ff','080f1c'],['a5b6ce','141f32'],['ffcd51','080f1c'],['080f1c','ffcd51'],['e2eaf7','194b68'],['ffcd51','142340'],['a5b6ce','080f1c'],['f6f8ff','141f32'],['e2eaf7','081325']]){let l=[lum(a),lum(b)].sort((x,y)=>y-x);assert((l[0]+.05)/(l[1]+.05)>=4.5,a+' / '+b+' '+(l[0]+.05)/(l[1]+.05))}
+assert(h.includes('/portal/home.css?v=12') && h.includes('/portal/home-fonts.css?v=1'), 'Shared portal styles');
+assert(h.includes('class="portal-home publisher-room"'));
 console.log('Static crawlable host/solo anchors, real local assets, canonical & sitemap, JSON-LD only, current catalogue count, 9 main color contrast pairs PASS');

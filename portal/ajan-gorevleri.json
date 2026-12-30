@@ -100,6 +100,16 @@
       "guncel": "2026-12-28T20:09:33.249Z",
       "not": "Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.",
       "sonraki": "Site ve fiziksel cihaz kontrolü."
+    },
+    {
+      "id": "kg-yayinci-odasi-20261230",
+      "oyun": "yayinci-oyunlari",
+      "ajan": "Kuzgo 3",
+      "baslik": "Yayıncı Odası — güncel portal tasarımı",
+      "durum": "test",
+      "guncel": "2026-12-30T06:07:22.287Z",
+      "not": "5 format yeni stüdyo ekranında güncel 4 motorla çalışıyor; klasik ve solo rotalar korunuyor. 75 tam motor turu, 200 temalı dedektif oturumu ve arayüz bağlantı testi geçti.",
+      "sonraki": "Gerçek masaüstü/mobil tarayıcı ve OBS görsel kabulü, HRAFEL OS eşitleme bekliyor. Main/yayın yok."
     }
   ]
 }
