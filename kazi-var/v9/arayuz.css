@@ -16,7 +16,7 @@ body{background:var(--bg)}
 .secondary small,.menu-modes button small{color:#c9c6e6;font:500 11px/1.25 Rubik,sans-serif}
 .primary small,.menu-modes #arcade small{color:#52432e;font:500 12px/1.25 Rubik,sans-serif}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.stage,body[data-view=menu] .stage,body[data-view=play] .stage{border:0;outline:0;border-radius:12px;box-shadow:none;background-color:#84452c;background-image:var(--kazi-scene,url('../sanat/kazi-saha.webp'));background-position:center;background-size:100% 100%;background-repeat:no-repeat;aspect-ratio:840/640;position:relative}
+.stage,body[data-view=menu] .stage,body[data-view=play] .stage{border:0;outline:0;border-radius:12px;box-shadow:none;background-color:#84452c;background-image:var(--kazi-scene,url('../sanat/kazi-saha.webp?v=92')),url('../sanat/mahalle.webp?v=92'),linear-gradient(180deg,#8bb9d0 0%,#d0d9c2 24%,#b66a35 25%,#84432b 47%,#512c2d 76%,#273345 100%);background-position:center;background-size:100% 100%;background-repeat:no-repeat;aspect-ratio:840/640;position:relative}
 .stage #world{background:transparent;z-index:0}
 .stage:after{box-shadow:inset 0 0 24px #2414314a;z-index:1}
 #dede{filter:drop-shadow(2px 4px 2px #321a12a0);width:clamp(44px,12%,120px)}
@@ -170,3 +170,9 @@ body[data-view=play] #play-view{gap:10px}
 .menu-scene-title h1{font-size:clamp(31px,3.8vw,56px);letter-spacing:-1px}
 @media(max-width:760px) and (orientation:portrait){.menu-scene-title h1{font-size:clamp(25px,8vw,38px)}}
 @media(orientation:landscape) and (max-height:560px){.menu-scene-title h1{font-size:clamp(26px,3.6vw,38px)}}
+
+/* A failed sprite fetch never leaves an empty target tile. */
+.art-icon[data-fallback]{position:relative}
+.art-icon[data-fallback]:not([data-icon-ready])::before{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;font:700 22px/1 Rubik,sans-serif;color:#ffd23f;text-shadow:0 2px #151330;pointer-events:none}
+.art-icon:has(canvas[data-icon-ready])::before{content:none!important}
+.art-icon canvas{position:relative;z-index:1}
