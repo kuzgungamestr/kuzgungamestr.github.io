@@ -25,6 +25,9 @@ jobs:
           node-version: 22
       - name: Static and guard tests
         run: |
+          node validate-seo.cjs
+          node portal/tests/language.cjs
+          node portal/tests/sayac.cjs
           node portal/tests/game-touch.cjs
           node --test portal/tests/game-touch-guards.cjs
           node portal/tests/game-touch-webkit.cjs --check
