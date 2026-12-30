@@ -100,6 +100,16 @@
       "guncel": "2026-12-28T20:09:33.249Z",
       "not": "Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.",
       "sonraki": "Site ve fiziksel cihaz kontrolü."
+    },
+    {
+      "id": "kg-yayinci-odasi-20261230",
+      "oyun": "yayinci-oyunlari",
+      "ajan": "Kuzgo 3",
+      "baslik": "Yayıncı Odası — güncel portal tasarımı",
+      "durum": "yapimda",
+      "guncel": "2026-12-30T05:55:37.546Z",
+      "not": "Ayrı aday dalında beş mevcut yayın formatı korunarak güncel arayüze uyarlanıyor.",
+      "sonraki": "Bağlantı, mobil ve masaüstü kontrolü; ana dala birleşim yok."
     }
   ]
 }
