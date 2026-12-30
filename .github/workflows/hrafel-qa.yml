@@ -38,10 +38,10 @@ jobs:
       - name: Measurement consent line
         run: |
           node portal/tests/olcum-izni.cjs
-          rc=0
           for profile in webkit small desktop; do
-            node portal/tests/olcum-izni-browser.cjs "$profile" || rc=1
+            node portal/tests/olcum-izni-browser.cjs "$profile" & pids="$pids $!"
           done
+          rc=0; for pid in $pids; do wait "$pid" || rc=1; done
           exit "$rc"
       - name: Compare with first parent
         run: |

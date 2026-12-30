@@ -250,6 +250,16 @@
       "guncel": "2026-12-30T16:07:46Z",
       "not": "Yayına alınan değişiklikleri yeniden taramadan sonra değerlendir. Arama hacmi, ziyaret ve oynama sayısı ayrı kalsın.",
       "sonraki": "Yayın günlerini kaydet. Her sayfada önceki ve sonraki 28 günü karşılaştır. Veri yetersizse karar verme."
+    },
+    {
+      "id": "kg-olcum-satiri-20261230",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Oyun ölçümü izni oyunun önünden kalkıyor",
+      "durum": "yapimda",
+      "guncel": "2026-12-30T16:42:06Z",
+      "not": "Batuhan istedi. Oyunlar penceresiz açılır, soru ilk tur bitince küçük bir satırda gelir. Ortak betik portal/olcum-izni.js.",
+      "sonraki": "Kalite denetimi, yayın, canlıda oyunları açıp ölçümü doğrulama."
     }
   ]
 }

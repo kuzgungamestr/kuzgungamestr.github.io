@@ -11,8 +11,8 @@ const LINE='#hrafelMeasurementAsk',ROW='#hrafelSessionSettings';
 function drive(){
  window.__faz=null;
  let api;Object.defineProperty(window,'HrafelGameSession',{configurable:true,get:()=>api,set(v){api={...v,watch:fn=>v.watch(()=>window.__faz?{phase:window.__faz,active:true,stage:1,mode:'standard'}:fn())}}});
- let m;Object.defineProperty(window,'HrafelGameMetrics',{configurable:true,get:()=>m,set(v){m=v;window.__refleks=v}});
- window.__git=f=>{window.__faz=f;const r=window.__refleks;if(!r)return;clearInterval(window.__s);if(f==='play'){r.start('test');window.__s=setInterval(()=>r.sample(true),50)}else r.stop('complete')};
+ let m;Object.defineProperty(window,'HrafelGameMetrics',{configurable:true,get:()=>m,set(v){m=v;window.__olcumRefleks=v}});
+ window.__git=f=>{window.__faz=f;const r=window.__olcumRefleks;if(!r)return;clearInterval(window.__s);if(f==='play'){r.start('test');window.__s=setInterval(()=>r.sample(true),50)}else r.stop('complete')};
 }
 // Satırın altında kalan düğme ya da yazı var mı? Satırın kendi hesabından bağımsız bakar.
 function covered(){
@@ -51,15 +51,15 @@ async function test(browser,page){
   // İkinci ziyaret: soru yok, menüde küçük düğme var.
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
   assert.equal(await p.locator(ROW).count(),1,'row');
-  const s=await p.locator(ROW).evaluate(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);return {seen:r.width>0,fixed:getComputedStyle(e).position==='fixed',hit:!r.width||y>innerHeight||y<0||t===e,box:[r.left,r.top,r.width,r.height].map(Math.round).join(',')}});
-  row.row=s.seen?s.box:'kapalı bölümde';row.hit=s.hit;assert(!s.fixed);row.overflow=[before,await over()];assert(row.overflow[1]<=before,'overflow '+row.overflow);
+  const s=await p.locator(ROW).evaluate(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);return {seen:r.width>0,fixed:getComputedStyle(e).position==='fixed',hit:!r.width||y>innerHeight||y<0||!!e.closest('details:not([open])')||t===e,box:[r.left,r.top,r.width,r.height].map(Math.round).join(',')}});
+  row.row=s.seen?s.box:'kapalı bölümde';row.hit=s.hit;assert(!s.fixed);assert(s.hit,'row covered');row.overflow=[before,await over()];assert(row.overflow[1]<=before,'overflow '+row.overflow);
   assert.deepEqual(errors,[]);row.ok=true;
  }catch(e){row.error=String(e.message).replace(/\s+/g,' ').slice(0,220)}finally{await ctx.close()}
  return row;
 }
 (async()=>{
  const browser=await require('playwright')[engine].launch(),rows=[],queue=[...pages];
- await Promise.all(Array.from({length:4},async()=>{for(let p;(p=queue.shift());)rows.push(await test(browser,p))}));
+ await Promise.all(Array.from({length:5},async()=>{for(let p;(p=queue.shift());)rows.push(await test(browser,p))}));
  await browser.close();
  for(const r of rows)console.log(r.ok?'PASS':'FAIL',profile,JSON.stringify(r));
  if(process.env.GITHUB_ACTIONS)for(let i=0;i<rows.length;i+=9)console.log('::notice title=Ölçüm satırı '+profile+'::'+rows.slice(i,i+9).map(r=>[r.ok?'ok':'HATA',r.page,'satır '+r.line,'menü '+r.row,r.hit===false?'KAPALI':'',r.error||''].join(' ')).join('%0A'));

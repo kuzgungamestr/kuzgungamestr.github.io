@@ -1,3 +1,19 @@
+# Oyun ölçümü: izin satırı (30 Aralık 2026, geçerli kural)
+
+Bu bölüm aşağıdaki ve REFLEKS-METRICS-PILOT.md içindeki eski izin penceresi anlatımının yerine geçer. Olay adları ve sayım kuralları değişmedi.
+
+- Oyun hemen açılır. İzin penceresi yok. Ortak dosya: `portal/olcum-izni.js`; ölçüm betiğinden önce yüklenir. Sayfa: `olcum-izni.js?v=1`, sonra `game-session-metrics.js?v=3` (Refleks'te `game-metrics.js?v=6`).
+- Soru, en az 4 saniye oynanmış bir tur bitince 1,2 saniye sonra küçük bir satırda gelir. Bitişi olmayan oyunlarda, en az 45 saniye oynayıp menüye dönünce gelir. Oynarken ve molada görünmez.
+- Satır yalnız boş yere yerleşir: önce alt kenar, doluysa yukarıya doğru. Düğmenin ya da yazının üstüne gelmez; boş yer yoksa hiç görünmez.
+- "Evet" denene kadar hiçbir şey gönderilmez. Sayım o andan sonraki turla başlar; "Evet"ten önce oynanan tur gönderilmez. "Hayır" kalıcıdır. Cevapsız bırakan izin vermemiş sayılır, en çok üç ziyarette birer kez sorulur.
+- Cevap bütün oyunlar için ortaktır (`hrafel.game.measurement.v2`). Eski, oyuna özel "evet" yalnız kendi oyununda sayılır; eski "hayır" her yerde geçerlidir.
+- Cevaptan sonra menüdeki küçük bağlantı satırında "Ölçüm: açık/kapalı" düğmesi olur. Yeni oyunda bu satıra `data-imza` ver.
+- `?hrafel_qa=1` aynı akışı deneme verisiyle (environment=test, ayrı kayıt) çalıştırır.
+- Sayıları okurken: yeni oyuncunun ilk turu sayılarda yoktur, yalnız izin verenler görünür. 30 Aralık öncesiyle doğrudan karşılaştırma.
+- Denemeler: `portal/tests/olcum-izni.cjs`, `all-game-metrics.cjs`, `fener-room-metrics.cjs`, `game-metrics.cjs`; gerçek tarayıcı `olcum-izni-browser.cjs` (quality işinde, 26 sayfa, sahte ağ).
+
+---
+
 # Kuzgun Oyun � optional analytics rollout candidate
 
 Base main: 05dffc72dfc5b6f7142888c0ebd0f797828c196a. Existing Refleks opt-in pilot remains unchanged (TR/EN). 27 Dec 15:22-15:23 TRT real test: 3 starts, 1 completion, 1 pagehide exit, one incomplete receipt; 17.583 seconds measured as lower bound, not entire reported visit. The rollout adds 20 other primary game routes (including two archived but accessible games), plus 4 translated pages; total 21 game IDs and 26 pages including Refleks. Special archive/demo/stream/tactics pages and private online rooms are not instrumented in this candidate.
