@@ -8,7 +8,7 @@ const headers={'Content-Type':'application/json',apikey:secret,Authorization:'Be
 const random=()=>crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
 const profile=()=>({ready:false,pause:false,vote:'',request:false});
-const initial=level=>({level,round:0,phase:'wait',p:[profile(),profile()]});
+const initial=level=>({wakeKey:random(),level,round:0,phase:'wait',p:[profile(),profile()]});
 function boxes(b){
  const e=duel(b.seed);
  b.moves.forEach((list,i)=>list.forEach(m=>e.play(i,m)));
@@ -68,7 +68,53 @@ function live(r,send,finish){
    if(host)engine.play(0,{op:'input',n:value});else{n=value;cast(n)}
  },pause(x){paused=x;if(x){engine?.clear();n=0}},snapshot(){return engine?.view()},stop(){closed=true;clearInterval(interval);ws?.close()}}
 }
+// Notify peers only of a committed revision. No hands, identities or moves on this channel.
+function changes(key,onRevision){
+ const topic='realtime:ko-update-'+key
+ let socket,closed=false,joined=false,ref=0,heartbeat,retry,queued=0
+ function send(event,payload,channel=topic){
+  if(socket?.readyState===1)socket.send(JSON.stringify({topic:channel,event,payload,ref:String(++ref),join_ref:channel===topic?'1':null}))
+ }
+ function announce(ver){
+  queued=Math.max(queued,ver)
+  if(!joined||!queued)return
+  send('broadcast',{type:'broadcast',event:'revision',payload:{ver:queued}})
+  queued=0
+ }
+ function open(){
+  if(closed)return
+  ref=0
+  socket=new WebSocket(url.replace('https:','wss:')+'/realtime/v1/websocket?vsn=1.0.0&apikey='+Deno.env.get('SUPABASE_ANON_KEY'))
+  socket.onopen=()=>send('phx_join',{config:{broadcast:{self:false,ack:false},presence:{enabled:false},private:false}})
+  socket.onmessage=e=>{
+   if(closed)return
+   try{
+    const m=JSON.parse(e.data)
+    if(m.topic!==topic)return
+    if(m.event==='phx_reply'&&m.ref==='1'){
+     joined=m.payload.status==='ok'
+     if(joined)announce(0);else socket.close()
+    }
+    if(m.event==='broadcast'&&m.payload.event==='revision')onRevision(m.payload.payload.ver)
+   }catch{}
+  }
+  heartbeat=setInterval(()=>send('heartbeat',{},'phoenix'),20000)
+  socket.onclose=()=>{clearInterval(heartbeat);joined=false;if(!closed)retry=setTimeout(open,2500)}
+  socket.onerror=()=>socket.close()
+ }
+ open()
+ return {key,announce,stop(){closed=true;clearInterval(heartbeat);clearTimeout(retry);socket?.close()}}
+}
 function session(ws,remote){
+ let channel,requested=0,queuedPoll=false
+ function refresh(ver){
+  if(done||!room||!Number.isSafeInteger(ver)||ver<=room.ver||ver<=requested)return
+  requested=ver
+  if(queuedPoll)return
+  queuedPoll=true
+  clock=Date.now()
+  enqueue({op:'poll',wake:true},true)
+ }
  const sid=random();let uid,ready=false,room,stream,token,done=false,queue=Promise.resolve(),busy=0,lastProfile='',lastRoom='',clock=0,lastCheck=0,windowAt=0,count=0,lastUser=Date.now();
  let compact=false,tables=false;
  const send=m=>{
@@ -81,6 +127,7 @@ function session(ws,remote){
   if(!res.ok){console.error('ko rpc',res.status,(await res.json()).code);throw Error('rpc')}
   const data=await res.json();
   if(data.stale||data.limited){ws.close(data.stale?4001:4002);throw Error('expired')}
+  if(op==='save'&&data.room?.body.change===args.body.change)channel?.announce(data.room.ver)
   return data
  };
  function apply(d,hello=false){
@@ -93,6 +140,12 @@ function session(ws,remote){
   if(d.invite)send(d.invite);
   room=d.room;
   const b=room?.body;
+  const key=room&&(isTable(room.game)||room.game==='kutu'||room.game==='plaka')?b.wakeKey:null
+  if(channel&&channel.key!==key){channel.stop();channel=null;requested=0}
+  if(key&&!channel){
+   channel=changes(key,refresh)
+   if(room.seat>0)channel.announce(room.ver)
+  }
   if(stream&&(!b||stream.key!==b.stream||b.phase!=='play')){stream.stop();stream=null}
   if(!room)return;
   const {seat:i,game,code,random,ver}=room;
@@ -125,6 +178,7 @@ function session(ws,remote){
    return apply(await rpc(op,{name,icon,rate:await remote}),true)
   }
   if(op==='poll'&&internal){
+   if(m.wake){queuedPoll=false;if(!room||requested<=room.ver)return}
    const args={code:room?.code};
    if(stream&&Date.now()-lastCheck>1500){args.stream=stream.key;args.snapshot=stream.snapshot();lastCheck=Date.now()}
    return apply(await rpc('poll',args))
@@ -191,7 +245,7 @@ function session(ws,remote){
   if(!ready&&Date.now()-lastUser>10000)return ws.close(4002);
   if(ready&&!busy&&Date.now()-clock>(room?room.game!=='kutu'&&stream?1200:850:4500)){clock=Date.now();enqueue({op:'poll'},true)}
  },250);
- ws.onclose=()=>{done=true;clearInterval(timer);stream?.stop();if(uid)rpc('bye').catch(()=>{})};
+ ws.onclose=()=>{done=true;channel?.stop();clearInterval(timer);stream?.stop();if(uid)rpc('bye').catch(()=>{})};
 }
 let countAt=0,active=null;
 Deno.serve(async req=>{
