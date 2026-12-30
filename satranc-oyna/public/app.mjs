@@ -207,3 +207,15 @@ if(remoteEndpoint){$('testGate').hidden=false;paintGate(false);$('menuNote').tex
 start('menu');try{const saved=JSON.parse(localStorage.getItem(profileKey));if(saved?.token){token=saved.token;profile=saved.profile}const old=JSON.parse(sessionStorage.getItem(resumeKey));if(old?.token){modeChosen=true;paintMode();start('online');token=old.token;seat=old.seat;room={id:old.room};$('opponent').textContent='Arkadaşın';const restoring=old.view==='arena',resumeSeq=seq,resumeRoom=room.id;if(restoring){viewWanted=true;setModeLoading(true);void prepareArenaAudio();paintMode();show3dStatus('Maç yeniden bağlanıyor. Önce saat ve konum, ardından Kale Savaşı yüklenir.')}const firstState=refresh();timer=setInterval(()=>{if(!streamRoom||performance.now()-clockStamp>5000)refresh()},pollMs);if(restoring)void firstState.finally(()=>{if(viewWanted&&mode==='online'&&seq===resumeSeq&&room?.id===resumeRoom&&!finished)void prepareArena(true);else if(viewLoading)clearPendingArena()})}}catch{}refreshRanks();
 
 if(!remoteEndpoint&&location.protocol!=='file:')api('capabilities').then(x=>{if(Array.isArray(x.rankedControls))rankedControls=x.rankedControls}).catch(()=>{});
+// Compatibility with the legacy homepage and bookmarked #devam link. Existing
+// online session restoration wins; a local bookmark must not replace it.
+function consumeResumeHash(){if(location.hash!=='#devam')return;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(mode==='menu'){
+  const saved=savedDesk();
+  if(saved&&Array.isArray(saved.moves)&&saved.moves.length)void $('continueGame').onclick();
+  else $('menuNote').textContent='Bu tarayıcıda devam edebileceğin bir maç bulunamadı.';
+ }
+}
+window.addEventListener('hashchange',consumeResumeHash);
+consumeResumeHash();
