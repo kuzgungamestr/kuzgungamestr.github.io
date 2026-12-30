@@ -1,17 +1,29 @@
 import * as T from './three.module.min.js';
+import {forms} from './sculpted-forms.js';
 const pi=Math.PI, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), S=(a,b,t)=>{let p=clamp((t-a)/(b-a));return p*p*(3-2*p)}, lerp=(a,b,t)=>a+(b-a)*t;
 export const DURATION=22.0;
 export function createScene(canvas, rendererFactory=null){
- const r=rendererFactory?rendererFactory():new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});if(!rendererFactory){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;}
+ const r=rendererFactory?rendererFactory():new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});if(!rendererFactory){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.09;}
  const scene=new T.Scene();scene.background=new T.Color(0xa2bfcc);scene.fog=new T.FogExp2(0xd6c2a3,.021);
  const camera=new T.PerspectiveCamera(43,1,.1,80);
- const hemi=new T.HemisphereLight(0xffecd0,0x6f829c,2.1);scene.add(hemi);
- const sun=new T.DirectionalLight(0xffcf91,3.8);sun.position.set(-10,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);sun.target.position.set(0,0,2);scene.add(sun.target);
- const fill=new T.DirectionalLight(0xbac7fa,1.0);fill.position.set(5,5,-6);scene.add(fill);
+ const hemi=new T.HemisphereLight(0xe6efff,0x6c5946,1.75);scene.add(hemi);
+ const sun=new T.DirectionalLight(0xffd1a0,3.75);sun.position.set(-10,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);sun.target.position.set(0,0,2);scene.add(sun.target);
+ const fill=new T.DirectionalLight(0xbac7fa,1.15);fill.position.set(5,5,-6);scene.add(fill);
+ const rim=new T.DirectionalLight(0xffc782,.72);rim.position.set(6,3,12);scene.add(rim);
+ // Gradient sky dome, subtle warm horizon and blue zenith.
+ const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vDir; void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vDir; void main(){float h=clamp(normalize(vDir).y,0.,1.);vec3 c=mix(vec3(.77,.74,.65),vec3(.255,.48,.68),pow(h,.48));gl_FragColor=vec4(c,1.);}'});
+ const sky=new T.Mesh(new T.SphereGeometry(65,24,12),skyMat);scene.add(sky);sky.renderOrder=-100;
+
  const cache=new Map();const mat=(color,roughness=.85,metalness=0)=>{let k=[color,roughness,metalness].join();if(!cache.has(k))cache.set(k,new T.MeshStandardMaterial({color,roughness,metalness}));return cache.get(k)};
  const group=(parent,x=0,y=0,z=0)=>{let g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
  function mesh(p,g,m,x=0,y=0,z=0,shadow=true){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;p.add(o);return o}
- const sphere=new T.SphereGeometry(1,20,14), box=new T.BoxGeometry(1,1,1);
+ const sphere=new T.SphereGeometry(1,24,18), box=new T.BoxGeometry(1,1,1);
+ const decode=(value,Type)=>{const bytes=Uint8Array.from(atob(value),c=>c.charCodeAt(0));return new Type(bytes.buffer)};
+ const shapes=new Map();
+ function geometry(name){if(shapes.has(name))return shapes.get(name);const f=forms[name],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(decode(f.p,Int16Array),n=>n/10000),3));g.setAttribute('normal',new T.BufferAttribute(Float32Array.from(decode(f.n,Int16Array),n=>n/10000),3));g.setIndex(new T.BufferAttribute(decode(f.i,Uint16Array),1));g.computeBoundingSphere();shapes.set(name,g);return g}
+ function sculpt(p,m,name,x=0,y=0,z=0,sx=1,sy=1,sz=1){let o=mesh(p,geometry(name),m,x,y,z);o.scale.set(sx,sy,sz);return o}
+ function rounded(p,m,x,y,z,sx,sy,sz){return sculpt(p,m,'roundbox',x,y,z,sx,sy,sz)}
+
  function ell(p,m,x,y,z,a,b,c){let o=mesh(p,sphere,m,x,y,z);o.scale.set(a,b,c);return o}
  function b(p,m,x,y,z,a,h,c){let o=mesh(p,box,m,x,y,z);o.scale.set(a,h,c);return o}
  function cyl(p,m,x,y,z,r1,r2,h,n=12){return mesh(p,new T.CylinderGeometry(r1,r2,h,n),m,x,y,z)}
@@ -23,8 +35,13 @@ export function createScene(canvas, rendererFactory=null){
  let gs=1723;for(let i=0;i<grain.data.length;i+=4){gs=(Math.imul(gs,1664525)+1013904223)>>>0;const v=232+(gs%24);grain.data[i]=grain.data[i+1]=grain.data[i+2]=v;grain.data[i+3]=255}gc.putImageData(grain,0,0);
  const grainTex=new T.CanvasTexture(grainCanvas);grainTex.wrapS=grainTex.wrapT=T.RepeatWrapping;grainTex.repeat.set(5,5);grainTex.colorSpace=T.SRGBColorSpace;
  const textured=(color)=>{const m=mat(color);m.map=grainTex;m.bumpMap=grainTex;m.bumpScale=.045;return m};
+ // Slate paving with soft, hand-cut edges. Original procedural PBR surface.
+ const pavingCanvas=document.createElement('canvas');pavingCanvas.width=pavingCanvas.height=512;const pc=pavingCanvas.getContext('2d');
+ pc.fillStyle='#5e5d59';pc.fillRect(0,0,512,512);for(let row=0;row<8;row++){for(let c=-1;c<7;c++){let x=c*85+(row%2)*42,y=row*64;let tone=130+Math.floor(rand()*22);pc.fillStyle='rgb('+tone+','+(tone-3)+','+(tone-10)+')';pc.beginPath();pc.roundRect(x+2,y+2,81,60,7);pc.fill();pc.strokeStyle='rgba(241,224,203,.2)';pc.lineWidth=2;pc.stroke();pc.fillStyle='rgba(28,23,19,.15)';pc.fillRect(x+8,y+57,68,2)}} 
+ const pavingTex=new T.CanvasTexture(pavingCanvas);pavingTex.colorSpace=T.SRGBColorSpace;pavingTex.anisotropy=4;pavingTex.wrapS=pavingTex.wrapT=T.RepeatWrapping;
+ const pavingMat=new T.MeshStandardMaterial({color:0xc6bbb0,map:pavingTex,bumpMap:pavingTex,bumpScale:.028,roughness:.94});
  const stone=mat(0x9e8c72), road=mat(0x776f64), edge=mat(0xd0bd99), iron=mat(0x323e46,.6,.3), foliage=[mat(0x607647),mat(0x82954c),mat(0xa5a552)], roof=mat(0x8c4539), panel=mat(0x3a5b62), glass=mat(0x678b96,.25,.1), cream=mat(0xe6cda1), soil=mat(0x8b6545);
- for(let z=-24;z<30;z+=2)for(let x=-10;x<=10;x+=2)b(scene,textured(0x776f64),x,-.12,z,2.01,.22,2.01);
+ for(let z=-24;z<30;z+=2)for(let x=-10;x<=10;x+=2){if(x>=4&&x<=6&&z>=2&&z<=8)continue;b(scene,pavingMat,x,-.12,z,2.01,.22,2.01)}
  for(let i=-20;i<=22;i++){for(let j=0;j<3;j++){let c=[0xb9a58c,0xc6b299,0xab9881,0xd2bda0][Math.floor(rand()*4)]; b(scene,mat(c),-2.45-j*.56,.004,i*.7,.54,.11,.68);b(scene,mat(c),2.45+j*.56,.004,i*.7,.54,.11,.68)}}
  for(let i=-15;i<16;i++){b(scene,edge,-2.12,.07,i*1.05,.21,.17,1.01);b(scene,edge,2.12,.07,i*1.05,.21,.17,1.01)}
  // Narrow Ankara lanes: plaster, masonry trim, terracotta eaves, recessed doors, balconies.
@@ -39,12 +56,17 @@ export function createScene(canvas, rendererFactory=null){
   for(let y=1.2;y<h-.35;y+=1.26)for(let xx=-w/2+.65;xx<w/2-.38;xx+=1.15){
     if(y<1.3&&Math.abs(xx)<.48)continue;
     b(g,mat(0x806b56),xx,y,front,.78,.91,.085);b(g,cream,xx,y,front+.07,.70,.82,.08);b(g,glass,xx,y,front+.13,.56,.66,.035);
-    b(g,panel,xx,y,front+.16,.04,.69,.04);b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.32);
+    b(g,panel,xx,y,front+.16,.04,.69,.04); 
+    if(y>2.1&&rand()>.56){b(g,mat(0xd5ba8b),xx-.135,y+.07,front+.155,.13,.54,.02);b(g,mat(0xd5ba8b),xx+.135,y+.07,front+.155,.13,.54,.02)}
+    if(y<1.3&&rand()>.5){b(g,mat(0x576660),xx-.46,y,front+.075,.17,.75,.08);b(g,mat(0x576660),xx+.46,y,front+.075,.17,.75,.08)}
+b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.32);
     if(y>2.1&&rand()>.65){b(g,cream,xx,y-.5,front+.35,1.05,.10,.64);for(let k=-.45;k<.5;k+=.15)bar(g,iron,[xx+k,y-.47,front+.63],[xx+k,y-.13,front+.63],.018);b(g,iron,xx,y-.12,front+.63,1.04,.035,.035)}
   }
   b(g,mat(0x5d4838),0,.8,front,.9,1.58,.1);b(g,mat(0x394e52),0,.82,front+.07,.72,1.45,.09);
   for(let i=0;i<4;i++)b(g,mat(0x536266),0,.3+i*.36,front+.13,.64,.022,.02);ell(g,mat(0xd4a54e,.4,.6),.23,.81,front+.16,.04,.04,.04);
   const stoop=b(g,edge,0,.09,front+.26,1.24,.18,.62);
+  for(let side of [-1,1])for(let yy=1.35;yy<h-.4;yy+=1.45){b(g,cream,side*(w/2+.04),yy,-d*.23,.11,.82,.74);b(g,glass,side*(w/2+.10),yy,-d*.23,.03,.65,.56);b(g,panel,side*(w/2+.13),yy,-d*.23,.04,.65,.045);b(g,cream,side*(w/2+.13),yy-.43,-d*.23,.24,.09,.86)}
+
   // Recessed foundation stones, timber trim and awning give the lane local character.
   for(let xx=-w/2+.20;xx<w/2;xx+=.48){b(g,mat(0x8f7c65),xx,.23,front+.045,.445,.29,.10)}
   b(g,mat(0x6c5136),0,1.73,front+.28,1.40,.09,.59);
@@ -54,7 +76,9 @@ export function createScene(canvas, rendererFactory=null){
  }
  for(let i=0;i<5;i++){house(-5.4,-10+i*4.4,3.9,3.6+rand()*1.4,3.2,[0xcab083,0xc49373,0xaab0aa,0xe1c59a,0xb39881][i],pi/2);if(i<3)house(5.7,-11+i*4.7,4.1,3.7+rand()*1.3,3.7,[0xe1b687,0xc8bc91,0xb6a58b][i],-pi/2)}
  for(let i=0;i<3;i++){house(-6.3,13+i*4.5,4.2,4.3,3.9,[0xd4b98b,0xbca28f,0xceb9a2][i],pi/2);house(8.5,12.5+i*5,4.5,4.5,4.1,[0xb9a486,0xc79879,0xcebca2][i],-pi/2)}
- function tree(x,z,sz=1){let g=group(scene,x,0,z);g.scale.setScalar(sz);cyl(g,mat(0x745541),0,1,0,.13,.21,2);for(let i=0;i<6;i++){let a=i*1.1;bar(g,mat(0x745541),[0,1.4,0],[Math.cos(a)*.7,2.35,Math.sin(a)*.7],.075,.035);ell(g,foliage[i%3],Math.cos(a)*.65,2.5+rand()*.45,Math.sin(a)*.65,.85,.82,.78)}ell(g,foliage[1],0,3.2,0,1,.86,.9)}
+ const leafGeom=new T.IcosahedronGeometry(1,2);const lp=leafGeom.attributes.position;for(let i=0;i<lp.count;i++){const x=lp.getX(i),y=lp.getY(i),z=lp.getZ(i),s=1+.09*Math.sin(x*13+y*8+z*11)+.055*Math.cos(z*19-x*9);lp.setXYZ(i,x*s,y*s,z*s)}leafGeom.computeVertexNormals();
+ function crown(p,m,x,y,z,sx,sy,sz){let o=mesh(p,leafGeom,m,x,y,z);o.scale.set(sx,sy,sz);return o}
+ function tree(x,z,sz=1){let g=group(scene,x,0,z);g.scale.setScalar(sz);cyl(g,mat(0x745541),0,1,0,.13,.21,2);for(let i=0;i<7;i++){let a=i*2.399;bar(g,mat(0x745541),[0,1.35,0],[Math.cos(a)*.7,2.35,Math.sin(a)*.7],.075,.035);crown(g,foliage[i%3],Math.cos(a)*.62,2.45+rand()*.65,Math.sin(a)*.62,.66,.59,.63);crown(g,foliage[(i+1)%3],Math.cos(a)*.85,2.8+rand()*.4,Math.sin(a)*.85,.39,.42,.41)}crown(g,foliage[1],0,3.05,0,.78,.67,.76)}
  tree(-3.8,1.1,1.05);tree(3.7,-3.1,1.1);tree(-3.9,-7.5,.85);tree(8.8,8.8,.95);tree(7.6,10.8,1.1);tree(-7.1,5.2,1.2); tree(-5,9,1.3);
  for(let i=0;i<28;i++){let x=(i%2?1:-1)*(3.9+rand()*.6),z=-12+rand()*23;ell(scene,foliage[i%3],x,.22,z,.27+rand()*.18,.25,.32)}
  // Soft city skyline behind the excavation, to avoid an empty horizon.
@@ -65,13 +89,24 @@ export function createScene(canvas, rendererFactory=null){
  const lamp=group(scene,-2.7,0,2.6);cyl(lamp,iron,0,1.3,0,.045,.09,2.6);ell(lamp,iron,0,2.62,0,.20,.08,.20);b(lamp,mat(0xffe0a0,.36),0,2.46,0,.22,.27,.22);cyl(lamp,iron,0,2.30,0,.16,.16,.05,8);
  const bench=group(scene,-3.0,0,-5.9);bench.rotation.y=pi/2;for(let i=0;i<4;i++)b(bench,wood,0,.49,i*.115-.17,1.35,.075,.10);for(let x of [-.48,.48]){b(bench,iron,x,.23,0,.10,.43,.48);b(bench,iron,x,.76,-.24,.09,.58,.07)}for(let j=0;j<3;j++)b(bench,wood,0,.64+j*.135,-.25,1.35,.10,.08);
  // Excavation site and timber fence along right side; open doorway reveals crane.
- const site=group(scene,4.9,0,5.0);b(site,soil,0,.035,0,5.7,.08,7.4);
- b(site,mat(0x5b4938),.12,.065,.4,3.7,.07,4.2);
- for(let i=0;i<90;i++){let x=(rand()-.5)*5.5,z=(rand()-.5)*7.2; if(Math.abs(x)<1.4&&Math.abs(z)<1.7)continue;ell(site,mat([0xa77c53,0xc5a16d,0x755a42][i%3]),x,.09,z,.05+rand()*.13,.045+rand()*.08,.06+rand()*.12)}
+ const site=group(scene,4.9,0,5.0);
+ // Open, layered excavation: ground is built around an actual recess, not a painted brown rectangle.
+ const earth=textured(0x9c744b),subsoil=mat(0x805b3a),darkSoil=mat(0x534233);
+ b(site,earth,0,.035,-2.25,5.7,.08,2.9);b(site,earth,0,.035,2.80,5.7,.08,1.8);
+ b(site,earth,-2.375,.035,.55,.95,.08,2.7);b(site,earth,1.725,.035,.55,2.25,.08,2.7);
+ b(site,darkSoil,-.65,-.43,.55,2.5,.12,2.7);
+ for(let i=0;i<3;i++){const y=-.07-i*.12;const m=[soil,subsoil,mat(0x6d4d34)][i];b(site,m,-1.91,y,.55,.13,.12,2.7);b(site,m,.61,y,.55,.13,.12,2.7);b(site,m,-.65,y,-.81,2.5,.12,.13);b(site,m,-.65,y,1.91,2.5,.12,.13)}
+ for(let z=-.7;z<1.8;z+=.32){b(site,wood,-1.98,.13,z,.14,.25,.23);b(site,wood,.68,.13,z,.14,.25,.23)}
+ // A small pottery fragment and scattered stones make the goal readable without text.
+ const shard=mesh(site,new T.CylinderGeometry(.16,.11,.30,12,1,true,0,pi*1.4),terracotta,-.8,-.24,.48);shard.rotation.z=.39;
+ for(let i=0;i<6;i++)b(site,mat(0x8f6a47),-1.6+i*.28,-.36,-.21+.1*(i%2),.15,.06,.13);
+
+ const rockGeom=new T.DodecahedronGeometry(1,1);
+ for(let i=0;i<90;i++){let x=(rand()-.5)*5.5,z=(rand()-.5)*7.2; if(x>-2.02&&x<.73&&z>-.93&&z<2.03)continue;let o=mesh(site,rockGeom,mat([0xa77c53,0xc5a16d,0x755a42][i%3]),x,.09,z);o.scale.set(.05+rand()*.13,.045+rand()*.08,.06+rand()*.12);o.rotation.set(rand(),rand()*3,rand())}
  for(let z=-3.5;z<3.6;z+=.8){if(z>-1.3&&z<.9)continue; b(site,mat(0x90704d),-2.7,.55,z,.13,1.1,.14); b(site,mat(0xb09261),-2.7,.77,z+.4,.08,.16,.85);b(site,mat(0xa47c4b),-2.7,.34,z+.4,.08,.15,.85)}
  const crane=group(site,.8,0,1.0), mustard=mat(0xd6a33d,.75,.1);
  b(crane,iron,0,.28,0,1.58,.28,1.4);for(let x of [-.64,.64]){b(crane,mat(0x4d4844),x,.22,0,.44,.44,1.56);for(let z=-.63;z<=.66;z+=.2)b(crane,iron,x,.23,z,.45,.47,.06)}
- b(crane,mustard,0,.8,0,1.4,.71,1.18);b(crane,glass,-.35,1.03,.49,.57,.45,.04);b(crane,iron,0,1.29,0,1.48,.10,1.25);
+ rounded(crane,mustard,0,.8,0,1.4,.71,1.18);b(crane,glass,-.35,1.03,.49,.57,.45,.04);rounded(crane,iron,0,1.29,0,1.48,.10,1.25);
  b(crane,glass,-.72,1.02,.05,.045,.47,.70);b(crane,iron,-.74,.80,.03,.055,.055,.72);
  b(crane,iron,-.74,1.02,.03,.05,.45,.04);for(let z=-.3;z<.4;z+=.1)b(crane,iron,.715,.79,z,.05,.20,.032);
  b(crane,mat(0x595248),.44,1.43,-.32,.11,.29,.10);ell(crane,mat(0xf3c045),.46,1.37,.46,.10,.08,.08);
@@ -87,39 +122,39 @@ export function createScene(canvas, rendererFactory=null){
  // Batch static repeated meshes by material and geometry to reduce draw overhead.
  if(!rendererFactory){scene.updateMatrixWorld(true);const groups=new Map();scene.traverse(o=>{if(o.isMesh&&o!==hook){const key=o.geometry.uuid+':'+o.material.uuid;let list=groups.get(key);if(!list)groups.set(key,list=[]);list.push(o)}});for(let list of groups.values()){if(list.length<5)continue;const inst=new T.InstancedMesh(list[0].geometry,list[0].material,list.length);inst.castShadow=true;inst.receiveShadow=true;list.forEach((o,i)=>{inst.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});inst.instanceMatrix.needsUpdate=true;scene.add(inst);}}
  // Character: stylized hand-crafted Dede, articulated shoulders / elbows, knees and expressive eyes.
- const skin=mat(0xd49a70), blush=mat(0xb97958), hair=mat(0xe3ded0), hat=mat(0x554f42), vest=mat(0x3f6668), shirt=mat(0xf0d9b7), pants=mat(0x454c53), shoe=mat(0x594432), white=mat(0xfff1db), black=mat(0x2e2929);
+ const skin=mat(0xd9a07b,.82), blush=mat(0xa96a51,.85), hair=mat(0xe7e0cf,.95), hat=textured(0x655142), vest=textured(0x356c6a), shirt=textured(0xf2dcbc), pants=textured(0x394d5c), shoe=mat(0x4d382a,.58), white=mat(0xfff1db), black=mat(0x2e2929);
  const dede=group(scene,-.9,0,-3), hips=group(dede,0,.82,0), torso=group(hips,0,0,0);
- ell(torso,vest,0,.34,0,.37,.47,.24);ell(torso,shirt,0,.40,.16,.24,.35,.12);
- for(let x of [-.12,.12]){bar(torso,vest,[x,.65,.21],[x*.55,.08,.238],.016);for(let y=.20;y<.59;y+=.14)ell(torso,mat(0x664c36),x,y,.28,.023,.023,.012)}
+ sculpt(torso,vest,'vest');ell(torso,shirt,0,.40,.171,.204,.338,.104);
+ for(let y=.22;y<.58;y+=.12)ell(torso,mat(0x725039),.018,y,.278,.022,.022,.011);
  ell(torso,pants,0,.04,0,.31,.17,.22);
  // Handcrafted details: shawl collar, seams, pocket, worn shoulder satchel.
- for(let a of [-1,1]){bar(torso,vest,[a*.06,.63,.22],[a*.20,.48,.23],.020);bar(torso,vest,[a*.27,.44,.17],[a*.25,.10,.19],.016)}
+ for(let a of [-1,1]){bar(torso,vest,[a*.06,.64,.23],[a*.18,.49,.245],.014);bar(torso,vest,[a*.22,.46,.19],[a*.235,.12,.20],.009)}
  b(torso,mat(0x355658),-.20,.25,.224,.15,.15,.045);bar(torso,mat(0x7a5539),[-.24,.60,.225],[.24,.07,.235],.018);
  ell(torso,wood,.32,.05,-.03,.18,.24,.14);b(torso,mat(0x916745),.34,.14,.07,.26,.11,.07);ell(torso,mat(0xc9984f,.4,.4),.34,.1,.13,.033,.032,.018);
 
  const neck=group(torso,0,.68,0);cyl(neck,skin,0,.01,0,.13,.13,.18);
- const head=group(neck,0,.29,0);ell(head,skin,0,0,0,.30,.35,.26);ell(head,blush,-.295,-.02,0,.065,.10,.07);ell(head,blush,.295,-.02,0,.065,.1,.07);
- ell(head,hair,0,-.19,-.03,.268,.13,.232);ell(head,skin,0,-.09,.18,.213,.16,.12);ell(head,hair,0,-.23,.10,.224,.125,.16);
- ell(head,skin,0,.012,.245,.073,.086,.09);
+ const head=group(neck,0,.29,0);sculpt(head,skin,'face');sculpt(head,hair,'beard');
+ for(let side of [-1,1]){ell(head,blush,side*.287,-.026,.019,.022,.055,.024)}
+
  const eyes=[],brows=[];for(let x of [-.116,.116]){
   ell(head,white,x,.073,.226,.060,.059,.028);let eye=ell(head,black,x,.075,.248,.031,.036,.014);eyes.push(eye);ell(head,white,x-.010,.09,.262,.009,.009,.005);
   let brow=ell(head,hair,x,.16,.23,.086,.027,.027);brow.rotation.z=x>0?-.12:.12;brows.push(brow);
  }
- for(let s of [-1,1]){let m=ell(head,hair,s*.066,-.053,.265,.081,.026,.028);m.rotation.z=s*.25}
+ sculpt(head,hair,'moustache');
  const mouth=ell(head,black,0,-.107,.291,.056,.012,.008);
  for(let s of [-1,1]){bar(head,blush,[s*.155,.02,.237],[s*.213,-.012,.201],.009);bar(head,blush,[s*.15,-.004,.244],[s*.19,-.04,.216],.008)}
 
- ell(head,hair,0,.24,-.05,.30,.15,.24);ell(head,hat,0,.28,-.012,.337,.135,.272);ell(head,hat,0,.215,.195,.31,.047,.20);
- const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;const sh=shadowCanvas.getContext('2d');let grad=sh.createRadialGradient(32,32,1,32,32,31);grad.addColorStop(0,'rgba(44,29,20,.48)');grad.addColorStop(1,'rgba(44,29,20,0)');sh.fillStyle=grad;sh.fillRect(0,0,64,64);
- const shadowTex=new T.CanvasTexture(shadowCanvas),shadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false});const contact=mesh(scene,new T.PlaneGeometry(1.2,.95),shadowMat,0,.016,0,false);contact.rotation.x=-pi/2;contact.receiveShadow=false;
+ ell(head,hair,0,.208,-.06,.27,.12,.22);sculpt(head,hat,'cap');
+ const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;const sh=shadowCanvas.getContext('2d');let grad=sh.createRadialGradient(32,32,1,32,32,31);grad.addColorStop(0,'rgba(30,25,20,.65)');grad.addColorStop(1,'rgba(44,29,20,0)');sh.fillStyle=grad;sh.fillRect(0,0,64,64);
+ const shadowTex=new T.CanvasTexture(shadowCanvas),shadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false});const contact=mesh(scene,new T.PlaneGeometry(1.15,.86),shadowMat,0,.028,0,false);contact.rotation.x=-pi/2;contact.receiveShadow=false;
  const limbs=[];for(let s of [-1,1]){
  let shoulder=group(torso,s*.34,.55,0);ell(shoulder,shirt,0,-.10,0,.11,.17,.115);cyl(shoulder,shirt,0,-.175,0,.105,.093,.27);
- let elbow=group(shoulder,0,-.31,0);cyl(elbow,shirt,0,-.115,0,.087,.07,.23);ell(elbow,skin,0,-.28,0,.081,.105,.07);
- let thigh=group(hips,s*.16,-.04,0);cyl(thigh,pants,0,-.20,0,.13,.108,.40);let knee=group(thigh,0,-.4,0);cyl(knee,pants,0,-.16,0,.10,.079,.33);let foot=ell(knee,shoe,0,-.36,.062,.118,.09,.19);limbs.push({s,shoulder,elbow,thigh,knee,foot})}
+ let elbow=group(shoulder,0,-.31,0);ell(elbow,shirt,0,-.115,0,.088,.145,.087);ell(elbow,skin,0,-.276,0,.075,.103,.070);ell(elbow,skin,.04,-.254,.035,.03,.052,.03);
+ let thigh=group(hips,s*.16,-.04,0);cyl(thigh,pants,0,-.20,0,.13,.108,.40);let knee=group(thigh,0,-.4,0);cyl(knee,pants,0,-.16,0,.10,.079,.33);let foot=sculpt(knee,shoe,'boot');limbs.push({s,shoulder,elbow,thigh,knee,foot})}
  // Opening book: hinged leather covers and individually separated pages.
  const book=group(scene,-.60,.14,-.32),paper=mat(0xe9d0a3), leather=mat(0x855435), brass=mat(0xd8ab58,.45,.4);
- b(book,leather,0,0,0,.38,.055,.29);b(book,paper,0,.036,.006,.35,.043,.25);
- const cover=group(book,-.19,.06,0);b(cover,leather,.19,0,0,.38,.026,.29);b(cover,brass,.19,.017,-.10,.15,.008,.023);b(cover,brass,.19,.016,.10,.15,.008,.023);
+ rounded(book,leather,0,0,0,.38,.055,.29);b(book,paper,0,.036,.006,.35,.043,.25);
+ const cover=group(book,-.19,.06,0);rounded(cover,leather,.19,0,0,.38,.026,.29);b(cover,brass,.19,.017,-.10,.15,.008,.023);b(cover,brass,.19,.016,.10,.15,.008,.023);
  // Draw the actual clue on the book: hand-inked streets, compass, route and excavation mark.
  const page=group(book,0,.065,0);
  const mapCanvas=document.createElement('canvas');mapCanvas.width=768;mapCanvas.height=512;
@@ -139,6 +174,8 @@ export function createScene(canvas, rendererFactory=null){
  // Recognizable Kuzgo with layered black feathers, orange beak, violet accents.
  const bird=group(scene,2,3,0), birdBody=group(bird);bird.scale.setScalar(.62);const feather=mat(0x252630),feather2=mat(0x44404d),violet=mat(0x7444be), beak=mat(0xf1a021);
  ell(birdBody,feather,0,.02,0,.31,.39,.26);ell(birdBody,feather2,0,-.07,.15,.22,.23,.16);
+ for(let i=0;i<3;i++)for(let j=-1;j<=1;j++){let f=ell(birdBody,feather2,j*.10,-.13-i*.07,.24-i*.012,.065,.092,.026);f.rotation.z=j*-.22}
+
  const bh=group(birdBody,0,.34,.055);ell(bh,feather,0,0,0,.34,.32,.30);
  for(let i=0;i<3;i++){let o=ell(bh,feather2,-.07+i*.07,.29,-.08,.08,.21,.085);o.rotation.x=-.6;o.rotation.z=-.22}
  for(let s of [-1,1]){ell(bh,mat(0xf2be37),s*.14,.04,.245,.113,.117,.068);ell(bh,black,s*.14,.04,.30,.059,.065,.024);ell(bh,white,s*.14-.014,.068,.316,.018,.018,.01);ell(bh,violet,s*.315,.035,-.025,.064,.13,.10);}
@@ -157,7 +194,7 @@ export function createScene(canvas, rendererFactory=null){
   const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
   const walkStrength=(S(0,.25,t)*(1-S(3.0,3.55,t)))+(S(9,9.4,t)*(1-S(13.5,14.1,t)));
   dede.position.set(lerp(-.9,-.62,walk1)+walk2*4.3,0,lerp(-3.3,-.67,walk1)+walk2*4.5);
-  contact.position.set(dede.position.x,.016,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
+  contact.position.set(dede.position.x,.028,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
   torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.39*S(6.8,7.5,t)*(1-S(8.7,9.3,t))+.035*Math.sin(film*2.1);
   const surprise=S(5.35,5.85,t)*(1-S(7,7.45,t));for(let i=0;i<brows.length;i++){brows[i].position.y=.16+.055*surprise;brows[i].rotation.z=(i?-.12:.12)*(1+surprise)}
   mouth.scale.y=.012+.019*surprise;torso.rotation.z+=.014*Math.sin(film*1.65);
@@ -181,13 +218,13 @@ export function createScene(canvas, rendererFactory=null){
    const cp=pos.clone().addScaledVector(normal,dist).addScaledVector(back,.05);
    p=cp.toArray();target=pos.toArray();camera.up.copy(back.negate());
   }
-  else if(film<15.5){let k=S(11.5,15.5,film);p=[1.2*widen,1.86,3.55-.25*k];target=[lerp(-.08,.39,k),1.52,-.25]}
+  else if(film<15.5){let k=S(11.5,15.5,film);p=[.92*widen,1.86,3.85-.18*k];target=[lerp(.10,.39,k),1.52,-.25]}
   else if(film<19.7){let k=S(15.5,19.7,film);p=[dede.position.x-2.7*widen,lerp(2.4,3.0,k),dede.position.z+3.65];target=[dede.position.x+.45,1.42,dede.position.z+.65]}
   else{let k=S(19.7,22,film);p=[lerp(.8,-1.15,k),lerp(3.6,5.3,k),lerp(10.7,11.5,k)];target=[lerp(3.8,4.45,k),1.05,lerp(3.8,4.8,k)]}
   if(film<7.4||film>=11.5)camera.up.set(0,1,0);
   camera.position.set(...p);camera.lookAt(...target);r.render(scene,camera);
  }
  resize();
- return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();mapMat.dispose();tex.dispose();grainTex.dispose();shadowMat.dispose();shadowTex.dispose();points.material.dispose();r.dispose?.()},renderer:r};
+ return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();mapMat.dispose();tex.dispose();grainTex.dispose();skyMat.dispose();pavingTex.dispose();pavingMat.dispose();shadowMat.dispose();shadowTex.dispose();points.material.dispose();r.dispose?.()},renderer:r};
 }
 
