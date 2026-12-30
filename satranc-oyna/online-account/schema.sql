@@ -16,6 +16,18 @@ alter table kuzgun_chess_account_internal.state enable row level security;
 revoke all on kuzgun_chess_account_internal.state from public,anon,authenticated;
 grant select,update on kuzgun_chess_account_internal.state to service_role;
 insert into kuzgun_chess_account_internal.state(id) values(1);
+create table kuzgun_chess_account_internal.qa_allowlist(
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ expires_at timestamptz not null
+);
+alter table kuzgun_chess_account_internal.qa_allowlist enable row level security;
+revoke all on kuzgun_chess_account_internal.qa_allowlist from public,anon,authenticated;
+grant select on kuzgun_chess_account_internal.qa_allowlist to service_role;
+create function public.kuzgun_chess_account_allowed_v1(p_user_id uuid)
+returns boolean language sql security invoker set search_path=pg_catalog,kuzgun_chess_account_internal
+as $$ select exists(select 1 from kuzgun_chess_account_internal.qa_allowlist where user_id=p_user_id and expires_at>now()); $$;
+revoke all on function public.kuzgun_chess_account_allowed_v1(uuid) from public,anon,authenticated;
+grant execute on function public.kuzgun_chess_account_allowed_v1(uuid) to service_role;
 create function public.kuzgun_chess_account_read_v1()
 returns table(revision bigint,payload jsonb)
 language sql security invoker set search_path=pg_catalog,kuzgun_chess_account_internal
