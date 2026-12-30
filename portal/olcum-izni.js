@@ -32,7 +32,7 @@ function spot(taken,box,view){
  const {width:w,height:h}=box,m=10,mid=(view.width-w)/2,xs=view.width-w>120?[mid,view.width-w-m,m]:[mid];
  const free=(x,y)=>{const r={left:x,right:x+w,top:y,bottom:y+h};return !taken.some(t=>touch(r,t,6))};
  const low=view.height-view.safe-m-h;
- for(const x of xs)if(free(x,low))return{x,y:low};
+ for(const x of xs)if(free(x,low))return{x,y:low,edge:true};
  for(let y=low-4;y>=view.height*.12;y-=4)if(free(mid,y))return{x:mid,y};
  return null;
 }
@@ -40,6 +40,8 @@ if(typeof module!=='undefined'&&module.exports){module.exports={KEY,SEEN,read,ma
 if(!root?.document)return;
 const doc=root.document,PRESS='a[href],button,input,select,textarea,summary,[role="button"],[onclick]';
 const SLOT='[data-imza],#menu .alt-dugmeler,#menu-view .world-links,#menu .links,#menu .mini-links,#menu-view .menu-links,#actions nav,#credit,#settings article>p:last-of-type,footer.footer>span:last-child';
+/* Alt kenar doluysa ve sonuç ekranında bu düğme sırası varsa (Kutu, Plaka, Nöbet) satır onun hemen altına, akışın içine girer. */
+const ROW='[data-olcum-yeri],#bitis .ikili';
 function shown(el){
  if(typeof el.checkVisibility==='function'&&!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,opacityProperty:true,visibilityProperty:true}))return false;
  return !el.closest('[hidden],[inert]');
@@ -71,14 +73,14 @@ function create({language,qa,oldKey,available,change}){
   if(watch!==null){root.clearInterval(watch);watch=null}
   /* Göz açıp kapayana kadar göründüyse sayma; sonraki turda bir kez daha sorulabilir. */
   if(!forced&&decision===null&&!askedNow&&root.performance.now()-openAt>2500){askedNow=true;store(SEEN+tail,String(visits()+1));flow.finish()}
-  forced=false;if(host)host.hidden=true;
+  forced=false;if(host){host.hidden=true;host.style.display=''}
  }
  function build(){
   host=doc.createElement('div');host.id='hrafelMeasurementAsk';host.hidden=true;
   host.style.cssText='position:fixed;left:0;top:0;right:auto;bottom:auto;width:max-content;height:auto;max-width:none;min-width:0;margin:0;padding:0;border:0;z-index:2147483000;transform:none;pointer-events:auto;user-select:none;-webkit-user-select:none';
   const box=host.attachShadow?host.attachShadow({mode:'open'}):host;
   const css=doc.createElement('style');
-  css.textContent=':host([hidden]){display:none!important}*{box-sizing:border-box}section{width:min(430px,calc(100vw - 20px));margin:0;padding:8px 8px 8px 14px;border:1px solid #ffffff3d;border-radius:14px;background:#171c46f5;color:#fff;font:500 14px/1.32 Rubik,system-ui,sans-serif;text-align:left;box-shadow:0 6px 20px #0005;color-scheme:dark}.top{display:flex;align-items:center;gap:8px}p{margin:0}.top p{flex:1;min-width:0}button{font:600 15px/1.2 Rubik,system-ui,sans-serif;color:#fff;background:#343c80;border:0;border-radius:10px;min-width:54px;min-height:44px;padding:0 10px;margin:0;cursor:pointer;touch-action:manipulation}.more{all:unset;color:#c9d3ff;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 0;font:inherit}a{color:#c9d3ff}#why{padding:8px 6px 6px 0;color:#e2e6ff;font-size:13px}#why[hidden]{display:none}:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+  css.textContent=':host([hidden]){display:none!important}*{box-sizing:border-box}section{width:min(430px,calc(100vw - 20px));max-width:100%;margin:0;padding:8px 8px 8px 14px;border:1px solid #ffffff3d;border-radius:14px;background:#171c46;color:#fff;font:500 14px/1.32 Rubik,system-ui,sans-serif;text-align:left;box-shadow:0 6px 20px #0005;color-scheme:dark}.top{display:flex;align-items:center;gap:8px}p{margin:0}.top p{flex:1;min-width:0}button{font:600 15px/1.2 Rubik,system-ui,sans-serif;color:#fff;background:#343c80;border:0;border-radius:10px;min-width:54px;min-height:44px;padding:0 10px;margin:0;cursor:pointer;touch-action:manipulation}.more{all:unset;color:#c9d3ff;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 0;font:inherit}a{color:#c9d3ff}#why{padding:8px 6px 6px 0;color:#e2e6ff;font-size:13px}#why[hidden]{display:none}:focus-visible{outline:2px solid #fff;outline-offset:2px}';
   line=doc.createElement('section');line.setAttribute('aria-label',t('Oyun ölçümü','Game measurement'));
   const top=doc.createElement('div'),ask=doc.createElement('p'),more=doc.createElement('button'),yes=doc.createElement('button'),no=doc.createElement('button'),why=doc.createElement('p'),link=doc.createElement('a');
   top.className='top';more.className='more';more.type=yes.type=no.type='button';yes.id='yes';no.id='no';why.id='why';why.hidden=true;
@@ -99,13 +101,22 @@ function create({language,qa,oldKey,available,change}){
   let probe=0;try{const s=doc.createElement('i');s.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom)';doc.body.append(s);probe=s.offsetHeight;s.remove()}catch{}
   v.safe=probe;
   const modal=[...doc.querySelectorAll('dialog[open]')].filter(d=>{try{return d.matches(':modal')}catch{return false}}).pop()||doc.body;
-  if(host.parentNode!==modal)modal.append(host);
+  const flow=host.style.position==='static';
+  if(flow&&!host.hidden&&host.isConnected&&shown(host))return true;
+  if(host.parentNode!==modal||flow)modal.append(host);
+  host.style.position='fixed';host.style.display='';host.style.width='max-content';host.style.margin='0';
   const stays=!host.hidden;host.style.pointerEvents='none';host.hidden=false;
   const size=line.getBoundingClientRect(),why=!line.querySelector('#why').hidden;
   const busy=why?null:taken(v),now={left:size.left,right:size.right,top:size.top,bottom:size.bottom};
   /* Yeri hâlâ boşsa kıpırdama. */
   if(busy&&stays&&!forced&&now.bottom<=v.height&&!busy.some(b=>touch(now,b,2))){host.style.pointerEvents='auto';return true}
-  const place=(busy&&spot(busy,size,v))||(forced||why?{x:(v.width-size.width)/2,y:Math.max(10,v.height-v.safe-10-size.height)}:null);
+  const free=busy&&spot(busy,size,v);
+  const after=free?.edge||forced||why?null:[...doc.querySelectorAll(ROW)].filter(x=>x.getBoundingClientRect().width>0&&shown(x)).pop();
+  if(after){
+   for(const [k,v] of Object.entries({position:'static',width:'100%',margin:'0 auto',display:'flex',justifyContent:'center',pointerEvents:'auto'}))host.style[k]=v;
+   after.after(host);return true;
+  }
+  const place=free||(forced||why?{x:(v.width-size.width)/2,y:Math.max(10,v.height-v.safe-10-size.height)}:null);
   if(!place){host.hidden=true;return false}
   const x=Math.round(place.x),y=Math.round(place.y);host.style.left=x+'px';host.style.top=y+'px';
   const got=line.getBoundingClientRect();if(Math.abs(got.left-x)>1||Math.abs(got.top-y)>1){host.style.left=x-(got.left-x)+'px';host.style.top=y-(got.top-y)+'px'}
@@ -134,7 +145,7 @@ function create({language,qa,oldKey,available,change}){
   if(place.id!=='credit'&&root.getComputedStyle(place).display.includes('flex'))place.style.flexWrap='wrap';
   settings.style.pointerEvents='auto';place.append(settings);
   /* Komşu düğmenin görünümü kendi kimliğine yazılmışsa (Mangala) aynı görünümü al. */
-  if(like){const a=root.getComputedStyle(like),b=root.getComputedStyle(settings);if(a.color!==b.color||a.backgroundColor!==b.backgroundColor)for(const k of ['font','color','background','border','textDecoration','textShadow','padding','minHeight'])settings.style[k]=a[k]}
+  if(like){const a=root.getComputedStyle(like),b=root.getComputedStyle(settings);if(a.color!==b.color||a.backgroundColor!==b.backgroundColor)for(const k of ['font','color','background','borderWidth','borderStyle','borderColor','borderRadius','textDecoration','textUnderlineOffset','textShadow','padding','minHeight'])settings.style[k]=a[k]}
  }
  row();
  root.addEventListener('storage',e=>{if(e.key===null||e.key===KEY+tail){decision=read(root.localStorage,oldKey,qa);if(decision!==null){flow.finish();if(host&&!host.hidden)close()}change(decision==='yes');row()}});
