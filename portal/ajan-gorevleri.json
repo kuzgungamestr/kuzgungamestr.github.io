@@ -266,10 +266,10 @@
       "oyun": "portal",
       "ajan": "Astra",
       "baslik": "HRAFEL QA · üç profil ve etkileşim",
-      "durum": "test",
-      "guncel": "2026-12-30T21:28:43.348Z",
-      "not": "Geniş ekranda M kısayolu, mobilde görünüm düğmesi ve gömülü efektler sınanıyor.",
-      "sonraki": "İzole test ve rapor doğrulaması. Yayın ayrı."
+      "durum": "bitti",
+      "guncel": "2026-12-30T22:11:13.622Z",
+      "not": "Üç profilde 153/153 kontrol ve 153 görsel karşılaştırma geçti. Ses ve hareket seçili senaryolarda sınandı.",
+      "sonraki": "OS içe aktarımı ve fiziksel cihaz kontrolü ayrı."
     }
   ]
 }
