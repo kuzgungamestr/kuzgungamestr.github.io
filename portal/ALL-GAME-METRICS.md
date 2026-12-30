@@ -2,7 +2,7 @@
 
 Bu bölüm aşağıdaki ve REFLEKS-METRICS-PILOT.md içindeki eski izin penceresi anlatımının yerine geçer. Olay adları ve sayım kuralları değişmedi.
 
-- Oyun hemen açılır. İzin penceresi yok. Ortak dosya: `portal/olcum-izni.js`; ölçüm betiğinden önce yüklenir. Sayfa: `olcum-izni.js?v=1`, sonra `game-session-metrics.js?v=3` (Refleks'te `game-metrics.js?v=6`).
+- Oyun hemen açılır. İzin penceresi yok. Ortak dosya: `portal/olcum-izni.js`; ölçüm betiğinden önce yüklenir. Sayfa: `olcum-izni.js?v=2`, sonra `game-session-metrics.js?v=3` (Refleks'te `game-metrics.js?v=6`).
 - Soru, en az 4 saniye oynanmış bir tur bitince 1,2 saniye sonra küçük bir satırda gelir. Bitişi olmayan oyunlarda, en az 45 saniye oynayıp menüye dönünce gelir. Oynarken ve molada görünmez.
 - Satır yalnız boş yere yerleşir: önce alt kenar, doluysa yukarıya doğru. Düğmenin ya da yazının üstüne gelmez; boş yer yoksa hiç görünmez.
 - "Evet" denene kadar hiçbir şey gönderilmez. Sayım o andan sonraki turla başlar; "Evet"ten önce oynanan tur gönderilmez. "Hayır" kalıcıdır. Cevapsız bırakan izin vermemiş sayılır, en çok üç ziyarette birer kez sorulur.
