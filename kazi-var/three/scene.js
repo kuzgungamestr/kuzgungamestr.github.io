@@ -1,13 +1,13 @@
 import * as T from './three.module.min.js';
 const pi=Math.PI, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), S=(a,b,t)=>{let p=clamp((t-a)/(b-a));return p*p*(3-2*p)}, lerp=(a,b,t)=>a+(b-a)*t;
-export const DURATION=14.4;
+export const DURATION=22.0;
 export function createScene(canvas, rendererFactory=null){
  const r=rendererFactory?rendererFactory():new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});if(!rendererFactory){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;}
- const scene=new T.Scene();scene.background=new T.Color(0x9bbed5);scene.fog=new T.FogExp2(0xc3c5bc,.027);
+ const scene=new T.Scene();scene.background=new T.Color(0xa2bfcc);scene.fog=new T.FogExp2(0xd6c2a3,.021);
  const camera=new T.PerspectiveCamera(43,1,.1,80);
- const hemi=new T.HemisphereLight(0xfff5d7,0x596b8d,2.8);scene.add(hemi);
- const sun=new T.DirectionalLight(0xffd6a0,3.4);sun.position.set(-8,12,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);sun.target.position.set(0,0,2);scene.add(sun.target);
- const fill=new T.DirectionalLight(0xbac7fa,.7);fill.position.set(5,5,-6);scene.add(fill);
+ const hemi=new T.HemisphereLight(0xffecd0,0x6f829c,2.1);scene.add(hemi);
+ const sun=new T.DirectionalLight(0xffcf91,3.8);sun.position.set(-10,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);sun.target.position.set(0,0,2);scene.add(sun.target);
+ const fill=new T.DirectionalLight(0xbac7fa,1.0);fill.position.set(5,5,-6);scene.add(fill);
  const cache=new Map();const mat=(color,roughness=.85,metalness=0)=>{let k=[color,roughness,metalness].join();if(!cache.has(k))cache.set(k,new T.MeshStandardMaterial({color,roughness,metalness}));return cache.get(k)};
  const group=(parent,x=0,y=0,z=0)=>{let g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
  function mesh(p,g,m,x=0,y=0,z=0,shadow=true){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;p.add(o);return o}
@@ -17,14 +17,20 @@ export function createScene(canvas, rendererFactory=null){
  function cyl(p,m,x,y,z,r1,r2,h,n=12){return mesh(p,new T.CylinderGeometry(r1,r2,h,n),m,x,y,z)}
  function bar(p,m,a,bv,radius=.045,r2=radius,n=10){let av=new T.Vector3(...a),bv2=new T.Vector3(...bv),d=bv2.sub(av),o=cyl(p,m,...av.clone().addScaledVector(d,.5).toArray(),r2,radius,d.length(),n);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
  let seed=8721;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ // Shared subtle material grain from a tiny procedural texture (no network assets).
+ const grainCanvas=document.createElement('canvas');grainCanvas.width=grainCanvas.height=128;
+ const gc=grainCanvas.getContext('2d');const grain=gc.createImageData(128,128);
+ let gs=1723;for(let i=0;i<grain.data.length;i+=4){gs=(Math.imul(gs,1664525)+1013904223)>>>0;const v=232+(gs%24);grain.data[i]=grain.data[i+1]=grain.data[i+2]=v;grain.data[i+3]=255}gc.putImageData(grain,0,0);
+ const grainTex=new T.CanvasTexture(grainCanvas);grainTex.wrapS=grainTex.wrapT=T.RepeatWrapping;grainTex.repeat.set(5,5);grainTex.colorSpace=T.SRGBColorSpace;
+ const textured=(color)=>{const m=mat(color);m.map=grainTex;m.bumpMap=grainTex;m.bumpScale=.045;return m};
  const stone=mat(0x9e8c72), road=mat(0x776f64), edge=mat(0xd0bd99), iron=mat(0x323e46,.6,.3), foliage=[mat(0x607647),mat(0x82954c),mat(0xa5a552)], roof=mat(0x8c4539), panel=mat(0x3a5b62), glass=mat(0x678b96,.25,.1), cream=mat(0xe6cda1), soil=mat(0x8b6545);
- for(let z=-22;z<24;z+=2)for(let x=-6;x<=6;x+=2)b(scene,road,x,-.12,z,2.01,.22,2.01);
+ for(let z=-24;z<30;z+=2)for(let x=-10;x<=10;x+=2)b(scene,textured(0x776f64),x,-.12,z,2.01,.22,2.01);
  for(let i=-20;i<=22;i++){for(let j=0;j<3;j++){let c=[0xb9a58c,0xc6b299,0xab9881,0xd2bda0][Math.floor(rand()*4)]; b(scene,mat(c),-2.45-j*.56,.004,i*.7,.54,.11,.68);b(scene,mat(c),2.45+j*.56,.004,i*.7,.54,.11,.68)}}
  for(let i=-15;i<16;i++){b(scene,edge,-2.12,.07,i*1.05,.21,.17,1.01);b(scene,edge,2.12,.07,i*1.05,.21,.17,1.01)}
  // Narrow Ankara lanes: plaster, masonry trim, terracotta eaves, recessed doors, balconies.
  function house(x,z,w,h,d,col,side){
   const g=group(scene,x,0,z);g.rotation.y=side;
-  b(g,mat(col),0,h/2,0,w,h,d);b(g,stone,0,.22,0,w+.07,.42,d+.07);
+  b(g,textured(col),0,h/2,0,w,h,d);b(g,stone,0,.22,0,w+.07,.42,d+.07);
   b(g,cream,0,h-.09,0,w+.13,.16,d+.16);
   b(g,roof,0,h+.10,0,w+.16,.22,d+.12);
   // roof built as two sloped panels
@@ -39,11 +45,25 @@ export function createScene(canvas, rendererFactory=null){
   b(g,mat(0x5d4838),0,.8,front,.9,1.58,.1);b(g,mat(0x394e52),0,.82,front+.07,.72,1.45,.09);
   for(let i=0;i<4;i++)b(g,mat(0x536266),0,.3+i*.36,front+.13,.64,.022,.02);ell(g,mat(0xd4a54e,.4,.6),.23,.81,front+.16,.04,.04,.04);
   const stoop=b(g,edge,0,.09,front+.26,1.24,.18,.62);
+  // Recessed foundation stones, timber trim and awning give the lane local character.
+  for(let xx=-w/2+.20;xx<w/2;xx+=.48){b(g,mat(0x8f7c65),xx,.23,front+.045,.445,.29,.10)}
+  b(g,mat(0x6c5136),0,1.73,front+.28,1.40,.09,.59);
+  for(let xx of [-.58,.58])bar(g,iron,[xx,1.49,front+.08],[xx,1.71,front+.53],.028);
+  for(let xx of [-w/2+.26,w/2-.26])b(g,cream,xx,h/2,front+.035,.12,h-.5,.09);
+
  }
  for(let i=0;i<5;i++){house(-5.4,-10+i*4.4,3.9,3.6+rand()*1.4,3.2,[0xcab083,0xc49373,0xaab0aa,0xe1c59a,0xb39881][i],pi/2);if(i<3)house(5.7,-11+i*4.7,4.1,3.7+rand()*1.3,3.7,[0xe1b687,0xc8bc91,0xb6a58b][i],-pi/2)}
+ for(let i=0;i<3;i++){house(-6.3,13+i*4.5,4.2,4.3,3.9,[0xd4b98b,0xbca28f,0xceb9a2][i],pi/2);house(8.5,12.5+i*5,4.5,4.5,4.1,[0xb9a486,0xc79879,0xcebca2][i],-pi/2)}
  function tree(x,z,sz=1){let g=group(scene,x,0,z);g.scale.setScalar(sz);cyl(g,mat(0x745541),0,1,0,.13,.21,2);for(let i=0;i<6;i++){let a=i*1.1;bar(g,mat(0x745541),[0,1.4,0],[Math.cos(a)*.7,2.35,Math.sin(a)*.7],.075,.035);ell(g,foliage[i%3],Math.cos(a)*.65,2.5+rand()*.45,Math.sin(a)*.65,.85,.82,.78)}ell(g,foliage[1],0,3.2,0,1,.86,.9)}
- tree(-3.8,1.1,1.05);tree(3.7,-3.1,1.1);tree(-3.9,-7.5,.85);tree(6,7,1.2); tree(-5,9,1.3);
+ tree(-3.8,1.1,1.05);tree(3.7,-3.1,1.1);tree(-3.9,-7.5,.85);tree(8.8,8.8,.95);tree(7.6,10.8,1.1);tree(-7.1,5.2,1.2); tree(-5,9,1.3);
  for(let i=0;i<28;i++){let x=(i%2?1:-1)*(3.9+rand()*.6),z=-12+rand()*23;ell(scene,foliage[i%3],x,.22,z,.27+rand()*.18,.25,.32)}
+ // Soft city skyline behind the excavation, to avoid an empty horizon.
+ const backdrop=group(scene,0,0,0);for(let i=0;i<19;i++){let z=-22+i*2.65;let h=2.6+rand()*4.2;let x=11.5+rand()*3.5;b(backdrop,mat([0xb2a795,0xb9ab95,0xc7b59c][i%3]),x,h/2,z,3.0,h,2.3);b(backdrop,mat(0xa9755a),x,h+.10,z,3.2,.22,2.45);for(let j=1;j<h-.2;j+=1.1){b(backdrop,glass,x-1.53,j,z-.52,.055,.53,.50);b(backdrop,glass,x-1.53,j,z+.48,.055,.53,.50)}}
+ // A lived-in lane: a few stone planters, a bench and street lamp.
+ const wood=mat(0x79563c), green=mat(0x536943), terracotta=mat(0xa3593b);
+ for(const [x,z] of [[-3.05,-1.1],[3.15,-5.2],[-3.1,5.2]]){cyl(scene,terracotta,x,.25,z,.30,.23,.48,14);ell(scene,green,x,.65,z,.42,.44,.38);for(let i=0;i<5;i++)ell(scene,foliage[i%3],x+.27*Math.cos(i*1.3),.80,z+.28*Math.sin(i*1.3),.17,.18,.17)}
+ const lamp=group(scene,-2.7,0,2.6);cyl(lamp,iron,0,1.3,0,.045,.09,2.6);ell(lamp,iron,0,2.62,0,.20,.08,.20);b(lamp,mat(0xffe0a0,.36),0,2.46,0,.22,.27,.22);cyl(lamp,iron,0,2.30,0,.16,.16,.05,8);
+ const bench=group(scene,-3.0,0,-5.9);bench.rotation.y=pi/2;for(let i=0;i<4;i++)b(bench,wood,0,.49,i*.115-.17,1.35,.075,.10);for(let x of [-.48,.48]){b(bench,iron,x,.23,0,.10,.43,.48);b(bench,iron,x,.76,-.24,.09,.58,.07)}for(let j=0;j<3;j++)b(bench,wood,0,.64+j*.135,-.25,1.35,.10,.08);
  // Excavation site and timber fence along right side; open doorway reveals crane.
  const site=group(scene,4.9,0,5.0);b(site,soil,0,.035,0,5.7,.08,7.4);
  b(site,mat(0x5b4938),.12,.065,.4,3.7,.07,4.2);
@@ -52,28 +72,46 @@ export function createScene(canvas, rendererFactory=null){
  const crane=group(site,.8,0,1.0), mustard=mat(0xd6a33d,.75,.1);
  b(crane,iron,0,.28,0,1.58,.28,1.4);for(let x of [-.64,.64]){b(crane,mat(0x4d4844),x,.22,0,.44,.44,1.56);for(let z=-.63;z<=.66;z+=.2)b(crane,iron,x,.23,z,.45,.47,.06)}
  b(crane,mustard,0,.8,0,1.4,.71,1.18);b(crane,glass,-.35,1.03,.49,.57,.45,.04);b(crane,iron,0,1.29,0,1.48,.10,1.25);
+ b(crane,glass,-.72,1.02,.05,.045,.47,.70);b(crane,iron,-.74,.80,.03,.055,.055,.72);
+ b(crane,iron,-.74,1.02,.03,.05,.45,.04);for(let z=-.3;z<.4;z+=.1)b(crane,iron,.715,.79,z,.05,.20,.032);
+ b(crane,mat(0x595248),.44,1.43,-.32,.11,.29,.10);ell(crane,mat(0xf3c045),.46,1.37,.46,.10,.08,.08);
+ bar(crane,iron,[.09,1.29,.10],[-.63,2.30,-.17],.049);bar(crane,mat(0xb7b7a8,.35,.5),[-.12,1.62,.02],[-.58,2.51,-.22],.031);
+
  bar(crane,mustard,[.25,1.0,0],[.3,2.55,-.25],.14,.13);bar(crane,mustard,[.3,2.55,-.25],[-1.4,2.66,-.6],.115,.095);bar(crane,iron,[-1.4,2.66,-.6],[-1.4,.5,-.6],.025);
  const hook=mesh(crane,new T.TorusGeometry(.15,.045,8,20,pi*1.5),iron,-1.4,.48,-.6);hook.rotation.y=pi/2;
  b(site,mat(0x96633b),-1.3,.19,1.4,.56,.38,.36);
+ for(let i=0;i<7;i++){let z=-1.7+i*.5;b(site,mat(0x6e543d),-1.75,.095,z,.12,.07,.46);b(site,mat(0xb29771),-1.64,.14,z,.17,.07,.46)}
+ for(let i=0;i<4;i++){let x=-1.5+i*.8;b(site,mat(0x7f5d43),x,.08,-1.78,.75,.07,.12)}
+ for(let i=0;i<5;i++){let x=-1.35+i*.65; b(site,mat(0xd2a65d),x,.15,2.7,.48,.24,.20)}
+
  // Batch static repeated meshes by material and geometry to reduce draw overhead.
  if(!rendererFactory){scene.updateMatrixWorld(true);const groups=new Map();scene.traverse(o=>{if(o.isMesh&&o!==hook){const key=o.geometry.uuid+':'+o.material.uuid;let list=groups.get(key);if(!list)groups.set(key,list=[]);list.push(o)}});for(let list of groups.values()){if(list.length<5)continue;const inst=new T.InstancedMesh(list[0].geometry,list[0].material,list.length);inst.castShadow=true;inst.receiveShadow=true;list.forEach((o,i)=>{inst.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});inst.instanceMatrix.needsUpdate=true;scene.add(inst);}}
  // Character: stylized hand-crafted Dede, articulated shoulders / elbows, knees and expressive eyes.
  const skin=mat(0xd49a70), blush=mat(0xb97958), hair=mat(0xe3ded0), hat=mat(0x554f42), vest=mat(0x3f6668), shirt=mat(0xf0d9b7), pants=mat(0x454c53), shoe=mat(0x594432), white=mat(0xfff1db), black=mat(0x2e2929);
  const dede=group(scene,-.9,0,-3), hips=group(dede,0,.82,0), torso=group(hips,0,0,0);
  ell(torso,vest,0,.34,0,.37,.47,.24);ell(torso,shirt,0,.40,.16,.24,.35,.12);
- for(let x of [-.12,.12]){bar(torso,vest,[x,.65,.24],[x*.55,.08,.27],.045);for(let y=.20;y<.59;y+=.14)ell(torso,mat(0x664c36),x,y,.28,.023,.023,.012)}
+ for(let x of [-.12,.12]){bar(torso,vest,[x,.65,.21],[x*.55,.08,.238],.016);for(let y=.20;y<.59;y+=.14)ell(torso,mat(0x664c36),x,y,.28,.023,.023,.012)}
  ell(torso,pants,0,.04,0,.31,.17,.22);
+ // Handcrafted details: shawl collar, seams, pocket, worn shoulder satchel.
+ for(let a of [-1,1]){bar(torso,vest,[a*.06,.63,.22],[a*.20,.48,.23],.020);bar(torso,vest,[a*.27,.44,.17],[a*.25,.10,.19],.016)}
+ b(torso,mat(0x355658),-.20,.25,.224,.15,.15,.045);bar(torso,mat(0x7a5539),[-.24,.60,.225],[.24,.07,.235],.018);
+ ell(torso,wood,.32,.05,-.03,.18,.24,.14);b(torso,mat(0x916745),.34,.14,.07,.26,.11,.07);ell(torso,mat(0xc9984f,.4,.4),.34,.1,.13,.033,.032,.018);
+
  const neck=group(torso,0,.68,0);cyl(neck,skin,0,.01,0,.13,.13,.18);
  const head=group(neck,0,.29,0);ell(head,skin,0,0,0,.30,.35,.26);ell(head,blush,-.295,-.02,0,.065,.10,.07);ell(head,blush,.295,-.02,0,.065,.1,.07);
  ell(head,hair,0,-.19,-.03,.268,.13,.232);ell(head,skin,0,-.09,.18,.213,.16,.12);ell(head,hair,0,-.23,.10,.224,.125,.16);
  ell(head,skin,0,.012,.245,.073,.086,.09);
- const eyes=[];for(let x of [-.116,.116]){
-  ell(head,white,x,.073,.226,.071,.072,.038);let eye=ell(head,black,x,.075,.26,.036,.043,.015);eyes.push(eye);ell(head,white,x-.011,.09,.274,.012,.012,.007);
-  let brow=ell(head,hair,x,.16,.23,.086,.027,.027);brow.rotation.z=x>0?-.12:.12;
+ const eyes=[],brows=[];for(let x of [-.116,.116]){
+  ell(head,white,x,.073,.226,.060,.059,.028);let eye=ell(head,black,x,.075,.248,.031,.036,.014);eyes.push(eye);ell(head,white,x-.010,.09,.262,.009,.009,.005);
+  let brow=ell(head,hair,x,.16,.23,.086,.027,.027);brow.rotation.z=x>0?-.12:.12;brows.push(brow);
  }
  for(let s of [-1,1]){let m=ell(head,hair,s*.066,-.053,.265,.081,.026,.028);m.rotation.z=s*.25}
- ell(head,black,0,-.107,.291,.056,.012,.008);
- ell(head,hair,0,.24,-.05,.30,.15,.24);ell(head,hat,0,.265,-.012,.337,.126,.272);ell(head,hat,0,.215,.195,.31,.047,.20);
+ const mouth=ell(head,black,0,-.107,.291,.056,.012,.008);
+ for(let s of [-1,1]){bar(head,blush,[s*.155,.02,.237],[s*.213,-.012,.201],.009);bar(head,blush,[s*.15,-.004,.244],[s*.19,-.04,.216],.008)}
+
+ ell(head,hair,0,.24,-.05,.30,.15,.24);ell(head,hat,0,.28,-.012,.337,.135,.272);ell(head,hat,0,.215,.195,.31,.047,.20);
+ const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;const sh=shadowCanvas.getContext('2d');let grad=sh.createRadialGradient(32,32,1,32,32,31);grad.addColorStop(0,'rgba(44,29,20,.48)');grad.addColorStop(1,'rgba(44,29,20,0)');sh.fillStyle=grad;sh.fillRect(0,0,64,64);
+ const shadowTex=new T.CanvasTexture(shadowCanvas),shadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false});const contact=mesh(scene,new T.PlaneGeometry(1.2,.95),shadowMat,0,.016,0,false);contact.rotation.x=-pi/2;contact.receiveShadow=false;
  const limbs=[];for(let s of [-1,1]){
  let shoulder=group(torso,s*.34,.55,0);ell(shoulder,shirt,0,-.10,0,.11,.17,.115);cyl(shoulder,shirt,0,-.175,0,.105,.093,.27);
  let elbow=group(shoulder,0,-.31,0);cyl(elbow,shirt,0,-.115,0,.087,.07,.23);ell(elbow,skin,0,-.28,0,.081,.105,.07);
@@ -82,9 +120,24 @@ export function createScene(canvas, rendererFactory=null){
  const book=group(scene,-.60,.14,-.32),paper=mat(0xe9d0a3), leather=mat(0x855435), brass=mat(0xd8ab58,.45,.4);
  b(book,leather,0,0,0,.38,.055,.29);b(book,paper,0,.036,.006,.35,.043,.25);
  const cover=group(book,-.19,.06,0);b(cover,leather,.19,0,0,.38,.026,.29);b(cover,brass,.19,.017,-.10,.15,.008,.023);b(cover,brass,.19,.016,.10,.15,.008,.023);
- for(let i=0;i<4;i++)b(book,mat(0x8e754e),.035,.062,-.075+i*.05,.21,.004,.006);
+ // Draw the actual clue on the book: hand-inked streets, compass, route and excavation mark.
+ const page=group(book,0,.065,0);
+ const mapCanvas=document.createElement('canvas');mapCanvas.width=768;mapCanvas.height=512;
+ const ctx=mapCanvas.getContext('2d');ctx.fillStyle='#dfc89a';ctx.fillRect(0,0,768,512);
+ for(let i=0;i<1200;i++){ctx.fillStyle=i%2?'#7b532211':'#fff5d51a';ctx.fillRect(rand()*768,rand()*512,2+rand()*14,1+rand()*4)}
+ ctx.strokeStyle='#96744e';ctx.lineWidth=5;ctx.strokeRect(23,22,722,468);
+ ctx.strokeStyle='#a88b64';ctx.lineWidth=22;ctx.lineCap='round';ctx.lineJoin='round';
+ for(const poly of [[[78,391],[210,320],[274,179],[411,128],[678,72]],[[180,63],[242,170],[444,258],[690,310]],[[65,244],[267,280],[517,395],[681,415]]]){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}
+ ctx.fillStyle='#92734c';for(let i=0;i<15;i++){let x=90+(i%5)*125,y=80+Math.floor(i/5)*125;ctx.fillRect(x,y,45,32);ctx.strokeStyle='#6e5134';ctx.lineWidth=3;ctx.strokeRect(x,y,45,32)}
+ ctx.strokeStyle='#9e3924';ctx.lineWidth=9;ctx.setLineDash([15,13]);ctx.beginPath();ctx.moveTo(115,389);ctx.lineTo(213,321);ctx.lineTo(276,179);ctx.lineTo(411,128);ctx.lineTo(586,91);ctx.stroke();ctx.setLineDash([]);
+ ctx.translate(606,88);ctx.strokeStyle='#a63723';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(-24,-24);ctx.lineTo(24,24);ctx.moveTo(24,-24);ctx.lineTo(-24,24);ctx.stroke();
+ ctx.setTransform(1,0,0,1,0,0);ctx.strokeStyle='#684a2e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(686,372);ctx.lineTo(686,451);ctx.moveTo(646,411);ctx.lineTo(727,411);ctx.stroke();ctx.fillStyle='#684a2e';ctx.font='bold 24px serif';ctx.fillText('K',677,360);
+ const tex=new T.CanvasTexture(mapCanvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+ const mapMat=new T.MeshStandardMaterial({map:tex,roughness:.93,side:T.DoubleSide});
+ const map=mesh(page,new T.PlaneGeometry(.333,.238),mapMat,.001,.002,.003,false);map.rotation.x=-pi/2;
+
  // Recognizable Kuzgo with layered black feathers, orange beak, violet accents.
- const bird=group(scene,2,3,0), birdBody=group(bird);bird.scale.setScalar(.76);const feather=mat(0x252630),feather2=mat(0x44404d),violet=mat(0x7444be), beak=mat(0xf1a021);
+ const bird=group(scene,2,3,0), birdBody=group(bird);bird.scale.setScalar(.62);const feather=mat(0x252630),feather2=mat(0x44404d),violet=mat(0x7444be), beak=mat(0xf1a021);
  ell(birdBody,feather,0,.02,0,.31,.39,.26);ell(birdBody,feather2,0,-.07,.15,.22,.23,.16);
  const bh=group(birdBody,0,.34,.055);ell(bh,feather,0,0,0,.34,.32,.30);
  for(let i=0;i<3;i++){let o=ell(bh,feather2,-.07+i*.07,.29,-.08,.08,.21,.085);o.rotation.x=-.6;o.rotation.z=-.22}
@@ -96,25 +149,45 @@ export function createScene(canvas, rendererFactory=null){
  const dust=new T.BufferGeometry();const arr=new Float32Array(105);for(let i=0;i<arr.length;i+=3){arr[i]=2+rand()*5;arr[i+1]=.2+rand()*3;arr[i+2]=3+rand()*5}dust.setAttribute('position',new T.BufferAttribute(arr,3));const points=new T.Points(dust,new T.PointsMaterial({color:0xffe3af,size:.035,transparent:true,opacity:.6,depthWrite:false}));scene.add(points);
  function resize(){const w=canvas.clientWidth||390,h=canvas.clientHeight||760;r.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<.8?50:43;camera.updateProjectionMatrix()}
  function pose(t){
-  t=clamp(t,0,DURATION);const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
+  const film=clamp(t,0,DURATION);
+  // Six story shots with extra time devoted to the physical clue.
+  const marks=[[0,0],[4,3.5],[7.4,5.2],[11.5,6.65],[15.5,8.95],[22,14.4]];
+  let mi=0;while(mi<marks.length-2&&film>=marks[mi+1][0])mi++;
+  t=lerp(marks[mi][1],marks[mi+1][1],clamp((film-marks[mi][0])/(marks[mi+1][0]-marks[mi][0])));
+  const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
   const walkStrength=(S(0,.25,t)*(1-S(3.0,3.55,t)))+(S(9,9.4,t)*(1-S(13.5,14.1,t)));
   dede.position.set(lerp(-.9,-.62,walk1)+walk2*4.3,0,lerp(-3.3,-.67,walk1)+walk2*4.5);
-  dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
-  torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.39*S(6.8,7.5,t)*(1-S(8.7,9.3,t));
+  contact.position.set(dede.position.x,.016,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
+  torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.39*S(6.8,7.5,t)*(1-S(8.7,9.3,t))+.035*Math.sin(film*2.1);
+  const surprise=S(5.35,5.85,t)*(1-S(7,7.45,t));for(let i=0;i<brows.length;i++){brows[i].position.y=.16+.055*surprise;brows[i].rotation.z=(i?-.12:.12)*(1+surprise)}
+  mouth.scale.y=.012+.019*surprise;torso.rotation.z+=.014*Math.sin(film*1.65);
+
   for(const q of limbs){const swing=Math.sin(phase+q.s*pi*.5)*walkStrength;q.thigh.rotation.x=swing*.5-.57*bend;q.knee.rotation.x=Math.max(0,-swing)*.73+1.04*bend;q.shoulder.rotation.x=-swing*.5 + (q.s===1? -1.0*bend- .42*S(5.2,6.2,t):.18*bend);q.shoulder.rotation.z=q.s*(.10+.18*bend);q.elbow.rotation.x=-.17-.6*bend-(q.s===1?.58*S(5.3,6.7,t):0);}
-  const blink=1-.88*Math.exp(-Math.pow((t-2.15)/.068,2))-.88*Math.exp(-Math.pow((t-7.25)/.068,2));for(let e of eyes)e.scale.y=Math.max(.004,.043*blink);
-  if(t<5.1){scene.attach(book);book.position.set(-.57,.14,-.25);book.rotation.set(0,-.27,0);cover.rotation.z=0;}else{let hand=limbs[1].elbow; hand.add(book);book.position.set(.0,-.30,.125);book.rotation.set(pi*.16,0,-.05);cover.rotation.z=-1.95*S(5.3,6.6,t)+1.65*S(8.5,9.2,t)}
-  let approach=S(6.2,8.1,t),follow=S(9,13.2,t);bird.position.set(lerp(4.0,.43,approach)+follow*4.6,lerp(4.6,1.65,approach)+.3*Math.sin(t*5)*((1-approach)+follow),lerp(-1.8,.05,approach)+follow*4.8);
-  bird.rotation.y=lerp(-.65,.85,S(8.6,9.1,t));let flap=(1-S(7.8,8.2,t)+S(8.8,9.4,t))*.65;for(let {s,wing} of wings)wing.rotation.z=s*(Math.sin(t*18)*flap-.17);birdBody.rotation.x=-.12*Math.cos(t*5);bh.rotation.y=.22*Math.sin(t*3);
+  const blink=1-.88*Math.exp(-Math.pow((t-2.15)/.068,2))-.88*Math.exp(-Math.pow((t-7.25)/.068,2));for(let e of eyes)e.scale.y=Math.max(.004,.036*blink);
+  if(t<5.1){scene.attach(book);book.position.set(-.57,.028,-.25);book.rotation.set(0,-.27,0);cover.rotation.z=0;}else{let hand=limbs[1].elbow; hand.add(book);book.position.set(.0,-.29,.12);book.rotation.set(pi*.12,0,-.05);cover.rotation.z=-2.65*S(5.3,6.6,t)+2.35*S(8.5,9.2,t)}
+  let approach=S(6.2,8.1,t),follow=S(9,13.2,t);bird.position.set(lerp(4.0,.43,approach)+follow*4.95,lerp(4.6,1.65,approach)+.3*Math.sin(t*5)*((1-approach)+follow),lerp(-1.8,.05,approach)+follow*3.9);
+  bird.rotation.y=lerp(-.65,.85,S(8.6,9.1,t));let flap=(1-S(7.8,8.2,t)+S(8.8,9.4,t))*.65;for(let {s,wing} of wings){wing.rotation.z=s*(Math.sin(t*18)*flap-.17+.65*S(7.25,7.7,t)*(1-S(8.15,8.7,t)));wing.rotation.y=s*.20*Math.sin(t*8)}birdBody.rotation.x=-.12*Math.cos(t*5);bh.rotation.y=.22*Math.sin(t*3);
   points.rotation.y=.025*t; hook.rotation.z=.09*Math.sin(t*2);
-  // Three edited shots: street, discovery and shared destination; framing responsive.
-  const portrait=camera.aspect<.85;const widen=portrait?1.13:1;
+  // Six carefully composed cuts. The map insert uses the actual prop, not a flat overlay.
+  const portrait=camera.aspect<.85,widen=portrait?1.16:1;
   let p,target;
-  if(t<3.75){let k=S(0,3.75,t);p=[2.75*widen,2.0,lerp(2.2,3.0,k)];target=[-.65,1.05,dede.position.z+.15]}
-  else if(t<8.95){let k=S(3.75,8.95,t);p=[1.65*widen,1.62,2.5+ .18*k];target=[lerp(-.34,.02,k),lerp(.95,1.30,k),-.43]}
-  else{let k=S(8.95,14.4,t);p=[lerp(.3,-.2,k),lerp(3.8,7.2,k),lerp(5.9,8.7,k)];target=[lerp(.3,4.1,k),lerp(1.15,1.15,k),lerp(1,5.1,k)]}
+  if(film<4){let k=S(0,4,film);p=[2.35*widen,1.70,lerp(.3,2.7,k)];target=[-.65,1.12,dede.position.z+.16]}
+  else if(film<7.4){let k=S(4,7.4,film);p=[1.18*widen,1.16,2.36-.19*k];target=[-.45,.82-.07*k,-.38]}
+  else if(film<11.5){
+   scene.updateMatrixWorld(true);const pos=page.getWorldPosition(new T.Vector3());
+   const normal=new T.Vector3(0,1,0).applyQuaternion(page.getWorldQuaternion(new T.Quaternion())).normalize();
+   const back=new T.Vector3(0,0,1).applyQuaternion(page.getWorldQuaternion(new T.Quaternion()));
+   const k=S(7.4,11.5,film);const dist=(portrait?.96:.78)-.05*k;
+   const cp=pos.clone().addScaledVector(normal,dist).addScaledVector(back,.05);
+   p=cp.toArray();target=pos.toArray();camera.up.copy(back.negate());
+  }
+  else if(film<15.5){let k=S(11.5,15.5,film);p=[1.2*widen,1.86,3.55-.25*k];target=[lerp(-.08,.39,k),1.52,-.25]}
+  else if(film<19.7){let k=S(15.5,19.7,film);p=[dede.position.x-2.7*widen,lerp(2.4,3.0,k),dede.position.z+3.65];target=[dede.position.x+.45,1.42,dede.position.z+.65]}
+  else{let k=S(19.7,22,film);p=[lerp(.8,-1.15,k),lerp(3.6,5.3,k),lerp(10.7,11.5,k)];target=[lerp(3.8,4.45,k),1.05,lerp(3.8,4.8,k)]}
+  if(film<7.4||film>=11.5)camera.up.set(0,1,0);
   camera.position.set(...p);camera.lookAt(...target);r.render(scene,camera);
  }
  resize();
- return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();r.dispose?.()},renderer:r};
+ return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();mapMat.dispose();tex.dispose();grainTex.dispose();shadowMat.dispose();shadowTex.dispose();points.material.dispose();r.dispose?.()},renderer:r};
 }
+

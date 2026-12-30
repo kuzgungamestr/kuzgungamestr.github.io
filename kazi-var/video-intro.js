@@ -9,10 +9,12 @@
  const canvas=dialog.querySelector('canvas'),loading=dialog.querySelector('.kc-loading'),mute=$('kc-sound'),skip=$('kc-skip'),music=new Audio('sanat/v7/mahalle-ritmi.mp3');
  const caption=$('kc-caption'),play=$('kc-play'),line=caption.querySelector('.kc-caption-text');
  const beats=[
-  [0,'Bir sabah Dede, mahallenin sokaklarında dolaşıyordu.'],
-  [3.75,'Yerde eski bir defter buldu.'],
-  [6.15,'Defter, mahallenin kayıp hatıralarına giden yolu gösteriyordu.'],
-  [8.95,'Kuzgo, Dede’yi eski kazı alanına götürdü.']
+  [0,'Bir sabah Dede mahallede yürüyordu.'],
+  [4,'Yolda eskimiş bir defter buldu.'],
+  [7.4,'İçindeki harita, kayıp hatıraların gömüldüğü yeri gösteriyordu.'],
+  [11.5,'Kuzgo da haritadaki işareti tanıdı.'],
+  [15.5,'Birlikte eski kazı alanına doğru yola koyuldular.'],
+  [19.7,'İşte kazı alanı. Mahallenin hatıraları burada!']
  ];
  function showCaption(t){let i=0;for(let j=1;j<beats.length;j++)if(t>=beats[j][0])i=j;if(i!==captionIndex){captionIndex=i;line.textContent=beats[i][1];caption.hidden=false}}
  function endStory(fallback=false){if(!open||ended)return;ended=true;started=false;cancelAnimationFrame(raf);music.pause();loading.hidden=true;dialog.classList.toggle('kc-fallback',fallback);dialog.classList.add('kc-ended');dialog.querySelector('.kc-shade').style.setProperty('--cut','0');line.textContent=fallback?'Dede eski bir defter buldu. Kuzgo onu defterdeki kazı alanına götürdü. Kayıp hatıraları şimdi sen bul.':'Kayıp hatıraları şimdi sen gün yüzüne çıkar.';caption.hidden=false;skip.hidden=true;play.hidden=false;play.focus()}
@@ -20,14 +22,15 @@
  function syncMute(){music.muted=window.Ses?.acik===false||audio?.metrics?.().musicEnabled===false;label()}
  function label(){mute.textContent=music.muted?'Sesi aç':'Sesi kapat';mute.setAttribute('aria-pressed',String(!music.muted))}
  function finish(){if(!open)return;open=false;token++;cancelAnimationFrame(raf);music.pause();try{scene?.dispose()}catch{};scene=null;dialog.hidden=true;$('app').inert=false;document.body.classList.remove('kc-open');if(resizeHandler)window.removeEventListener('resize',resizeHandler);record();if(audio&&priorAudio)audio.view=priorAudio;priorAudio?.call(audio,'menu',false);const cb=chosen;chosen=null;const b=trigger;trigger=null;cb?.call(b);b?.blur();}
- function tick(now){if(!open||ended||document.hidden)return;if(last)elapsed=Math.min(14.4,elapsed+Math.min((now-last)/1000,1)*.80);last=now;try{scene.render(elapsed);dialog.dataset.time=elapsed.toFixed(2);showCaption(elapsed);const cut=Math.max(...[3.75,8.95].map(t=>Math.max(0,1-Math.abs(elapsed-t)/.18)));dialog.querySelector('.kc-shade').style.setProperty('--cut',cut.toFixed(3))}catch{endStory(true);return}if(elapsed>=14.4){endStory();return}raf=requestAnimationFrame(tick)}
+ function tick(now){if(!open||ended||document.hidden)return;if(last)elapsed=Math.min(22,elapsed+Math.min((now-last)/1000,1));last=now;try{scene.render(elapsed);dialog.dataset.time=elapsed.toFixed(2);showCaption(elapsed);const cut=Math.max(...[4,7.4,11.5,15.5,19.7].map(t=>Math.max(0,1-Math.abs(elapsed-t)/.18)));dialog.querySelector('.kc-shade').style.setProperty('--cut',cut.toFixed(3))}catch{endStory(true);return}if(elapsed>=22){endStory();return}raf=requestAnimationFrame(tick)}
  async function start(btn,cb){if(open)return;open=true;let id=++token;chosen=cb;trigger=btn;elapsed=0;last=0;started=false;ended=false;captionIndex=-1;caption.hidden=true;skip.hidden=false;play.hidden=true;dialog.classList.remove('kc-ended','kc-fallback');dialog.dataset.time='0';
  if(audio?.view){priorAudio=audio.view;priorAudio.call(audio,'menu',true);audio.view=(screen,paused)=>priorAudio.call(audio,screen,open||paused)}
  $('app').inert=true;dialog.hidden=false;loading.hidden=false;document.body.classList.add('kc-open');syncMute();music.currentTime=0;if(!music.muted)music.play().catch(()=>{});skip.focus();
- try{let mod=await import('./three/scene.js');if(!open||id!==token)return;if(!canvas.getContext('webgl2')){endStory(true);return}scene=mod.createScene(canvas);scene.render(0);loading.hidden=true;showCaption(0);started=true;resizeHandler=()=>{if(scene)scene.resize()};window.addEventListener('resize',resizeHandler);raf=requestAnimationFrame(tick)}catch(err){console.warn('3D intro unavailable; showing story summary',err);if(open&&id===token)endStory(true)}
+ try{let mod=await import('./three/scene.js?v=4');if(!open||id!==token)return;if(!canvas.getContext('webgl2')){endStory(true);return}scene=mod.createScene(canvas);scene.render(0);loading.hidden=true;showCaption(0);started=true;resizeHandler=()=>{if(scene)scene.resize()};window.addEventListener('resize',resizeHandler);raf=requestAnimationFrame(tick)}catch(err){console.warn('3D intro unavailable; showing story summary',err);if(open&&id===token)endStory(true)}
  }
  for(const id of ['arcade','daily','practice','duel']){const b=$(id);if(!b)continue;const action=b.onclick;b.onclick=function(e){if(open)return;const params=new URLSearchParams(location.search),force=params.has('intro');if(reduced.matches||params.has('seed'))return action?.call(b,e);if(!force&&(id==='arcade'?playedInPage:(seen()||/devam et|meydan okumaya/i.test(b.textContent))))return action?.call(b,e);start(b,action)}}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();endStory(true)});skip.onclick=finish;play.onclick=finish;mute.onclick=()=>{music.muted=!music.muted;if(!music.muted&&!ended)music.play().catch(()=>{});else music.pause();label()};
  document.addEventListener('visibilitychange',()=>{if(!open)return;cancelAnimationFrame(raf);last=0;if(document.hidden)music.pause();else if(started){if(!music.muted)music.play().catch(()=>{});raf=requestAnimationFrame(tick)}});
  document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===mute?(ended?play:skip):mute).focus()}},true);
 })();
+
