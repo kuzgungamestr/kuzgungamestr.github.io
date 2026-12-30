@@ -1,12 +1,14 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=1"></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=2"></head>
 <body><main>
 <header><img src="/img/kuzgo.webp" alt=""><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
-<p id="notice" role="alert" hidden></p>
+<div id="health"><small id="population" title="Son 14 saniyede sunucuyla iletişim kuran bağlı misafir profilleri">Oyuncular sayılıyor…</small><small id="quality"></small></div>
+<p id="notice"  role="alert" hidden></p>
 <section id="home">
 <h1>Bugün kimle oynuyorsun?</h1>
 <div class="games">
 <button data-game="kutu" aria-pressed="true"><span class="art gift">?</span>Kutu Kapışması<small>1’e 1 · Aynı kutular</small></button>
-<button data-game="fener" aria-pressed="false"><span class="art flame">✦</span>Fener ve Poyraz<small>Birlikte · 20 oda</small></button>
+<button data-game="mac" aria-pressed="false"><span class="art ball">⚽</span>Mahalle Maçı<small>1’e 1 · 60 saniye</small></button>
+<button data-game="fener"  aria-pressed="false"><span class="art flame">✦</span>Fener ve Poyraz<small>Birlikte · 20 oda</small></button>
 </div>
 <label id="levelBox" hidden>Başlangıç odası <select id="level"></select></label>
 <div class="panel">
@@ -20,4 +22,4 @@
 </section>
 <section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
 <div id="game"></div><div id="overlay" class="panel" hidden></div></section>
-</main><script src="./app.js?v=1"></script></body></html>
+</main><script src="./app.js?v=2"></script></body></html>

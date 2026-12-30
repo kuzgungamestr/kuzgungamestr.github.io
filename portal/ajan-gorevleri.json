@@ -7,9 +7,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2026-12-30T10:04:38.804Z",
-      "not": "Kutu Kapışması ve Fener ve Poyraz ortak lobisi. İnternet üzerinden iki istemciyle denendi.",
-      "sonraki": "Canlı rota ve fiziksel cihaz geri bildirimi."
+      "guncel": "2026-12-30T10:28:20.354Z",
+      "not": "Online filtresi, rozetler, üç menü, ortak maç motoru, bağlı oyuncu ve gecikme göstergeleri.",
+      "sonraki": "Yerel testler geçti. Yayın onayı sonrası sunucu ve portal dağıtımı, canlı iki cihaz kontrolü."
     },
     {
       "id": "kg-fener-v13-1",
