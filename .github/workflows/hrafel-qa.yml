@@ -13,7 +13,7 @@ concurrency:
 jobs:
   verify:
     name: quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +34,7 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/tools/node_modules" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit chromium
       - name: Compare with first parent
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
         run: |
           git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
           QA_ROOT="$RUNNER_TEMP/base" QA_OUT=qa-before node portal/tests/hrafel-qa.cjs webkit || echo "Review baseline errors in the log"
