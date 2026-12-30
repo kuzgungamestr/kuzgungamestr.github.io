@@ -1,0 +1,23 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=1"></head>
+<body><main>
+<header><img src="/img/kuzgo.webp" alt=""><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
+<p id="notice" role="alert" hidden></p>
+<section id="home">
+<h1>Bugün kimle oynuyorsun?</h1>
+<div class="games">
+<button data-game="kutu" aria-pressed="true"><span class="art gift">?</span>Kutu Kapışması<small>1’e 1 · Aynı kutular</small></button>
+<button data-game="fener" aria-pressed="false"><span class="art flame">✦</span>Fener ve Poyraz<small>Birlikte · 20 oda</small></button>
+</div>
+<label id="levelBox" hidden>Başlangıç odası <select id="level"></select></label>
+<div class="panel">
+<label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin">
+<div id="icons" class="row"></div>
+<div class="row"><button class="gold" id="create">Oda kur</button><button id="match">Rakip bul</button></div>
+<form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button>Katıl</button></form>
+<small>Odaya girince takma adın ve avatarın diğer oyuncuya görünür. Arkadaşlar çevrim içi durumunu görebilir. Takma adını kişisel bilgi içermeyecek şekilde seç. Bağlantı ve oyun verileri Supabase üzerinden işlenir. Misafir anahtarın bu tarayıcıda kalır. 30 gün kullanılmayan profiller silinir.</small>
+</div>
+<details class="panel"><summary>Arkadaşlarım <span id="count"></span></summary><div id="friends"></div></details>
+</section>
+<section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
+<div id="game"></div><div id="overlay" class="panel" hidden></div></section>
+</main><script src="./app.js?v=1"></script></body></html>
