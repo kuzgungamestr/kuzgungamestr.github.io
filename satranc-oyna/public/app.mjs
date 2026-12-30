@@ -314,8 +314,23 @@ async function activateAccount(session,{resume=true}={}){
  }catch(e){paintGate(false);$('accountNotice').textContent=e.message;$('accountLogout').hidden=false;$('accountOpen').hidden=false;return false}
 }
 async function continueAccountIntent(){const intent=accountIntent;accountIntent=null;if(!intent)return;if(intent.action==='rank'){void beginQueue(intent.value)}else if(intent.action==='online'){void online(intent.value)}else if(intent.action==='profile'){void openProfile()}}
+// Supabase can return OAuth errors in the query or fragment. Never echo the
+// provider's raw error_description, which can contain sensitive protocol data.
+function consumeAccountError(){
+ const url=new URL(location.href),q=url.searchParams;
+ const fragment=url.hash.startsWith('#')&&url.hash.includes('=')?new URLSearchParams(url.hash.slice(1)):null;
+ const isError=params=>params&&(params.has('error')||params.has('error_code'));
+ if(!isError(q)&&!isError(fragment))return null;
+ const cancelled=[q,fragment].filter(Boolean).some(p=>p.get('error')==='access_denied'||p.get('error_code')==='access_denied');
+ for(const params of [q,fragment].filter(Boolean))if(isError(params))for(const key of ['error','error_code','error_description','error_uri'])params.delete(key);
+ if(fragment&&isError(new URLSearchParams(location.hash.slice(1))))url.hash=fragment.toString()?'#'+fragment.toString():'';
+ try{history.replaceState(null,'',url.pathname+url.search+url.hash)}catch{}
+ try{sessionStorage.removeItem('kzg-chess-login-intent')}catch{}
+ return cancelled?'Google girişi iptal edildi. Tekrar deneyebilir veya misafir antrenmanına devam edebilirsin.':'Hesap girişi tamamlanamadı. Tekrar deneyebilir veya misafir antrenmanına devam edebilirsin.';
+}
 async function setupAccount(){
  if(!accountMode)return;
+ const callbackError=consumeAccountError();
  $('accountPanel').hidden=false;$('testGate').hidden=true;$('transferGroup').hidden=true;$('rankCode').textContent='Hesapla giriş yap';$('newProfile').textContent='Profilini aç';$('deleteProfile').textContent='Satranç verilerimi sil';
  $('consent').querySelector('h2').textContent='Puanlı lige katıl';$('consent').querySelector('p').textContent='Rastgele takma adın, maç geçmişin ve Elo puanın giriş hesabına bağlı saklanır. E-posta ve şifren puan tablosunda görünmez. İstediğinde satranç verilerini silebilirsin.';
  $('ranked').querySelector('small').textContent='10+0 · Gerçek hesaplı rakip';let standings=document.querySelector('.standings');standings.querySelector('.heading span').textContent='HESAPLI BETA';standings.querySelector('p').textContent='Gerçek tamamlanmış puanlı maçlar. Resmi FIDE sıralaması değildir.';
@@ -341,6 +356,8 @@ $('accountGoogle').onclick=async()=>{if(!google||accountBusy)return;accountBusy=
  $('accountReset').onclick=async()=>{if(accountBusy)return;const email=$('accountEmail');if(!email.reportValidity())return;accountBusy=true;try{const r=await accountAuth.resetPasswordForEmail(email.value.trim(),{redirectTo:redirect});if(r.error)throw r.error;$('accountFeedback').textContent='E-posta hesabın kayıtlıysa şifre yenileme bağlantısını kontrol et.'}catch(e){$('accountFeedback').textContent='Şifre yenileme şu anda kullanılamıyor.'}finally{accountBusy=false}};
  $('accountLogout').onclick=async()=>{if(queueing||mode==='online'&&!finished){$('accountNotice').textContent='Önce aramayı iptal et veya maçını tamamla.';return}try{const r=await accountAuth.signOut({scope:'local'});if(r.error)throw r.error;sessionStorage.removeItem(resumeKey);localStorage.removeItem(profileKey);await activateAccount(null);$('profileInfo').hidden=true;$('deleteProfile').hidden=true;$('ranking').textContent='Puanları görmek için giriş yap.'}catch(e){$('accountNotice').textContent='Çıkış yapılamadı. Tekrar dene.'}};
  accountAuth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&emailEnabled){accountRecovery=true;setTimeout(()=>{authForm('recovery');showAccount()},0)}else if(event==='SIGNED_OUT'){setTimeout(()=>{sessionStorage.removeItem(resumeKey);void activateAccount(null)},0)}else if(event==='TOKEN_REFRESHED'){setTimeout(()=>{if(accountUser&&!gateVerified)void activateAccount(session,{resume:false})},0)}});
- const {data}=await accountAuth.getSession();if(data.session&&!accountRecovery&&await activateAccount(data.session)){try{const saved=JSON.parse(sessionStorage.getItem('kzg-chess-login-intent'));sessionStorage.removeItem('kzg-chess-login-intent');if(mode==='menu'&&saved?.intent&&['rank','online','profile'].includes(saved.intent.action)){if(saved.view==='arena')await prepareArena();else close3d();accountIntent=saved.intent;await continueAccountIntent()}}catch{}}
+ const {data}=await accountAuth.getSession();
+ if(callbackError){$('accountNotice').textContent=callbackError;if(mode==='menu'){showAccount();$('accountFeedback').textContent=callbackError}return}
+ if(data.session&&!accountRecovery&&await activateAccount(data.session)){try{const saved=JSON.parse(sessionStorage.getItem('kzg-chess-login-intent'));sessionStorage.removeItem('kzg-chess-login-intent');if(mode==='menu'&&saved?.intent&&['rank','online','profile'].includes(saved.intent.action)){if(saved.view==='arena')await prepareArena();else close3d();accountIntent=saved.intent;await continueAccountIntent()}}catch{}}
 }
 if(accountMode)void setupAccount();
