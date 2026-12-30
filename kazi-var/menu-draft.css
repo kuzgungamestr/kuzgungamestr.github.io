@@ -1,8 +1,8 @@
 /* Isolated visual proposal — no game or save changes */
 .menu-cast,.menu-primary-cta{display:none}
 body[data-view=menu]:has(#workbench:not([hidden])) #app{max-width:none;width:100%;padding:0;position:relative}
-body[data-view=menu] .header{position:absolute;z-index:9;top:max(8px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));margin:0;height:44px;background:none}
-body[data-view=menu] .header .plain,body[data-view=menu] .header .return{background:#161426c9;color:#fff7e7;border:0;min-height:44px;border-radius:9px;padding:6px 11px}
+body[data-view=menu]:has(#workbench:not([hidden])) .header{position:absolute;z-index:9;top:max(8px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));margin:0;height:44px;background:none}
+body[data-view=menu]:has(#workbench:not([hidden])) .header .plain,body[data-view=menu]:has(#workbench:not([hidden])) .header .return{background:#161426c9;color:#fff7e7;border:0;min-height:44px;border-radius:9px;padding:6px 11px}
 body[data-view=menu] #workbench:not([hidden]){position:relative;display:grid;isolation:isolate;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:end;gap:0;width:100%;max-width:none;margin:0;padding:0;min-height:100dvh;background:#161426}
 body[data-view=menu] #workbench:not([hidden]) #field{position:absolute;inset:0;display:block;width:100%;max-width:none;pointer-events:none;grid-column:auto;grid-row:auto;align-self:auto;z-index:0}
 body[data-view=menu] #workbench:not([hidden]) .stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;margin:0;border:0;border-radius:0;outline:0;box-shadow:none;background:#161426}
@@ -67,3 +67,34 @@ body[data-view=menu] .menu-cast:after{right:43%;width:11%}
 @media(orientation:landscape) and (max-height:560px){
  .menu-dede{bottom:2%}.menu-kuzgo{bottom:2%}
 }
+/* Third visual polish: accessible subtitle, single utility row, living ambience. */
+body[data-view=menu] .menu-scene-title::after{content:none}
+body[data-view=menu] .menu-scene-title p{display:block;font:500 clamp(13px,1.8vw,22px)/1.25 Rubik,sans-serif;color:#f8e3c3;margin:12px 0 0;text-shadow:0 2px 8px #111}
+body[data-view=menu] .menu-utility{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;position:relative}
+body[data-view=menu] .menu-utility #training{background:none;color:#dfdbea;border:0;box-shadow:none;min-height:44px;text-align:left;justify-content:center;font:600 13px Rubik,sans-serif;padding:5px 6px;text-decoration:underline;border-radius:6px}
+body[data-view=menu] .menu-utility #training small{display:none}
+body[data-view=menu] .menu-more summary{margin:0;justify-content:flex-end;min-height:44px}
+body[data-view=menu] .menu-more[open]{position:static}
+body[data-view=menu] .menu-more[open] .menu-links{position:absolute;left:0;right:0;bottom:49px;background:#1d1735f7;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 8px 30px #100d26ad;padding:10px;z-index:20;max-height:min(48dvh,300px);overflow:auto}
+body[data-view=menu] .menu-more[open] .menu-links .legacy{min-height:44px}
+.menu-dust{position:absolute;inset:0;pointer-events:none}
+.menu-dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffcf83;box-shadow:0 0 8px 2px #ffca78;opacity:0;animation:kazi-mote 7s linear infinite}
+.menu-dust i:nth-child(1){left:65%;top:50%;animation-delay:-4s}
+.menu-dust i:nth-child(2){left:77%;top:44%;animation-delay:-1s}
+.menu-dust i:nth-child(3){left:47%;top:28%;animation-delay:-5s}
+.menu-dust i:nth-child(4){left:85%;top:67%;animation-delay:-2.5s}
+.menu-dust i:nth-child(5){left:57%;top:64%;animation-delay:-6s}
+.menu-dust i:nth-child(6){left:36%;top:48%;animation-delay:-3s}
+@keyframes kazi-mote{0%{opacity:0;transform:translate(0,12px)}25%{opacity:.42}75%{opacity:.52}100%{opacity:0;transform:translate(16px,-70px)}}
+.menu-dede{filter:drop-shadow(0 8px 6px #1a112aaa) drop-shadow(1px -1px 3px #ffba5640)}
+body[data-view=menu] .menu-modes #arcade:focus-visible,body[data-view=menu] .menu-modes .secondary:focus-visible,body[data-view=menu] .menu-utility :focus-visible{outline:3px solid #ffe58a;outline-offset:3px}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-view=menu] .menu-scene-title p{font-size:14px;margin-top:7px}
+ .menu-dede{bottom:27%;width:clamp(150px,51vw,235px)}.menu-kuzgo{bottom:27%}
+ body[data-view=menu] .stage::before{inset:0 0 25%}
+ body[data-view=menu] .menu-cast::before,body[data-view=menu] .menu-cast::after{bottom:26%}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body[data-view=menu] .menu-scene-title p{font-size:11px;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.menu-dust{display:none}}
