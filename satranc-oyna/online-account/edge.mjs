@@ -18,13 +18,13 @@ export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>tr
   try{user=await verifyUser(auth.slice(7))}catch{return out(503,{error:'Kimlik doğrulama sunucusu erişilemiyor'})}
   if(!user||!user.email_confirmed_at||user.is_anonymous===true||!(/^[a-f0-9-]{36}$/i.test(user.id)))return out(401,{error:'Doğrulanmış hesabınla giriş yap'});
   if(!ready())return out(503,{error:'Hesaplı beta henüz açık değil'});
-  try{if(!await allowUser(user.id))return out(403,{error:'Google hesabın doğrulandı. Özel maç testi için hesap onayı bekleniyor; misafir antrenmanı açık.'})}catch{return out(503,{error:'Hesap izin denetimi erişilemiyor'})}
   if(Number(req.headers.get('content-length')||0)>4096)return out(413,{error:'İstek çok büyük'});
   let text='',reader=req.body?.getReader();if(!reader)return out(400,{error:'Geçersiz istek'});
   let total=0,decoder=new TextDecoder();
   try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>4096){await reader.cancel();return out(413,{error:'İstek çok büyük'})}text+=decoder.decode(value,{stream:true})}text+=decoder.decode()}catch{return out(400,{error:'Geçersiz istek'})}
   let j;try{j=JSON.parse(text)}catch{return out(400,{error:'Geçersiz JSON'})}
   if(!j||typeof j!=='object'||Array.isArray(j)||typeof j.action!=='string')return out(400,{error:'Geçersiz istek'});
+  try{if(!await allowUser(user.id,user))return out(403,{error:'Google hesabın doğrulandı. Özel maç testi şu anda kapalı, dolu veya süresi sona erdi; misafir antrenmanı açık.'})}catch{return out(503,{error:'Hesap izin denetimi erişilemiyor'})}
   // UID is taken exclusively from verified GoTrue user response; browser token, profile and user_id are ignored.
   // This stable server-only mapping is never treated as an externally accepted bearer secret.
   const token=sha('kuzgun-chess-account-v1:'+user.id);
