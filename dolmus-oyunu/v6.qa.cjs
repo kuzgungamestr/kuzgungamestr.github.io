@@ -11,7 +11,7 @@ const ctx={setTimeout:f=>f(),window:{KuzgunMusic:{setActive(on){assert(!on)}}},A
  localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}};
 const bootstrap=()=>vm.runInNewContext(fs.readFileSync(__dirname+'/radyo.js','utf8'),ctx);
 bootstrap();const scene=ctx.window.AnkaraFM.scene;
-scene('home');assert(!radio.src);scene('play');assert(radio.paused);controls.fmToggle.onclick();assert.match(radio.src,/mamak/);
+scene('home');assert(!radio.src);scene('play');assert(!radio.paused,'Müzik açık başlar');controls.fmToggle.onclick();assert(radio.paused);controls.fmToggle.onclick();assert.match(radio.src,/mamak/);
 radio.onended();assert.match(radio.src,/akdere/);controls.nextTrack.onclick();assert.match(radio.src,/kale/);
 radio.onended();assert.match(radio.src,/mamak/);controls.prevTrack.onclick();assert.match(radio.src,/kale/);
 controls.rotation.onclick();radio.onended();assert.match(radio.src,/kale/);
