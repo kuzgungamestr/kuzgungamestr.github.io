@@ -1,0 +1,100 @@
+/* Isolated visual proposal — no game or save changes */
+.menu-cast,.menu-primary-cta{display:none}
+body[data-view=menu]:has(#workbench:not([hidden])) #app{max-width:none;width:100%;padding:0;position:relative}
+body[data-view=menu]:has(#workbench:not([hidden])) .header{position:absolute;z-index:9;top:max(8px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));margin:0;height:44px;background:none}
+body[data-view=menu]:has(#workbench:not([hidden])) .header .plain,body[data-view=menu]:has(#workbench:not([hidden])) .header .return{background:#161426c9;color:#fff7e7;border:0;min-height:44px;border-radius:9px;padding:6px 11px}
+body[data-view=menu] #workbench:not([hidden]){position:relative;display:grid;isolation:isolate;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:end;gap:0;width:100%;max-width:none;margin:0;padding:0;min-height:100dvh;background:#161426}
+body[data-view=menu] #workbench:not([hidden]) #field{position:absolute;inset:0;display:block;width:100%;max-width:none;pointer-events:none;grid-column:auto;grid-row:auto;align-self:auto;z-index:0}
+body[data-view=menu] #workbench:not([hidden]) .stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;margin:0;border:0;border-radius:0;outline:0;box-shadow:none;background:#161426}
+body[data-view=menu] .stage::before{content:'';position:absolute;inset:0;background:url('sanat/mahalle.webp') center top/auto 427% no-repeat;z-index:0;pointer-events:none}
+body[data-view=menu] .stage::after{z-index:2;box-shadow:none;position:absolute;inset:0;background:linear-gradient(90deg,#151124f5 0%,#181426bc 26%,#17152635 58%,transparent 82%),linear-gradient(0deg,#151225 0%,#16142660 25%,transparent 58%)}
+body[data-view=menu] .stage #world,body[data-view=menu] .stage #dede,body[data-view=menu] .stage .camera-controls,body[data-view=menu] .stage .stage-bottom{visibility:hidden!important;pointer-events:none!important}
+body[data-view=menu] .menu-cast{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.menu-cast img{position:absolute;height:auto;object-fit:contain;transform-origin:center bottom;filter:drop-shadow(0 10px 9px #1a112aaa);animation:menu-idle 4.8s ease-in-out infinite alternate}
+.menu-dede{right:9%;bottom:8%;width:clamp(225px,36vw,475px);clip-path:polygon(8% 94%,12% 64%,21% 35%,40% 10%,47% 0,70% 0,80% 14%,72% 25%,88% 37%,96% 42%,96% 57%,79% 54%,61% 78%,65% 92%,70% 98%,39% 100%,36% 87%,30% 100%,11% 100%)}
+.menu-kuzgo{right:42%;bottom:12%;width:clamp(80px,15vw,175px);animation-delay:-2s!important}
+@keyframes menu-idle{from{transform:translateY(0) rotate(-.25deg)}to{transform:translateY(-4px) rotate(.45deg)}}
+body[data-view=menu] .menu-scene-title{left:clamp(18px,7vw,100px);right:auto;top:clamp(80px,15dvh,165px);text-align:left;z-index:4}
+body[data-view=menu] .menu-scene-title h1{font-size:clamp(48px,7.5vw,105px);letter-spacing:-.035em;line-height:.95;text-shadow:0 3px #211827,0 6px #271729,0 9px 20px #181426}
+body[data-view=menu] .menu-scene-title::after{content:'Mahallenin kayıp hatıraları';display:block;font:500 clamp(13px,1.8vw,22px)/1.25 Rubik,sans-serif;color:#f8e3c3;margin-top:12px;text-shadow:0 2px 8px #111}
+body[data-view=menu] #workbench:not([hidden]) .sidebar{width:min(100%,580px);grid-column:1;grid-row:1;align-self:end;justify-self:start;padding:0 clamp(16px,4vw,56px) max(26px,env(safe-area-inset-bottom));margin-left:clamp(0px,3vw,48px);background:none;border:0;box-shadow:none;z-index:5}
+body[data-view=menu] #menu-view{gap:5px;background:none}
+body[data-view=menu] #menu-view .collection,body[data-view=menu] #menu-view #museum-menu,body[data-view=menu] .menu-intro{display:none!important}
+body[data-view=menu] .menu-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body[data-view=menu] .menu-modes #arcade{min-height:82px;padding:10px 35px 10px 17px;gap:2px;align-items:flex-start;text-align:left;border-radius:12px;background:#ffd23f;color:#161426;border-bottom:4px solid #ae7f2a;grid-column:1/-1}
+body[data-view=menu] .menu-primary-cta{display:block;font:400 clamp(23px,4vw,30px)/1.1 'Paytone One',Rubik,sans-serif;letter-spacing:-.3px}
+body[data-view=menu] #arcade-label,body[data-view=menu] #arcade-sub{font:500 11px/1.2 Rubik,sans-serif;color:#4e4023}
+body[data-view=menu] #daily,body[data-view=menu] #practice,body[data-view=menu] #duel{min-height:60px;gap:3px;text-align:center;align-items:center;justify-content:center;padding:6px;font:500 13px/1.1 Rubik,sans-serif;background:#292442e8;color:#fff7e7;border:1px solid #ffffff25;border-bottom:3px solid #161426}
+body[data-view=menu] #daily::before,body[data-view=menu] #practice::before,body[data-view=menu] #duel::before{display:none}
+body[data-view=menu] #daily small,body[data-view=menu] #practice small,body[data-view=menu] #duel small{font-size:10px;color:#d8d6e3;line-height:1.15}
+body[data-view=menu] .menu-modes #training{grid-column:1/-1;justify-self:start;min-height:44px;align-items:flex-start;width:auto;padding:4px 6px;text-decoration:underline}
+body[data-view=menu] .menu-more summary{min-height:44px;display:flex;align-items:center;padding:4px 6px;color:#dfdbea;font-size:13px}
+body[data-view=menu] .howto,body[data-view=menu] footer{max-width:min(960px,calc(100% - 32px));margin-inline:auto}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-view=menu] .stage::before{inset:0 0 32%;background-size:auto 427%}
+ body[data-view=menu] .stage::after{background:linear-gradient(180deg,#10112465,transparent 27%,transparent 46%,#17152688 58%,#161426 76%,#161426)}
+ body[data-view=menu] .menu-scene-title{top:max(62px,9dvh);left:18px;text-align:left}
+ body[data-view=menu] .menu-scene-title h1{font-size:clamp(41px,13vw,68px)}
+ body[data-view=menu] .menu-scene-title::after{font-size:14px;margin-top:7px}
+ .menu-dede{right:5%;bottom:39%;width:clamp(135px,48vw,220px)}.menu-kuzgo{right:54%;bottom:40%;width:clamp(58px,20vw,100px)}
+ body[data-view=menu] #workbench:not([hidden]) .sidebar{width:100%;margin:0;padding:0 14px max(10px,env(safe-area-inset-bottom))}
+ body[data-view=menu] .menu-modes #arcade{min-height:70px}body[data-view=menu] #daily,body[data-view=menu] #practice,body[data-view=menu] #duel{min-height:58px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body[data-view=menu] .stage::before{inset:0;background-size:auto 427%}
+ body[data-view=menu] .stage::after{background:linear-gradient(90deg,#161426f0,transparent 78%),linear-gradient(0deg,#16142688,transparent 45%)}
+ body[data-view=menu] .menu-scene-title{top:52px;left:20px}body[data-view=menu] .menu-scene-title h1{font-size:36px}body[data-view=menu] .menu-scene-title::after{font-size:11px;margin-top:4px}
+ .menu-dede{right:10%;bottom:5%;width:clamp(130px,29vw,250px)}.menu-kuzgo{right:37%;bottom:7%;width:82px}
+ body[data-view=menu] #workbench:not([hidden]) .sidebar{width:min(54%,430px);padding:0 10px 3px;margin-left:10px}
+ body[data-view=menu] .menu-modes #arcade{min-height:48px;padding:4px 32px 4px 10px}body[data-view=menu] .menu-primary-cta{font-size:18px}body[data-view=menu] #arcade-label,body[data-view=menu] #arcade-sub{font-size:9px}
+ body[data-view=menu] #daily,body[data-view=menu] #practice,body[data-view=menu] #duel{min-height:44px;font-size:11px}body[data-view=menu] #daily small,body[data-view=menu] #practice small,body[data-view=menu] #duel small{font-size:9px}
+ body[data-view=menu] .menu-more summary,body[data-view=menu] .menu-modes #training{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.menu-cast img{animation:none!important}}
+/* Composition pass: stand the cast on the street, less visual clutter. */
+body[data-view=menu] .menu-cast{z-index:3}
+.menu-dede{bottom:2%}
+.menu-kuzgo{bottom:1.6%}
+body[data-view=menu] .menu-modes #arcade:after{content:'▷'!important;color:#26213a;font-family:Rubik,sans-serif;font-size:26px;font-weight:700}
+body[data-view=menu] .menu-cast:before,body[data-view=menu] .menu-cast:after{content:'';position:absolute;bottom:1%;height:14px;border-radius:50%;background:#17131b90;filter:blur(9px);pointer-events:none}
+body[data-view=menu] .menu-cast:before{right:12%;width:24%}
+body[data-view=menu] .menu-cast:after{right:43%;width:11%}
+@media(max-width:760px) and (orientation:portrait){
+ .menu-dede{bottom:34%}.menu-kuzgo{bottom:34%}
+ body[data-view=menu] .menu-cast:before,body[data-view=menu] .menu-cast:after{bottom:33%}
+ body[data-view=menu] .menu-cast:before{right:10%;width:36%}body[data-view=menu] .menu-cast:after{right:53%;width:18%}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .menu-dede{bottom:2%}.menu-kuzgo{bottom:2%}
+}
+/* Third visual polish: accessible subtitle, single utility row, living ambience. */
+body[data-view=menu] .menu-scene-title::after{content:none}
+body[data-view=menu] .menu-scene-title p{display:block;font:500 clamp(13px,1.8vw,22px)/1.25 Rubik,sans-serif;color:#f8e3c3;margin:12px 0 0;text-shadow:0 2px 8px #111}
+body[data-view=menu] .menu-utility{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;position:relative}
+body[data-view=menu] .menu-utility #training{background:none;color:#dfdbea;border:0;box-shadow:none;min-height:44px;text-align:left;justify-content:center;font:600 13px Rubik,sans-serif;padding:5px 6px;text-decoration:underline;border-radius:6px}
+body[data-view=menu] .menu-utility #training small{display:none}
+body[data-view=menu] .menu-more summary{margin:0;justify-content:flex-end;min-height:44px}
+body[data-view=menu] .menu-more[open]{position:static}
+body[data-view=menu] .menu-more[open] .menu-links{position:absolute;left:0;right:0;bottom:49px;background:#1d1735f7;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 8px 30px #100d26ad;padding:10px;z-index:20;max-height:min(48dvh,300px);overflow:auto}
+body[data-view=menu] .menu-more[open] .menu-links .legacy{min-height:44px}
+.menu-dust{position:absolute;inset:0;pointer-events:none}
+.menu-dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffcf83;box-shadow:0 0 8px 2px #ffca78;opacity:0;animation:kazi-mote 7s linear infinite}
+.menu-dust i:nth-child(1){left:65%;top:50%;animation-delay:-4s}
+.menu-dust i:nth-child(2){left:77%;top:44%;animation-delay:-1s}
+.menu-dust i:nth-child(3){left:47%;top:28%;animation-delay:-5s}
+.menu-dust i:nth-child(4){left:85%;top:67%;animation-delay:-2.5s}
+.menu-dust i:nth-child(5){left:57%;top:64%;animation-delay:-6s}
+.menu-dust i:nth-child(6){left:36%;top:48%;animation-delay:-3s}
+@keyframes kazi-mote{0%{opacity:0;transform:translate(0,12px)}25%{opacity:.42}75%{opacity:.52}100%{opacity:0;transform:translate(16px,-70px)}}
+.menu-dede{filter:drop-shadow(0 8px 6px #1a112aaa) drop-shadow(1px -1px 3px #ffba5640)}
+body[data-view=menu] .menu-modes #arcade:focus-visible,body[data-view=menu] .menu-modes .secondary:focus-visible,body[data-view=menu] .menu-utility :focus-visible{outline:3px solid #ffe58a;outline-offset:3px}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-view=menu] .menu-scene-title p{font-size:14px;margin-top:7px}
+ .menu-dede{bottom:27%;width:clamp(150px,51vw,235px)}.menu-kuzgo{bottom:27%}
+ body[data-view=menu] .stage::before{inset:0 0 25%}
+ body[data-view=menu] .menu-cast::before,body[data-view=menu] .menu-cast::after{bottom:26%}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body[data-view=menu] .menu-scene-title p{font-size:11px;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.menu-dust{display:none}}
