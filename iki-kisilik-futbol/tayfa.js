@@ -33,7 +33,7 @@ const Tayfa=(()=>{
  const frame=(title,body)=>'<div class="club"><div class="top"><b>06　/　MAHALLE MAÇI</b>'+btn('exit','Çık')+'</div><h2>'+title+'</h2>'+body+'<small id="tip" role="status"></small></div>';
  function open(invite=''){
    leave();code=invite;
-   view('setup',frame('Bizim Mahalle',
+   view('setup',frame(invite?'Tayfaya katıl':'Tayfa odası',
     '<div class="banner"><div><b>06</b><strong id="badgeName"></strong></div><img id="portrait" src="head'+kit.face+'.webp" alt=""></div><div class="kit">'+
     '<label>Lakap<input id="nick" maxlength="12" value="'+kit.name+'"></label><label>No<input id="number" type="number" min="0" max="99" value="'+kit.no+'"></label></div>'+
     '<details><summary>Formamı tasarla</summary><div class="grid">'+select('face','Futbolcu',['Kaptan','Golcü'],kit.face)+select('shirt','Forma',colors,kit.col)+select('stripe','Desen',['Düz','Çubuklu','Çapraz'],kit.stripe)+select('boot','Krampon',['Portakal','Buz','Limon','Mercan'],kit.boot)+select('hat','Saç bandı',['Yok','Beyaz','Sarı','Yeşil'],kit.hat)+select('dance','Gol sevinci',['Zıpla','Dön','Dans'],kit.dance)+'</div></details>'+
@@ -134,9 +134,10 @@ const Tayfa=(()=>{
    Saha.reset();window.KuzgunMusic?.setActive(true);
    const i=state.ids.indexOf(me),[a,b]=sides();
    const waiting=state.mode==='king'?state.queue.indexOf(me)+1:0;
-   const pad=(k,t)=>'<button data-key="'+k+'">'+t+'</button>';
-   view('match','<div class="strip">'+btn('exit','Çık')+'<div><b>'+a+'</b><strong id="goals">0 – 0</strong><b>'+b+'</b></div>'+btn(host?'pause':'mute',host?'Ⅱ':'♪')+'</div>'+
+   const pad=(k,t)=>'<button aria-label="'+({left:'Sola git',right:'Sağa git',jump:'Zıpla',pass:'Pas ver',shoot:'Şut çek'})[k]+'" data-key="'+k+'">'+t+'</button>';
+   view('match','<div class="strip">'+btn('exit','Çık')+'<div><b>'+a+'</b><strong id="goals">0 – 0</strong><b>'+b+'</b></div>'+btn(host?'pause':'mute',host?'Ⅱ':'♪').replace('<button','<button aria-label="'+(host?'Mola':'Ses')+'"')+'</div>'+
    '<div id="status"></div><div id="call" role="status"></div><div class="pad">'+
+   (i<0?'':'<span class="hotkeys">← → Koş　↑ Zıpla　Boşluk Şut'+(state.mode==='team'?'　E Pas':'')+'</span>')+
    (i<0?emoji.map((e,j)=>btn('react'+j,e)).join(''):pad('left','‹')+pad('right','›')+'<i></i>'+pad('jump','↑')+(state.mode==='team'?pad('pass','Pas'):'')+pad('shoot','Şut'))+'</div>');
    shout(state.final?'Kupa finali!':i<0?(waiting?'Sıran • '+waiting:'Tribündesin'):i%2?'Kırmızı • Sola hücum':'Mavi • Sağa hücum')
  }
@@ -311,7 +312,7 @@ const Tayfa=(()=>{
  }
  function draw(q,t){
     const localSeat=state.ids.indexOf(me);
-    Saha.draw({...q,localSeat:Math.max(0,localSeat),kits:state.ids.map(id=>state.players.find(p=>p.id===id))},t)
+    Saha.draw({...q,localSeat,kits:state.ids.map(id=>state.players.find(p=>p.id===id))},t)
  }
  function simulate(t,delta){
    if(screen!=='match')return;

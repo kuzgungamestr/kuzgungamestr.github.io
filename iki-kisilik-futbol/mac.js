@@ -16,7 +16,7 @@ function home(){
  window.HrafelGameSession?.exit();box.close();music(false);window.Ses?.sustur();clear();view('home');paused=false;clock=acc=0;prefs()
 }
 function dialog(t,h,body,audio=false){
- type=t;$('title').textContent=h;$('content').innerHTML=body;$('audio').hidden=!audio;
+ type=t;box.dataset.panel=t;$('title').textContent=h;$('content').innerHTML=body;$('audio').hidden=!audio;
  if(!box.open)box.showModal();box.scrollTop=0
 }
 function btn(label,act,cls=''){return '<button class="'+cls+'" data-go="'+act+'">'+label+'</button>'}
@@ -51,21 +51,28 @@ function start(m,r=0){
  document.activeElement?.blur();window.HrafelGameSession?.restart();box.close();mode=m;round=r;
  let cup=m==='cup',duo=m==='duo';
  s=E.fresh({duo,cup,level:cup?round:cfg.level,street:cup?[0,2,4][round]:cfg.street,bird:cfg.bird,seed:Math.floor(Math.random()*4294967296)});
+ s.shared=duo;
  const p=read(portal);p.recent=['mahalle',...(Array.isArray(p.recent)?p.recent:[]).filter(x=>x!=='mahalle')].slice(0,8);save(portal,p);
  idle=0;ring=[];lastGoal=[];clear();paused=false;view('play');acc=clock=until=count=0;A.reset();controls();music(true);sound('basla');$('event').textContent='';
- $('badge').textContent=duo?'İki kişi · İlk 5 gol':(cup?['Çeyrek final','Yarı final','Final'][round]+' · ':E.botNames[s.level]+' · ')+E.clubs[s.street];
+ $('badge').textContent=duo?'İki kişi · İlk 5 gol':(cup?['Çeyrek final','Yarı final','Final'][round]+' · ':E.botNames[s.level]+' · ')+E.clubs[s.street]+' · '+s.target+' gol';
  hud();A.draw(s,performance.now())
 }
-function hud(){let t=Math.ceil(s.time);let sig=t+'-'+s.score.join('-')+s.extra;if(prevScore===sig)return;prevScore=sig;$('bar').style.scale=(s.extra?1:t/(s.cup?45:60))+' 1';$('board').classList.toggle('last',t<=10);$('clock').textContent=s.extra?'AG':Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('left').textContent=s.score[0];$('right').textContent=s.score[1]}
+function hud(){let t=Math.ceil(s.time);let sig=s.target+'-'+t+'-'+s.score.join('-')+s.extra;if(prevScore===sig)return;prevScore=sig;$('bar').style.scale=(s.extra?1:t/(s.cup?45:60))+' 1';$('board').classList.toggle('last',t<=10);$('clock').textContent=s.extra?'Altın':Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('left').textContent=s.score[0];$('right').textContent=s.score[1]}
+function breakdown(){
+ return '<div class="breakdown">'+[['Şut',s.shots],['Blok',s.saves]].map(([name,[a,b]])=>{
+   const share=a+b?100*a/(a+b):50;
+   return '<div><b>'+a+'</b>'+name+'<b>'+b+'</b></div><i style="--share:'+share+'%"></i>'
+ }).join('')+'</div>'
+}
 function showResult(){
  let won=s.winner===0,next=s.cup&&won&&round<2,champ=s.cup&&won&&round===2;
  dialog('result',champ?'Kupa senin!':s.duo?(won?'Mavi kazandı':'Kırmızı kazandı'):won?'Kazandın!':'Rakip kazandı',
- '<div class="result"><img src="head0.webp" alt="Mavi"><strong>'+s.score.join(' – ')+'</strong><img src="head1.webp" alt="Kırmızı"></div><p>'+s.shots[0]+'　Şut　'+s.shots[1]+'<br>'+s.saves[0]+'　Blok　'+s.saves[1]+'</p>'+
+ '<div class="result"><img src="head0.webp" alt="Mavi"><strong>'+s.score.join(' – ')+'</strong><img src="head1.webp" alt="Kırmızı"></div>'+breakdown()+
  btn(next?'Sonraki maç':s.cup?'Yeni kupa':'Rövanş','next','cta')+(lastGoal.length?btn('Son golü izle','watch'):'')+'<div class="row">'+btn('Paylaş','share')+btn('Menü','home')+'</div><p id="shareText"></p>')
 }
 function finish(){
  window.HrafelGameSession?.complete();music(false);clear();view('result');sound('macBitis');
- cfg.history.unshift({a:s.score[0],b:s.score[1],street:s.street,duo:s.duo});cfg.history.length=Math.min(12,cfg.history.length);
+ cfg.history.unshift({a:s.score[0],b:s.score[1],street:s.street,duo:s.duo,shared:s.shared});cfg.history.length=Math.min(12,cfg.history.length);
  cfg.total=(+cfg.total||0)+1;cfg.goals=(+cfg.goals||0)+s.score[0]+s.score[1];if(s.cup&&round===2&&!s.winner)cfg.cups++;save(key,cfg);showResult()
 }
 function handle(action){
@@ -113,7 +120,7 @@ function command(i){
  if(s.phase!=='ready'||s.wait<=E.dt)edges[i]={};return {...c,shoot:c.shoot||heldShot,axis,lob:axis*(i?-1:1)<0}
 }
 function record(){
- ring.push({p:s.p.map(p=>({...p})),b:{...s.b},bird:s.bird?{...s.bird}:null,phase:s.phase,scorer:s.scorer,street:s.street,time:s.time,duo:s.duo});
+ ring.push({p:s.p.map(p=>({...p})),b:{...s.b},bird:s.bird?{...s.bird}:null,phase:s.phase,scorer:s.scorer,street:s.street,time:s.time,duo:s.duo,shared:s.shared});
  if(ring.length>132)ring.shift()
 }
 function shout(title,sub,duration){$('event').innerHTML=title+(sub?'<small>'+sub+'</small>':'');until=performance.now()+duration}
@@ -167,10 +174,10 @@ function onlineMenu(invite=''){
  if(typeof MacOda==='undefined'||!window.crypto?.subtle||!window.WebSocket){
    dialog('online','Online maç','<p>Bağlantı kurulamadı. Sayfayı yenile veya yerel maça dön.</p>'+btn('Menü','home'));return
  }
- dialog('online','Online maç','<p>Arkadaşınla iki cihazda teke tek oyna. İlk 5 gol veya 60 saniye.</p>'+
- (invite?'':btn('Kuzgun Online','ko-lobby','cta')+btn('Oda kur','net-create')+btn('Tayfa • 2–8 kişi','tayfa'))+
- '<label for="ticket">Davet bağlantısı veya kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
- btn('Maça katıl','net-join',invite?'cta':'')+'<p class="notice" id="notice" role="status"></p><p>Maçı kuran cihaz yönetir. Oyun verileri Supabase üzerinden iletilir. Sıralama yok.</p>');
+ dialog('online','Online maç',
+ (invite?'':btn('Kuzgun Online <small>Ortak lobiye git</small>','ko-lobby','route')+btn('Tayfa <small>Özel oda · 2–8 kişi · Lig ve 2’ye 2</small>','tayfa','cta route')+btn('Teke tek <small>Özel oda · 2 kişi · 60 sn</small>','net-create','route'))+
+ '<label for="ticket">Davet bağlantısı veya teke tek kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+ btn('Maça katıl','net-join',invite?'cta':'')+'<p class="notice" id="notice" role="status"></p><p>Odayı kuran cihaz maçı yönetir. Veriler Supabase üzerinden iletilir. Sıralama yok.</p>');
  $('ticket').value=invite;
  $('ticket').onkeydown=e=>{if(e.key==='Enter')onlineAction('join')};
 }
@@ -186,6 +193,17 @@ function onlineAction(action){
    $('notice').textContent='Arkadaşının rövanş kararı bekleniyor.';rematch();return
  }
  if(net||!['create','join'].includes(action))return;
+ if(action==='join'){
+   const value=$('ticket').value.trim();
+   if(value.includes('#tayfa=')){
+     try{
+       const url=new URL(value);
+       if(url.origin===location.origin&&url.pathname==='/iki-kisilik-futbol/'&&/^#tayfa=[a-zA-Z0-9_-]{43}$/.test(url.hash)){
+         box.close();Tayfa.open(url.hash.slice(7));return
+       }
+     }catch{}
+   }
+ }
  const host=action==='create', code=host?MacOda.invite():MacOda.parse($('ticket').value,location.origin);
  if(!code){$('notice').textContent='Geçerli bir maç daveti gir.';return}
  const n=net={host,round:0,remote:{},events:[],sent:0};
@@ -250,7 +268,7 @@ function onlineEnd(){
  $('netstatus').textContent='';
  dialog('onlineResult',s.winner===(net.host?0:1)?'Kazandın!':'Arkadaşın kazandı',
  '<div class="result"><img src="head0.webp" alt="Mavi"><strong>'+s.score.join(' – ')+'</strong><img src="head1.webp" alt="Kırmızı"></div>'+
- '<p>'+s.shots[0]+'　Şut　'+s.shots[1]+'</p>'+btn('Rövanş','net-again','cta')+btn('Menü','home')+'<p id="notice" role="status"></p>')
+ breakdown()+btn('Rövanş','net-again','cta')+btn('Menü','home')+'<p id="notice" role="status"></p>')
 }
 function onlineFrame(now,delta){
  const n=net,blocked=n.room.lagging||n.host&&(!n.ack||now-n.lastInput>1600);
