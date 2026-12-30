@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "test",
-      "guncel": "2026-12-30T15:55:41.960Z",
-      "not": "Dört oyunlu lobi, Plaka Kapışması, bağlantı kurtarma ve davet. Yayın onaylandı.",
-      "sonraki": "Canlı oda, rövanş ve fiziksel cihaz doğrulaması."
+      "durum": "yapimda",
+      "guncel": "2026-12-30T18:36:51.447Z",
+      "not": "Ortak lobi için dört masa oyunu. Bağımsız oyunlar korunur.",
+      "sonraki": "Hamle, gizli el, davet ve dönüş testleri."
     },
     {
       "id": "kg-fener-v13-1",
