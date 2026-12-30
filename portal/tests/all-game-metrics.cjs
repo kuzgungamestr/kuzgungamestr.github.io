@@ -27,7 +27,7 @@ for(const page of expected){
  const html=fs.readFileSync(page+'/index.html','utf8');
  const loc=html.indexOf('/portal/game-session-metrics.js?v=3');
  assert(loc>=0,page);assert(html.indexOf('/portal/posthog-config.js?v=1')<loc,page);
- const izin=html.indexOf('/portal/olcum-izni.js?v=1');assert(izin>=0&&izin<loc,page+' consent line');
+ const izin=html.indexOf('/portal/olcum-izni.js?v=2');assert(izin>=0&&izin<loc,page+' consent line');
  assert.equal(html.split('/portal/game-session-metrics.js').length,2,page);assert(html.includes('/portal/sayac.js?v=4'));
  const rest=html.slice(loc),entry=rest.match(/<script(?: defer)? src="([^"]+\?v=metrics1)"(?: defer)?><\/script>/);
  // Existing rebuilds use distinct, explicit adapters; retain strict checks
