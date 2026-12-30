@@ -27,5 +27,5 @@ let p=spot([],line,view);assert.equal(p.y,844-34-10-64);
 const again=[R(20,700,350,60),R(20,770,170,50),R(200,770,170,50)];p=spot(again,line,view);inside(p,again);assert(p.y<700-64);
 assert.equal(spot([R(0,0,390,844)],line,view),null,'bos yer yoksa hic gorunme');
 p=spot([R(500,700,440,100)],{width:430,height:64},{width:1440,height:900,safe:0});assert.equal(p.y,826);
-p=spot([R(500,830,440,60)],{width:430,height:64},{width:1440,height:900,safe:0});assert.equal(p.x,1000,'bilgisayarda kose');
+p=spot([R(500,830,440,60)],{width:430,height:64},{width:1440,height:900,safe:0});assert.equal(p.x,1000,'bilgisayarda kose');assert(p.edge);assert(!spot(again,line,view).edge);
 console.log('PASS ölçüm izni: zamanlama, eski cevaplar, boş yer');
