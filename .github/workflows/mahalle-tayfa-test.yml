@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: ['4 team','8 king','2 series','4 cup','3 league']
+        scenario: ['4 team','8 king','3 series transfer','2 series','4 cup','3 league']
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
