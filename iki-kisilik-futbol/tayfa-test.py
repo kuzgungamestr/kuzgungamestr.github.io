@@ -41,13 +41,22 @@ def shot(p,f):p.screenshot(path='/tmp/'+f+'.jpg',quality=76)
 p=page(1);shot(p,'t1')
 if 'solo' in sys.argv:
  click(p,'local');shot(p,'t2');p.select_option('#rule','gold');click(p,'start');p.wait_for_timeout(2400);shot(p,'t3')
- p.wait_for_selector('.result .score',timeout=65000);shot(p,'t4');click(p,'replay');p.wait_for_selector('.result .score',timeout=9000);click(p,'next');p.wait_for_selector('.match');print('solo replay ok',errors);sys.exit()
+ p.wait_for_selector('.result .finish',timeout=65000);shot(p,'t4')
+ if 'video' in sys.argv:
+  click(p,'video');p.wait_for_selector('.result',timeout=9500);p.wait_for_timeout(350)
+  with p.expect_download() as saved: click(p,'video')
+  saved.value.save_as('/tmp/gol.webm')
+ click(p,'replay');p.wait_for_selector('.result .finish',timeout=9000);click(p,'next');p.wait_for_selector('.match');print('solo replay ok',errors);sys.exit()
 click(p,'create');p.wait_for_timeout(1050);print(p.locator('#tayfa').inner_text()[:170])
 click(p,'invite');link=p.evaluate('navigator.clipboard.readText()');assert '#tayfa=' in link
 pages=[p]
 for n in range(2,int(sys.argv[1])+1):
  q=page(n,link,740,390) if n==2 else page(n,link)
  click(q,'join');q.wait_for_selector('#people');pages.append(q)
+if 'drop' in sys.argv:
+ assert len(sockets)>=2
+ sockets[-1].close();p.wait_for_timeout(2500)
+ print('recovered',q.inner_text('#count'))
 p.select_option('#format',sys.argv[2]);p.select_option('#rule','gold')
 click(p,'start')
 for t in pages:t.wait_for_selector('#status')
@@ -69,11 +78,13 @@ def play():
  for t in pages:t.wait_for_selector('.result',timeout=98000)
  print('final',p.locator('#tayfa').inner_text()[:190],errors)
 play()
+if sys.argv[2]=='king':
+ q.locator('#votes summary').click();click(q,'vote0');p.wait_for_function("document.querySelector('#votes').innerText.includes('1 oy')")
 if sys.argv[2] in ('series','team'):
  for t in pages[::-1]:click(t,'next')
 else:click(p,'next')
 for t in pages:t.wait_for_selector('.match')
-if sys.argv[2] in ('cup','league'):
+if sys.argv[2] in ('cup','league') and len(pages)<=4:
  for j in range(2):
   play()
   if j==0:

@@ -31,3 +31,33 @@
 #tayfa .pad [data-key=jump]{background:#1f9472}
 @media(max-height:680px){#tayfa .club{margin:auto;padding:12px;gap:10px}#tayfa .pad{bottom:8px}#tayfa .pad button{min-height:46px;max-width:68px}#tayfa .strip>div{min-height:38px}}
 @media(max-width:360px){#tayfa .pad{gap:3px}#tayfa .pad button{padding:0 2px}#tayfa .club{padding:12px}}
+#tayfa .kit{grid-template-columns:1fr 74px}
+#tayfa .banner,#tayfa .finish{display:flex;align-items:center;justify-content:space-evenly;border-radius:18px;background:linear-gradient(105deg,#0465bc 0 46%,#fef7e1 46% 49%,#ef4352 49%);min-height:114px;overflow:hidden}
+#tayfa .banner{background:linear-gradient(106deg,var(--shirt) 0 42%,#fff1ce 42% 44%,#061c3a80 44%),url(ankara.webp) center 52%/cover}
+#tayfa .banner div{display:grid;text-align:center;gap:6px}
+#tayfa .banner b{font:bold italic 54px/1 system-ui}
+#tayfa .banner strong{font-size:14px;max-width:125px;overflow:hidden;text-shadow:0 2px 2px #000}
+#tayfa .banner img,#tayfa .finish img{width:96px;filter:drop-shadow(0 6px 0 #040a2644)}
+#tayfa .finish b{font:bold 34px/1.1 system-ui;background:#0b1c39;padding:10px;border-radius:14px;color:#ffda4e;white-space:nowrap}
+#tayfa .captions,#tayfa .numbers>div{display:flex;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+#tayfa .captions b:last-child{text-align:right}
+#tayfa .numbers{background:#0a1939;border-radius:12px;padding:9px 14px}
+#tayfa .numbers b{font-size:14px;color:#accffc}
+#tayfa .comment{display:flex;gap:10px;align-items:center;background:#fff6df;border-radius:14px;color:#12274d;font-size:14px;padding:5px 10px}
+#tayfa .comment img{width:44px}
+#tayfa summary{cursor:pointer;color:#8cd6ff;min-height:44px;padding:12px;background:#112746;border-radius:10px}
+#tayfa details[open] .grid{margin-top:10px}
+#tayfa .top button{background:#162a52;box-shadow:none}
+@media(max-width:400px){#tayfa .finish img{width:70px}#tayfa .finish b{font-size:26px}#tayfa .club{padding:14px;gap:10px;margin:0 auto}#tayfa .banner img{width:87px}}
+#tayfa #votes:empty{display:none}
+#tayfa #votes button{width:100%;margin:5px auto}
+#tayfa .banner{display:grid;grid-template-columns:42% 1fr;justify-items:center}
+#tayfa .banner strong{max-width:98px;text-overflow:ellipsis;white-space:nowrap}
+#tayfa .banner img{width:108px;transform:rotate(6deg)}
+#tayfa .pad [data-key=left],#tayfa .pad [data-key=right]{font:900 27px Arial,sans-serif;background:#245290}
+#tayfa .pad [data-key=jump]{font-size:27px}
+#tayfa .pad [data-key=shoot]{font-size:20px}
+#tayfa .club{overflow-wrap:anywhere}
+#tayfa .club h2{letter-spacing:-.6px}
+@media(min-width:760px) and (min-height:640px){#tayfa .club{max-width:500px}#tayfa .banner{min-height:154px}#tayfa .banner img{width:135px}}
+@media(max-height:500px){#tayfa.match{padding-top:4px}#tayfa .strip>div{height:35px}#status{margin:1px auto;font-size:11px}#call{font-size:13px}}
