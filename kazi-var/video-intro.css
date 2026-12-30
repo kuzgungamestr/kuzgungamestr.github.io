@@ -28,3 +28,8 @@ body[data-view=menu] .stage #world,body[data-view=menu] .stage #dede,body[data-v
 .kc-fallback canvas{visibility:hidden}
 .kc-fallback .kc-shade{background:linear-gradient(0deg,#15132deb,transparent 80%)}
 @media(orientation:landscape) and (max-height:560px){.kc-caption{bottom:calc(62px + env(safe-area-inset-bottom));width:min(580px,calc(100% - 150px))}.kc-caption-text{font-size:16px;padding:7px 10px}}
+
+
+/* The dig arrives in the forest: same field layout and soil depth, new painted landscape.
+   Menu remains the original city setting. */
+body[data-view=play] #field .stage{--kazi-scene:url('sanat/kazi-orman.webp?v=1')}

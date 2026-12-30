@@ -1,7 +1,8 @@
 import * as T from './three.module.min.js';
 import {forms} from './sculpted-forms.js';
 const pi=Math.PI, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), S=(a,b,t)=>{let p=clamp((t-a)/(b-a));return p*p*(3-2*p)}, lerp=(a,b,t)=>a+(b-a)*t;
-export const DURATION=22.0;
+export const DURATION=26.0;
+const FOREST=42;
 export function createScene(canvas, rendererFactory=null){
  const r=rendererFactory?rendererFactory():new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});if(!rendererFactory){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.09;}
  const scene=new T.Scene();scene.background=new T.Color(0xa2bfcc);scene.fog=new T.FogExp2(0xd6c2a3,.021);
@@ -41,7 +42,7 @@ export function createScene(canvas, rendererFactory=null){
  const pavingTex=new T.CanvasTexture(pavingCanvas);pavingTex.colorSpace=T.SRGBColorSpace;pavingTex.anisotropy=4;pavingTex.wrapS=pavingTex.wrapT=T.RepeatWrapping;
  const pavingMat=new T.MeshStandardMaterial({color:0xc6bbb0,map:pavingTex,bumpMap:pavingTex,bumpScale:.028,roughness:.94});
  const stone=mat(0x9e8c72), road=mat(0x776f64), edge=mat(0xd0bd99), iron=mat(0x323e46,.6,.3), foliage=[mat(0x607647),mat(0x82954c),mat(0xa5a552)], roof=mat(0x8c4539), panel=mat(0x3a5b62), glass=mat(0x678b96,.25,.1), cream=mat(0xe6cda1), soil=mat(0x8b6545);
- for(let z=-24;z<30;z+=2)for(let x=-10;x<=10;x+=2){if(x>=4&&x<=6&&z>=2&&z<=8)continue;b(scene,pavingMat,x,-.12,z,2.01,.22,2.01)}
+ for(let z=-24;z<30;z+=2)for(let x=-10;x<=10;x+=2)b(scene,pavingMat,x,-.12,z,2.01,.22,2.01);
  for(let i=-20;i<=22;i++){for(let j=0;j<3;j++){let c=[0xb9a58c,0xc6b299,0xab9881,0xd2bda0][Math.floor(rand()*4)]; b(scene,mat(c),-2.45-j*.56,.004,i*.7,.54,.11,.68);b(scene,mat(c),2.45+j*.56,.004,i*.7,.54,.11,.68)}}
  for(let i=-15;i<16;i++){b(scene,edge,-2.12,.07,i*1.05,.21,.17,1.01);b(scene,edge,2.12,.07,i*1.05,.21,.17,1.01)}
  // Narrow Ankara lanes: plaster, masonry trim, terracotta eaves, recessed doors, balconies.
@@ -98,7 +99,40 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  const perch=group(scene,.50,0,-.12);rounded(perch,stone,0,.10,0,.50,.20,.50);rounded(perch,stone,0,.385,0,.32,.48,.32);rounded(perch,cream,0,.68,0,.46,.10,.46);
  const bench=group(scene,-3.0,0,-5.9);bench.rotation.y=pi/2;for(let i=0;i<4;i++)b(bench,wood,0,.49,i*.115-.17,1.35,.075,.10);for(let x of [-.48,.48]){b(bench,iron,x,.23,0,.10,.43,.48);b(bench,iron,x,.76,-.24,.09,.58,.07)}for(let j=0;j<3;j++)b(bench,wood,0,.64+j*.135,-.25,1.35,.10,.08);
  // Excavation site and timber fence along right side; open doorway reveals crane.
- const site=group(scene,4.9,0,5.0);
+ // Separate forest valley. The cut transports both characters to a distant environment;
+ // a long trail and ridge establish the travel before the excavation is revealed.
+ const wild=group(scene,FOREST,0,0);
+ const grass=textured(0x7f9458),meadow=mat(0x718950),dirt=textured(0xa28a62);
+ // Flat clearing perimeter, with no floor across the actual recessed excavation.
+ b(wild,grass,-11,-.17,0,26,.30,40);b(wild,grass,16,-.17,0,16.5,.30,40);
+ b(wild,grass,4.9,-.17,-9.35,5.7,.3,21.3);b(wild,grass,4.9,-.17,14.35,5.7,.3,11.3);
+ // Overlapping soft hills form a layered horizon.
+ for(const [x,z,sx,sy,sz,col] of [[-12,-21,17,5.6,11,0x7d917a],[10,-23,20,7.2,12,0x91a29a],[-17,16,13,5,18,0x70874f],[17,18,14,5,15,0x758d58],[1,27,21,7,10,0x819b82]])ell(wild,mat(col),x,-1.4,z,sx,sy,sz);
+ // A winding trail constructed from a ribbon, with gravel edges and weathered soil.
+ const trailPts=[[-7,-16],[-4,-11],[-1.5,-6],[-.7,-2],[-.60,-.67],[.8,1.25],[2.9,2.7],[3.5,3.78]];
+ const trailPos=[],trailUV=[],trailIdx=[];
+ for(let i=0;i<trailPts.length;i++){const [x,z]=trailPts[i],prev=trailPts[Math.max(0,i-1)],next=trailPts[Math.min(trailPts.length-1,i+1)];const dx=next[0]-prev[0],dz=next[1]-prev[1],len=Math.hypot(dx,dz);const wx=dz/len*(.88+.13*Math.sin(i*1.8)),wz=-dx/len*(.88+.13*Math.sin(i*1.8));trailPos.push(x-wx,.021,z-wz,x+wx,.021,z+wz);trailUV.push(0,i,1,i);if(i){const j=i*2;trailIdx.push(j-2,j-1,j,j-1,j+1,j)}}
+ const trailGeo=new T.BufferGeometry();trailGeo.setAttribute('position',new T.Float32BufferAttribute(trailPos,3));trailGeo.setAttribute('uv',new T.Float32BufferAttribute(trailUV,2));trailGeo.setIndex(trailIdx);trailGeo.computeVertexNormals();
+ const trailMat=new T.MeshStandardMaterial({color:0xbfaa7c,roughness:.96,map:grainTex,side:T.DoubleSide});mesh(wild,trailGeo,trailMat,0,0,0,false);
+ // Native low-poly pine forms with overlapping angular branches and natural variation.
+ const bark=mat(0x67543b),pineColors=[mat(0x315a42),mat(0x42684a),mat(0x577a4b),mat(0x6b8b55)];
+ const pineCone=new T.ConeGeometry(1,1,8);const trunkGeo=new T.CylinderGeometry(.075,.13,1,9);
+ function pine(x,z,size){
+  const g=group(wild,x,0,z);g.scale.setScalar(size);g.rotation.y=rand()*pi*2;
+  const tr=mesh(g,trunkGeo,bark,0,1.15,0);tr.scale.y=2.3;
+  for(let i=0;i<5;i++){const o=mesh(g,pineCone,pineColors[i%4],0,1.25+i*.45,0);o.scale.set(1.0-i*.145,1.1,1.0-i*.145);o.rotation.y=i*.22;}
+ }
+ // Deliberately keep the trail and excavation clearance open.
+ for(const [x,z,size] of [[-2.9,-4,1.2],[4.7,-5.0,1.0],[-4.1,1,.78],[-2.6,6.1,1.16],[8.9,3.0,1.3],[9.1,6.4,1.1],[-6.5,11.4,1.15],[-4.5,7.0,1.2],[7.1,10.3,.9],[-5.3,-8.5,1.35],[4.9,-9.5,1.20],[-5.5,-12,1.15]])pine(x,z,size);
+ for(let i=0;i<44;i++){const x=(rand()-.5)*30,z=(rand()-.5)*35;if(x>-7&&x<10&&z>-11&&z<16)continue;pine(x,z,.75+rand()*.85)}
+ // Forest-floor moss stones, shrubs, scattered grass tufts and old ruins.
+ const forestStone=new T.DodecahedronGeometry(1,0);
+ for(let i=0;i<92;i++){const x=(rand()-.5)*20,z=(rand()-.5)*24;if((x>1.8&&x<8&&z>1&&z<9)||Math.abs(x+.5)<1.2&&z<2)continue;const o=mesh(wild,forestStone,mat([0x82906b,0x8d8b77,0x6d795c][i%3]),x,.10,z,false);o.scale.set(.17+rand()*.30,.12+rand()*.22,.16+rand()*.24);o.rotation.y=rand()*pi}
+ for(let i=0;i<100;i++){let x=(rand()-.5)*19,z=(rand()-.5)*23;if((x>1.8&&x<8&&z>1&&z<9)||Math.abs(x+.5)<1.15&&z<2)continue;let q=mesh(wild,pineCone,meadow,x,.12,z,false);q.scale.set(.11,.26,.09);q.rotation.z=(rand()-.5)*.42}
+ const fallen=group(wild,-2.8,0,3.7);bar(fallen,bark,[-.55,.22,-.5],[.9,.23,.3],.24,.17,10);
+ tree(FOREST-6,-6,.72);tree(FOREST+6.5,-8,.80);tree(FOREST+10.9,7.8,.84);tree(FOREST-6.5,9.5,.80);
+ const ruin=group(wild,7.9,0,8.9);for(let row=0;row<3;row++)for(let i=0;i<5-row;i++)rounded(ruin,mat([0x9a9279,0xaaa08a,0x8f886d][(row+i)%3]),i*.49-1,.18+row*.31,0,.46,.27,.45);
+ const site=group(scene,FOREST+4.9,0,5.0);
  // Open, layered excavation: ground is built around an actual recess, not a painted brown rectangle.
  const earth=textured(0x9c744b),subsoil=mat(0x805b3a),darkSoil=mat(0x534233);
  b(site,earth,0,.035,-2.25,5.7,.08,2.9);b(site,earth,0,.035,2.80,5.7,.08,1.8);
@@ -174,7 +208,10 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  ctx.strokeStyle='#96744e';ctx.lineWidth=5;ctx.strokeRect(23,22,722,468);
  ctx.strokeStyle='#a88b64';ctx.lineWidth=22;ctx.lineCap='round';ctx.lineJoin='round';
  for(const poly of [[[78,391],[210,320],[274,179],[411,128],[678,72]],[[180,63],[242,170],[444,258],[690,310]],[[65,244],[267,280],[517,395],[681,415]]]){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}
- ctx.fillStyle='#92734c';for(let i=0;i<15;i++){let x=90+(i%5)*125,y=80+Math.floor(i/5)*125;ctx.fillRect(x,y,45,32);ctx.strokeStyle='#6e5134';ctx.lineWidth=3;ctx.strokeRect(x,y,45,32)}
+ ctx.fillStyle='#92734c';for(let i=0;i<9;i++){let x=78+(i%3)*63,y=237+Math.floor(i/3)*53;ctx.fillRect(x,y,40,28);ctx.strokeStyle='#6e5134';ctx.lineWidth=3;ctx.strokeRect(x,y,40,28)}
+ ctx.fillStyle='#788151';ctx.strokeStyle='#5e6844';ctx.lineWidth=3;for(let i=0;i<16;i++){const x=380+(i%4)*75,y=75+Math.floor(i/4)*85;ctx.beginPath();ctx.moveTo(x,y-23);ctx.lineTo(x-17,y+16);ctx.lineTo(x+17,y+16);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(x-2,y+16,4,12)}
+ ctx.strokeStyle='#8d7856';ctx.lineWidth=4;for(let i=0;i<3;i++){const x=255+i*65,y=75+i*11;ctx.beginPath();ctx.moveTo(x-28,y+24);ctx.lineTo(x,y-24);ctx.lineTo(x+35,y+24);ctx.stroke()}
+
  ctx.strokeStyle='#9e3924';ctx.lineWidth=9;ctx.setLineDash([15,13]);ctx.beginPath();ctx.moveTo(115,389);ctx.lineTo(213,321);ctx.lineTo(276,179);ctx.lineTo(411,128);ctx.lineTo(586,91);ctx.stroke();ctx.setLineDash([]);
  ctx.translate(606,88);ctx.strokeStyle='#a63723';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(-24,-24);ctx.lineTo(24,24);ctx.moveTo(24,-24);ctx.lineTo(-24,24);ctx.stroke();
  ctx.setTransform(1,0,0,1,0,0);ctx.strokeStyle='#684a2e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(686,372);ctx.lineTo(686,451);ctx.moveTo(646,411);ctx.lineTo(727,411);ctx.stroke();ctx.fillStyle='#684a2e';ctx.font='bold 24px serif';ctx.fillText('K',677,360);
@@ -194,12 +231,12 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  const wings=[];for(let s of [-1,1]){let wing=group(birdBody,s*.22,.10,0);ell(wing,feather, s*.24,0,-.02,.35,.12,.22);for(let i=0;i<5;i++){let o=ell(wing,feather2,s*(.16+i*.07),-.035,-.10-i*.04,.145,.06,.24);o.rotation.y=s*-.5}wings.push({s,wing});bar(birdBody,beak,[s*.10,-.30,.05],[s*.10,-.43,.08],.026);for(let j=-1;j<=1;j++)bar(birdBody,beak,[s*.10,-.43,.08],[s*.10+j*.052,-.43,.18],.018)}
  for(let i=0;i<5;i++){let o=ell(birdBody,feather2,(i-2)*.066,-.13,-.25,.07,.06,.25);o.rotation.x=.28}
  // Suspended dust motes near the excavation, never obscuring the subjects.
- const dust=new T.BufferGeometry();const arr=new Float32Array(105);for(let i=0;i<arr.length;i+=3){arr[i]=2+rand()*5;arr[i+1]=.2+rand()*3;arr[i+2]=3+rand()*5}dust.setAttribute('position',new T.BufferAttribute(arr,3));const points=new T.Points(dust,new T.PointsMaterial({color:0xffe3af,size:.035,transparent:true,opacity:.6,depthWrite:false}));scene.add(points);
+ const dust=new T.BufferGeometry();const arr=new Float32Array(105);for(let i=0;i<arr.length;i+=3){arr[i]=FOREST+2+rand()*5;arr[i+1]=.2+rand()*3;arr[i+2]=3+rand()*5}dust.setAttribute('position',new T.BufferAttribute(arr,3));const points=new T.Points(dust,new T.PointsMaterial({color:0xffe3af,size:.035,transparent:true,opacity:.6,depthWrite:false}));scene.add(points);
  function resize(){const w=canvas.clientWidth||390,h=canvas.clientHeight||760;r.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<.8?50:43;camera.updateProjectionMatrix()}
  function pose(t){
   const film=clamp(t,0,DURATION);
   // Six story shots with extra time devoted to the physical clue.
-  const marks=[[0,0],[4,3.5],[7.4,5.2],[11.5,6.65],[15.5,8.95],[22,14.4]];
+  const marks=[[0,0],[4,3.5],[7.4,5.2],[11.5,6.65],[15.5,8.95],[20.5,11.5],[26,14.4]];
   let mi=0;while(mi<marks.length-2&&film>=marks[mi+1][0])mi++;
   t=lerp(marks[mi][1],marks[mi+1][1],clamp((film-marks[mi][0])/(marks[mi+1][0]-marks[mi][0])));
   const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
@@ -208,7 +245,7 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
   contact.position.set(dede.position.x,.028,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t))+.28*S(6.7,7.5,t)*(1-S(8.6,9.1,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
   torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.62*S(6.65,7.45,t)*(1-S(8.7,9.3,t))+.035*Math.sin(film*2.1);head.rotation.x+=.16*S(7.35,7.7,t)*(1-S(8.0,8.35,t));
   const surprise=S(5.35,5.85,t)*(1-S(7,7.45,t));for(let i=0;i<brows.length;i++){brows[i].position.y=.16+.055*surprise;brows[i].rotation.z=(i?-.12:.12)*(1+surprise)}
-  mouth.scale.y=.012+.019*surprise;torso.rotation.z+=.014*Math.sin(film*1.65);
+  mouth.scale.y=.012+.019*surprise+.014*Math.abs(Math.sin(film*13))*(S(11.65,11.85,film)*(1-S(12.62,12.82,film))+S(14.1,14.22,film)*(1-S(14.95,15.12,film)));torso.rotation.z+=.014*Math.sin(film*1.65);
 
   for(const q of limbs){const swing=Math.sin(phase+q.s*pi*.5)*walkStrength;q.thigh.rotation.x=swing*.5-.57*bend;q.knee.rotation.x=Math.max(0,-swing)*.73+1.04*bend;q.shoulder.rotation.x=-swing*.5 + (q.s===1? -1.0*bend- .42*S(5.2,6.2,t):.18*bend);q.shoulder.rotation.z=q.s*(.10+.18*bend);q.elbow.rotation.x=-.17-.6*bend-(q.s===1?.58*S(5.3,6.7,t):0);}
   const blink=1-.88*Math.exp(-Math.pow((t-2.15)/.068,2))-.88*Math.exp(-Math.pow((t-7.25)/.068,2));for(let e of eyes)e.scale.y=Math.max(.004,.036*blink);
@@ -222,11 +259,11 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
   for(let {s,wing} of wings){wing.rotation.z=s*(Math.sin(t*18)*.82*flight-.48*land*(1-takeoff)+ (s===1?.88*point:0));wing.rotation.y=s*(.18*Math.sin(t*8)*flight+.30*land*(1-takeoff));}
   birdBody.rotation.x=-.12*Math.cos(t*5)*flight+.12*S(7.72,8.0,t)*(1-S(8.2,8.5,t));
   bh.rotation.y=.18*Math.sin(t*3)-.26*land*(1-takeoff);bh.rotation.x=.24*S(7.45,7.9,t)*(1-S(8.3,8.65,t));
-  jaw.position.y=-.14-.033*Math.abs(Math.sin(film*7))*point;
+  jaw.position.y=-.14-.045*Math.abs(Math.sin(film*13))*(S(12.9,13.05,film)*(1-S(13.83,14.0,film))+point*.5);
   points.rotation.y=.025*t; hook.rotation.z=.09*Math.sin(t*2);
   // Six carefully composed cuts. The map insert uses the actual prop, not a flat overlay.
   const portrait=camera.aspect<.85,widen=portrait?1.16:1;
-  let p,target;
+  let p,target;const forest=film>=15.5;
   if(film<4){let k=S(0,4,film);p=[2.35*widen,1.70,lerp(.3,2.7,k)];target=[-.65,1.12,dede.position.z+.16]}
   else if(film<7.4){let k=S(4,7.4,film);p=[1.18*widen,1.16,2.36-.19*k];target=[-.45,.82-.07*k,-.38]}
   else if(film<11.5){
@@ -238,12 +275,22 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
    p=cp.toArray();target=pos.toArray();camera.up.copy(back.negate());
   }
   else if(film<15.5){let k=S(11.5,15.5,film),landing=S(11.5,13.1,film);const distance=portrait?(camera.aspect<.48?5.5:5.05):3.65;p=[-.04,1.78, distance-.22*k];target=[lerp(.13,-.025,landing),lerp(1.52,1.26,landing),-.24]}
-  else if(film<19.7){let k=S(15.5,19.7,film);p=[dede.position.x-2.4*widen,lerp(2.4,3.0,k),dede.position.z+4.2];target=[dede.position.x+.67,1.38,dede.position.z+.70]}
-  else{let k=S(19.7,22,film);p=[lerp(.8,-1.15,k),lerp(3.6,5.3,k),lerp(10.7,11.5,k)];target=[lerp(3.8,4.45,k),1.05,lerp(3.8,4.8,k)]}
+  else if(film<19.1){let k=S(15.5,19.1,film);p=[dede.position.x+2.1*widen,lerp(4.6,3.7,k),dede.position.z+5.4];target=[dede.position.x+.46,1.25,dede.position.z+.50]}
+  else if(film<22.9){let k=S(19.1,22.9,film);p=[dede.position.x-1.8*widen,lerp(2.9,3.35,k),dede.position.z+(portrait?5.9:4.9)];target=[dede.position.x+.67,1.40,dede.position.z+.60]}
+  else{let k=S(22.9,26,film);p=[lerp(.8,-.75,k),lerp(4.9,6.0,k),lerp(10.7,11.3,k)];target=[lerp(3.8,4.45,k),1.05,lerp(3.8,4.8,k)]}
+  if(forest){
+   const dx=film<19.1?-2.2:film<22.9?-1.35:0,dz=film<19.1?-8.0:film<22.9?-3.7:0;
+   p[0]+=FOREST+dx;target[0]+=FOREST+dx;p[2]+=dz;target[2]+=dz;
+   for(const o of [dede,bird,contact]){o.position.x+=FOREST+dx;o.position.z+=dz}
+   if(film<22.9){bird.position.x=lerp(bird.position.x,dede.position.x+1.05,.60);bird.position.z=lerp(bird.position.z,dede.position.z+.72,.60)}
+  }
+  sun.position.set((forest?FOREST:0)-10,8,4);sun.target.position.set(forest?FOREST:0,0,2);
+  scene.fog.density=forest?.034:.021;
+
   if(film<7.4||film>=11.5)camera.up.set(0,1,0);
-  camera.position.set(...p);camera.lookAt(...target);r.render(scene,camera);
+  camera.position.set(...p);camera.lookAt(...target);sky.position.copy(camera.position);r.render(scene,camera);
  }
  resize();
- return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();mapMat.dispose();tex.dispose();grainTex.dispose();skyMat.dispose();pavingTex.dispose();pavingMat.dispose();shadowMat.dispose();shadowTex.dispose();points.material.dispose();r.dispose?.()},renderer:r};
+ return{render:pose,resize,dispose(){r.setAnimationLoop?.(null);scene.traverse(o=>{if(o.isMesh||o.isPoints)o.geometry.dispose()});for(let m of cache.values())m.dispose();mapMat.dispose();tex.dispose();grainTex.dispose();skyMat.dispose();pavingTex.dispose();pavingMat.dispose();trailMat.dispose();shadowMat.dispose();shadowTex.dispose();points.material.dispose();r.dispose?.()},renderer:r};
 }
 
