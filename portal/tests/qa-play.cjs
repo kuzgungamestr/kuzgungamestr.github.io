@@ -40,6 +40,13 @@ const scenarios = {
     // Yeni oyuncu yalnız gaza basar: Kuzgo'nun yardımıyla ilk yolcu yarım dakikadan önce binmeli.
     const begin=Date.now();
     await p.keyboard.down('w');
+    await p.waitForSelector('#play.ders #hint');
+    const clash=await p.evaluate(()=>{
+      const box=q=>document.querySelector(q).getBoundingClientRect(),h=box('#hint');
+      if(h.left<0||h.right>innerWidth)return ['ekran'];
+      return ['#dash','#radio','#talk','#skip','nav'].filter(q=>{const b=box(q);return b.width&&h.left<b.right&&h.right>b.left&&h.top<b.bottom&&h.bottom>b.top});
+    });
+    assert.deepEqual(clash,[],'Lesson hint overlaps '+clash);
     await p.waitForSelector('[data-key=door].focus',{timeout:25000});
     await p.keyboard.up('w');
     await p.keyboard.press('e',{delay:120});
