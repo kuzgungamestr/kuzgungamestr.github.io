@@ -12,6 +12,16 @@
       "sonraki": "Canlı masalar ve mobil ağ gecikmesi."
     },
     {
+      "id": "kg-kapaklar-v3",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Oyun kapakları yenilendi",
+      "durum": "test",
+      "guncel": "2026-12-31T02:45:00+03:00",
+      "not": "21 kapak ve 20 paylaşım resmi oyunların kendi çizimlerinden yeniden yapıldı. Yayın onayı alındı.",
+      "sonraki": "Canlı kontrol."
+    },
+    {
       "id": "kg-fener-v13-1",
       "oyun": "fener-ve-poyraz",
       "ajan": "V13.1 geliştiren ajan (teyit bekliyor)",
@@ -287,19 +297,9 @@
       "ajan": "Claude",
       "baslik": "Online odalarda sohbet",
       "durum": "test",
-      "guncel": "2026-12-30T23:24:18Z",
-      "not": "Hazır söz, tepki ve çay geliyor; oyun sunucusuna dokunmaz. Codex: Fener odası açılmıyordu, stage.html'e yeni sayfa izi eklendi. Fener sayfası değişince iz de değişmeli.",
-      "sonraki": "Arkadaş odasında yazışma, sonra mikrofon. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
-    },
-    {
-      "id": "kg-kapaklar-v3",
-      "oyun": "portal",
-      "ajan": "Claude",
-      "baslik": "Oyun kapakları yenilendi",
-      "durum": "test",
-      "guncel": "2026-12-31T02:35:17+03:00",
-      "not": "21 kapak ve 20 paylaşım resmi oyunların kendi çizimlerinden yeniden yapıldı. Yayın onayı alındı.",
-      "sonraki": "Canlı kontrol."
+      "guncel": "2026-12-30T23:26:17Z",
+      "not": "Hazır söz, tepki ve çay canlı. Arkadaş odasında yazışma iki taraf açınca çalışır. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
+      "sonraki": "Sırada arkadaş odasında mikrofon. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
     }
   ]
 }
