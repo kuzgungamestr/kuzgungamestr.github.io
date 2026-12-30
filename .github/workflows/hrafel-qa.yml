@@ -33,6 +33,12 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund playwright@1.56.1 pngjs@7.0.0
           echo "NODE_PATH=$RUNNER_TEMP/tools/node_modules" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit chromium
+      - name: QA regression fixtures
+        run: |
+          node portal/tests/ajan-gorevleri.cjs
+          node portal/tests/durum.cjs
+          node portal/tests/sonraki.cjs
+          node --test portal/tests/qa-signals.test.cjs
       - name: Reject a deliberately broken test page
         run: node portal/tests/qa-negative.cjs
       - name: Measurement consent line
@@ -47,7 +53,9 @@ jobs:
         run: |
           git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
           echo "QA_BASE=$(git rev-parse HEAD^1)" >> "$GITHUB_ENV"
-          QA_ROOT="$RUNNER_TEMP/base" QA_OUT=qa-before node portal/tests/hrafel-qa.cjs webkit || echo "Review baseline errors in the log"
+          for profile in webkit android desktop; do
+            QA_ROOT="$RUNNER_TEMP/base" QA_OUT=qa-before GITHUB_SHA="$(git rev-parse HEAD^1)" node portal/tests/hrafel-qa.cjs "$profile" || echo "Review baseline errors in the log"
+          done
       - name: Candidate
         run: |
           rc=0
@@ -63,3 +71,8 @@ jobs:
           path: qa-out/
           retention-days: 5
           if-no-files-found: error
+      - name: Flag QA failure in Actions
+        if: failure()
+        run: |
+          echo "::error title=HRAFEL QA::Kontrol başarısız. Hatalı adımı ve varsa QA paketini inceleyin."
+          echo "❌ [Başarısız QA koşusu]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
