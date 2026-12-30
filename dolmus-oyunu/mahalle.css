@@ -105,3 +105,27 @@ label input{display:block;width:100%;color:#fff;margin:4px 0 10px;box-sizing:bor
 #station,#fmName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(56vw,210px)}
 #radio #station{max-width:min(56vw,210px)}
 @media(max-width:400px){#dash{gap:5px;padding:6px}#dash b,#stat{font-size:11px}#dash button{padding:4px}}
+#mamak{color:#75ebd7;background:#123445;border:1px solid #60ddc789}
+#navigator{display:flex;gap:5px;align-items:center;background:#0f2139f5;padding:4px 9px 4px 4px;border-radius:13px;text-align:left;margin-top:6px;max-width:94vw;pointer-events:none}
+#mini{position:static;width:64px;height:42px;border-radius:9px;background:#1e364b}
+#navigator b,#navigator span{display:block;font-size:12px;line-height:1.45}
+#maneuver{color:#ffdb79}
+#want{position:absolute;bottom:calc(96px + var(--pad));left:12px;font-size:13px;color:#99fff2;background:#103951}
+#service{justify-content:center;background:#101e36ed}
+#bay{position:static;width:100%;height:auto;border-radius:14px}
+#end{overflow-y:auto}
+@media(min-aspect-ratio:6/5){#navigator{position:absolute;right:14px;top:72px}#want{bottom:32%;left:4%}#skip{top:134px}}
+@media(max-aspect-ratio:6/5){#want{position:static;margin-top:7px}#guest{bottom:calc(82px + var(--pad))}}
+@media(max-height:700px) and (orientation:portrait){#mini{width:42px;height:28px}#navigator{margin-top:4px;padding:3px 8px}#navigator b,#navigator span{font-size:10px}#hint,#talk:not(:empty){padding:4px 9px;font-size:12px}#home footer{gap:7px}}
+
+.bands{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+#settings .bands button{font-size:14px;padding:6px;line-height:1.18;min-height:46px}
+#settings .bands [aria-pressed=true]{background:#71e3c5;color:#09213a;box-shadow:inset 0 -3px #2e998a}
+#tuneInfo,.external{font-size:14px;line-height:1.45;color:#cfdfec;margin:8px 0}
+.external a{display:inline-block;color:#7fead2;padding:10px 0}
+#settings input[type=file]{max-width:100%}
+#radio #switchStation{font-size:14px;min-width:44px;border-right:1px solid #ffffff30}
+#radio #station{min-width:92px;max-width:min(41vw,206px)}
+#station:before{content:attr(data-band) " ";display:block;font-size:11px}
+#settings #fmName{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#settings #fmToggle{white-space:normal;line-height:1.2}
