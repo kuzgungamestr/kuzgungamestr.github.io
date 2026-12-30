@@ -1,4 +1,5 @@
 'use strict';
+const {observeSound,motion,toggle}=require('./qa-signals.cjs');
 const assert = require('node:assert/strict');
 const scenarios = {
   'dolmus-oyunu/index.html': async (p, hit, row) => {
@@ -24,6 +25,8 @@ const scenarios = {
     row.radio = 'index 1';
     await p.keyboard.down('w');
     await p.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>0);
+    await motion(p,row);
+    row.audioPeak=await p.evaluate(()=>window.qaPeak());
     await p.keyboard.up('w');
     await p.keyboard.down('d');
     await p.waitForSelector('[data-key=right].pressed',{state:'attached'});
@@ -38,6 +41,9 @@ const scenarios = {
     row.drive = true;
   },
   'fener-ve-poyraz/index.html': async (p, hit, row) => {
+    await toggle(p,hit,'#overview');
+    await toggle(p,hit,'#sound');
+    row.toggles=true;
     await hit('#pause');
     await p.waitForSelector('#menu[open]');
     await hit('#resume');
@@ -55,6 +61,7 @@ const scenarios = {
   }
 };
 async function isolate(ctx,route) {
+  if(route==='dolmus-oyunu/index.html') await ctx.addInitScript(observeSound);
   if (route==='mangala-oyna/online.html') await ctx.addInitScript(()=>{
     window.qaReads=0;
     window.fetch=async (_,options)=>{
