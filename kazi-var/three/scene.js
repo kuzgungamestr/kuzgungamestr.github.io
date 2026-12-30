@@ -11,7 +11,7 @@ export function createScene(canvas, rendererFactory=null){
  const fill=new T.DirectionalLight(0xbac7fa,1.15);fill.position.set(5,5,-6);scene.add(fill);
  const rim=new T.DirectionalLight(0xffc782,.72);rim.position.set(6,3,12);scene.add(rim);
  // Gradient sky dome, subtle warm horizon and blue zenith.
- const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vDir; void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vDir; void main(){float h=clamp(normalize(vDir).y,0.,1.);vec3 c=mix(vec3(.77,.74,.65),vec3(.255,.48,.68),pow(h,.48));gl_FragColor=vec4(c,1.);}'});
+ const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vDir; void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vDir; float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);} void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 c=mix(vec3(.82,.77,.66),vec3(.255,.48,.68),pow(h,.48));vec2 u=d.xz/(h+.32)*3.;float n=noise(u)*.55+noise(u*2.1)*.28+noise(u*4.4)*.12+noise(u*8.)*.05;float cloud=smoothstep(.58,.78,n)*smoothstep(.05,.23,h)*(1.-smoothstep(.72,.98,h))*.65;c=mix(c,vec3(.97,.92,.83),cloud);gl_FragColor=vec4(c,1.);}'});
  const sky=new T.Mesh(new T.SphereGeometry(65,24,12),skyMat);scene.add(sky);sky.renderOrder=-100;
 
  const cache=new Map();const mat=(color,roughness=.85,metalness=0)=>{let k=[color,roughness,metalness].join();if(!cache.has(k))cache.set(k,new T.MeshStandardMaterial({color,roughness,metalness}));return cache.get(k)};
@@ -76,6 +76,14 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  }
  for(let i=0;i<5;i++){house(-5.4,-10+i*4.4,3.9,3.6+rand()*1.4,3.2,[0xcab083,0xc49373,0xaab0aa,0xe1c59a,0xb39881][i],pi/2);if(i<3)house(5.7,-11+i*4.7,4.1,3.7+rand()*1.3,3.7,[0xe1b687,0xc8bc91,0xb6a58b][i],-pi/2)}
  for(let i=0;i<3;i++){house(-6.3,13+i*4.5,4.2,4.3,3.9,[0xd4b98b,0xbca28f,0xceb9a2][i],pi/2);house(8.5,12.5+i*5,4.5,4.5,4.1,[0xb9a486,0xc79879,0xcebca2][i],-pi/2)}
+ house(5.9,-16.0,4.1,4.7,3.8,0xd6b58c,-pi/2);house(8.3,-.1,4.1,4.5,3.8,0xc3bca4,-pi/2);
+ for(let i=0;i<5;i++)house(-9+i*4.3,-20.5,4.1,4.8+rand()*1.9,3.8,[0xd9b38a,0xbb9278,0xd6c3a5,0xb1b6ab,0xd0a68b][i],0);
+ // Ankara-inspired hillside skyline behind the street; not a flat backdrop.
+ const hillmat=mat(0x988f74),farHill=mat(0x829999),fort=mat(0xc1ad8e),capstone=mat(0x927c64);
+ ell(scene,farHill,-12,-2,-33,21,10,10);ell(scene,hillmat,11,-2,-32,23,8.5,9);
+ const castle=group(scene,-1,5.5,-30.5);b(castle,fort,0,.9,0,10.4,1.8,1.2);for(let x=-5;x<=5;x+=.85)b(castle,capstone,x,1.9,.08,.46,.35,.65);
+ for(let x of [-4.8,0,4.8]){b(castle,fort,x,1.45,-.08,1.7,2.9,1.6);for(let k=-.55;k<=.56;k+=.55)b(castle,capstone,x+k,3.03,.58,.30,.35,.38);b(castle,mat(0x655b50),x,1.55,.75,.18,.55,.05)}
+
  const leafGeom=new T.IcosahedronGeometry(1,2);const lp=leafGeom.attributes.position;for(let i=0;i<lp.count;i++){const x=lp.getX(i),y=lp.getY(i),z=lp.getZ(i),s=1+.09*Math.sin(x*13+y*8+z*11)+.055*Math.cos(z*19-x*9);lp.setXYZ(i,x*s,y*s,z*s)}leafGeom.computeVertexNormals();
  function crown(p,m,x,y,z,sx,sy,sz){let o=mesh(p,leafGeom,m,x,y,z);o.scale.set(sx,sy,sz);return o}
  function tree(x,z,sz=1){let g=group(scene,x,0,z);g.scale.setScalar(sz);cyl(g,mat(0x745541),0,1,0,.13,.21,2);for(let i=0;i<7;i++){let a=i*2.399;bar(g,mat(0x745541),[0,1.35,0],[Math.cos(a)*.7,2.35,Math.sin(a)*.7],.075,.035);crown(g,foliage[i%3],Math.cos(a)*.62,2.45+rand()*.65,Math.sin(a)*.62,.66,.59,.63);crown(g,foliage[(i+1)%3],Math.cos(a)*.85,2.8+rand()*.4,Math.sin(a)*.85,.39,.42,.41)}crown(g,foliage[1],0,3.05,0,.78,.67,.76)}
@@ -87,6 +95,7 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  const wood=mat(0x79563c), green=mat(0x536943), terracotta=mat(0xa3593b);
  for(const [x,z] of [[-3.05,-1.1],[3.15,-5.2],[-3.1,5.2]]){cyl(scene,terracotta,x,.25,z,.30,.23,.48,14);ell(scene,green,x,.65,z,.42,.44,.38);for(let i=0;i<5;i++)ell(scene,foliage[i%3],x+.27*Math.cos(i*1.3),.80,z+.28*Math.sin(i*1.3),.17,.18,.17)}
  const lamp=group(scene,-2.7,0,2.6);cyl(lamp,iron,0,1.3,0,.045,.09,2.6);ell(lamp,iron,0,2.62,0,.20,.08,.20);b(lamp,mat(0xffe0a0,.36),0,2.46,0,.22,.27,.22);cyl(lamp,iron,0,2.30,0,.16,.16,.05,8);
+ const perch=group(scene,.50,0,-.12);rounded(perch,stone,0,.10,0,.50,.20,.50);rounded(perch,stone,0,.385,0,.32,.48,.32);rounded(perch,cream,0,.68,0,.46,.10,.46);
  const bench=group(scene,-3.0,0,-5.9);bench.rotation.y=pi/2;for(let i=0;i<4;i++)b(bench,wood,0,.49,i*.115-.17,1.35,.075,.10);for(let x of [-.48,.48]){b(bench,iron,x,.23,0,.10,.43,.48);b(bench,iron,x,.76,-.24,.09,.58,.07)}for(let j=0;j<3;j++)b(bench,wood,0,.64+j*.135,-.25,1.35,.10,.08);
  // Excavation site and timber fence along right side; open doorway reveals crane.
  const site=group(scene,4.9,0,5.0);
@@ -119,6 +128,8 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  for(let i=0;i<4;i++){let x=-1.5+i*.8;b(site,mat(0x7f5d43),x,.08,-1.78,.75,.07,.12)}
  for(let i=0;i<5;i++){let x=-1.35+i*.65; b(site,mat(0xd2a65d),x,.15,2.7,.48,.24,.20)}
 
+ // Three soft cloud formations and distant towers give the camera a complete horizon.
+ 
  // Batch static repeated meshes by material and geometry to reduce draw overhead.
  if(!rendererFactory){scene.updateMatrixWorld(true);const groups=new Map();scene.traverse(o=>{if(o.isMesh&&o!==hook){const key=o.geometry.uuid+':'+o.material.uuid;let list=groups.get(key);if(!list)groups.set(key,list=[]);list.push(o)}});for(let list of groups.values()){if(list.length<5)continue;const inst=new T.InstancedMesh(list[0].geometry,list[0].material,list.length);inst.castShadow=true;inst.receiveShadow=true;list.forEach((o,i)=>{inst.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});inst.instanceMatrix.needsUpdate=true;scene.add(inst);}}
  // Character: stylized hand-crafted Dede, articulated shoulders / elbows, knees and expressive eyes.
@@ -179,7 +190,7 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
  const bh=group(birdBody,0,.34,.055);ell(bh,feather,0,0,0,.34,.32,.30);
  for(let i=0;i<3;i++){let o=ell(bh,feather2,-.07+i*.07,.29,-.08,.08,.21,.085);o.rotation.x=-.6;o.rotation.z=-.22}
  for(let s of [-1,1]){ell(bh,mat(0xf2be37),s*.14,.04,.245,.113,.117,.068);ell(bh,black,s*.14,.04,.30,.059,.065,.024);ell(bh,white,s*.14-.014,.068,.316,.018,.018,.01);ell(bh,violet,s*.315,.035,-.025,.064,.13,.10);}
- let bill=mesh(bh,new T.ConeGeometry(.15,.35,12),beak,0,-.075,.365);bill.rotation.x=pi/2;ell(bh,beak,0,-.14,.30,.12,.046,.12);
+ let bill=mesh(bh,new T.ConeGeometry(.15,.35,12),beak,0,-.075,.365);bill.rotation.x=pi/2;const jaw=ell(bh,beak,0,-.14,.30,.12,.046,.12);
  const wings=[];for(let s of [-1,1]){let wing=group(birdBody,s*.22,.10,0);ell(wing,feather, s*.24,0,-.02,.35,.12,.22);for(let i=0;i<5;i++){let o=ell(wing,feather2,s*(.16+i*.07),-.035,-.10-i*.04,.145,.06,.24);o.rotation.y=s*-.5}wings.push({s,wing});bar(birdBody,beak,[s*.10,-.30,.05],[s*.10,-.43,.08],.026);for(let j=-1;j<=1;j++)bar(birdBody,beak,[s*.10,-.43,.08],[s*.10+j*.052,-.43,.18],.018)}
  for(let i=0;i<5;i++){let o=ell(birdBody,feather2,(i-2)*.066,-.13,-.25,.07,.06,.25);o.rotation.x=.28}
  // Suspended dust motes near the excavation, never obscuring the subjects.
@@ -194,16 +205,24 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
   const walk1=S(0,3.5,t), bend=S(3.5,4.8,t)*(1-S(5.7,6.8,t)), walk2=S(9.1,13.9,t), phase=t*8.4;
   const walkStrength=(S(0,.25,t)*(1-S(3.0,3.55,t)))+(S(9,9.4,t)*(1-S(13.5,14.1,t)));
   dede.position.set(lerp(-.9,-.62,walk1)+walk2*4.3,0,lerp(-3.3,-.67,walk1)+walk2*4.5);
-  contact.position.set(dede.position.x,.028,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
-  torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.39*S(6.8,7.5,t)*(1-S(8.7,9.3,t))+.035*Math.sin(film*2.1);
+  contact.position.set(dede.position.x,.028,dede.position.z);dede.rotation.y=lerp(.04,.76,S(8.3,9.25,t))+.28*S(6.7,7.5,t)*(1-S(8.6,9.1,t));hips.position.y=.84-.34*bend+.035*Math.abs(Math.sin(phase))*walkStrength;
+  torso.rotation.x=.78*bend+.07*walkStrength;torso.rotation.z=.045*Math.sin(phase)*walkStrength;head.rotation.x=-.25*bend+.16*S(3,4,t)*(1-S(6,7,t));head.rotation.y=.62*S(6.65,7.45,t)*(1-S(8.7,9.3,t))+.035*Math.sin(film*2.1);head.rotation.x+=.16*S(7.35,7.7,t)*(1-S(8.0,8.35,t));
   const surprise=S(5.35,5.85,t)*(1-S(7,7.45,t));for(let i=0;i<brows.length;i++){brows[i].position.y=.16+.055*surprise;brows[i].rotation.z=(i?-.12:.12)*(1+surprise)}
   mouth.scale.y=.012+.019*surprise;torso.rotation.z+=.014*Math.sin(film*1.65);
 
   for(const q of limbs){const swing=Math.sin(phase+q.s*pi*.5)*walkStrength;q.thigh.rotation.x=swing*.5-.57*bend;q.knee.rotation.x=Math.max(0,-swing)*.73+1.04*bend;q.shoulder.rotation.x=-swing*.5 + (q.s===1? -1.0*bend- .42*S(5.2,6.2,t):.18*bend);q.shoulder.rotation.z=q.s*(.10+.18*bend);q.elbow.rotation.x=-.17-.6*bend-(q.s===1?.58*S(5.3,6.7,t):0);}
   const blink=1-.88*Math.exp(-Math.pow((t-2.15)/.068,2))-.88*Math.exp(-Math.pow((t-7.25)/.068,2));for(let e of eyes)e.scale.y=Math.max(.004,.036*blink);
   if(t<5.1){scene.attach(book);book.position.set(-.57,.028,-.25);book.rotation.set(0,-.27,0);cover.rotation.z=0;}else{let hand=limbs[1].elbow; hand.add(book);book.position.set(.0,-.29,.12);book.rotation.set(pi*.12,0,-.05);cover.rotation.z=-2.65*S(5.3,6.6,t)+2.35*S(8.5,9.2,t)}
-  let approach=S(6.2,8.1,t),follow=S(9,13.2,t);bird.position.set(lerp(4.0,.43,approach)+follow*4.95,lerp(4.6,1.65,approach)+.3*Math.sin(t*5)*((1-approach)+follow),lerp(-1.8,.05,approach)+follow*3.9);
-  bird.rotation.y=lerp(-.65,.85,S(8.6,9.1,t));let flap=(1-S(7.8,8.2,t)+S(8.8,9.4,t))*.65;for(let {s,wing} of wings){wing.rotation.z=s*(Math.sin(t*18)*flap-.17+.65*S(7.25,7.7,t)*(1-S(8.15,8.7,t)));wing.rotation.y=s*.20*Math.sin(t*8)}birdBody.rotation.x=-.12*Math.cos(t*5);bh.rotation.y=.22*Math.sin(t*3);
+  const approach=S(5.95,7.28,t),land=S(7.2,7.8,t),takeoff=S(8.55,9.25,t),follow=S(9,13.2,t);
+  const perchX=.50,perchY=.73+.43*.62,perchZ=-.12;
+  const hop=.08*Math.sin(pi*S(7.55,7.91,t))*(1-takeoff);
+  bird.position.set(lerp(3.6,perchX,approach)+follow*4.66,lerp(3.8,perchY,approach)+takeoff*.77+follow*.2+hop+Math.sin(t*7)*.12*(1-land+takeoff),lerp(-2.5,perchZ,approach)+follow*4.15);
+  bird.rotation.y=lerp(-1.03,-1.30,S(6.15,7.45,t))+2.16*S(8.35,9.1,t); 
+  const flight=(1-land)+takeoff;const point=S(7.85,8.05,t)*(1-S(8.24,8.45,t));
+  for(let {s,wing} of wings){wing.rotation.z=s*(Math.sin(t*18)*.82*flight-.48*land*(1-takeoff)+ (s===1?.88*point:0));wing.rotation.y=s*(.18*Math.sin(t*8)*flight+.30*land*(1-takeoff));}
+  birdBody.rotation.x=-.12*Math.cos(t*5)*flight+.12*S(7.72,8.0,t)*(1-S(8.2,8.5,t));
+  bh.rotation.y=.18*Math.sin(t*3)-.26*land*(1-takeoff);bh.rotation.x=.24*S(7.45,7.9,t)*(1-S(8.3,8.65,t));
+  jaw.position.y=-.14-.033*Math.abs(Math.sin(film*7))*point;
   points.rotation.y=.025*t; hook.rotation.z=.09*Math.sin(t*2);
   // Six carefully composed cuts. The map insert uses the actual prop, not a flat overlay.
   const portrait=camera.aspect<.85,widen=portrait?1.16:1;
@@ -218,8 +237,8 @@ b(g,panel,xx,y+.04,front+.16,.6,.04,.04);b(g,cream,xx,y-.46,front+.13,.88,.10,.3
    const cp=pos.clone().addScaledVector(normal,dist).addScaledVector(back,.05);
    p=cp.toArray();target=pos.toArray();camera.up.copy(back.negate());
   }
-  else if(film<15.5){let k=S(11.5,15.5,film);p=[.92*widen,1.86,3.85-.18*k];target=[lerp(.10,.39,k),1.52,-.25]}
-  else if(film<19.7){let k=S(15.5,19.7,film);p=[dede.position.x-2.7*widen,lerp(2.4,3.0,k),dede.position.z+3.65];target=[dede.position.x+.45,1.42,dede.position.z+.65]}
+  else if(film<15.5){let k=S(11.5,15.5,film),landing=S(11.5,13.1,film);const distance=portrait?(camera.aspect<.48?5.5:5.05):3.65;p=[-.04,1.78, distance-.22*k];target=[lerp(.13,-.025,landing),lerp(1.52,1.26,landing),-.24]}
+  else if(film<19.7){let k=S(15.5,19.7,film);p=[dede.position.x-2.4*widen,lerp(2.4,3.0,k),dede.position.z+4.2];target=[dede.position.x+.67,1.38,dede.position.z+.70]}
   else{let k=S(19.7,22,film);p=[lerp(.8,-1.15,k),lerp(3.6,5.3,k),lerp(10.7,11.5,k)];target=[lerp(3.8,4.45,k),1.05,lerp(3.8,4.8,k)]}
   if(film<7.4||film>=11.5)camera.up.set(0,1,0);
   camera.position.set(...p);camera.lookAt(...target);r.render(scene,camera);
