@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import {act} from './core.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
-export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>true}){
+export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>true,allowUser=async()=>true}){
  const allowed=new Set(allowedOrigins);
  return async req=>{
   const origin=req.headers.get('origin')||'';
@@ -18,6 +18,7 @@ export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>tr
   try{user=await verifyUser(auth.slice(7))}catch{return out(503,{error:'Kimlik doğrulama sunucusu erişilemiyor'})}
   if(!user||!user.email_confirmed_at||user.is_anonymous===true||!(/^[a-f0-9-]{36}$/i.test(user.id)))return out(401,{error:'Doğrulanmış hesabınla giriş yap'});
   if(!ready())return out(503,{error:'Hesaplı beta henüz açık değil'});
+  try{if(!await allowUser(user.id))return out(403,{error:'Google hesabın doğrulandı. Özel maç testi için hesap onayı bekleniyor; misafir antrenmanı açık.'})}catch{return out(503,{error:'Hesap izin denetimi erişilemiyor'})}
   if(Number(req.headers.get('content-length')||0)>4096)return out(413,{error:'İstek çok büyük'});
   let text='',reader=req.body?.getReader();if(!reader)return out(400,{error:'Geçersiz istek'});
   let total=0,decoder=new TextDecoder();
