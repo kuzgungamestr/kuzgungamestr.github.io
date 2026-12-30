@@ -1,0 +1,69 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from urllib.parse import urlsplit
+import os,json,sys
+root=Path(__file__).resolve().parents[1]
+url='https://game.local/iki-kisilik-futbol/'
+pw=sync_playwright().start()
+b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM',None),args=['--no-sandbox','--disable-gpu'])
+errors=[]; sockets=[]
+def relay(ws):
+ sockets.append(ws)
+ def handle(raw):
+  m=json.loads(raw)
+  if m['event']=='phx_join':
+   ws.topic=m['topic'];ws.send(json.dumps(dict(topic=ws.topic,event='phx_reply',ref=m['ref'],payload=dict(status='ok'))))
+  elif m['event']=='broadcast':
+   for x in sockets[:]:
+    if x!=ws and getattr(x,'topic','')==m['topic']:x.send(raw)
+ ws.on_message(handle)
+ ws.on_close(lambda *args:sockets.remove(ws) if ws in sockets else None)
+def page(n,link='',w=390,h=760):
+ p=b.new_page(viewport={'width':w,'height':h},has_touch=True,permissions=['clipboard-read','clipboard-write'])
+ p.set_default_timeout(5500)
+ def serve(r):
+  f=root/urlsplit(r.request.url).path.lstrip('/')
+  if f.is_dir():f=f/'index.html'
+  if f.is_file():r.fulfill(path=f)
+  else:r.abort()
+ p.route('**/*',serve)
+ if 'real' not in sys.argv:p.route_web_socket('**/*',relay)
+ p.on('pageerror',lambda e:(print('JS',e),errors.append(str(e))))
+ p.goto(link or url)
+ p.wait_for_timeout(400)
+ if p.get_by_text('Ölçümsüz devam et').is_visible():p.get_by_text('Ölçümsüz devam et').click()
+ if not link:
+  p.click('#online');p.click('[data-go=tayfa]')
+ p.fill('#nick','Oyuncu'+str(n))
+ return p
+def click(p,a):p.click('[data-act="'+a+'"]')
+def shot(p,f):p.screenshot(path='/tmp/'+f+'.jpg',quality=76)
+p=page(1);shot(p,'t1')
+if 'solo' in sys.argv:
+ click(p,'local');shot(p,'t2');p.select_option('#rule','gold');click(p,'start');p.wait_for_timeout(2400);shot(p,'t3')
+ p.wait_for_selector('.result .score',timeout=65000);shot(p,'t4');click(p,'replay');p.wait_for_selector('.result .score',timeout=9000);click(p,'next');p.wait_for_selector('.match');print('solo replay ok',errors);sys.exit()
+click(p,'create');p.wait_for_timeout(1050);print(p.locator('#tayfa').inner_text()[:170])
+click(p,'invite');link=p.evaluate('navigator.clipboard.readText()');assert '#tayfa=' in link
+pages=[p]
+for n in range(2,int(sys.argv[1])+1):
+ q=page(n,link,740,390) if n==2 else page(n,link)
+ click(q,'join');q.wait_for_selector('#people');pages.append(q)
+p.select_option('#format',sys.argv[2]);p.select_option('#rule','gold')
+click(p,'start')
+for t in pages:t.wait_for_selector('#status')
+p.wait_for_timeout(2350);shot(p,'multi');shot(q,'guest');print([x.inner_text('#status') for x in pages])
+if sys.argv[2]=='king':click(q,'react1');p.wait_for_timeout(250);print('reaction',p.inner_text('#call'))
+p.keyboard.down('ArrowRight')
+for j in range(225):
+ if p.locator('.result').count():break
+ if j%6==0:p.keyboard.press('ArrowUp')
+ p.keyboard.press('Space');p.wait_for_timeout(155)
+p.keyboard.up('ArrowRight');print('final',p.locator('#tayfa').inner_text()[:190],errors)
+assert p.locator('.result').count()
+for t in pages:t.wait_for_selector('.result')
+if sys.argv[2] in ('series','team'):
+ for t in pages[::-1]:click(t,'next')
+else:click(p,'next')
+for t in pages:t.wait_for_selector('.match')
+print('PASS',sys.argv[2],len(pages));assert not errors
+b.close();pw.stop()

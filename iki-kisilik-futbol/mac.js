@@ -68,6 +68,7 @@ function finish(){
  cfg.total=(+cfg.total||0)+1;cfg.goals=(+cfg.goals||0)+s.score[0]+s.score[1];if(s.cup&&round===2&&!s.winner)cfg.cups++;save(key,cfg);showResult()
 }
 function handle(action){
+ if(action==='tayfa'){box.close();Tayfa.open();return}
  if(action.startsWith('net-')){onlineAction(action.slice(4));return}
  if(action==='return')close();if(action==='help')help();if(action==='bird'){cfg.bird=!cfg.bird;prefs();settings()}
  if(action==='home')home();if(action==='solo')start('solo');
@@ -133,7 +134,7 @@ function onlineMenu(invite=''){
    dialog('online','Online maç','<p>Bağlantı kurulamadı. Sayfayı yenile veya yerel maça dön.</p>'+btn('Menü','home'));return
  }
  dialog('online','Online maç','<p>Arkadaşınla iki cihazda teke tek oyna. İlk 5 gol veya 60 saniye.</p>'+
- (invite?'':btn('Oda kur','net-create','cta'))+
+ (invite?'':btn('Oda kur','net-create','cta')+btn('Tayfa • 2–8 kişi','tayfa'))+
  '<label for="ticket">Davet bağlantısı veya kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
  btn('Maça katıl','net-join',invite?'cta':'')+'<p class="notice" id="notice" role="status"></p><p>Maçı kuran cihaz yönetir. Oyun verileri Supabase üzerinden iletilir. Sıralama yok.</p>');
  $('ticket').value=invite;
@@ -281,6 +282,6 @@ function frame(now){
 window.HrafelGameSession?.watch(()=>({phase:scene==='home'?'menu':scene==='play'?(paused?'pause':'play'):'result',mode:net?'duel':mode==='duo'?'duo':mode==='cup'?'cup':'solo',stage:mode==='cup'?round+1:1,active:scene==='play'&&!paused&&s.phase==='play'&&!net?.hold&&!net?.remoteHold&&!net?.room.lagging,turnBased:false}));
 window.KuzgunAcilis?.({
  app, images:[...A.images,...app.querySelectorAll('img')],
- start:()=>{prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');else if(location.hash.startsWith('#mac=')){const invite=location.href;history.replaceState(null,'',location.pathname+location.search);onlineMenu(invite)}}
+ start:()=>{prefs();music(false);requestAnimationFrame(frame);if(/^#tayfa=[a-zA-Z0-9_-]{43}$/.test(location.hash)){let code=location.hash.slice(7);history.replaceState(null,'',location.pathname+location.search);Tayfa.open(code)}else if(location.hash==='#kupa')start('cup');else if(location.hash.startsWith('#mac=')){const invite=location.href;history.replaceState(null,'',location.pathname+location.search);onlineMenu(invite)}}
 });
 })();
