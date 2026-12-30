@@ -21,6 +21,7 @@ function dialog(t,h,body,audio=false){
 }
 function btn(label,act,cls=''){return '<button class="'+cls+'" data-go="'+act+'">'+label+'</button>'}
 function pause(){
+ if(linked&&net){clear();tell({op:'pause',value:true});return}
  if(net&&scene==='play'){if(!box.open){clear();net.hold=true;music(false);dialog('onlinePause','Online mola',btn('Maça dön','return','cta')+btn('Maçtan ayrıl','home'),true)}return}
  if(scene!=='play'||paused)return;paused=true;clear();music(false);window.Ses?.sustur();
  dialog('pause','Mola',btn('Maça dön','return','cta')+btn('Kontroller','help')+btn('Ana menü','home'),true)
@@ -124,7 +125,39 @@ function event(e){
  if(e.type==='end'&&!net)finish()
 }
 let net=null;
-$('online').onclick=()=>onlineMenu();
+const linked=parent!==window&&new URLSearchParams(location.search).get('ko')==='2';
+const seat=Number(new URLSearchParams(location.search).get('seat')==='1');
+const tell=m=>parent.postMessage(m,location.origin);
+function linkMatch(){
+ net={host:seat===0,room:{close(){}},arrival:0,sent:0};
+ onlineStart(1);net.linked=true;
+ $('netstatus').textContent='Saha hazırlanıyor…';
+ addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==parent)return;
+  if(e.data.stop){clear();music(false);return}if(e.data.resume){music(true);return}
+  const next=e.data.world;if(!next?.p)return;
+  net.previous=s.phase==='play'&&next.phase==='play'?s:null;
+  s=next;s.localSeat=seat;net.arrival=performance.now();
+  for(const ev of s.events)event(ev);
+  $('netstatus').textContent='';hud()
+ });
+ tell({op:'screen'})
+}
+function linkFrame(now){
+ const n=net;
+ if(!document.hidden){
+  const c=command(seat),v=(c.axis<0?1:c.axis>0?2:0)|(c.jump?4:0)|(c.shoot?8:0);
+  if(v!==n.bits||now-n.sent>260){tell({op:'input',n:v});n.bits=v;n.sent=now}
+ }
+ const blend=Math.min(1,(now-n.arrival)/68);
+ const mix=(a,b)=>({...b,x:a.x+(b.x-a.x)*blend,y:a.y+(b.y-a.y)*blend});
+ if(n.previous&&blend<1)A.draw({...s,p:s.p.map((p,i)=>mix(n.previous.p[i],p)),b:mix(n.previous.b,s.b)},now);
+ else A.draw(s,now);
+ if(s.phase==='ready')$('event').textContent='Hazır!';
+ else if(now>until)$('event').textContent='';
+ if(now-n.arrival>2500&&n.arrival)$('netstatus').textContent='Bağlantı bekleniyor…'
+}
+$('online').onclick=()=>location.assign('/online/?oyun=mac');
 function leaveRoom(){
  const old=net;net=null;clearInterval(old?.retry);old?.room.close();$('netstatus').textContent='';
 }
@@ -261,7 +294,7 @@ function onlineFrame(now,delta){
 
 function frame(now){
  let delta=clock?Math.min(.09,(now-clock)/1000):0;clock=now;
- if(net&&scene==='play'){onlineFrame(now,delta)}else if(scene==='play'&&!paused&&!document.hidden){
+ if(net?.linked){linkFrame(now)}else if(net&&scene==='play'){onlineFrame(now,delta)}else if(scene==='play'&&!paused&&!document.hidden){
   if(!s.duo&&s.phase==='play'&&!pressed.size){idle+=delta;if(idle>12){pause();requestAnimationFrame(frame);return}}
   acc+=Math.max(0,delta);
   while(acc>=E.dt&&s.phase!=='end'){
@@ -281,6 +314,6 @@ function frame(now){
 window.HrafelGameSession?.watch(()=>({phase:scene==='home'?'menu':scene==='play'?(paused?'pause':'play'):'result',mode:net?'duel':mode==='duo'?'duo':mode==='cup'?'cup':'solo',stage:mode==='cup'?round+1:1,active:scene==='play'&&!paused&&s.phase==='play'&&!net?.hold&&!net?.remoteHold&&!net?.room.lagging,turnBased:false}));
 window.KuzgunAcilis?.({
  app, images:[...A.images,...app.querySelectorAll('img')],
- start:()=>{prefs();music(false);requestAnimationFrame(frame);if(location.hash==='#kupa')start('cup');else if(location.hash.startsWith('#mac=')){const invite=location.href;history.replaceState(null,'',location.pathname+location.search);onlineMenu(invite)}}
+ start:()=>{prefs();music(false);requestAnimationFrame(frame);if(linked)linkMatch();else if(location.hash==='#kupa')start('cup');else if(location.hash.startsWith('#mac=')){const invite=location.href;history.replaceState(null,'',location.pathname+location.search);onlineMenu(invite)}}
 });
 })();

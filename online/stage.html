@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fener ve Poyraz · Ortak oyun</title><body style="background:#10182e;color:white;font:16px system-ui"><p>Oda hazırlanıyor…</p><script>
 (async()=>{
  try{
-  const files=await Promise.all(['/fener-ve-poyraz/','./bridge.js?v=1'].map(async u=>{
+  const files=await Promise.all(['/fener-ve-poyraz/','./bridge.js?v=2'].map(async u=>{
    const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error();return r.text()
   }));
   const html=files[0].replaceAll('\r\n','\n');

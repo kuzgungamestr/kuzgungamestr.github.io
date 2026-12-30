@@ -26,6 +26,13 @@ function connectStage(){
   if(e.data.stop){clearInput();previous=-1;return}
   const world=e.data.world;
   if(!world||world.index!==level)return;
+  if(!world.room){
+   world.room=s.room;
+   if(world.devices){
+    world.by=Object.fromEntries(world.tiles.map(t=>[t.id,t]));
+    for(const d of world.devices)for(const k of ['from','to','other'])d[k]=world.by[d[k]]||null;
+   }
+  }
   s=world;started=true;
   for(const key of s.events)Ses.cal(key);
   if(s.events.includes('levha'))message('Poyraz, çarka git ve üfle.');

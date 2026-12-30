@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "yapimda",
-      "guncel": "2026-12-30T10:21:15.977Z",
+      "durum": "test",
+      "guncel": "2026-12-30T10:28:20.354Z",
       "not": "Online filtresi, rozetler, üç menü, ortak maç motoru, bağlı oyuncu ve gecikme göstergeleri.",
-      "sonraki": "Oda, maç, mobil ve geriye uyumluluk testleri."
+      "sonraki": "Yerel testler geçti. Yayın onayı sonrası sunucu ve portal dağıtımı, canlı iki cihaz kontrolü."
     },
     {
       "id": "kg-fener-v13-1",
