@@ -1,17 +1,31 @@
 # Unutulmayan eski oyunlar, bizim mahallede
 
-Dot, bu liste **Mangala, Okey, Fener ve Poyraz ve Klasik Tavla bitip yayına girdikten sonra** başlar. Elindeki oyunu bunun için bırakma. Batuhan'ın isteği: eskiden herkesin oynadığı, unutamadığı oyunların (örneği Altın Avcısı) bugünkü halini bizim tarzımızda yapmak.
+**Durum, 30 Aralık 2026:** Listedeki altı oyundan üçü (Kazı Var, Kedi Kuyruğu, Salkım Saçak) yayında. Onların bölümü yalnız fikir kaydı olarak duruyor, yenilemesi kimdeyse onundur. Yeni bir oyun eklendi: **Tabela Karıştı** (7. bölüm). Yapım sırası burada değil: `portal/gorevler.json` ve `portal/TALEP-SIRASI.md`. Batuhan'ın isteği: eskiden herkesin oynadığı, unutamadığı oyunların bugünkü halini bizim tarzımızda yapmak.
 
-`dot-oyun-kurma-rehberi.md` nasıl kurulacağını söyler, burası ne kurulacağını. Rehberin 3. bölümündeki adımlar ve 5. bölümündeki yayın kapısı aynen geçerli: önce sahne, sonra oynanış, en son yazı ve düğme.
+`portal/DOT-OYUN-KURMA-REHBERI.md` nasıl kurulacağını söyler, burası ne kurulacağını. Rehberin 3. bölümündeki adımlar ve 5. bölümündeki yayın kapısı aynen geçerli: önce sahne, sonra oynanış, en son yazı ve düğme.
 
-| Sıra | Oyun | Neyi hatırlatır | Yer | Parmağın işi | Kuzgo |
+| Oyun | Durum | Neyi hatırlatır | Yer | Parmağın işi | Kuzgo |
 |---|---|---|---|---|---|
-| 1 | Kazı Var | Altın Avcısı | Kazılmış sokağın altı | Sallanan kancayı doğru anda sal | Çukura iner, parlak olanı kapar |
-| 2 | Kedi Kuyruğu | Telefondaki yılan | Sabah balık pazarı sokakları | Çocuğu gezdir, kediler peşine dizilsin | Balığı kaçırır, etrafını sararsan bırakır |
-| 3 | Salkım Saçak | Balon patlatma | Avluda üzüm çardağı | Sapanla nişan al | Çardağa konar, dalı ağırlığıyla eğer |
-| 4 | Okul Yok | Penguen fırlatma | Karlı yokuş | Doğru anda bırak, kay, süzül | Yola kar yığar, çarparsan havalandırır |
-| 5 | Sıra Altından | Yakalanmadan yap oyunları | Son ders, sınıf | Kartı sıradan sıraya geçir | Pencerede gözcü, bazen boşuna öter |
-| 6 | Çaylar Şirketten | Süper Barmen, Garson Kız | Eski iş hanı | Demi suyu tuttur, tepsiyi yetiştir | Bir bardağı uçurur, şekeri alır |
+| 1. Kazı Var | Yayında | Altın Avcısı | Kazılmış sokağın altı | Sallanan kancayı doğru anda sal | Çukura iner, parlak olanı kapar |
+| 2. Kedi Kuyruğu | Yayında | Telefondaki yılan | Sabah balık pazarı sokakları | Çocuğu gezdir, kediler peşine dizilsin | Balığı kaçırır, etrafını sararsan bırakır |
+| 3. Salkım Saçak | Yayında | Balon patlatma | Avluda üzüm çardağı | Sapanla nişan al | Çardağa konar, dalı ağırlığıyla eğer |
+| 4. Okul Yok | Bekliyor | Penguen fırlatma | Karlı yokuş | Doğru anda bırak, kay, süzül | Yola kar yığar, çarparsan havalandırır |
+| 5. Sıra Altından | Bekliyor | Yakalanmadan yap oyunları | Son ders, sınıf | Kartı sıradan sıraya geçir | Pencerede gözcü, bazen boşuna öter |
+| 6. Çaylar Şirketten | Bekliyor | Süper Barmen, Garson Kız | Eski iş hanı | Demi suyu tuttur, tepsiyi yetiştir | Bir bardağı uçurur, şekeri alır |
+| 7. Tabela Karıştı | Bekliyor | Okuldaki dilsiz harita | Tepeden Türkiye, yollar | Tabelayı doğru ile sürükle, as | Asılmış tabelayı söker, zinciri uzatır |
+
+### Her sayfanın araması
+
+Kurallar `portal/ARAMA-KURALLARI.md` dosyasında. Sayfa ilk yayınlandığı gün başlığı, açıklaması ve "nasıl oynanır" yazısı bu söze göre olsun. **Oyun yayına hazır olmadan sayfası açılmaz.** Sayılar Türkiye'de ayda ortalama Google araması (Google Ads verisi, DataForSEO, 26 Aralık 2026).
+
+| Oyun | Sayfanın sözü | Yanında doğal geçebilir | Kullanma |
+|---|---|---|---|
+| Tabela Karıştı | il bulma oyunu (5.400) | 81 il oyunu (260), türkiye iller haritası oyunu (390) | "şehir bulma oyunu", "harita oyunu", "türkiye haritası oyunu": bunlar Şehir Dedektifi'nin |
+| Okul Yok | kar oyunu (720) | kış oyunları (720), kayak oyunu (260), kızak oyunu (210) | "penguen oyunu" (1.900): bizde penguen yok, gelen kişi aradığını bulamaz |
+| Sıra Altından | okul oyunu (2.900) | sınıf oyunu (1.000) | "kopya çekme oyunu": bizde kopya yok, kart var |
+| Çaylar Şirketten | çay oyunu (1.300) | garson oyunu (480), servis oyunu (320) | "çay bardağı oyunu" (2.900): başka bir oyunu arıyorlar gibi görünüyor |
+
+Yayındaki üçünün sözleri aynı dosyanın sonundaki listede.
 
 ## Herkese aynı kurallar
 
@@ -240,6 +254,70 @@ Dot, bu liste **Mangala, Okey, Fener ve Poyraz ve Klasik Tavla bitip yayına gir
 
 **Önce çiz:** Üç katı yanmış, buharı tüten han, merdivende dört bardakla çırak, korkulukta Kuzgo. Bardak doldurma tek başına keyif verene kadar kapı ekleme.
 **Klasör:** `/caylar-sirketten/`
+
+---
+
+## 7. Tabela Karıştı
+
+**Tek cümle:** Kuzgo gece ülkeyi dolaşıp bütün il tabelalarının yerini değiştirmiş; sökersin, doğru ile asarsın, orada asılı olan yanlış tabela eline düşer, sıradaki işin o olur.
+
+**Tanıdık:** Sınıf duvarındaki dilsiz harita. Tahtaya kalkarsın, "Sivas nerede?" derler, parmağın havada kalır.
+**Yeni:** Soruyu oyun sormaz, **bir önceki cevabın verir**. Her doğru asış eline yeni bir tabela bırakır. Zincir, ilk söktüğün boş direğe dönünce kapanır ve yollar açılır. Arama sonuçlarında gördüğümüz il bulma oyunlarında sıradaki il rastgele sorulup dokunuluyor; bizde her asış bir sonrakini doğurur.
+
+**Şehir Dedektifi'nden farkı** (ikisi aynı haritayı kullanır, birbirine benzerse yayınlama):
+
+| | Şehir Dedektifi | Tabela Karıştı |
+|---|---|---|
+| Soru | Eşyaya bak, hangi il olduğunu çıkar | İlin adı elinde, yerini bul |
+| Tempo | Yavaş, düşünerek, üç vaka | Hızlı, eller hiç boş kalmaz |
+| Yer | Gece, dedektif masası, kâğıt harita, iğne | Sabah, canlı ülke, direk ve tabela, işleyen yollar |
+| Yanılınca | Kaç kilometre ötede olduğunu söyler | Dokunduğun il kendi adını söyler |
+
+**Yer:** Gün doğarken tepeden, hafif eğik bir Türkiye. Kâğıt harita değil, oyuncak gibi bir ülke: Karadeniz'de bulut, Toros'ta kar, Tuz Gölü beyaz, Boğaz'da vapur, Ege'de zeytinlik, doğuda sivri dağlar. Her ilin ortasında bir direk, direkte bir tabela. Aralarında ince yollar, yollarda şehirler arası otobüsler. Tabelalar yanlışken otobüsler kavşakta döner durur, şoför camdan kafasını çıkarır. Alt kenarda bizim yol ekibinin turuncu kamyoneti, kasasında merdiven. Plaka Kapışması'na benzemesin: orada arabanın içindesin, burada ülke ayağının altında.
+
+**Oynanış:** Günün turu 8 tabela, 60 ile 90 saniye. Süre sınırı yok, geçen süre yazılır.
+- Direklerdeki yanlış adlar okunur, komik görünsün: Muğla'nın ortasında "KARS".
+- Kuzgo'nun tüyü takılı direk ilk iştir. Dokun, tabela sökülüp eline gelir, direk boş kalır.
+- Elindeki tabela ekranın altında, başparmağın üstünde, büyük ve okunaklı durur. Haritaya sürükle, bırakınca direğe asılır.
+- **Doğruysa** vidalar döner, il canlanır, orada asılı yanlış tabela sekip eline düşer. Beklemeden devam.
+- **Yanlışsa** tabela yamuk durup geri düşer ve o il kendi adını söyler: "Burası Tokat." Yani her yanlış bir şey öğretir. Aynı tabelada üçüncü yanlışta doğru il yanıp söner, asarsın ama o il "bildim" sayılmaz ve turun sonunda bir kez daha gelir.
+- **Komşu yardımı:** Doğru asılmış iller adıyla kalır. Kayseri'yi yerine koyduysan Sivas'ı bulmak kolaylaşır. İpucu düğmesi yok, haritanın kendisi ipucu.
+- Zincir kapanınca halkadaki illerin yolları birden açılır. Yanlışsız kapanan halka iki kat puan.
+
+**Üç ayrı oyun:** "Günün karışıklığı" (8 tabela, herkese aynı), "Bölge" (Marmara 11, Ege 8, Akdeniz 8, İç Anadolu 13, Karadeniz 18, Doğu 14, Güneydoğu 9), "81 il" (tek dev halka, yarıda bırakınca kaldığı yerden sürer).
+
+**Küçük iller sorunu, baştan çöz:** Harita 390 genişlikte tam sığınca Yalova 13'e 6 piksel kalıyor, Kilis 18'e 10. Bu yüzden:
+- Tabelayı kaldırınca harita parmağın olduğu yere yaklaşır, kenara götürünce kayar. Yakınken en küçük il en az 44 piksellik bir dokunma alanı alsın, sınır dışına taşan alan komşuyla en yakın direğe göre paylaşılsın.
+- Parmağın altındaki il hafifçe kalkar ve parmağın **üstünde** bir büyüteçte görünür. Bıraktığın il her zaman kalkmış olan ildir.
+- Yanlışlıkla bırakma cezası yok: yarım saniyeden kısa dokunuş asmaz.
+
+**Halka kapanınca ne kımıldar:** Son tabela boş direğe oturur, direk titrer, halka boyunca yollar sırayla ışıklanır, bekleyen otobüsler kornayla yola çıkar, illerde ışıklar yanar. Konvoy halkayı bir tur döner, kamyonetteki ekip kasketini sallar.
+
+**Kuzgo:** Bir halkada bir kez, astığın bir tabelaya konar ve vidasını gagalar. Dört saniyen var. Dokunursan kaçar, tüyü kalır, küçük puan. **Bırakırsan** tabelayı söküp halkanın başındaki boş direğe asar: o direk dolar, yeni boş direk Kuzgo'nun söktüğü il olur ve halkan bir tabela uzar. Yani halka hiç bozulmaz, yalnız büyür: uzun halka daha çok puan, ama yanlış ihtimali de artar. Kovmak güvenli, bırakmak cesur. Konacağı il günün tohumundan gelir, herkeste aynıdır.
+
+**Kurarken dikkat:** Karışıklık tek bir halka olmalı (A'nın direğinde B, B'ninkinde C, sonuncuda A). Rastgele karıştırırsan birkaç ayrı halka çıkar ve oyun ortada durur. Kendi yerinde duran tabela olmasın. Günün halkasında en az üç bölge ve en çok iki zor il bulunsun. Test: 81 ilin hepsi, 1.000 günün tohumu, her halka tam kapanıyor mu, Kuzgo söktükten sonra da kapanıyor mu.
+
+**Hazır olan:** 81 ilin sınırı, bölgesi ve komşuları `plaka-oyunu/iller.js` içinde (Natural Earth, kamu malı). Dosyayı salt okunur kopyala, Plaka'nın ve Şehir'in dosyalarına dokunma. İl adlarında i ve ı, İ ve I doğru olsun, Paytone'da denemeden geçme.
+**Tabela çizimi bizim olsun:** devletin tabelasını, amblemini, logosunu birebir çizme. Nüfus ve rakım yazma: değişir ve yanlış kalır.
+
+**Yarın neden döner:** Her il için küçük bir kayıt: üç ayrı günde yanlışsız asılan ilin tabelası boyanır ve kalıcı olarak parlar. "Ezbere 34 / 81." Menüdeki ülke boyandıkça renklenir. Bilemediğin iller sonraki "Bölge" turlarında daha sık gelir, böylece çocuk da büyük de gerçekten öğrenir. Sonuç kartı ilin adını vermez: "Bugünün karışıklığını 74 saniyede çözdüm, 1 yanlış."
+
+**İki kişi:** Aynı ekran, tek tabela. Doğru asan devam eder, yanlışta tabela ötekine geçer. Kim daha çok asarsa.
+
+**Menü ve bitiş:** Menü sabah ülkesi, bir otobüs yanlış tabelanın altında dönüp duruyor, Kuzgo direkte ıslık çalıyor. Sarı düğme "Tabelayı sök". Bitişte halkan haritada ışıklı kalır, altında süre ve yanlış, "Bir daha" iki saniyede başlar.
+
+**Ses anları:** vidanın dönmesi, metal tabelanın direğe oturması (doğru: tok, yanlış: sallanan), tabelanın yere düşmesi, merdiven, kamyonet kapısı, otobüs kornası ve kalkışı, vapur düdüğü, rüzgâr, Kuzgo'nun vidayı gagalaması. Hepsi gerçek kayıt, `portal/SES-REHBERI.md`. Efekt ve müzik baştan açık.
+
+**Gerçek oyunlardan:**
+- The Legend of Bum-bo'nun yapımcısı, kendiliğinden süren zincirlerde övülmeyi sevmediğini anlatıyor: oyuncu bunun kendi becerisi mi şans mı olduğunu bilemiyor. Bizde zincirin her halkasını oyuncu kendi eliyle asar, hiçbiri kendiliğinden olmaz. [Kayıt](https://gamegene.app/en/library/records/claims/cec56128-4df5-4212-8c24-0360fbb440f6)
+- 80 Days'in yapımcısı, haritadaki yerler gerçek şehirler olunca seçimin baştan bir anlam taşıdığını söylüyor; tanımadığı yerlerin silik kaldığını yazan bir eleştirmen de var. Bizde bilinmeyen il yanlış yapınca adını söyler, bir dahaki sefere tanıdık olur. [Kayıt](https://gamegene.app/en/library/records/claims/f044b86f-c22a-47fe-beb5-b19f9bdc927c)
+- Mini Metro'da şebekenin iyi gidip gitmediği tek bakışta görülsün istenmiş. Bizde de puana bakmadan yalnız otobüslerden anlaşılsın. [Kayıt](https://gamegene.app/en/library/records/claims/0956ce3b-d68b-4f30-8f50-82256e5ea3ed)
+
+**Sonraya:** "Dilsiz türkiye haritası" ayda 8.100 kez aranıyor. Bunu arayan çoğu kişi büyük ihtimalle çıktı almak isteyen öğrenci ve öğretmen. Oyun tuttuktan sonra menüye aynı haritanın yazdırılabilir boş hali konabilir. İlk sürüme koyma.
+
+**Önce çiz:** Parmağın üstünde "SİVAS" tabelası, büyüteçte kalkmış bir il, yanında yeni asılmış Kayseri ve ona doğru yola çıkan otobüs, arkada bir direği gagalayan Kuzgo. Tabelanın direğe oturuşu tek başına keyif vermeden bölge ve kayıt ekleme.
+**Klasör:** `/tabela-karisti/`
+**Ad:** 26 Aralık 2026'da Google Play'in Türkiye aramasında ve genel aramada bu adla bir oyun çıkmadı. TÜRKPATENT'e bakılmadı.
 
 ---
 
