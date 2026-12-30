@@ -6,6 +6,7 @@ const clubs=['Fırın Sokağı','Çınar Yokuşu','Pazar Aralığı','Okul Soka�
 const botNames=['Çaylak','Usta','Efsane'];
 function reset(s){
  s.p=[0,1].map(i=>({i,d:i?-1:1,x:i?714:246,y:0,v:0,vy:0,jump:0,shot:0,lock:0,kick:0,land:0,step:0,think:0,axis:0}));
+ s.second=null;
  s.b={x:480,y:215,v:0,vy:0,angle:0,last:-1,hot:0,kind:'',hits:[0,0],age:0,post:-10};
  if(s.team){
    s.p.push({...s.p[0],i:2,x:120},{...s.p[1],i:3,x:840});
@@ -42,8 +43,40 @@ function bot(s,i){
  }
  return {axis:p.axis,jump,shoot,lob:s.street===3||dist>0&&d*(s.p[1-i].x-p.x)>125&&d*(s.p[1-i].x-p.x)<495||s.street===0&&s.age%2<.75}
 }
+// Üçer atış, ardından eşit sayıda atışla ani ölüm.
+function penalty(s,inputs){
+ const n=s.attempt||0,side=n%2,d=side?-1:1,k=s.p[1-side],a=s.p[side],b=s.b;
+ if(!s.pen){
+  s.pen='aim';s.time=4;s.phase='play';s.wait=0;
+  Object.assign(a,{x:480-d*44,y:0,kick:0});Object.assign(k,{x:480+d*380,y:0,vy:0});
+  Object.assign(b,{x:480,y:R,v:0,vy:0});s.scorer=-1
+ }
+ s.age+=dt;s.time=Math.max(0,s.time-dt);a.kick=Math.max(0,a.kick-dt);
+ if(inputs[1-side]?.jump&&k.y===0)k.vy=595;
+ k.vy-=G*dt;k.y=Math.max(0,k.y+k.vy*dt);
+ if(s.pen==='aim'&&(inputs[side]?.shoot||!s.time)){
+   s.pen='shot';s.shots[side]++;a.kick=.22;
+   b.v=d*825;b.vy=inputs[side]?.lob?586:420;
+   emit(s,'kick',b.x,b.y,side)
+ }
+ if(s.pen==='shot'){
+   b.vy-=G*dt;b.x+=b.v*dt;b.y=Math.max(R,b.y+b.vy*dt);b.angle+=b.v*dt/R;
+   const save=Math.abs(b.x-k.x)<34&&b.y>=k.y-12&&b.y<k.y+113;
+   if(save||Math.abs(b.x-480)>426){
+    if(save){s.saves[1-side]++;emit(s,'save',b.x,b.y,1-side)}
+    else{s.scorer=side;s.score[side]++;s.goals.push({i:side,kind:'Penaltı'});emit(s,'goal',b.x,b.y,side)}
+    s.pen='rest';s.wait=1.05;s.phase='goal'
+   }
+ }else if(s.pen==='rest'&&(s.wait-=dt)<=0){
+   s.attempt=n+1;s.pen='';
+   if(s.attempt>=6&&s.attempt%2===0&&s.score[0]!==s.score[1]){
+    s.phase='end';s.winner=+(s.score[1]>s.score[0]);emit(s,'end',480,200,s.winner)
+   }
+ }
+}
 function tick(s,inputs=[]){
  s.events.length=0;if(s.phase==='end')return;
+ if(s.rule==='penalty')return penalty(s,inputs);
  if(s.freeze>0){s.freeze-=dt;return}
  if(s.phase==='goal'){
   if((s.wait-=dt)<=0){
@@ -89,17 +122,25 @@ function tick(s,inputs=[]){
  if(Math.abs(a.x-z.x)<(s.team?44:58)&&Math.abs(a.y-z.y)<(s.team?68:89)){
   let m=clamp((a.x+z.x)/2,114,846),d=a.x>z.x?-1:1;a.x=m-d*(s.team?22:29);z.x=m+d*(s.team?22:29)
  }
+ if(s.rule==='double'&&!s.second)s.second={...b,y:395,v:185,hits:b.hits.slice()};
+ advance(s,b,inputs,a,z);
+ if(s.second&&s.phase==='play')advance(s,s.second,inputs,a,z)
+}
+function advance(s,b,inputs,a,z){
  b.age+=dt;b.hot=Math.max(0,b.hot-dt);b.post-=dt;b.vy-=G*dt;b.v*=.9995;b.x+=b.v*dt;b.y+=b.vy*dt;b.angle+=b.v*dt/R;
  if(b.y<R){b.y=R;if(b.vy<-160)emit(s,'wall',b.x,b.y);b.vy=b.vy<-82?-b.vy*.68:0;b.v*=b.vy?.89:.985}
  if(s.rule==='narrow'&&b.y>H&&b.y<300&&(b.x<170||b.x>790)){b.x=clamp(b.x,170,790);b.v*=-.93}
  if(b.y>444){b.y=444;b.vy=-Math.abs(b.vy)*.7}
  for(let i=0;i<2;i++){
   let x=i?width-line:line,dx=b.x-x,dy=b.y-H,len=Math.hypot(dx,dy)||.01;
-  if(len<R+6){let u=dx/len,v=dy/len,t=b.v*u+b.vy*v;b.x=x+u*(R+6);b.y=H+v*(R+6);if(t<0){b.v-=1.86*t*u;b.vy-=1.86*t*v;if(b.post<0){emit(s,'post',x,H);b.post=.22;s.freeze=.025}}}
+  if(len<R+6){let u=dx/len,v=dy/len,t=b.v*u+b.vy*v;b.x=x+u*(R+6);b.y=H+v*(R+6);if(t<0){b.v-=1.86*t*u;b.vy-=1.86*t*v;if(b.post<0){if(s.rule==='post'&&b.last===1-i){
+    s.score[1-i]++;s.scorer=1-i;s.phase='goal';s.wait=1.3;s.goals.push({i:1-i,kind:'Direk'});emit(s,'goal',x,H,1-i);return
+   }
+   emit(s,'post',x,H);b.post=.22;s.freeze=.025}}}
  }
  if((b.x<line-R||b.x>width-line+R)&&b.y<H){
   const i=+(b.x<480);let worth=s.rule==='volley'&&['Vole','Röveşata'].includes(b.kind)&&b.last===i?2:1;
-  if(s.rule==='head'&&(!['Kafa','Zirve kafası'].includes(b.kind)||b.last!==i)){
+  if(s.rule==='post'||s.rule==='head'&&(!['Kafa','Zirve kafası'].includes(b.kind)||b.last!==i)){
     b.x=i?line+R:width-line-R;b.v=i?390:-390;b.vy=460;emit(s,'post',b.x,b.y);return
   }
   s.score[i]+=worth;s.phase='goal';s.wait=1.60;s.scorer=i;
@@ -147,8 +188,8 @@ function tick(s,inputs=[]){
  if(s.birdOn&&!s.bird&&(s.next-=dt)<0){s.bird={x:480,y:292,t:0};emit(s,'bird',480,292)}
  if(s.bird){let k=s.bird;k.t+=dt;k.y=291+Math.cos(k.t*3)*12;if(k.t>.7&&Math.hypot(k.x-b.x,k.y-b.y)<53){b.vy=-Math.max(300,Math.abs(b.vy)*.9);b.v*=.9;emit(s,'birdhit',k.x,k.y);k.t=5}
  if(k.t>4){s.bird=null;s.next=12}}
- if(Math.abs(b.v)<62&&b.y<60&&(!s.duo||s.p.some(p=>Math.abs(p.x-b.x)<155)))s.dead+=dt;else s.dead=0;
- if(s.dead>1.3){b.vy=693;b.v=(480-b.x)*.7;s.dead=0;emit(s,'clash',b.x,b.y)}
+ if(Math.abs(b.v)<62&&b.y<60&&(!s.duo||s.p.some(p=>Math.abs(p.x-b.x)<155)))b.still=(b.still||0)+dt;else b.still=0;
+ if(b.still>1.3){b.vy=693;b.v=(480-b.x)*.7;b.still=0;emit(s,'clash',b.x,b.y)}
 }
 return {fresh,tick,bot,dt,clubs,botNames}
 })();if(typeof module!=='undefined')module.exports=Derbi;

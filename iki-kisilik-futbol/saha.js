@@ -135,6 +135,8 @@ function draw(s,now){
  }
  if(s.bird&&bird.naturalWidth){let k=s.bird;glow(k.x,-k.y,62,'#ffa921');c.drawImage(bird,k.x-45,-k.y-48-(1-Math.min(1,k.t/.7))*200,90,90)}
  if(b.hot>0)glow(b.x,-b.y,44,'#ffb224');ball(b,portrait);
+ if(s.second){glow(s.second.x,-s.second.y,48,'#ffc23e');ball(s.second,portrait)}
+ if(s.rule==='post')for(let x of [66,894]){glow(x,-149,47,'#ffaf00');oval(x,-149,9,9,'#ffdd52')}
  for(let q of bits){q.x+=q.v*dt;q.w-=1060*dt;q.y+=q.w*dt;q.life-=dt;c.save();c.translate(q.x,-q.y);c.rotate(q.life*11);c.globalAlpha=Math.min(1,Math.max(0,q.life*4));c.fillStyle=q.col;c.fillRect(-q.r,-q.r,2*q.r,3*q.r);c.restore()}bits=bits.filter(q=>q.life>0&&q.y>-80);
  c.restore();if(flash>0&&!reduce){c.fillStyle='rgba(255,235,155,'+flash*.65+')';c.fillRect(0,0,w,h);flash-=dt}
 }
