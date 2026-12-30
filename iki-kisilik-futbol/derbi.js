@@ -80,14 +80,14 @@ function tick(s,inputs=[]){
  const [a,z]=s.p;
  if(s.team)for(let j=2;j<4;j++)for(let h=0;h<j;h++){
   let u=s.p[h],v=s.p[j],dx=v.x-u.x;
-  if(Math.abs(dx)<52&&Math.abs(v.y-u.y)<82){
-   let off=(Math.sign(dx)||1)*(52-Math.abs(dx))*.5;
+  if(Math.abs(dx)<44&&Math.abs(v.y-u.y)<68){
+   let off=(Math.sign(dx)||1)*(44-Math.abs(dx))*.5;
    v.x=clamp(v.x+off,85,875);u.x=clamp(u.x-off,85,875)
   }
  }
  if(s.field===4&&b.y>50)b.v+=Math.cos(s.age*.65)*dt*215;
- if(Math.abs(a.x-z.x)<58&&Math.abs(a.y-z.y)<89){
-  let m=clamp((a.x+z.x)/2,114,846),d=a.x>z.x?-1:1;a.x=m-d*29;z.x=m+d*29
+ if(Math.abs(a.x-z.x)<(s.team?44:58)&&Math.abs(a.y-z.y)<(s.team?68:89)){
+  let m=clamp((a.x+z.x)/2,114,846),d=a.x>z.x?-1:1;a.x=m-d*(s.team?22:29);z.x=m+d*(s.team?22:29)
  }
  b.age+=dt;b.hot=Math.max(0,b.hot-dt);b.post-=dt;b.vy-=G*dt;b.v*=.9995;b.x+=b.v*dt;b.y+=b.vy*dt;b.angle+=b.v*dt/R;
  if(b.y<R){b.y=R;if(b.vy<-160)emit(s,'wall',b.x,b.y);b.vy=b.vy<-82?-b.vy*.68:0;b.v*=b.vy?.89:.985}
@@ -127,8 +127,8 @@ function tick(s,inputs=[]){
  }
  for(let p of s.p){
   let i=p.i%2;if((b.hits[p.i]-=dt)>0)continue;
-  let dx=b.x-p.x,dy=b.y-(p.y+92),len=Math.hypot(dx,dy);
-  if(len<54&&dy> -32&&dx*p.d> -35){
+  let dx=b.x-p.x,dy=b.y-(p.y+(s.team?68:92)),len=Math.hypot(dx,dy);
+  if(len<(s.team?39:54)&&dy> -32&&dx*p.d> -35){
    let passive=!p.y&&Math.abs(p.v)<45,front=dx*p.d>=-34,travel=front?p.d:Math.sign(dx)||p.d;
    b.v=travel*(passive?.24:p.y>0?1:.67)*clamp(355+Math.abs(p.v)*.87+Math.abs(dx)*2,420,865);
    b.vy=passive?147:clamp(257+Math.max(0,p.vy)*.4+dy*3,185,710);const peak=p.y>115&&Math.abs(p.vy)<132&&dx*p.d>=0&&dy>=-5;
@@ -138,9 +138,9 @@ function tick(s,inputs=[]){
     b.v=p.d*872;b.vy=clamp((85-b.y)/flight+G*flight*.5,-540,565);s.freeze=.048
    }
    p.nod=peak?.2:.13;b.kind=peak?'Zirve kafası':'Kafa';b.player=p.i;b.last=i;b.age=0;b.post=-10;b.hits[p.i]=.17;b.hot=peak?.51:.2;s.shots[i]++;emit(s,peak?'peak':'head',b.x,b.y,i)
-  }else if(Math.abs(dx)<46&&b.y>p.y-8&&b.y<p.y+82){
+  }else if(Math.abs(dx)<(s.team?37:46)&&b.y>p.y-8&&b.y<p.y+(s.team?57:82)){
    let d=Math.sign(dx)||p.d,save=Math.abs(b.v)>570&&b.v*p.d<0;
-   b.x=p.x+d*46;b.v=d*(save?300:d*p.d<0?70:Math.max(87,Math.abs(p.v)*.92));b.vy=d*p.d<0?335:save?265:Math.max(92,b.vy*.48);
+   b.x=p.x+d*(s.team?37:46);b.v=d*(save?300:d*p.d<0?70:Math.max(87,Math.abs(p.v)*.92));b.vy=d*p.d<0?335:save?265:Math.max(92,b.vy*.48);
    if(b.last!==i)b.passer=null;b.player=p.i;b.last=i;b.kind=save?'save':'Plase';b.age=0;b.hits[p.i]=.09;b.hot=0;if(save)s.saves[i]++;emit(s,save?'save':'touch',b.x,b.y,i)
   }
  }

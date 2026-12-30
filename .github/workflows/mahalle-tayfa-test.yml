@@ -6,12 +6,12 @@ permissions:
   contents: read
 jobs:
   match:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: pip install playwright==1.57.0
-      - run: python -m playwright install chromium
-      - run: python -u iki-kisilik-futbol/tayfa-test.py 2 series real
+      - run: google-chrome --version
+      - run: CHROMIUM=$(which google-chrome) python -u iki-kisilik-futbol/tayfa-test.py 2 series real
