@@ -14,7 +14,7 @@ function drive(s,guest){
  const r=M.road(s),v=s.speed;
  return {right:s.lane<.76,accept:guest&&r.offer,door:r.can,brake:r.delta<=r.warn&&v>.3,gas:r.delta>r.warn&&v<10&&r.delta>5};
 }
-for(let i=0;i<7;i++)for(let guest of [false,true]){
+for(let i=0;i<8;i++)for(let guest of [false,true]){
  const s=M.create(i);
  for(let j=0;j<20000&&s.phase!=='done';j++){
   M.step(s,drive(s,guest));assert(s.people.length<=8&&s.speed>=0);
@@ -25,7 +25,7 @@ for(let i=0;i<7;i++)for(let guest of [false,true]){
  console.log(i+1,guest?'Kuzgo':'normal',s.served,s.delivered,s.bonus,s.comfort,s.exact,M.finishedScore(s),Math.round(s.time)+'s');
 }
 // Şerit ve ışık kurallarına uyan sürücü, her hatta üç yıldız alabilmeli.
-for(let id=0;id<7;id++){
+for(let id=0;id<8;id++){
  const s=M.create(id);
  for(let j=0;j<24000&&s.phase!=='done';j++){
   const a=M.current(s),r=M.road(s),d=a.mark-s.position;
@@ -41,7 +41,7 @@ for(let id=0;id<7;id++){
  console.log('Usta',id+1,s.phase,s.comfort,s.missed,M.stars(s),s.waiting,s.faults,s.exact);
  assert.equal(s.phase,'done');assert.equal(M.stars(s),3);assert.equal(s.comfort,100);
 }
-for(let id=0;id<7;id++){
+for(let id=0;id<8;id++){
  const s=M.create(id);let count=0;
  while(s.phase!=='done'&&count++<25000){
   M.step(s,drive(s,true));

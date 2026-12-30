@@ -7,9 +7,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2026-12-30T15:55:41.960Z",
-      "not": "Dört oyunlu lobi, Plaka Kapışması, bağlantı kurtarma ve davet. Yayın onaylandı.",
-      "sonraki": "Canlı oda, rövanş ve fiziksel cihaz doğrulaması."
+      "guncel": "2026-12-30T21:05:14.671Z",
+      "not": "Sekiz oyunlu ortak lobi, dört koltuklu Okey ve üç iki kişilik masa. Yayın onaylandı.",
+      "sonraki": "Canlı masalar ve mobil ağ gecikmesi."
     },
     {
       "id": "kg-fener-v13-1",
@@ -27,9 +27,9 @@
       "ajan": "Astra",
       "baslik": "Kazı Var — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-30T20:41:00Z",
-      "not": "Yeni menü ve 3D açılış #37, kenardan kenara tam ekran oynanış #39 canlı. İki yayın ve iPhone teyidi doğrulandı.",
-      "sonraki": "Açılış hikâyesi anlaşılabilirliği ve anlatıcı ayrı aday; Astra sahipliği ve motor korunuyor."
+      "guncel": "2026-12-30T22:11:00Z",
+      "not": "Yeni menü #37, tam ekran #39 ve ormana yolculuk/sesli açılış/orman kazı sahnesi #40 canlı. 8/8 HTTPS dosyası doğrulandı.",
+      "sonraki": "Yeni fiziksel cihaz geri bildirimi ve anlatıcı değerlendirmesi; Astra sahipliği ve oyun motoru korunuyor."
     },
     {
       "id": "kg-mac-yenileme",

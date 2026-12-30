@@ -5,7 +5,7 @@ const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-
 const hash=location.hash;
 if(!file&&/^#(sefer=2-|meydan=)/.test(hash)){location.replace((hash.startsWith('#meydan')?'harita.html':'yokus.html')+hash);return}
 if(!file&&hash.startsWith('#sefer=3-')){location.replace('klasik/'+hash);return}
-const key='kuzgun-dolmus-mahalle-v7',previous={...read('kuzgun-dolmus-mahalle-v4'),...read('kuzgun-dolmus-mahalle-v5')},profile={...previous,...read(key)},v3=read('kuzgun-dolmus-mahalle-v3');
+const key='kuzgun-dolmus-mahalle-v8',previous={...read('kuzgun-dolmus-mahalle-v4'),...read('kuzgun-dolmus-mahalle-v5'),...read('kuzgun-dolmus-mahalle-v7')},profile={...previous,...read(key)},v3=read('kuzgun-dolmus-mahalle-v3');
 let career=Number(profile.career)||0;
 const rank=()=>['Çırak','Kalfa','Şoför','Usta'][Math.min(3,Math.floor(career/5))];
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
@@ -17,12 +17,12 @@ const vehicle=()=>{
  if(window.AnkaraFM)window.AnkaraFM.boost=book.gear.audio;
  return Object.assign(bus,{model:book.model,gear:book.gear,paint:paints[book.paint][0],plate:book.plate,motto:book.motto,cabin:!!profile.cabin});
 };
-const available=i=>i<5||i===5&&book.open||i===6&&book.gear.license;
+const available=i=>i===7||i<5||i===5&&book.open||i===6&&book.gear.license;
 function camera(){profile.cabin=s.cabin=!s.cabin;save()}
 $('camera').onclick=camera;
 const records=M.lines.map((_,i)=>Number(profile.best?.[i])||0);
 const old=M.lines.map((_,i)=>Math.max(...['kuzgun-dolmus-yokus-v2','kuzgun-dolmus-v1'].map(k=>Number(read(k).best?.[i]?.points)||0)));
-const challenge=/^#sefer=[457]-([1-7])-(\d{1,4})$/.exec(hash);
+const challenge=/^#sefer=[4578]-([1-8])-(\d{1,4})$/.exec(hash);
 let id=challenge&&available(+challenge[1]-1)?+challenge[1]-1:0,mode,s,lesson=false,taught=!!(profile.taught||v3.taught),notify='',until=0,shake=0;
 let visualOnly=!!profile.visualOnly;
 function guideLabel(){$('guide').textContent='İlk 10 saniye · '+(visualOnly?'Sadece simgeler':'Yazılı ipucu')}
@@ -40,6 +40,7 @@ buttons.forEach(b=>{
  b.onclick=e=>{if(!e.detail&&!e.pointerType){press('tap',b.dataset.key);setTimeout(()=>held.delete('tap'),130)}};
 });
 addEventListener('keydown',e=>{
+ if(mode==='play'&&e.code==='KeyR'&&!e.repeat)requestSong();
  if(mode==='play'&&e.code==='KeyC'&&!e.repeat)camera();
  if(mode==='play'&&/^Digit[123]$/.test(e.code)&&!e.repeat)M.pay(s,changeOption(Number(e.code.at(-1))-1));
  if(e.code==='Escape'&&!e.repeat){if(mode==='play')pause();else if(mode==='settings')$('resume').click();return}
@@ -66,7 +67,7 @@ function garage(){
  book.day=M.account(book).day;
  const d=book.day;
  $('balance').textContent=rank()+' · '+book.rep+' itibar · Kasa '+book.cash+' ₺';
- $('daily').innerText='Bugün   +'+d.gross+' ₺ bilet   −'+d.cost+' ₺ mazot   +'+d.bonus+' ₺ görev\nFilo +'+(d.fleet||0)+' ₺ · Garaj −'+(d.spent||0)+' ₺\nNet '+(d.gross+d.bonus+(d.fleet||0)-d.cost-(d.spent||0))+' ₺';
+ $('daily').innerText='Bugün   +'+d.gross+' ₺ bilet   −'+d.cost+' ₺ mazot   +'+d.bonus+' ₺ görev · +'+(d.tips||0)+' ₺ bahşiş\nFilo +'+(d.fleet||0)+' ₺ · Garaj −'+(d.spent||0)+' ₺\nNet '+(d.gross+d.bonus+(d.tips||0)+(d.fleet||0)-d.cost-(d.spent||0))+' ₺';
  $('jobs').innerText=M.goals.map(([name,n,prize],i)=>name+'   '+d.count[i]+'/'+n+'   '+(d.count[i]===n?'✓':prize+' ₺')).join('\n')+'\n'+(book.open?'06 Bahçelievler açık':'Durak kaçırmadan bitir → 06 Bahçelievler');
  document.querySelectorAll('#paints button').forEach((b,i)=>{
   const [color,cost]=paints[i],owned=book.owned.includes(i);
@@ -86,11 +87,18 @@ function garage(){
    b.disabled=!!owned||cost>book.cash;b.textContent=label+(owned?' ✓':' · '+cost+' ₺');
    const span=document.createElement('span');span.textContent=desc;b.append(span);
    if(k==='audio'&&window.AnkaraFM?.supportsBass===false){span.textContent='Bu tarayıcıda bas desteği yok';b.disabled=true}
-   b.onclick=()=>{if(!M.buy(book,k))return;s=vehicle();$('receipt').textContent=save()?label+' alındı':'Kaydedilemedi';garage()};return b;
+   b.onclick=()=>{if(!M.buy(book,k))return;s=vehicle();$('receipt').textContent=save()?label+' alındı':'Kaydedilemedi';garage();if(k==='wash'||k==='tank')service(k)};return b;
   }));
  }
  preview(book.paint);
 }
+let bayStart=0,bayKind='';
+function service(k){
+ bayKind=k;bayStart=performance.now();show('service');draw.service?.($('bay'),s,k,reduced.matches?3:0);
+ $('serviceTitle').textContent=k==='wash'?'06 • Oto yıkama':'06 • Akaryakıt';
+ $('serviceText').textContent=(k==='wash'?'3 sefer boyunca +3 memnuniyet':'50 ₺ mazot kredisi')+' · '+$('receipt').textContent;
+}
+$('serviceBack').onclick=garage;
 function preview(i){
  const cost=book.owned.includes(i)?0:paints[i][1],apply=$('applyPaint');
  document.querySelectorAll('#paints button').forEach((b,n)=>b.style.outline=n===i?'2px solid #ffdf87':'none');
@@ -114,9 +122,15 @@ function home(){
  $('go').textContent=taught||id?'Sefere çık':'Sürerek öğren';
  $('line').textContent=label(id) +' → '+M.lines[id].stops.at(-1).name+'  •  '+(target()?'Hedef '+target():(records[id]?'En iyi '+records[id]+' · ':'')+rank()+(career<15?' '+career%5+'/5':''));
 }
+$('mamak').onclick=()=>{id=7;start()};
+function requestSong(){
+ if(mode!=='play'||$('want').hidden||!window.AnkaraFM?.raise())return;
+ if(M.respond(s)){message('Eyvallah kaptan! +5 ₺');$('want').hidden=true}
+}
+$('want').onclick=requestSong;
 function start(tutorial=false){
  window.HrafelGameSession?.restart();
- $('fare').hidden=true;s=vehicle();lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
+ $('fare').hidden=true;s=M.prepare(vehicle());if(tutorial){s.manual=false;s.eventsOn=false;s.event=0};lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
 }
 function pick(){
  $('list').replaceChildren(...M.lines.map((a,i)=>{
@@ -146,13 +160,14 @@ function result(){
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('points').textContent=score+' puan';
  $('best').textContent=!saved?'Cihaza kaydedilemedi':!stars?'Yolcuları varışa ulaştır':(before<score?'Yeni rekor!  ':'En iyi '+before+'  ')+(target()?'Hedefe fark '+(score-target()):before?'Fark '+(score-before):'');
  $('report').innerText=rank()+(career<15?' '+career%5+'/5':'')+' · +'+earned+' ilerleme · '+s.change+' doğru üst\n'+s.delivered+' yolcu · %'+s.comfort+' konfor · '+Math.floor(s.time-s.skipped)+' sn\n'+s.exact+' tam duruş · '+s.bonus+' atkılı · '+s.missed+' kaçan durak\n'+f.brake+' sert fren · '+f.following+' takip · '+f.signal+' ışık · '+f.bump+' kasis'+(s.waiting?' · '+s.waiting+' bekleyen':'');
- $('report').innerText+='\nMemnuniyet %'+bill.satisfaction+' · İtibar '+book.rep+'\nBilet '+s.revenue+' − mazot '+bill.cost+' + görev '+bill.bonus+' + filo '+bill.fleet+' = '+bill.net+' ₺'+(s.discount?'\nÖğrenci indirimi '+s.discount+' ₺ dahil':'')+(bill.prepaid?' · Karttan '+bill.prepaid+' ₺':'')+(bill.unlock?'\n06 Bahçelievler açıldı!':'');
+ $('report').innerText+='\nMemnuniyet %'+bill.satisfaction+' · İtibar '+book.rep+'\nBilet '+s.revenue+' − mazot '+bill.cost+' + görev '+bill.bonus+' + filo '+bill.fleet+' + bahşiş '+bill.tips+' = '+bill.net+' ₺'+(s.discount?'\nÖğrenci indirimi '+s.discount+' ₺ dahil':'')+(bill.prepaid?' · Karttan '+bill.prepaid+' ₺':'')+(bill.unlock?'\n06 Bahçelievler açıldı!':'');
+ if(s.manual)$('report').innerText+='\n'+s.won+' rekabet · '+s.turns+' temiz dönüş · '+s.wrong+' destek · '+s.requests+' radyo isteği';
  if(saved&&stars&&!advice)$('best').textContent+=' · Hedef '+(records[id]+1)+' p';
  if(saved&&stars&&advice)$('best').textContent+=' · '+advice;
- $('next').textContent=id===(book.gear.license?6:book.open?5:4)?'İlk hat':'Sonraki hat';$('share').hidden=!stars;sound(stars?'perfect':'brake');
+ $('next').textContent=id===7?'İlk hat':'Sonraki hat';$('share').hidden=!stars;sound(stars?'perfect':'brake');
 }
 $('share').onclick=async()=>{
- const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=7-'+(id+1)+'-'+M.finishedScore(s));
+ const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=8-'+(id+1)+'-'+M.finishedScore(s));
  try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('best').textContent='Kopyalandı'}catch(e){if(e.name!=='AbortError'){$('copy').hidden=false;$('copy').value=text;$('copy').select()}}
 };
 function message(t){notify=t;until=s.time+1.55}
@@ -172,6 +187,11 @@ function update(cmd){
   switch(e){
    case 'locked':
     message(s.speed>=.45?'Önce dur':Math.abs(M.road(s).delta)>5?'Durağa yaklaş':'Sağa yanaş');break;
+   case 'turn':message('Temiz dönüş · +20');break;
+   case 'assist':message('Dönüş desteği · Yavaşladın');break;
+   case 'rival':message(s.extra?'Ek yolcu · +12 ₺':'Rakipten önce · +12 ₺');break;
+   case 'school':message('Güvenli sürüş · +10 ₺');break;
+   case 'market':message('Pazar durağı · +8 ₺');break;
    case 'ticket':MaviSes.coin?.();break;
    case 'step':MaviSes.foot?.();break;
    case 'door':if(!MaviSes.hiss())sound('door');clear();break;
@@ -195,6 +215,21 @@ function distanceText(delta){
  if(delta>10)return Math.round(delta)+' m';
  const d=delta>5?Math.max(5.1,Math.ceil(delta*10-1e-9)/10):Math.abs(delta);
  return (delta<-.05?'+':'')+d.toFixed(1).replace('.',',')+' m';
+}
+let lastMap='';
+function map(s){
+ const tag=s.id+'-'+Math.floor(s.position)+'-'+s.index;
+ if(tag===lastMap)return;lastMap=tag;
+ const c=$('mini').getContext?.('2d');if(!c)return;
+ const line=M.lines[s.id],a=M.pos(s.id,s.position);
+ c.clearRect(0,0,216,144);c.save();c.translate(108,112);c.rotate(-a.h);
+ const pair=d=>{const p=M.pos(s.id,d);return [(p.x-a.x)*.84,(p.y-a.y)*.84]};
+ c.lineCap='round';c.lineJoin='round';
+ for(const [from,to,col,w] of [[-40,176,'#384d62',21],[0,176,'#58e3c1',10]]){
+  c.beginPath();for(let i=from;i<=to;i+=3)c.lineTo(...pair(s.position+i));c.strokeStyle=col;c.lineWidth=w;c.stroke()
+ }
+ for(const stop of line.stops)if(stop.at>=s.position&&stop.at-s.position<160){c.beginPath();c.arc(...pair(stop.at),9,0,Math.PI*2);c.fillStyle='#ffd260';c.fill()}
+ c.restore();c.fillStyle='#fff';c.beginPath();c.moveTo(108,93);c.lineTo(123,125);c.lineTo(108,120);c.lineTo(93,125);c.fill()
 }
 function hud(cmd){
  const r=M.road(s),a=M.current(s),dist=a.mark-s.position,near=r.delta<=5,parked=s.phase!=='drive';
@@ -240,6 +275,12 @@ function hud(cmd){
  }
  if(!parked&&s.people.length&&until>s.time&&notify.includes('konfor'))talk='Biraz sakin kaptan!';
  if(!parked&&!talk&&r.delta<44&&r.delta>28&&s.people.some(p=>p.to===s.index))talk='Müsait bir yerde kaptan!';
+ const j=a.junction-s.position,arrow=a.angle<0?'↰':'↱',next=s.manual&&a.angle&&j>=0;
+ if(next&&j<=30&&j>0&&focus!=='brake'&&!(r.signal&&dist>0&&(r.red||r.amber))&&(!r.bump||dist<0)&&!r.can){
+  hint=s.speed>8.35?'Dönüş · 30 km/sa altına in':s.aligned?'Sinyal tamam · Dönüşe gir':(a.angle<0?'← Sola · A':'Sağa · D →');
+  focus=s.speed>8.35?'brake':s.aligned?'':a.angle<0?'left':'right'
+ }
+ if(parked&&s.time<until&&notify.includes('₺')&&f?.answer==null)hint=notify;
  set('talk',talk);
  if(!visualOnly||s.time>=10)window.AnkaraFM?.line(talk);
  set('camera',s.cabin?'Dış':'İç');$('camera').hidden=parked;
@@ -250,6 +291,14 @@ function hud(cmd){
  }
  set('hint',!parked&&!r.can&&focus!=='brake'&&until>s.time?notify:hint);
  const icons=visualOnly&&!parked&&s.time<10;
+ $('navigator').hidden=icons||parked;
+ $('want').hidden=icons||parked||s.radioDone||r.delta<20||!s.people.some(p=>p.role===4);
+ if(!parked&&!icons){
+  set('street',a.street);
+  const event=r.rival?(r.rivalLeft>0?'Rakip · '+Math.ceil(r.rivalLeft)+' sn':'Rakip geçti'):s.event===2?'Pazar · +8 ₺':s.event===3?'Okul · +10 ₺':'';
+  set('maneuver',next?arrow+' '+Math.ceil(j)+' m'+(j<31?' · 30 km/sa':event?' · '+event:''):event||'↑ '+a.name);
+  map(s)
+ }
  $('play').classList.toggle('icons',icons);$('radio').hidden=icons;
  if(icons){
   set('hint',({gas:'▲',brake:'■',left:'◀',right:'▶',door:'⇄',accept:'＋'})[focus]||'');
@@ -284,6 +333,7 @@ function frame(now){
  }else bank=0;
  if(mode!=='play'&&now-lastPaint<60){requestAnimationFrame(frame);return}
  lastPaint=now;shake*=.84;
+ if(mode==='service')draw.service?.($('bay'),s,bayKind,reduced.matches?3:(now-bayStart)/1000);
  draw(s,reduced.matches?0:mode==='home'?now/1000:s.time,mode,cmd.brake,reduced.matches?0:Math.sin(now*.06)*shake);
  requestAnimationFrame(frame);
 }
