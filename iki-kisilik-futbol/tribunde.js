@@ -13,7 +13,7 @@ const MacOda = (() => {
    }
    return /^[a-zA-Z0-9_-]{43}$/.test(code)?code:null
  }
- function open(code,host,notify){
+ function open(code,host,notify,group=false){
    let socket,topic,key,timer,connected=false,closed=false,peer='',seq=0,lastSeq=0,ref=1;
    const me=encode(random(12)),created=Date.now();
    let last=created,hello=0,beat=created,lastSent=0,lastAttempt=0,queue=Promise.resolve();
@@ -33,7 +33,7 @@ const MacOda = (() => {
    }
    function close(reason){
      if(closed)return;
-     closed=true;clearInterval(timer);
+     closed=true;clearInterval(timer);clearTimeout(retryTimer);
      if(reason)notify('error',reason);
      if(connected&&peer)send('bye').finally(()=>socket?.close());else socket?.close()
    }
@@ -45,7 +45,11 @@ const MacOda = (() => {
        const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(p.iv)},key,decode(p.body));
        m=JSON.parse(new TextDecoder().decode(raw))
      }catch{return}
-     if(closed||!m||m.host!==!host||!Number.isSafeInteger(m.n)||!/^[-\w]{16}$/.test(m.me)||m.to&&m.to!==me)return;
+     if(closed||!m||(!group&&m.host!==!host)||!Number.isSafeInteger(m.n)||!/^[-\w]{16}$/.test(m.me)||m.to&&m.to!==me)return;
+     if(group){
+       if(m.me===me||m.n<=(seen.get(m.me)||0)||seen.size>64)return;
+       seen.set(m.me,m.n);last=Date.now();emit('party',m);return
+     }
      if(host&&m.type==='hello'){
        if(peer&&m.me!==peer){send('full',null,m.me);return}
        if(!peer){peer=m.me;last=Date.now()}
@@ -59,10 +63,11 @@ const MacOda = (() => {
      if(m.type==='ready'&&host){if(!started){started=true;emit('paired')}return}
      if(m.type!=='ping'&&m.type!=='welcome')emit(m.type,m.data);
    }
-   let started=false;
+   const seen=new Map();let started=false,errors=0,deadline=created+12000,retryTimer;
    function pulse(){
      const now=Date.now();
-     if(!connected&&now-created>12000)return fail('Sunucuya ulaşılamadı. Bağlantını kontrol et.');
+     if(!connected&&now>deadline)return fail('Sunucuya ulaşılamadı. Bağlantını kontrol et.');
+     if(group){if(connected&&now-beat>15000){packet('heartbeat',{},'phoenix');beat=now}return}
      if(peer&&now-last>15000)return fail('Bağlantı kesildi. Yeni bir maç kurabilirsin.');
      if(!peer&&now-created>(host?300000:16000))return fail(host?'Davet süresi doldu.':'Oda bulunamadı. Daveti kontrol et.');
      if(!connected)return;
@@ -73,26 +78,34 @@ const MacOda = (() => {
    }
    async function connect(){
      const raw=decode(code);
-     topic='realtime:kg-mac1-'+encode(await crypto.subtle.digest('SHA-256',raw));
+     topic=(group?'realtime:kg-tayfa1-':'realtime:kg-mac1-')+encode(await crypto.subtle.digest('SHA-256',raw));
      key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
      if(closed)return;
-     socket=new WebSocket(endpoint);
+     ref=1;socket=new WebSocket(endpoint);
+     const current=socket;
      socket.onopen=()=>packet('phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}});
      socket.onmessage=({data})=>{
-       if(closed||typeof data!=='string'||data.length>16000)return;
+       if(current!==socket||closed||typeof data!=='string'||data.length>16000)return;
        let m;try{m=JSON.parse(data)}catch{return}
        if(m?.topic!==topic)return;
        if(m.event==='phx_reply'&&m.ref==='1'){
          if(m.payload?.status!=='ok')return fail('Oda açılamadı.');
-         connected=true;emit('open');pulse()
+         connected=true;deadline=Infinity;emit(errors?'resumed':'open');errors=0;pulse()
        }else if(m.event==='broadcast'&&m.payload?.event==='mac1'){
          queue=queue.then(()=>receive(m.payload.payload)).catch(()=>fail('Maç verisi okunamadı.'))
        }else if(['phx_close','phx_error'].includes(m.event))fail('Oda kapandı.')
      };
-     socket.onerror=socket.onclose=()=>fail('Bağlantı kesildi. Tekrar dene.');
+     socket.onerror=socket.onclose=()=>{
+       if(closed||current!==socket)return;
+       if(!group||errors>=3)return fail('Bağlantı kesildi. Tekrar dene.');
+       connected=false;socket=null;current.close();
+       if(!errors)deadline=Date.now()+12000;
+       emit('retrying');
+       retryTimer=setTimeout(()=>{if(!closed)connect().catch(()=>fail('Bağlantı kurulamadı.'))},700*++errors)
+     };
    }
    timer=setInterval(pulse,250);connect().catch(()=>fail('Güvenli bağlantı kurulamadı.'));
-   return {send,close,confirmed(){started=true},get lagging(){return Date.now()-last>1600}}
+   return {me,send,close,captain(){if(group)host=true},confirmed(){started=true},get lagging(){return Date.now()-last>1600}}
  }
  return {open,invite,parse}
 })();
