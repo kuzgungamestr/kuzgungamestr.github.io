@@ -100,6 +100,7 @@
       "guncel": "2026-12-28T20:09:33.249Z",
       "not": "Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.",
       "sonraki": "Site ve fiziksel cihaz kontrolü."
-    }
+    },
+    {"id":"kg-qa-20261230","oyun":"portal","ajan":"Kuzgo 3","baslik":"HRAFEL QA · üç tarayıcı profili","durum":"test","guncel":"2026-12-30T03:58:22Z","not":"Aday dalda rota keşfi, dokunma, kayıt ve sentetik bağlantı kontrolü.","sonraki":"Ana dal koruması ve fiziksel cihaz kabulü ayrı doğrulanacak."}
   ]
 }
