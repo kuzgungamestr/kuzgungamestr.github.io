@@ -1,3 +1,5 @@
+> 30 Aralık 2026: menüdeki izin kutusu kalktı. Geçerli izin kuralı ALL-GAME-METRICS.md dosyasının başında.
+
 # Yıldırım Refleks · PostHog optional gameplay pilot
 Base: dcba76f2def44e84da2cc6517da6687702fbf3c3. Target project 828187, shared with Kulübe; no new project.
 Status: owner authorized enabling opt-in pilot on 26 Dec 2026; no real requests in development.

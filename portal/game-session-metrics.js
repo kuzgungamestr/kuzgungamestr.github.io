@@ -42,40 +42,19 @@ const qa=new URLSearchParams(loc.search).get('hrafel_qa')==='1',env=qa?'test':'p
 const ready=!!url&&typeof root.crypto?.randomUUID==='function'&&typeof root.fetch==='function';
 if(!ready&&!qa)return;
 const blocked=()=>root.navigator.globalPrivacyControl===true||['1','yes'].includes(root.navigator.doNotTrack)||root.doNotTrack==='1';
-const key='hrafel.game.measurement.v1.'+r.game+(qa?'.qa':'');
-let decision=null,visit=null,events=0,read=null,phase='menu',timer=null,dialog=null,settings=null;
-try{decision=root.localStorage.getItem(key)}catch{}
-let optIn=decision==='yes'&&ready&&!blocked();
+let visit=null,events=0,read=null,timer=null,optIn=false;
+/* İzin satırı ortak dosyada: portal/olcum-izni.js. O dosya yoksa (eski sayfa önbellekte kaldıysa) ölçüm kapalı kalır. */
+const consent=root.HrafelConsent?.create({language:r.language,qa,oldKey:'hrafel.game.measurement.v1.'+r.game,available:()=>ready&&!blocked(),change:value=>{optIn=value;if(!value){session.disable();visit=null}}});
 const permitted=()=>optIn&&ready&&!blocked()&&events<300;
-const session=makeSession({clock:()=>root.performance.now(),visible:()=>!doc.hidden&&doc.hasFocus()&&!dialog?.open,allowed:permitted,uuid:()=>root.crypto.randomUUID(),emit:(event,props)=>{
+const session=makeSession({clock:()=>root.performance.now(),visible:()=>!doc.hidden&&doc.hasFocus(),allowed:permitted,uuid:()=>root.crypto.randomUUID(),emit:(event,props)=>{
  if(!permitted())return;visit??=root.crypto.randomUUID();events++;
  root.fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(config,visit,r,env,event,props)),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
 }});
-function poll(){if(!read)return;try{const s=read();if(!s)return;phase=s.phase;session.sync(s);if(settings){settings.hidden=phase==='play'||phase==='pause';settings.style.display=settings.hidden?'none':'inline-block'}}catch{session.pause()}}
-function select(value){optIn=value&&ready&&!blocked();decision=optIn?'yes':'no';if(!optIn){session.disable();visit=null}try{root.localStorage.setItem(key,decision)}catch{optIn=false;decision='no';session.disable();visit=null}
- if(dialog?.open)dialog.close();if(settings)settings.textContent=optIn?(en?'Measurement: on':'Ölçüm: açık'):(en?'Measurement: off':'Ölçüm: kapalı');}
-function consent(){
- if(!dialog){dialog=doc.createElement('dialog');dialog.id='hrafelSessionConsent';dialog.setAttribute('aria-labelledby','hrafelSessionTitle');
- dialog.style.cssText='position:fixed;inset:0;margin:auto;max-width:min(440px,calc(100% - 32px));width:100%;box-sizing:border-box;background:#171c46;color:#fff;border:2px solid #ffd23f;border-radius:16px;padding:18px;z-index:2147483647;font:16px/1.45 system-ui,sans-serif;max-height:calc(100dvh - 32px);overflow:auto;text-align:left';
- const title=doc.createElement('h2');title.id='hrafelSessionTitle';title.style.cssText='font:700 20px/1.3 system-ui;margin:0 0 10px;color:#fff';title.textContent=qa?(en?'QA · test data only':'QA · sadece test verisi'):(en?'Game measurement':'Oyun ölçümü');
- const desc=doc.createElement('p');desc.textContent=en?'Allow optional measurement of game starts, active time, mode, stage, completion and exits. Temporary random IDs only; no profiles, recordings, scores, or background time. You can play without sharing.':'Oyun başlangıcı, aktif süre, mod, aşama, tamamlanma ve çıkış ölçümüne isteğe bağlı izin ver. Geçici rastgele kimlik kullanılır; profil, ekran kaydı, skor veya arka plan süresi alınmaz. İzin vermeden de oynayabilirsin.';
- const yes=doc.createElement('button'),no=doc.createElement('button');yes.type=no.type='button';
- for(const b of [yes,no])b.style.cssText='display:block;width:100%;min-height:44px;margin:8px 0;padding:10px;border:1px solid #ffd23f;border-radius:9px;background:#202746;color:#fff;font:600 15px/1.3 system-ui;cursor:pointer;box-sizing:border-box';
- yes.textContent=en?'Allow measurement':'Ölçüme izin ver';no.textContent=qa?(en?'Play normally instead':'Normal oyuna geç'):(en?'Play without measurement':'Ölçümsüz devam et');
- yes.onclick=()=>select(true);no.onclick=()=>{if(qa){root.location.assign(loc.pathname);return}select(false)};
- dialog.addEventListener('cancel',e=>{e.preventDefault();if(qa)root.location.assign(loc.pathname);else select(false)});
- const notice=doc.createElement('p');notice.id='hrafelSessionNotice';notice.setAttribute('role','status');dialog.append(title,desc,notice,yes,no);doc.body.append(dialog);
- }
- const yes=dialog.querySelector('button');yes.disabled=!ready||blocked();dialog.querySelector('#hrafelSessionNotice').textContent=yes.disabled?(en?'Measurement unavailable or blocked by privacy settings.':'Ölçüm bağlantısı yok veya gizlilik ayarı engelliyor.'):'';
- if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else if(!dialog.open)select(false);
-}
-settings=doc.createElement('button');settings.id='hrafelSessionSettings';settings.type='button';settings.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10000;min-height:44px;background:#171c46;color:#fff;border:1px solid #ffd23f;border-radius:10px;padding:8px 12px;font:600 13px system-ui';settings.textContent=optIn?(en?'Measurement: on':'Ölçüm: açık'):(en?'Measurement: off':'Ölçüm: kapalı');settings.onclick=()=>{if(optIn)select(false);consent()};doc.body.append(settings);
+optIn=!!consent?.yes;
+function poll(){if(!read)return;try{const s=read();if(!s)return;session.sync(s);consent?.tick(s.phase,s.active!==false&&!doc.hidden)}catch{session.pause()}}
 root.HrafelGameSession={watch(fn){if(read)return;read=fn;timer=root.setInterval(poll,100);poll()},restart(reason){session.restart(r.game==='fener-ve-poyraz'&&r.language==='tr'&&reason==='next_room'?'next_room':undefined)},complete(){session.stop('complete')},exit(){session.stop('exit')}};
-if(!optIn&&(qa||decision!=='no')&&!blocked())consent();
-else if(qa&&!optIn)consent();
 for(const e of ['pointerdown','keydown','touchstart'])doc.addEventListener(e,ev=>{if(ev.isTrusted)session.input()},{passive:true});
 doc.addEventListener('visibilitychange',()=>session.pause());root.addEventListener('blur',()=>session.pause());
 root.addEventListener('pagehide',()=>{session.stop('pagehide');if(timer!==null){root.clearInterval(timer);timer=null}});
 root.addEventListener('pageshow',()=>{if(timer===null&&read){timer=root.setInterval(poll,100);poll()}});
-root.addEventListener('storage',e=>{if(e.key===key||e.key===null){optIn=e.newValue==='yes'&&ready&&!blocked();if(!optIn){session.disable();visit=null}settings.textContent=optIn?(en?'Measurement: on':'Ölçüm: açık'):(en?'Measurement: off':'Ölçüm: kapalı')}});
 })(typeof window!=='undefined'?window:null);
