@@ -42,7 +42,7 @@ async function test(browser,profile,route,out){
       if(!allowed||!fs.existsSync(disk)||!fs.realpathSync(disk).startsWith(root+path.sep))return r.abort();
       const script=play?"'self' 'unsafe-inline'":"'none'";
       return r.fulfill({path:disk,headers:{'X-DNS-Prefetch-Control':'off',
-        'Content-Security-Policy':"default-src 'none'; script-src "+script+"; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'self'; form-action 'none'; worker-src 'none'"}});
+        'Content-Security-Policy':"default-src 'none'; script-src "+script+"; connect-src "+(route==='fener-ve-poyraz/index.html'?'data:':"'none'")+"; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'self'; form-action 'none'; worker-src 'none'"}});
     });
     p=await ctx.newPage();
     p.setDefaultTimeout(5000);
@@ -104,7 +104,7 @@ async function main(){
     for(const route of pages.sort((a,b)=>Number(!!scenarios[b])-Number(!!scenarios[a]))){
       const row=await test(browser,profile,route,out);
       rows.push(row);
-      console.log(row.ok?'PASS':'FAIL',profile,route,row.error||'',JSON.stringify({ms:row.ms,fps:row.fps,heap:row.heap,overflow:row.overflow}));
+      console.log(row.ok?'PASS':'FAIL',profile,route,row.error||'',JSON.stringify({audioPeak:row.audioPeak,motion:row.motion,ms:row.ms,fps:row.fps,heap:row.heap,overflow:row.overflow}));
       fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({profile,sha:process.env.GITHUB_SHA,at:new Date(),expected:pages.length,rows},null,2));
     }
   }finally{await browser.close()}

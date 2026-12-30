@@ -1,4 +1,5 @@
 'use strict';
+const {observeSound,motion,toggle}=require('./qa-signals.cjs');
 const assert = require('node:assert/strict');
 const scenarios = {
   'dolmus-oyunu/index.html': async (p, hit, row) => {
@@ -24,6 +25,7 @@ const scenarios = {
     row.radio = 'index 1';
     await p.keyboard.down('w');
     await p.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>0);
+    await motion(p,row);
     await p.keyboard.up('w');
     await p.keyboard.down('d');
     await p.waitForSelector('[data-key=right].pressed',{state:'attached'});
@@ -35,9 +37,38 @@ const scenarios = {
     await hit('#reset');
     await visible('#play');
     await p.waitForFunction(()=>document.querySelector('#speed').textContent==='0');
+    // Yeni oyuncu yalnız gaza basar: Kuzgo'nun yardımıyla ilk yolcu yarım dakikadan önce binmeli.
+    const begin=Date.now();
+    await p.keyboard.down('w');
+    await p.waitForSelector('#play.ders #hint');
+    const clash=await p.evaluate(()=>{
+      const box=q=>document.querySelector(q).getBoundingClientRect(),h=box('#hint');
+      if(h.left<0||h.right>innerWidth)return ['ekran'];
+      return ['#dash','#radio','#talk','#skip','nav'].filter(q=>{const b=box(q);return b.width&&h.left<b.right&&h.right>b.left&&h.top<b.bottom&&h.bottom>b.top});
+    });
+    assert.deepEqual(clash,[],'Lesson hint overlaps '+clash);
+    await p.waitForSelector('[data-key=door].focus',{timeout:25000});
+    await p.keyboard.up('w');
+    await p.keyboard.press('e',{delay:120});
+    await p.waitForFunction(()=>Number(document.querySelector('#stat').textContent.split('/')[0])>0,null,{timeout:9000});
+    row.firstRider=Date.now()-begin;
+    assert(row.firstRider<30000,'First rider took '+row.firstRider+' ms');
     row.drive = true;
   },
   'fener-ve-poyraz/index.html': async (p, hit, row) => {
+    if(row.profile==='desktop'){
+      const overview=p.locator('#overview');
+      assert.equal(await overview.isVisible(),false,'Wide layout hides the overview button');
+      for(const value of ['true','false']){
+        await p.keyboard.press('m');
+        assert.equal(await overview.getAttribute('aria-pressed'),value,'M shortcut');
+      }
+      row.overviewKey=true;
+    }else await toggle(p,hit,'#overview');
+    await toggle(p,hit,'#sound');
+    row.toggles=true;
+    await p.waitForFunction(()=>window.qaPeak()>0.0001,null,{timeout:1200}).catch(e=>{if(e.name!=='TimeoutError')throw e});
+    row.audioPeak=await p.evaluate(()=>window.qaPeak());
     await hit('#pause');
     await p.waitForSelector('#menu[open]');
     await hit('#resume');
@@ -55,6 +86,7 @@ const scenarios = {
   }
 };
 async function isolate(ctx,route) {
+  if(route==='fener-ve-poyraz/index.html') await ctx.addInitScript(observeSound);
   if (route==='mangala-oyna/online.html') await ctx.addInitScript(()=>{
     window.qaReads=0;
     window.fetch=async (_,options)=>{
