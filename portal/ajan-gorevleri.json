@@ -26,10 +26,10 @@
       "oyun": "iki-kisilik-futbol",
       "ajan": "Codex",
       "baslik": "Mahalle Maçı — baştan sona yenileme",
-      "durum": "test",
-      "guncel": "2026-12-29T19:06:09.994Z",
-      "not": "Online davetli maç adayı 13650a27. Otomatik iki istemci testi 5-0, mola ve rövanş geçti. Özel test açık.",
-      "sonraki": "Fiziksel cihazlarda karşılıklı maç ve yayın kararı."
+      "durum": "yapimda",
+      "guncel": "2026-12-30T04:41:27.791Z",
+      "not": "Arkadaş odası, seri, turnuva ve takım maçı adayı.",
+      "sonraki": "Çoklu istemci ve mobil kontroller."
     },
     {
       "id": "kg-dolmus-yenileme",
