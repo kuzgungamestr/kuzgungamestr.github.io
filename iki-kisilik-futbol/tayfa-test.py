@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import os,json,sys
 root=Path(__file__).resolve().parents[1]
-url='https://game.local/iki-kisilik-futbol/'
+url='https://kuzgungames.com.tr/iki-kisilik-futbol/'
 pw=sync_playwright().start()
 b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM',None),args=['--no-sandbox','--disable-gpu'])
 errors=[]; sockets=[]
@@ -20,17 +20,17 @@ def relay(ws):
  if 'drop' not in sys.argv and 'transfer' not in sys.argv:ws.on_close(lambda *args:sockets.remove(ws) if ws in sockets else None)
 def page(n,link='',w=390,h=760):
  p=b.new_page(viewport={'width':w,'height':h},has_touch=True,permissions=['clipboard-read','clipboard-write'])
- p.set_default_timeout(5500)
+ p.set_default_timeout(12000)
  def serve(r):
   f=root/urlsplit(r.request.url).path.lstrip('/')
   if f.is_dir():f=f/'index.html'
   if f.is_file():r.fulfill(path=f)
   else:r.abort()
- p.route('**/*',serve)
+
  if 'real' not in sys.argv:p.route_web_socket('**/*',relay)
  p.on('pageerror',lambda e:(print('JS',e),errors.append(str(e))))
- p.goto(link or url)
- p.wait_for_timeout(400)
+ p.goto(link or url,wait_until='domcontentloaded')
+ p.wait_for_timeout(1550)
  if p.get_by_text('Ölçümsüz devam et').is_visible():p.get_by_text('Ölçümsüz devam et').click()
  if not link:
   p.click('#online');p.click('[data-go=tayfa]')
@@ -48,7 +48,7 @@ if 'solo' in sys.argv:
   saved.value.save_as('/tmp/gol.webm')
  click(p,'replay');p.wait_for_selector('.result .finish',timeout=9000);click(p,'next');p.wait_for_selector('.match');print('solo replay ok',errors);sys.exit()
 click(p,'create');p.wait_for_timeout(1050);print(p.locator('#tayfa').inner_text()[:170])
-click(p,'invite');link=p.evaluate('navigator.clipboard.readText()');assert '#tayfa=' in link
+click(p,'invite');link=p.evaluate('navigator.clipboard.readText()');assert link.startswith(url+'#tayfa=')
 pages=[p]
 for n in range(2,int(sys.argv[1])+1):
  q=page(n,link,740,390) if n==2 else page(n,link)
