@@ -9,6 +9,8 @@
 "bilgi-yarismasi": {"durum": "yeni", "tarih": "26 Aralık", "not": "6 merdiven, 285 soru, gerçek tırmanış. Kuzgo cevizle zor soruya çağırıyor."}
 },
 "yeniOyunlar": {
+"tabela-karisti": {"ad": "Tabela Karıştı", "not": "Haritada il bulma: Kuzgo tabelaları karıştırmış, her birini doğru ile as.", "sira": 200},
+"isim-sehir": {"ad": "İsim Şehir", "not": "Kâğıt kalem klasiği: önce tek başına bir tur, sonra arkadaş odası.", "sira": 205},
 "kazi-var": {"ad": "Kazı Var", "not": "Altın Avcısı'nın tadı: sokağın altına kanca sal, ağır ağır çek.", "sira": 210},
 "kedi-kuyrugu": {"ad": "Kedi Kuyruğu", "not": "Telefondaki yılanın tadı: elinde balık, peşinde uzayan kediler.", "sira": 220},
 "salkim-sacak": {"ad": "Salkım Saçak", "not": "Balon patlatmanın tadı: sapanla vur, koca salkımı sepete düşür.", "sira": 230},
