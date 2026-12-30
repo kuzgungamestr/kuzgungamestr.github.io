@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import {act} from './core.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
-export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>true,allowUser=async()=>true}){
+export function createAccountHandler({rpc,verifyUser,allowedOrigins,ready=()=>true,allowUser=async()=>false}){
  const allowed=new Set(allowedOrigins);
  return async req=>{
   const origin=req.headers.get('origin')||'';
