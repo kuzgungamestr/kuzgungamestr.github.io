@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
-      "durum": "yapimda",
-      "guncel": "2026-12-30T18:36:51.447Z",
-      "not": "Ortak lobi için dört masa oyunu. Bağımsız oyunlar korunur.",
-      "sonraki": "Hamle, gizli el, davet ve dönüş testleri."
+      "durum": "onay",
+      "guncel": "2026-12-30T18:42:48.066Z",
+      "not": "Dört masa oyununun ortak lobide yerel testleri geçti. Okey dört koltuklu.",
+      "sonraki": "Onay sonrası sunucu ve portal dağıtımı, fiziksel cihaz testi."
     },
     {
       "id": "kg-fener-v13-1",
