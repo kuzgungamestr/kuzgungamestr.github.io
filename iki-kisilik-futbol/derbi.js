@@ -94,7 +94,26 @@ function tick(s,inputs=[]){
  for(let p of s.p){
   let i=p.i,c=inputs[i]||{},axis=clamp(c.axis||0,-1,1);
   p.lock=Math.max(0,p.lock-dt);p.kick=Math.max(0,p.kick-dt);p.land=Math.max(0,p.land-dt);
-  p.nod=Math.max(0,(p.nod||0)-dt);p.jump=c.jump?.16:p.jump-dt;if(c.shoot){p.shot=.16;p.lob=c.lob}else p.shot-=dt;
+  p.nod=Math.max(0,(p.nod||0)-dt);p.jump=c.jump?.16:p.jump-dt;if(c.shoot){p.shot=.16;p.lob=c.lob;p.pass=!!c.pass}else p.shot-=dt;
+  if(s.party){
+    p.trick=Math.max(0,(p.trick||0)-dt);
+    p.dive=Math.max(0,(p.dive||0)-dt);
+    const near=Math.abs(p.x-b.x)<102&&b.y<90;
+    const reverse=axis&&axis*p.lastDir===-1;
+    if(!p.y&&!p.lock&&!p.trick&&near&&reverse&&!c.shoot&&!c.jump&&Math.abs(b.v)<390){
+      // Yön değiştirince topu destek ayağından diğer ayağa kaldır.
+      b.v=axis*295;b.vy=402;b.kind='Çalım';b.hits[i]=.27;
+      p.trick=.5;p.kick=.14;p.shot=0;emit(s,'touch',p.x,p.y,i%2)
+    }
+    if(axis)p.lastDir=axis;
+    if(!p.y&&c.jump&&Math.abs(p.x-(p.d>0?85:875))<118&&b.v*p.d< -460&&Math.abs(b.x-p.x)<215){
+      p.dive=.24;p.v=p.d*420
+    }
+    if(!p.y&&near&&!p.lock&&!p.pass&&c.shoot&&axis*p.d<0){
+      p.shot=0;p.lock=.19;p.kick=.16;
+      if(!p.trick&&b.y<58){b.v=-p.d*100;b.vy=462;b.hits[i]=.29;b.kind='Sektirme';p.trick=.5;emit(s,'touch',p.x,0,i%2)}
+    }
+  }
   if(p.jump>0&&p.y===0){p.vy=625;p.jump=0;emit(s,'jump',p.x,0,i)}
   let speed=(!s.duo&&i===1?[199,262,322][s.level]:322);
   if(s.rule==='narrow')speed=390;
@@ -145,26 +164,27 @@ function advance(s,b,inputs,a,z){
   }
   s.score[i]+=worth;s.phase='goal';s.wait=1.60;s.scorer=i;
   let kind=b.last===1-i&&b.kind!=='save'?'Kendi kalesine':b.post>-.65&&b.post> -b.age?'Direkten içeri':b.last===i&&b.age<1.65?b.kind:'';
-  s.goals.push({i,kind,time:s.time,worth,player:b.player,assist:b.last===i&&s.age-b.passTime<4&&b.passer!==b.player?b.passer:null});emit(s,'goal',b.x,b.y,i);return
+  s.goals.push({i,kind,time:s.time,worth,player:b.player,assist:b.last===i&&b.passer!=null&&b.passer%2===i&&s.age-b.passTime<4&&b.passer!==b.player?b.passer:null});emit(s,'goal',b.x,b.y,i);return
  }
  if(b.y>=H&&(b.x<line||b.x>width-line)){b.x=clamp(b.x,line,width-line);b.v*=s.field===0?-.98:-.83;emit(s,'wall',b.x,b.y)}
  let candidates=s.p.filter(p=>p.shot>0&&!p.lock&&Math.abs(b.x-p.x)<98&&b.y-p.y<101&&b.y-p.y> -14);
  if(candidates.length===2&&candidates.includes(a)&&candidates.includes(z)&&Math.abs(Math.abs(a.x-b.x)-Math.abs(z.x-b.x))<3){
-  b.v=0;b.vy=786;b.y+=15;for(let p of s.p){p.shot=0;p.kick=.21;p.lock=.3;b.hits[p.i]=.17}emit(s,'clash',b.x,b.y);s.freeze=.055
+  b.last=-1;b.passer=null;b.v=0;b.vy=786;b.y+=15;for(let p of s.p){p.shot=0;p.kick=.21;p.lock=.3;b.hits[p.i]=.17}emit(s,'clash',b.x,b.y);s.freeze=.055
  }else if(candidates.length){
   const p=candidates.sort((a,b2)=>Math.abs(a.x-b.x)-Math.abs(b2.x-b.x))[0],i=p.i%2;
   const volley=p.y>15,far=Math.abs((i?line:width-line)-b.x),boost=Math.max(0,p.v*p.d);
   b.v=p.d*((volley?920:770)+boost*.4);b.vy=volley?clamp(117-(b.y-100)*1.7+far*.26,-270,380):p.lob?647:clamp(165+far*.61-b.y*.52,165,595);
   b.kind=volley?'Vole':p.lob?'Aşırtma':boost>220?'Sert şut':'Şut';if(p.flip){b.kind='Röveşata';b.v*=1.14;b.vy=100}
-  if(s.team&&inputs[p.i]?.pass){
+  if(b.last!==i)b.passer=null;
+  if(s.team&&p.pass){
     let mate=s.p[p.i^2];b.v=(mate.x-b.x)/.56;b.vy=410;b.kind='Pas';b.passer=p.i;b.passTime=s.age
   }
-  b.player=p.i;b.last=i;b.hot=volley?.48:.32;b.hits[p.i]=.18;b.age=0;b.post=-10;p.lock=.39;p.kick=.22;p.shot=0;s.shots[i]++;
+  b.player=p.i;b.last=i;b.hot=volley?.48:.32;b.hits[p.i]=.18;b.age=0;b.post=-10;p.lock=.39;p.kick=.22;p.shot=0;if(b.kind!=='Pas')s.shots[i]++;
   emit(s,volley?'volley':'kick',b.x,b.y,i);s.freeze=volley?.052:.032
  }
  // Equal aerial challenges rebound vertically, independent of iteration order.
  if(s.p.every(p=>p.y>10&&b.hits[p.i]<=0&&Math.hypot(b.x-p.x,b.y-p.y-92)<54&&b.y-p.y>60)&&Math.abs(Math.abs(a.x-b.x)-Math.abs(z.x-b.x))<5){
-  b.v=0;b.vy=640;b.hot=.14;b.last=-1;b.hits=[.17,.17];b.kind='';s.freeze=.035;emit(s,'clash',b.x,b.y)
+  b.v=0;b.vy=640;b.hot=.14;b.last=-1;b.hits=s.p.map(()=>.17);b.kind='';s.freeze=.035;emit(s,'clash',b.x,b.y)
  }
  for(let p of s.p){
   let i=p.i%2;if((b.hits[p.i]-=dt)>0)continue;
@@ -178,10 +198,10 @@ function advance(s,b,inputs,a,z){
     const flight=clamp(Math.abs((i?line:width-line)-b.x)/872,.18,1);
     b.v=p.d*872;b.vy=clamp((85-b.y)/flight+G*flight*.5,-540,565);s.freeze=.048
    }
-   p.nod=peak?.2:.13;b.kind=peak?'Zirve kafası':'Kafa';b.player=p.i;b.last=i;b.age=0;b.post=-10;b.hits[p.i]=.17;b.hot=peak?.51:.2;s.shots[i]++;emit(s,peak?'peak':'head',b.x,b.y,i)
-  }else if(Math.abs(dx)<(s.team?37:46)&&b.y>p.y-8&&b.y<p.y+(s.team?57:82)){
+   if(b.last!==i)b.passer=null;p.nod=peak?.2:.13;b.kind=peak?'Zirve kafası':'Kafa';b.player=p.i;b.last=i;b.age=0;b.post=-10;b.hits[p.i]=.17;b.hot=peak?.51:.2;s.shots[i]++;emit(s,peak?'peak':'head',b.x,b.y,i)
+  }else if(Math.abs(dx)<(p.dive?73:s.team?37:46)&&b.y>p.y-8&&b.y<p.y+(s.team?57:82)){
    let d=Math.sign(dx)||p.d,save=Math.abs(b.v)>570&&b.v*p.d<0;
-   b.x=p.x+d*(s.team?37:46);b.v=d*(save?300:d*p.d<0?70:Math.max(87,Math.abs(p.v)*.92));b.vy=d*p.d<0?335:save?265:Math.max(92,b.vy*.48);
+   b.x=p.x+d*(p.dive?73:s.team?37:46);b.v=d*(save?300:d*p.d<0?70:Math.max(87,Math.abs(p.v)*.92));b.vy=d*p.d<0?335:save?265:Math.max(92,b.vy*.48);
    if(b.last!==i)b.passer=null;b.player=p.i;b.last=i;b.kind=save?'save':'Plase';b.age=0;b.hits[p.i]=.09;b.hot=0;if(save)s.saves[i]++;emit(s,save?'save':'touch',b.x,b.y,i)
   }
  }

@@ -52,7 +52,7 @@ const Tayfa=(()=>{
    host=action!=='join';offline=action==='local';live=true;disconnected=false;
    if(host)code=MacOda.invite();
    let hood=clean($('hood')?.value)||'Mahalle';if(host)save('hood',hood);
-   state={hood,phase:'lobby',mode:'series',rule:'classic',field:1,players:[],ids:[],series:[0,0],fixtures:[],winners:[],results:[],round:0,champ:'',paused:false};
+   state={hood,phase:'lobby',mode:'series',rule:'classic',field:1,players:[],ids:[],queue:[],series:[0,0],fixtures:[],winners:[],results:[],round:0,champ:'',paused:false};
    inputs={};seen={};taps={};last=tx=lastInput=heartbeat=0;lastHost=now();transition=0;joined=host;
    view('waiting',frame('Sahaya çıkıyoruz','<p>Bağlantı kuruluyor…</p>'));
    let stamp=++token;
@@ -88,7 +88,7 @@ const Tayfa=(()=>{
      '<p>'+formats[state.mode]+' · '+fields[state.field]+' · '+rules[state.rule]+'</p>';
    view('lobby',frame(clean(state.hood),'<strong id="count"></strong><div id="people"></div>'+
     (host&&!offline?'<div class="grid">'+btn('invite','Daveti kopyala')+btn('share','Davet gönder')+'</div>':'')+
-    cfg+'<p id="desc"></p><div id="teamOrder"></div>'+(host?btn('start','Başlat','go'):'<p>Kaptan maçı başlatacak.</p>')+btn('history','Rekabet defteri')));
+    cfg+'<p id="desc"></p><div id="teamOrder"></div><details><summary>Saha hareketleri</summary><p>Oklar veya A/D ile koş. ↑ veya W ile zıpla. Boşlukla şut çek. Havadayken geriye koşup vurursan röveşata yaparsın.</p><p>Top ayağındayken yön değiştirerek çalım at. Yerde geri ve şutla topu sektir. Kaleye gelen sert şuta zıplarsan uzanarak kurtarırsın. 2’ye 2 maçta E ile pas ver.</p></details>'+(host?btn('start','Başlat','go'):'<p>Kaptan maçı başlatacak.</p>')+btn('history','Rekabet defteri')));
    if(host)for(let id of ['format','field','rule'])$(id).onchange=()=>{
     Object.assign(state,{mode:$('format').value,field:+$('field').value,rule:$('rule').value});roster();sendState()
    };
@@ -240,7 +240,7 @@ const Tayfa=(()=>{
      if(type==='next'&&d===state.round)return next(id);
      if(type==='input'&&d?.r===state.round&&state.ids.includes(id)){
        const old=inputs[id]||{};
-       inputs[id]={axis:Math.sign(+d.axis||0),jump:old.jump||!!d.jump,shoot:old.shoot||!!d.shoot,pass:old.pass||!!d.pass,lob:!!d.lob,at:now()}
+       inputs[id]={axis:Math.sign(+d.axis||0),jump:old.jump||!!d.jump,shoot:old.shoot||!!d.shoot,pass:old.pass||!!d.pass,lob:old.lob||!!d.lob,at:now()}
      }
      if(type==='react'&&now()-(taps[id]||-2000)>1200){
        taps[id]=now();const msg=name(id)+' '+emoji[clamp(d,emoji.length)];
@@ -251,6 +251,7 @@ const Tayfa=(()=>{
    if(!captain||owner&&owner!==id)return;
    if(type==='full')return fail('Oda dolu veya maç başladı.');
    if(type==='room'&&Array.isArray(d?.players)&&d.players.some(p=>p.id===me)){
+    if(!Array.isArray(d.fixtures)||!Array.isArray(d.series)||!Array.isArray(d.queue)||!Array.isArray(d.ids)||d.players.some(p=>typeof p?.id!=='string')||d.phase!=='lobby'&&(d.ids.length!==(d.mode==='team'?4:2)||d.ids.some(x=>!d.players.some(p=>p.id===x))))return;
     if(!['lobby','match','result'].includes(d.phase)||d.phase==='result'&&(!Array.isArray(d.highlights)||d.highlights.length>10||!d.votes||!d.score||!d.shots||!d.saves||!Array.isArray(d.ready))||!Number.isInteger(d.field)||!fields[d.field]||![d.score,d.shots,d.saves,d.series].every(a=>a===undefined||Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))||!d.players.every(p=>p&&[p.no,p.wins,p.ga,p.gf].every(Number.isFinite))||!Number.isInteger(d.round)||!Number.isInteger(d.assists??0)||!Object.hasOwn(formats,d.mode)||!Object.hasOwn(rules,d.rule)||!Array.isArray(d.ids)||d.players.length>8)return;
     owner=id;joined=true;lastHost=now();
     d.players=d.players.map(p=>({...p,...profile(p)}));
@@ -328,7 +329,7 @@ const Tayfa=(()=>{
     while(acc>=Derbi.dt&&s.phase!=='end'){
      const data=state.ids.map(id=>id==='bot'?Derbi.bot(s,1):inputs[id]&&!(t-inputs[id].at>350)?inputs[id]:{});
      Derbi.tick(s,data);acc-=Derbi.dt;
-     for(let x of data)x.jump=x.shoot=x.pass=false;
+     for(let x of data)x.jump=x.shoot=x.pass=x.lob=false;
      for(let e of s.events){if(e.type==='goal')e.kind=s.goals.at(-1).kind;effect(e);queued.push(e)}
     }
     if(t-tx>54||s.phase==='end'){
