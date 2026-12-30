@@ -61,3 +61,10 @@
 #tayfa .club h2{letter-spacing:-.6px}
 @media(min-width:760px) and (min-height:640px){#tayfa .club{max-width:500px}#tayfa .banner{min-height:154px}#tayfa .banner img{width:135px}}
 @media(max-height:500px){#tayfa.match{padding-top:4px}#tayfa .strip>div{height:35px}#status{margin:1px auto;font-size:11px}#call{font-size:13px}}
+#teamOrder:empty{display:none}
+#tayfa .trophy{display:flex;justify-content:center;align-items:center;font-size:46px}
+#tayfa .trophy img{width:66px}
+@media(prefers-reduced-motion:no-preference){
+ #tayfa .trophy span{animation:cupLift .8s ease-out both}
+ @keyframes cupLift{0%{transform:translateY(22px) rotate(-15deg)}70%{transform:translateY(-12px) rotate(6deg)}100%{transform:translateY(-6px)}}
+}

@@ -17,7 +17,7 @@ def relay(ws):
    for x in sockets[:]:
     if x!=ws and getattr(x,'topic','')==m['topic']:x.send(raw)
  ws.on_message(handle)
- ws.on_close(lambda *args:sockets.remove(ws) if ws in sockets else None)
+ if 'drop' not in sys.argv and 'transfer' not in sys.argv:ws.on_close(lambda *args:sockets.remove(ws) if ws in sockets else None)
 def page(n,link='',w=390,h=760):
  p=b.new_page(viewport={'width':w,'height':h},has_touch=True,permissions=['clipboard-read','clipboard-write'])
  p.set_default_timeout(5500)
@@ -53,11 +53,25 @@ pages=[p]
 for n in range(2,int(sys.argv[1])+1):
  q=page(n,link,740,390) if n==2 else page(n,link)
  click(q,'join');q.wait_for_selector('#people');pages.append(q)
+if 'transfer' in sys.argv:
+ p.wait_for_function("document.querySelectorAll('#people span').length===3")
+ p.wait_for_timeout(900)
+ if sockets:sockets.pop(0)
+ click(p,'exit')
+ p=pages[1]
+ p.wait_for_function("document.querySelector('#count').textContent.includes('Kaptansın')")
+ p.wait_for_function("document.querySelectorAll('#people span').length===2")
+ print('captain PASS')
+ pages=pages[1:]
 if 'drop' in sys.argv:
  assert len(sockets)>=2
- sockets[-1].close();p.wait_for_timeout(2500)
+ sockets.pop().close(code=4001,reason='test');p.wait_for_timeout(2500)
  print('recovered',q.inner_text('#count'))
 p.select_option('#format',sys.argv[2]);p.select_option('#rule','gold')
+if sys.argv[2]=='team':
+ initial=p.inner_text('#people')
+ click(p,'rotate')
+ assert p.inner_text('#people')!=initial
 click(p,'start')
 for t in pages:t.wait_for_selector('#status')
 p.wait_for_timeout(2350);shot(p,'multi');shot(q,'guest');print([x.inner_text('#status') for x in pages])
@@ -91,5 +105,7 @@ if sys.argv[2] in ('cup','league') and len(pages)<=4:
    click(p,'next')
    for t in pages:t.wait_for_selector('.match')
  assert '🏆' in p.locator('.result').inner_text()
+ if sys.argv[2]=='league':
+  click(p,'history');assert 'Lig arşivi' in p.locator('#tayfa').inner_text()
 print('PASS',sys.argv[2],len(pages));assert not errors
 b.close();pw.stop()

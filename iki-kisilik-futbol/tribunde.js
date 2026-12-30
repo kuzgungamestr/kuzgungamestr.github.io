@@ -105,7 +105,7 @@ const MacOda = (() => {
      };
    }
    timer=setInterval(pulse,250);connect().catch(()=>fail('Güvenli bağlantı kurulamadı.'));
-   return {me,send,close,confirmed(){started=true},get lagging(){return Date.now()-last>1600}}
+   return {me,send,close,captain(){if(group)host=true},confirmed(){started=true},get lagging(){return Date.now()-last>1600}}
  }
  return {open,invite,parse}
 })();
