@@ -7,12 +7,14 @@ const a='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbb
 const jwt=(x)=>'test.'+x+'.sig';
 const verifyUser=async token=>({'test.a.sig':{id:a,email_confirmed_at:'2026-01-01',email:'qa-a@example.invalid'},'test.a2.sig':{id:a,email_confirmed_at:'2026-01-01'},'test.b.sig':{id:b,email_confirmed_at:'2026-01-01'},'test.c.sig':{id:c,email_confirmed_at:'2026-01-01'},'test.unverified.sig':{id:c,email_confirmed_at:null},'test.anon.sig':{id:c,email_confirmed_at:'2026-01-01',is_anonymous:true}}[token]||null);
 const rpc=async(name,args)=>{if(name.endsWith('_read_v1')){reads++;return enabled?[{revision,payload}]:[]}if(casConflicts>0){casConflicts--;return false}if(args.p_revision!==revision)return false;payload=args.p_payload;revision++;return true}
-const handler=createAccountHandler({rpc,verifyUser,allowedOrigins:[origin]});
+let qaAllowed=new Set([a,b,c]);
+const handler=createAccountHandler({rpc,verifyUser,allowedOrigins:[origin],allowUser:async id=>qaAllowed.has(id)});
 async function call(who,action,args={},expect=200,customOrigin=origin){
  const headers={Origin:customOrigin,'Content-Type':'application/json'};if(who)headers.Authorization='Bearer '+jwt(who);
  const r=await handler(new Request('https://api.example/chess',{method:'POST',headers,body:JSON.stringify({action,...args})}));const data=await r.json();assert.equal(r.status,expect,JSON.stringify(data));return data
 }
 const before=reads;await call(null,'profile',{},401);await call('fake','profile',{},401);await call('unverified','profile',{},401);await call('anon','profile',{},401);await call('a','profile',{},403,'https://bad.example');assert.equal(reads,before,'invalid identity cannot touch DB');
+qaAllowed.delete(c);await call('c','profile-status',{},403);assert.equal(reads,before,'non-allowlisted user cannot touch game state');qaAllowed.add(c);
 payload=empty();revision=0;enabled=false;await call('a','profile',{},503);enabled=true;
 assert.equal((await call('a','profile-status')).profile,null);
 casConflicts=1;const A=await call('a','profile',{token:'f'.repeat(64),user_id:b});
