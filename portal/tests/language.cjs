@@ -17,7 +17,10 @@ function check(language, path, expected, saved, agent='Browser') {
 check('tr-TR','/',null);
 check('en-US','/',null);
 check('de','/?utm_source=x',null);
-check('tr','/',null,'en');
+check('tr','/','/en/','en');
+check('en','/',null,'en','Googlebot/2.1');
+check('en','/?lang=tr',null,'en');
+check('en','/tavla-oyna/',null,'en');
 check('en','/',null,'tr');
 check('fr','/',null,'blocked');
 check('fr','/?lang=tr',null,'blocked');
@@ -30,7 +33,7 @@ for(const regex of [/class="spot" id="([^"]+)"/g,/stylesheet" href="([^"]+)"/g,/
 }
 const ids=fs.readFileSync('portal/arcade.js','utf8').split('\n').filter(l=>l.startsWith("{id:'")&&!l.includes('archived:true')).map(l=>l.split("'")[1]);
 assert.deepEqual(Array.from(en.matchAll(/data-game-id="([^"]+)"/g),m=>m[1]),ids);
-console.log('PASS 14 language cases, shared street and assets,',ids.length,'catalogue entries');
+console.log('PASS 17 language cases, shared street and assets,',ids.length,'catalogue entries');
 // Keep the crawlable catalogue and the browser catalogue aligned.
 const grid=tr.split('id="games">')[1].split('<noscript>')[0];
 const cards=Array.from(grid.matchAll(/class="tile" href="([^"]+)".*?<h3>([^<]+)<\/h3><p>([^<]+)<\/p>/g));
@@ -94,3 +97,12 @@ for (const slug of ['cati-kuryesi', 'fener-ve-poyraz', 'iki-kisilik-futbol', 'ta
   assert.equal(game.url, url, slug);
 }
 console.log('PASS English game site identity and canonical URLs');
+for(const [language,saved,tip] of [['en-GB',null,true],['en','tr',false],['de',null,false],['tr-TR',null,false]]){
+ let offered,store=saved;
+ const group={before:el=>offered=el.child};
+ const doc={createElement:()=>({append(n){this.child=n},addEventListener(k,fn){this.click=fn}}),body:{classList:{contains:()=>true}},querySelector:()=>group,querySelectorAll:()=>offered?[offered]:[]};
+ vm.runInNewContext(code,{document:doc,URL,window:{},location:{href:'https://kuzgungames.com.tr/'},navigator:{language},localStorage:{getItem:()=>store,setItem:(k,v)=>store=v}});
+ assert.equal(!!offered,tip);
+ if(tip){assert.equal(offered.href,'/en/');offered.click();assert.equal(store,'en')}
+}
+console.log('PASS first visit and saved language preference');
