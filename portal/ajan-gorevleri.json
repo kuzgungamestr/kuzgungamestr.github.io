@@ -17,9 +17,9 @@
       "ajan": "Astra",
       "baslik": "Kazı Var — baştan sona yenileme",
       "durum": "test",
-      "guncel": "2026-12-30T06:46:30+03:00",
-      "not": "V8 canlı; kullanıcı mobil görünümünü reddetti. V9.1 ayrı adayda; mevcut oyun ve kayıtlar korunuyor.",
-      "sonraki": "Özel testte yeni tasarım onayı ve gerçek iPhone kontrolü; onaysız merge veya canlı yayın yok."
+      "guncel": "2026-12-30T03:53:15.258Z",
+      "not": "V9.1 kullanıcı onayıyla canlı; PR #24 yalnız 6 Kazı Var dosyası. Sürümlü canlı adreste sahne, kanca ve 40 eser ikonu doğrulandı.",
+      "sonraki": "Normal URL önbelleği yenilensin; gerçek telefon/GPU ve gönüllü tekrar testi açık."
     },
     {
       "id": "kg-mac-yenileme",
