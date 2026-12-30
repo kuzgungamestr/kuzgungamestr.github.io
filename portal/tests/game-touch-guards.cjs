@@ -41,3 +41,13 @@ test('simulated prefixed CSS, callout and selection failures', () => {
   button.value='none'; button.menu='default'; assert.equal(errors(),2);
   link.sheet.disabled=true; assert.equal(errors(),3);
 });
+test('classic Dolmus resolves CSS relative to its local base only', () => {
+  const page = 'dolmus-oyunu/klasik/index.html';
+  const get = p => {
+    if (p === page) return '<base href="../"><link rel="stylesheet" href="klasik/mahalle.css?v=1"><button></button>';
+    assert.equal(p, 'dolmus-oyunu/klasik/mahalle.css');
+    return 'body{}';
+  };
+  assert.equal(preflight([page], get).css, 1);
+  assert.throws(() => preflight([page], p => get(p).replace('../', 'https://external.invalid/')), /external base/);
+});

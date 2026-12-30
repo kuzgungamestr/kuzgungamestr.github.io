@@ -22,8 +22,10 @@ function inventory(source) {
   const pages = JSON.parse(source.match(/const\s+pages\s*=\s*(\[[\s\S]*?\]);/)[1]);
   assert.equal(new Set(pages).size, pages.length, 'duplicate route');
   assert(pages.includes('dolmus-oyunu/yokus.html'), 'Yokus missing');
-  assert(pages.length >= 42, 'route count fell');
+  assert(pages.length >= 51, 'route count fell');
   for (const p of pages) assert(/^[\w/-]+\.html$/.test(p), p);
+  for (const required of ['satranc-aksam-masasi/index.html', 'dolmus-oyunu/klasik/index.html'])
+    assert(pages.includes(required), required+' missing');
   const special = pages.filter(p => /\/(eski|online|ranked|yayin)\.html$/.test(p));
   assert.deepEqual(special.sort(), Object.keys(targets).sort(), 'review special routes');
   return pages;
@@ -50,10 +52,13 @@ function preflight(pages, get = read) {
       assert.equal((html.match(re) || []).length, 1, p+' '+selector);
       count++;
     }
+    const baseHref = html.match(/<base\b[^>]*\shref=["']([^"']*)["']/i)?.[1] ?? '';
+    const base = new URL(baseHref, origin+'/'+p);
+    assert.equal(base.origin, origin, p+' external base');
     for (const [link] of html.matchAll(/<link\b[^>]*>/gi)) {
       if (!/rel=["']stylesheet["']/i.test(link)) continue;
       const href = link.match(/href=["']([^"']+)/i)[1];
-      const url = new URL(href, origin+'/'+p);
+      const url = new URL(href, base);
       if (url.origin !== origin) continue;
       const file = asset(url, 'GET', 'stylesheet', p);
       assert(file && get(file).trim(), p+' '+href);
@@ -126,7 +131,7 @@ async function run(pages, engine) {
           if (!fs.existsSync(disk) || !fs.realpathSync(disk).startsWith(fs.realpathSync(root)+path.sep))
             return route.abort();
           return route.fulfill({path:disk, headers:{
-            'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+            'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'",
             'X-DNS-Prefetch-Control':'off'
           }});
         });
@@ -155,4 +160,4 @@ if (require.main === module) {
   if (process.argv[2] !== '--check')
     run(pages, process.argv[2] || 'webkit').catch(e => { console.error(e); process.exitCode = 1; });
 }
-module.exports = { inventory, asset, preflight, read, inspect };
+module.exports = { inventory, asset, preflight, read, inspect, targets, tapControl };
