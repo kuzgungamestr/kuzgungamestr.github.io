@@ -8,7 +8,7 @@ const users={a:{id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',email:'qa-a@example.in
 const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
 const jwt=k=>b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:users[k].id,exp:Math.floor(Date.now()/1000)+3600,iat:Math.floor(Date.now()/1000),role:'authenticated',aud:'authenticated'})+'.'+k;
 let state=empty(),revision=0;
-const api=createAccountHandler({allowedOrigins:[origin],verifyUser:async t=>Object.entries(users).find(([k,u])=>t.split('.').at(-1)===k)?.[1]||null,rpc:async(name,args)=>{if(name.endsWith('_read_v1'))return[{revision,payload:state}];if(args.p_revision!==revision)return false;state=args.p_payload;revision++;return true}});
+const api=createAccountHandler({allowedOrigins:[origin],allowUser:async()=>true,verifyUser:async t=>Object.entries(users).find(([k,u])=>t.split('.').at(-1)===k)?.[1]||null,rpc:async(name,args)=>{if(name.endsWith('_read_v1'))return[{revision,payload:state}];if(args.p_revision!==revision)return false;state=args.p_payload;revision++;return true}});
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.wasm':'application/wasm','.ogg':'audio/ogg','.woff2':'font/woff2','.glb':'model/gltf-binary'};
 const json=(res,status,data)=>{res.writeHead(status,{'content-type':'application/json','access-control-allow-origin':origin,'access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'});res.end(JSON.stringify(data))};
 http.createServer(async(req,res)=>{try{
