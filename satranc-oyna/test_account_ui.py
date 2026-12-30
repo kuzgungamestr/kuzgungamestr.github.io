@@ -7,15 +7,23 @@ url='http://127.0.0.1:8954/'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=str(exe),args=['--no-sandbox','--disable-dev-shm-usage','--disable-zygote','--disable-gpu-sandbox','--disable-webgl'],env={**os.environ,'LD_LIBRARY_PATH':str(exe.parent),'XDG_CACHE_HOME':str(exe.parent/'cache')})
  errors=[]
- def page():
+ def page(query=''):
   x=b.new_page(viewport={'width':390,'height':760},is_mobile=True,has_touch=True,color_scheme='dark',device_scale_factor=1)
   x.on('pageerror',lambda e:errors.append(str(e)))
   def route(r):
    if r.request.url.startswith('https://account-fixture.supabase.co/'):return r.fulfill(response=r.fetch(url=r.request.url.replace('https://account-fixture.supabase.co/',url)))
    if r.request.url.startswith(url) or r.request.url.startswith('blob:'):return r.continue_()
    return r.abort()
-  x.route('**/*',route);x.goto(url);x.locator('#modeClassic').click();x.locator('#tab-compete').click()
+  x.route('**/*',route);x.goto(url+query);x.locator('#modeClassic').click();x.locator('#tab-compete').click()
   return x
+ for provider in ['none','google']:
+  q=page('?provider='+provider);q.locator('#ranked').click();q.locator('#rankCode').click();q.locator('#accountDialog').wait_for()
+  assert q.locator('#accountPrivacy').is_visible()
+  assert q.locator('#accountForm').is_hidden()
+  assert q.locator('#accountGoogle').is_visible()==(provider=='google')
+  assert 'privacy.html' in q.locator('#accountPrivacy').get_attribute('href')
+  q.close()
+ print('PASS privacy link before login; Google-only and provider-disabled screens do not display email signup',flush=True)
  a=page();a.locator('#ranked').click();a.locator('#rankSearchDialog').wait_for();assert a.locator('#rankBot').is_visible() and a.locator('#testGate').is_hidden()
  a.locator('#rankBot').click();a.locator('#playing').wait_for();assert 'PUANSIZ' in a.locator('#modeLabel').inner_text()
  a.locator('#home').click();a.locator('#tab-compete').click()

@@ -23,6 +23,6 @@ http.createServer(async(req,res)=>{try{
   return json(res,400,{msg:'not implemented in fixture'});
  }
  let path=resolve(base,'.'+url.pathname);if(!path.startsWith(base+'/')&&path!==base)return json(res,403,{});if(path===base)path=resolve(base,'index.html');let contents=await readFile(path);
- if(path===resolve(base,'index.html'))contents=contents.toString().replace('<meta name="robots"','<meta name="kuzgun-account-api" content="'+origin+'/account-api"><meta name="kuzgun-auth-url" content="https://account-fixture.supabase.co"><meta name="kuzgun-auth-key" content="sb_publishable_fixture_not_real"><meta name="robots"');
+ if(path===resolve(base,'index.html'))contents=contents.toString().replace('<meta name="robots"','<meta name="kuzgun-account-api" content="'+origin+'/account-api"><meta name="kuzgun-auth-url" content="https://account-fixture.supabase.co"><meta name="kuzgun-auth-key" content="sb_publishable_fixture_not_real">' +(url.searchParams.get("provider")==="google"?'<meta name="kuzgun-auth-google" content="enabled">':url.searchParams.get("provider")==="none"?'':'<meta name="kuzgun-auth-email" content="enabled">')+'<meta name="robots"');
  res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream'});res.end(contents);
  }catch(e){res.writeHead(404);res.end('not found')}}).listen(port,'127.0.0.1',()=>console.log('Fixture ready',origin));
