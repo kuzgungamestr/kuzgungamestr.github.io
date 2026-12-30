@@ -1,8 +1,8 @@
 (()=>{'use strict';
  const KEY='kuzgun-kazi-intro-three-v1', $=id=>document.getElementById(id), audio=window.Kazi7Audio;
- let open=false,chosen=null,trigger=null,priorAudio=null,scene=null,raf=0,elapsed=0,last=0,token=0,started=false,resizeHandler=null;
+ let playedInPage=false,open=false,chosen=null,trigger=null,priorAudio=null,scene=null,raf=0,elapsed=0,last=0,token=0,started=false,resizeHandler=null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}},record=()=>{try{localStorage.setItem(KEY,'1')}catch{}};
+ const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}},record=()=>{playedInPage=true;try{localStorage.setItem(KEY,'1')}catch{}};
  const dialog=document.createElement('div');dialog.id='kazi-cinematic';dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Kazı Var: Mahallenin kayıp hatıraları');
  dialog.innerHTML='<div class="kc-shell"><canvas aria-label="Dede ve Kuzgo arasındaki 3D hikâye"></canvas><div class="kc-loading">Mahalleye gidiyoruz…</div><div class="kc-shade"></div><div class="kc-controls"><button id="kc-sound" type="button">Sesi aç</button><button id="kc-skip" type="button">Atla</button></div></div>';
  document.body.append(dialog);
@@ -17,7 +17,7 @@
  $('app').inert=true;dialog.hidden=false;loading.hidden=false;document.body.classList.add('kc-open');syncMute();music.currentTime=0;if(!music.muted)music.play().catch(()=>{});skip.focus();
  try{let mod=await import('./three/scene.js');if(!open||id!==token)return;if(!canvas.getContext('webgl2')){finish();return}scene=mod.createScene(canvas);scene.render(0);loading.hidden=true;started=true;resizeHandler=()=>{if(scene)scene.resize()};window.addEventListener('resize',resizeHandler);raf=requestAnimationFrame(tick)}catch(err){console.warn('3D intro unavailable; starting game',err);if(open&&id===token)finish()}
  }
- for(const id of ['arcade','daily','practice','duel']){const b=$(id);if(!b)continue;const action=b.onclick;b.onclick=function(e){if(open)return;if((seen()&&!new URLSearchParams(location.search).has('intro'))||reduced.matches||/devam et|meydan okumaya/i.test(b.textContent)||new URLSearchParams(location.search).has('seed'))return action?.call(b,e);start(b,action)}}
+ for(const id of ['arcade','daily','practice','duel']){const b=$(id);if(!b)continue;const action=b.onclick;b.onclick=function(e){if(open)return;const params=new URLSearchParams(location.search),force=params.has('intro');if(reduced.matches||params.has('seed'))return action?.call(b,e);if(!force&&(id==='arcade'?playedInPage:(seen()||/devam et|meydan okumaya/i.test(b.textContent))))return action?.call(b,e);start(b,action)}}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();finish()});skip.onclick=finish;mute.onclick=()=>{music.muted=!music.muted;if(!music.muted)music.play().catch(()=>{});else music.pause();label()};
  document.addEventListener('visibilitychange',()=>{if(!open)return;cancelAnimationFrame(raf);last=0;if(document.hidden)music.pause();else if(started){if(!music.muted)music.play().catch(()=>{});raf=requestAnimationFrame(tick)}});
  document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===mute?skip:mute).focus()}},true);
