@@ -1,0 +1,87 @@
+/* Ankara derbisi: forma şeritleri ve saha panosu */
+:root{color-scheme:dark}
+#actions #solo,.row button,#content .route{line-height:1.05}
+#actions #solo{padding:5px 12px;position:relative;overflow:hidden}
+#solo:before,#solo:after{content:"";position:absolute;width:6px;height:140%;background:#ae570e33;transform:skewX(-20deg);left:8%;box-shadow:10px 0 #ae570e33}
+#solo:after{left:88%}
+#actions button:not(#rival) span small,#content .route small{display:block;font:600 13px/1.2 Rubik,sans-serif;margin-top:3px;color:inherit}
+#actions .row button{font-size:17px;padding:5px 2px}
+#actions .row button span small{font-size:12px;color:#fff}
+#actions #duo{background:#194d91}
+#actions #cup{background:#603a85}
+#actions #online{background:#08645c}
+#actions #rival strong{font:600 14px Rubik;color:#a8dcff}
+#actions nav{background:#101b35dc;border-radius:14px;padding:0 5px}
+#actions nav a,#actions nav button{font:500 13px Rubik}
+#actions #rival{padding:3px 10px}
+#box h2{margin:4px 29px 18px;line-height:1.1}
+#box .route{min-height:68px;display:block;font-size:21px;text-align:left;padding:9px 16px;position:relative}
+#box .route:after{content:'›';position:absolute;right:14px;top:12px;font-size:30px}
+#box .route small{max-width:90%}
+#box label[for=ticket]{display:block;text-align:left;margin:16px 0 4px;font:500 14px Rubik}
+#ticket{margin-bottom:5px}
+#box[data-panel=online] p:last-child{font-size:13px;color:#cbddf9}
+#box .result{background:#0b1834;border-radius:15px;padding:8px 0}
+.breakdown{margin:14px auto 18px;width:90%}
+.breakdown div{display:flex;justify-content:space-between;font-size:15px}
+.breakdown i{display:block;background:linear-gradient(90deg,#5bb7ff var(--share),#ff7181 var(--share));height:5px;border-radius:6px;margin:4px 0 9px}
+#board #clock{font-variant-numeric:tabular-nums}
+#game #keys,.hotkeys{background:#101b36f5;color:#fffbef;border-radius:12px;padding:10px 18px;font:600 15px Rubik}
+.hotkeys{display:none}
+#tayfa .strip strong{white-space:nowrap}
+#tayfa .strip>div{min-width:0}
+#tayfa .strip b{min-width:0}
+#tayfa .strip button{min-width:44px;min-height:44px}
+#tayfa input{user-select:text;-webkit-user-select:text}
+@media(pointer:fine) and (min-width:951px){
+ #tayfa .hotkeys{display:block;pointer-events:none;bottom:50%;position:absolute;left:50%;translate:-50% 50%;font-size:13px;white-space:nowrap}
+}
+@media(max-width:480px),(max-height:570px){
+ #actions .row button{font-size:15px;min-height:48px}
+ #actions #solo{font-size:21px}
+ #actions #rival strong{font-size:12px}
+ #actions #rival img{width:30px;height:30px}
+ #actions nav{gap:0 6px}
+ #actions nav a,#actions nav button,#actions nav #hrafelSessionSettings{font-size:12px!important}
+ #actions nav #hrafelSessionSettings{padding:0 1px}
+ #box{padding:16px}
+ #box h2{font-size:21px;min-height:33px}
+ #box .row button{font-size:14px}
+ #box .result img{width:53px}
+ #box .result{gap:10px}
+ #box .result strong{font-size:30px}
+}
+@media(max-width:365px),(max-height:570px) and (orientation:landscape){
+ #actions{width:95%;gap:8px}
+ #actions nav{column-gap:3px}
+ #actions #rival{gap:4px}
+ #actions #rival small{margin-left:5px}
+ #actions #solo{font-size:18px}
+ #actions #rival strong{font-size:11px}
+ #actions .row button{font-size:14px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #intro h1{font-size:8.2dvh}
+ #actions #solo{min-height:44px;font-size:16px}
+ #actions nav{flex-wrap:nowrap}
+ #actions nav a,#actions nav button,#actions nav #hrafelSessionSettings{font-size:11px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #hero{animation:kickoff 4s ease-in-out infinite alternate}
+ @keyframes kickoff{to{translate:0 -5px}}
+}
+#actions nav{column-gap:10px}
+#actions #rival small{display:inline-block}
+#actions #rival span{min-width:0}
+#actions #rival strong{white-space:nowrap}
+#actions nav #hrafelSessionSettings{border-color:transparent}
+@media(max-width:370px),(max-height:570px) and (orientation:landscape){
+ #actions nav{column-gap:3px}
+ #actions nav a,#actions nav button,#actions nav #hrafelSessionSettings{font-size:11.5px!important}
+ #actions nav a[lang]{min-width:44px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #actions nav{flex-wrap:nowrap}
+ #actions nav a,#actions nav button{white-space:nowrap}
+ #actions nav #hrafelSessionSettings{width:88px!important;min-width:44px;white-space:normal}
+}
