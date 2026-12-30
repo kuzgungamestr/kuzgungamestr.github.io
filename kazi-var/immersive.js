@@ -18,19 +18,22 @@
   // This executes synchronously from the start-button click, before the intro's async import.
   try{let p=fn.call(root);Promise.resolve(p).then(()=>{pending=false;if(current()===root){owned=true;if(!enabled||n!==request)exitNative()}}).catch(()=>{pending=false})}catch{pending=false}
  }
- function changed(){if(current()===root&&pending){owned=true;return}if(!current()&&owned){owned=false;if(enabled)style(false)}}
+ function changed(){if(current()===root&&pending){owned=true;return}if(!current()&&owned){owned=false}}
  document.addEventListener('fullscreenchange',changed);document.addEventListener('webkitfullscreenchange',changed);
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('button');if(!b||b.disabled)return;
   if(b===toggle){e.preventDefault();e.stopImmediatePropagation();if(enabled||owned)leave();else enter();return}
   if(starts.has(b.id)){enter();return}
  },true);
- const observe=new MutationObserver(()=>{const v=body.dataset.view;if(v==='play'){if(enabled)played=true}else if(v==='menu'&&played&&!intro())leave()});
+ const details=document.getElementById('kazi-details');
+ function setDetails(open){body.dataset.playDetails=open?'open':'closed';if(details)details.setAttribute('aria-expanded',String(open))}
+ if(details)details.addEventListener('click',()=>setDetails(body.dataset.playDetails!=='open'));
+ const observe=new MutationObserver(()=>{const v=body.dataset.view;if(details)details.hidden=v!=='play';setDetails(false);if(v==='play'){if(!enabled)style(true);played=true}else if(v==='menu'&&played&&!intro())leave()});
  observe.observe(body,{attributes:true,attributeFilter:['data-view']});
  // Actual browser controls remain the exit authority. CSS fallback is always reversible.
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&enabled&&!intro()&&!current()&&body.dataset.view==='play'&&document.getElementById('pause')?.hidden){leave()}});
  const field=document.querySelector('.stage');
- function horizon(){if(!field||!enabled)return;const r=field.getBoundingClientRect();if(!r.width||!r.height)return;const aspect=r.width/r.height;const vertical=Math.max(6.32,8.75/aspect);const surface=Math.max(.24,Math.min(.43,.5-3.19/(2*vertical)));field.style.setProperty('--kazi-surface',(surface*100).toFixed(2)+'%');field.style.setProperty('--kazi-soil-size',((1-surface)/.75*100).toFixed(2)+'%')}
+ function horizon(){if(!field||body.dataset.view!=='play')return;const r=field.getBoundingClientRect();if(!r.width||!r.height)return;const aspect=r.width/r.height;const vertical=Math.max(6.32,8.75/aspect);const surface=Math.max(.24,Math.min(.43,.5-3.19/(2*vertical)));field.style.setProperty('--kazi-surface',(surface*100).toFixed(2)+'%');field.style.setProperty('--kazi-soil-size',((1-surface)/.75*100).toFixed(2)+'%')}
  if(field&&typeof ResizeObserver==='function')new ResizeObserver(horizon).observe(field);window.addEventListener('resize',horizon);
- style(false);
+ style(false);if(details)details.hidden=body.dataset.view!=='play';setDetails(false);
 })();
