@@ -17,3 +17,14 @@ body[data-view=menu] .stage #world,body[data-view=menu] .stage #dede,body[data-v
 .kc-controls{z-index:2;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
 
 .kc-shade{background:linear-gradient(transparent 78%,#11132e88),linear-gradient(rgba(22,19,42,var(--cut,0)),rgba(22,19,42,var(--cut,0)))}
+
+/* Story text is tied to the actual shots, not a different menu or loading screen. */
+.kc-caption[hidden],#kc-skip[hidden],#kc-play[hidden]{display:none!important}
+.kc-caption{position:absolute;z-index:2;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 28px));transform:translateX(-50%);text-align:center;pointer-events:none;padding:0 6px}
+.kc-caption-text{display:inline-block;max-width:100%;background:#17152ce8;padding:10px 14px;border-radius:9px;color:#fff9e9;font:600 clamp(16px,2.35vw,23px)/1.35 Rubik,sans-serif;text-shadow:0 1px 1px #000}
+#kc-play{background:#ffd23f;color:#1b1846;min-width:126px}
+.kc-ended .kc-caption-text{background:#16142ef2;border:1px solid #c5a45c;color:#fff2cc}
+.kc-fallback .kc-shell{background:#1b1846 url('sanat/mahalle.webp') center top/cover no-repeat}
+.kc-fallback canvas{visibility:hidden}
+.kc-fallback .kc-shade{background:linear-gradient(0deg,#15132deb,transparent 80%)}
+@media(orientation:landscape) and (max-height:560px){.kc-caption{bottom:calc(62px + env(safe-area-inset-bottom));width:min(580px,calc(100% - 150px))}.kc-caption-text{font-size:16px;padding:7px 10px}}
