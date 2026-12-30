@@ -1,0 +1,24 @@
+(()=>{'use strict';
+ const KEY='kuzgun-kazi-intro-three-v1', $=id=>document.getElementById(id), audio=window.Kazi7Audio;
+ let open=false,chosen=null,trigger=null,priorAudio=null,scene=null,raf=0,elapsed=0,last=0,token=0,started=false,resizeHandler=null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}},record=()=>{try{localStorage.setItem(KEY,'1')}catch{}};
+ const dialog=document.createElement('div');dialog.id='kazi-cinematic';dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Kazı Var: Mahallenin kayıp hatıraları');
+ dialog.innerHTML='<div class="kc-shell"><canvas aria-label="Dede ve Kuzgo arasındaki 3D hikâye"></canvas><div class="kc-loading">Mahalleye gidiyoruz…</div><div class="kc-shade"></div><div class="kc-controls"><button id="kc-sound" type="button">Sesi aç</button><button id="kc-skip" type="button">Atla</button></div></div>';
+ document.body.append(dialog);
+ const canvas=dialog.querySelector('canvas'),loading=dialog.querySelector('.kc-loading'),mute=$('kc-sound'),skip=$('kc-skip'),music=new Audio('sanat/v7/mahalle-ritmi.mp3');
+ music.preload='none';music.volume=.34;
+ function syncMute(){music.muted=window.Ses?.acik===false||audio?.metrics?.().musicEnabled===false;label()}
+ function label(){mute.textContent=music.muted?'Sesi aç':'Sesi kapat';mute.setAttribute('aria-pressed',String(!music.muted))}
+ function finish(){if(!open)return;open=false;token++;cancelAnimationFrame(raf);music.pause();try{scene?.dispose()}catch{};scene=null;dialog.hidden=true;$('app').inert=false;document.body.classList.remove('kc-open');if(resizeHandler)window.removeEventListener('resize',resizeHandler);record();if(audio&&priorAudio)audio.view=priorAudio;priorAudio?.call(audio,'menu',false);const cb=chosen;chosen=null;const b=trigger;trigger=null;cb?.call(b);b?.blur();}
+ function tick(now){if(!open||document.hidden)return; if(last)elapsed+=Math.min((now-last)/1000,1); last=now; try{scene.render(elapsed);dialog.dataset.time=elapsed.toFixed(2);const cut=Math.max(...[3.75,8.95,14.4].map(t=>Math.max(0,1-Math.abs(elapsed-t)/.18)));dialog.querySelector('.kc-shade').style.setProperty('--cut',cut.toFixed(3))}catch{finish();return} if(elapsed>=14.4){finish();return}raf=requestAnimationFrame(tick)}
+ async function start(btn,cb){if(open)return;open=true;let id=++token;chosen=cb;trigger=btn;elapsed=0;last=0;started=false;
+ if(audio?.view){priorAudio=audio.view;priorAudio.call(audio,'menu',true);audio.view=(screen,paused)=>priorAudio.call(audio,screen,open||paused)}
+ $('app').inert=true;dialog.hidden=false;loading.hidden=false;document.body.classList.add('kc-open');syncMute();music.currentTime=0;if(!music.muted)music.play().catch(()=>{});skip.focus();
+ try{let mod=await import('./three/scene.js');if(!open||id!==token)return;if(!canvas.getContext('webgl2')){finish();return}scene=mod.createScene(canvas);scene.render(0);loading.hidden=true;started=true;resizeHandler=()=>{if(scene)scene.resize()};window.addEventListener('resize',resizeHandler);raf=requestAnimationFrame(tick)}catch(err){console.warn('3D intro unavailable; starting game',err);if(open&&id===token)finish()}
+ }
+ for(const id of ['arcade','daily','practice','duel']){const b=$(id);if(!b)continue;const action=b.onclick;b.onclick=function(e){if(open)return;if((seen()&&!new URLSearchParams(location.search).has('intro'))||reduced.matches||/devam et|meydan okumaya/i.test(b.textContent)||new URLSearchParams(location.search).has('seed'))return action?.call(b,e);start(b,action)}}
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();finish()});skip.onclick=finish;mute.onclick=()=>{music.muted=!music.muted;if(!music.muted)music.play().catch(()=>{});else music.pause();label()};
+ document.addEventListener('visibilitychange',()=>{if(!open)return;cancelAnimationFrame(raf);last=0;if(document.hidden)music.pause();else if(started){if(!music.muted)music.play().catch(()=>{});raf=requestAnimationFrame(tick)}});
+ document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===mute?skip:mute).focus()}},true);
+})();

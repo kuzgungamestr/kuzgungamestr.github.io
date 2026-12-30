@@ -1,0 +1,19 @@
+#kazi-cinematic[hidden],#kc-play[hidden]{display:none!important}
+#kazi-cinematic{color-scheme:dark;position:fixed;inset:0;z-index:99999;background:#1b1846;display:grid;place-items:center;color:#fff;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.kc-shell{height:100%;max-height:100dvh;max-width:100vw;position:relative;width:min(100vw,75dvh);display:grid;place-items:center;background:#1b1846}
+.kc-shell video{width:100%;height:100%;display:block;object-fit:contain;max-height:100dvh}
+.kc-controls{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between}
+.kc-controls button{font:600 15px Rubik,system-ui,sans-serif;min-height:44px;min-width:68px;border:0;border-radius:12px;background:#1b1846;padding:10px 14px;color:white;outline-offset:3px;box-shadow:0 1px 8px #0005}
+#kc-skip{background:#ffd23f;color:#1b1846}
+body.kc-open{overflow:hidden}
+/* Menüde hareketli kazı önizlemesi değil, hikâye sahnesi. Asıl kanca ve hedefler oyun başlayınca görünür. */
+body[data-view=menu] .stage{background:#1b1846 url('sanat/mahalle.webp') center 40%/cover no-repeat}
+body[data-view=menu] .stage #world,body[data-view=menu] .stage #dede,body[data-view=menu] .stage #kazifx,body[data-view=menu] .stage .stage-bottom,body[data-view=menu] .stage .camera-controls,body[data-view=menu] .stage #object-label,body[data-view=menu] .stage #catch-pop{visibility:hidden;pointer-events:none}
+.kc-shell{width:100%;max-width:100%;height:100%;overflow:hidden}
+.kc-shell canvas{display:block;width:100%;height:100%;touch-action:none}
+.kc-loading{position:absolute;inset:0;display:grid;place-items:center;background:#1b1846;font:600 18px Rubik,sans-serif}
+.kc-loading[hidden]{display:none}
+.kc-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 78%,#11132e88)}
+.kc-controls{z-index:2;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
+
+.kc-shade{background:linear-gradient(transparent 78%,#11132e88),linear-gradient(rgba(22,19,42,var(--cut,0)),rgba(22,19,42,var(--cut,0)))}
