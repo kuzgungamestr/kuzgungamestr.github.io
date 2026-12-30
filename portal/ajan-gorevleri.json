@@ -280,6 +280,16 @@
       "guncel": "2026-12-30T22:56:06Z",
       "not": "Batuhan onayladı. İlk iki durakta Kuzgo yardım eder, fren uyarısı yeni oyuncuya erken gelir, 3,7 MB radyo yedeği açılışı bekletmez, müzik açık başlar. Motor ve çizim değişmedi.",
       "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
+    },
+    {
+      "id": "kg-kapaklar-v3",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Oyun kapakları yenilendi",
+      "durum": "test",
+      "guncel": "2026-12-31T02:35:17+03:00",
+      "not": "21 kapak ve 20 paylaşım resmi oyunların kendi çizimlerinden yeniden yapıldı. Yayın onayı alındı.",
+      "sonraki": "Canlı kontrol."
     }
   ]
 }

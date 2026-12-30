@@ -626,3 +626,11 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Yeni oyuncunun menüsünde Garaj, Mamak ve Sürüş dersi düğmeleri ilk iki duraktan sonra görünür.
 - `yedek.js` açılıştan 20 saniye sonra gelir, o gelene dek `radyo/*.mp3` çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
 - `portal/tests/qa-play.cjs` Dolmuş senaryosu artık ilk yolcunun 30 saniyeden önce bindiğini ve ders yazısının başka kutuya binmediğini de sınar. Fiziksel iPhone'da denenmedi.
+
+
+## 31 Aralık 2026 · Kapaklar V3 (Claude)
+- Batuhan'ın isteği ve yayın onayıyla. Kapak yolu `/kapaklar/v3/<oyun-klasoru>.webp` (840×600), paylaşım resmi `/kapaklar/v3/paylasim/<oyun-klasoru>.jpg` (1200×630).
+- Kural: kapak oyunun kendi çizim kodundan ve resimlerinden kurulur, oyunda olmayan bir şeyi göstermez. Kuzgo oyunda varsa kapakta da vardır. Telefonda "Online" rozeti kapağın sol üstünü örter, oraya yüz koyma.
+- Oyunun görünüşü değişirse kapağı ve paylaşım resmini yeni ad ile yenile. Eski `kapaklar/v2` geri dönüş için duruyor, sayfalar kullanmıyor.
+- Dolmuş'un oyun dosyalarına ve paylaşım resmine dokunulmadı; öteki oyunlarda yalnız paylaşım etiketleri değişti.
+- Sınama: `portal/tests/kapaklar-v3.cjs`. Gerçek iPhone'da denenmedi.
