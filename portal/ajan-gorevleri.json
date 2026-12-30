@@ -270,6 +270,16 @@
       "guncel": "2026-12-30T22:11:13.622Z",
       "not": "Üç profilde 153/153 kontrol ve 153 görsel karşılaştırma geçti. Ses ve hareket seçili senaryolarda sınandı.",
       "sonraki": "OS içe aktarımı ve fiziksel cihaz kontrolü ayrı."
+    },
+    {
+      "id": "kg-dolmus-ilk-durak-20261231",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Claude",
+      "baslik": "Mahalle Dolmuşu · ilk yarım dakika",
+      "durum": "bitti",
+      "guncel": "2026-12-30T22:56:06Z",
+      "not": "Batuhan onayladı. İlk iki durakta Kuzgo yardım eder, fren uyarısı yeni oyuncuya erken gelir, 3,7 MB radyo yedeği açılışı bekletmez, müzik açık başlar. Motor ve çizim değişmedi.",
+      "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
     }
   ]
 }

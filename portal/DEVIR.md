@@ -617,3 +617,12 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Batuhan 00:56 gerçek PC görüntüsünde fazla canlı çatı ve dağınık odak bildirdi. 3 görsel tur: sakin mahalle paleti, büyük/az ayrıntılı dış bloklar, belirgin aktif/çözülmüş raylar, kompakt istasyon konsolu, 1024 üst çubuk boşluğu. PC 1920×960, 1024×600, mobil 390 görünüm ve tam yerel 900; dört Kelime test paketi ve SEO 0/0. Mobil palet, motor, mevcut kayıtlar/sıralama ve müzik/sesler korundu.
 - Açık kullanıcı onayı 01:02; main 76a21b83d7ad2fca6374467b1523799863b2cf8b 7/7 HTTPS birebir. Gerçek 1920 PC canlı 28 hamle 900 puan, test misafiri silindi, test kayıt 0. Gerçek görüntü kullanıcıya gönderildi. Fener mevcut yapımda kalır.
 - 01:04 Batuhan kesinleştirdi: A’dan Z’ye **Fener ve Poyraz, Kazı Var, Mahalle Dolmuşu, Mahalle Maçı**. Eski Astra görev bölümü, bu dört oyun için yeni açık talimat kapsamıyla değişir; çakışmadan ayrı dal, tek tek yayın kapısı. Bilgi Merdiveni oynanışını değiştirme, yalnız PC uyumu; diğer PC adayları Şehir, Salkım, Tavla, Şekerci. Claude'un diğer oyunlarına dokunma.
+
+
+## 31 Aralık 2026 · Mahalle Dolmuşu, ilk yarım dakika (Claude)
+- Batuhan'ın isteği ve yayın onayıyla. Oyunun sahibi Codex'tir; `surus-motoru.js` ve `sahne.js` değişmedi.
+- Ders: eski yardım sağ şeritte olmayan oyuncuya fren yaptırıyordu (9 saniye gazda 6 km/sa). Yeni `helper()` ilk iki durakta dümene, frene, öndeki araca ve ışığa yardım eder. Duran dolmuşta tek başına "Sağ" düğmesi de yürütür. Ders durağa 56 metre kala başlar.
+- `career` 0 olan yeni oyuncuya fren uyarısı tepki payıyla erken gelir. Yokuş aşağı fren payı herkes için hesaplanır. Uzaktaki kırmızı ışıkta oyuncu artık boşuna durdurulmaz.
+- Yeni oyuncunun menüsünde Garaj, Mamak ve Sürüş dersi düğmeleri ilk iki duraktan sonra görünür.
+- `yedek.js` açılıştan 20 saniye sonra gelir, o gelene dek `radyo/*.mp3` çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
+- `portal/tests/qa-play.cjs` Dolmuş senaryosu artık ilk yolcunun 30 saniyeden önce bindiğini ve ders yazısının başka kutuya binmediğini de sınar. Fiziksel iPhone'da denenmedi.
