@@ -33,13 +33,13 @@ assert.equal(page.description, h.match(/<meta name="description" content="([^"]+
 assert.equal(formats['@id'], page.url + '#formats');
 assert.equal(page.mainEntity['@id'], formats['@id']);
 
-// Pair each visible title with its own links. Preserve query parameters and card order.
+// Pair each format with its new studio, unchanged solo and classic routes; preserve card order.
 const expected = [
-  ['/plaka-oyunu/yayin.html', '/plaka-oyunu/'],
-  ['/sehir-dedektifi/?yayin=1', '/sehir-dedektifi/'],
-  ['/sehir-dedektifi/?tema=lezzet&yayin=1', '/sehir-dedektifi/?tema=lezzet'],
-  ['/bilgi-yarismasi/?yayin=1', '/bilgi-yarismasi/'],
-  ['/kutu-yarismasi/?yayin=1', '/kutu-yarismasi/']
+  ['/yayinci-oyunlari/studio.html?oyun=plaka','/plaka-oyunu/','/plaka-oyunu/yayin.html'],
+  ['/yayinci-oyunlari/studio.html?oyun=miras','/sehir-dedektifi/','/sehir-dedektifi/?yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/?tema=lezzet&yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/?yayin=1'],
+  ['/yayinci-oyunlari/studio.html?oyun=kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1']
 ];
 const section = h.match(/<section id="formats"[^>]*>([\s\S]*?)<\/section>/)[1];
 const articles = [...section.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
@@ -49,7 +49,8 @@ assert.deepEqual(formats.itemListElement, articles.map(([, card], i) => {
   const name = card.match(/<h3>([^<]+)<\/h3>/)[1];
   const launch = card.match(/<a class="launch" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
   const solo = card.match(/<a class="solo" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
-  assert.deepEqual([launch, solo], expected[i], name);
+  const classic = card.match(/<a class="classic" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
+  assert.deepEqual([launch, solo, classic], expected[i], name);
   return { '@type': 'ListItem', position: i + 1, name, url: origin + launch };
 }));
 assert(h.includes('<summary>İlk yayınımda hangi oyunu seçeyim?</summary>'));
