@@ -1,0 +1,20 @@
+// canli siteyi iki gercek tarayiciyla dener
+const {ac,oda,basla,chromium,webkit,O}=require('./ortak.cjs');
+const ok=(ad,s)=>console.log(s?'GECTI':'KALDI',ad);
+const bekle=async(p,f,ms=15000)=>{try{await p.waitForFunction(f,null,{timeout:ms});return true}catch{return false}};
+const adim=async(ad,f)=>{try{await f()}catch(e){console.log('KALDI',ad,String(e.message).slice(0,400))}};
+const gor=()=>window.KsDurum&&!document.getElementById('ks')?.hidden;
+(async()=>{const t=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required']}),w=await webkit.launch();
+const p0=await ac(t,'X');await p0.goto(O+'/online/?k='+Date.now());const s=await p0.evaluate(async()=>{const e=[...document.scripts].find(x=>/sohbet/.test(x.src));return e?[e.src,(await (await fetch(e.src)).text()).match(/const ACIK=.*/)[0]]:null});console.log('surum',JSON.stringify(s));
+const yazi=/yazi:true/.test(s?.[1]),ses=/ses:true/.test(s?.[1]);
+await Promise.all([
+ adim('kutu',async()=>{const a=await ac(t,'A'),b=await ac(t,'B');await oda(a,b,'kutu');ok('cubuk',await bekle(a,gor)&&await bekle(b,gor));
+  await a.click('#ks-soz');await a.waitForTimeout(400);await a.kare('80-canli');ok('yazi '+(yazi?'var':'yok'),/Yazış/.test(await a.textContent('#ks-panel'))===yazi);ok('mikrofon '+(ses?'var':'yok'),await a.locator('#ks-mik').isVisible()===ses);
+  await a.click('text=Selam komşu!');ok('soz',await bekle(b,()=>/Selam/.test(document.querySelector('.ks-soz')?.textContent||'')));await b.kare('81-canli');await b.waitForTimeout(3000);await b.click('#ks-cay');ok('cay',await bekle(a,()=>!!document.getElementById('ks-bardak')));
+  if(yazi){for(const p of [a,b]){await p.click('#ks-soz');await p.click('text=Yazış');await p.click('text=15 ve üstü');await p.click('.ks-ikili .ks-altin')}await a.fill('#ks-yaz input','Canlıdan selam');await a.press('#ks-yaz input','Enter');ok('yazi gitti',await bekle(b,()=>/Canlıdan selam/.test(document.getElementById('ks-liste')?.textContent||'')));await b.kare('82-canli');for(const p of [a,b])await p.click('[aria-label=Kapat]')}
+  if(ses){for(const p of [a,b]){await p.context().grantPermissions(['microphone'],{origin:O});await p.click('#ks-mik');await p.click('.ks-ikili .ks-altin')}ok('ses hatti',await bekle(a,()=>KsDurum().pc==='connected',30000));for(const p of [a,b])await p.click('[aria-label=Kapat]').catch(()=>{});ok('mik kapali basladi',!(await a.evaluate(()=>KsDurum().mik)));await a.click('#ks-mik');ok('karsi duyuyor',await bekle(b,()=>KsDurum().karsiMik));await b.waitForTimeout(800);await b.kare('83-canli')}
+  for(const p of [a,b]){await p.click('#leave').catch(()=>{});await p.context().close()}}),
+ adim('fener',async()=>{const S={en:844,boy:390},a=await ac(t,'A',S),b=await ac(t,'B',S);await oda(a,b,'fener');await basla(a,b);await a.waitForTimeout(2500);ok('fener acildi',!/yüklenemedi/i.test(await a.evaluate(()=>document.body.innerText+(document.querySelector('#game iframe')?.contentDocument?.body?.innerText||''))));await a.kare('84-canli');await a.click('#ks-soz');await a.click('text=Üfle!');ok('fener soz',await bekle(b,()=>/Üfle/.test(document.querySelector('.ks-soz')?.textContent||'')));for(const p of [a,b])await p.context().close()}),
+ adim('yabanci',async()=>{const a=await ac(t,'A'),b=await ac(t,'B');for(const p of [a,b]){await p.goto(O+'/online/?oyun=mangala');await p.fill('#name','Yabanci');await p.click('#match')}ok('yabanci cubuk',await bekle(a,gor,30000));await a.click('#ks-soz');ok('yabancida yazi/mikrofon yok',!/Yazış/.test(await a.textContent('#ks-panel'))&&await a.locator('#ks-mik').isHidden());for(const p of [a,b]){await p.click('#leave').catch(()=>{});await p.context().close()}}),
+ adim('wk',async()=>{const a=await ac(w,'A'),b=await ac(w,'B');await oda(a,b,'tavla');ok('wk',await bekle(a,gor));await bekle(b,gor);await a.click('#ks-soz');await a.click('text=Düşeş gel!');ok('wk soz',await bekle(b,()=>/Düşeş/.test(document.querySelector('.ks-soz')?.textContent||'')));for(const p of [a,b])await p.context().close()})]);
+await t.close();await w.close()})();
