@@ -360,6 +360,36 @@
       "not": "Üç boyut açılmazsa sayfa Yükleniyor yazısında kalıyor (game.js, WebGLRenderer satırı). Kuzgo da oyunda yok. Düzelene kadar listenin sonunda.",
       "sonraki": "Açılamadı mesajı ve ana sayfaya dönüş yolu, sonra Kuzgo için oyunu etkileyen küçük bir iş. Bitince Claude listedeki yerini geri alır.",
       "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
+      "id": "kg-hiz-kazi-20270101",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 60, hedef 90. Ana görüntü 6,2 saniyede geliyor, sayfa açılırken zıplıyor (CLS 0,33). Ses dosyalarına dokunma: efektleri aynı günlerde Claude gerçek kayıtlarla değiştiriyor.",
+      "sonraki": "Açılış resmini küçült ve önce getir (mahalle.webp 322 KB, gorseller.css 316 KB), resim ve sahnelere sabit yer ayır, film ve 3D'yi sonra yükle. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-hiz-mac-20270101",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Codex",
+      "baslik": "Mahalle Maçı · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 78, hedef 90. Ana görüntü 5,9 saniyede geliyor. Sahibi panoda Codex (kg-mac-yenileme), bu iş onun devamı.",
+      "sonraki": "Açılış resmini telefona göre küçült (ankara.webp 527 KB), geri kalan resim ve sesi sonra yükle. Görünüş ve kurallar aynı kalsın. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-satranc-giris-20270101",
+      "oyun": "satranc-aksam-masasi",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Satranç · giriş ekranı",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
+      "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
     }
   ]
 }
