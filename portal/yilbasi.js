@@ -19,7 +19,7 @@ function kar(x,w,y,s=8,h=8){
  const ust=Math.max(1,Math.round((w-h*2)/70)),u=(w+8-h*2)/ust;
  for(let i=0;i<ust;i++)d+=`q${n(u/2)} ${i%2?3:-4} ${n(u)} 0`;
  d+=`q${h+1} 0 ${h} ${h}`;
- for(let i=0;i<adet;i++)d+=`q${n(-b/2)} ${n(s*2*sark[(i+w)%7])} ${n(-b)} 0`;
+ for(let i=0;i<adet;i++)d+=`q${n(-b/2)} ${n(s*2*sark[(i+Math.round(w))%7])} ${n(-b)} 0`;
  d+='z';
  return `<path class="yb-g" transform="translate(0 2.5)" d="${d}"/><path class="yb-k" d="${d}"/>`;
 }
