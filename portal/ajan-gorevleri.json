@@ -17,9 +17,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2026-12-30T21:05:14.671Z",
-      "not": "Sekiz oyunlu ortak lobi, dört koltuklu Okey ve üç iki kişilik masa. Yayın onaylandı.",
-      "sonraki": "Canlı masalar ve mobil ağ gecikmesi."
+      "guncel": "2027-01-01T00:00:00.000Z",
+      "not": "V2 açık odalar ve yeniden bağlantı güncel giriş ve sohbet ile uzlaştırıldı; aday QA bekliyor.",
+      "sonraki": "Sekiz oyun, özel oda gizliliği ve yeniden bağlantı QA; ardından yayın kararı."
     },
     {
       "id": "kg-kapaklar-v3",

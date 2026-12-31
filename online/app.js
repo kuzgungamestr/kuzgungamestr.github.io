@@ -3,21 +3,22 @@
 const $=id=>document.getElementById(id),icons=['🦊','🐺','🐼','🦉','🐯','🐸'];
 const get=k=>{try{return localStorage.getItem('ko1.'+k)}catch{}},set=(k,v)=>{try{localStorage.setItem('ko1.'+k,v)}catch{}};
 let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false;
-const health=$('quality');
-let lastPing=0,average=0,refreshPopulation;
+const health=$('quality'),directory=$('directory'),list=$('rooms');
+let pingStart=0,lastPing=0,average=0,refreshPopulation,listTimer,disconnected=false;
+const directoryVisible=()=>!room&&directory.open&&$('home').dataset.gorunum==='oyun';
 function pong(sent){
  if(sent!==lastPing)return;
- const ms=Math.max(1,Date.now()-sent);lastPing=0;
+ const ms=Math.max(1,performance.now()-pingStart);lastPing=0;
  average=Math.round(average?average*.6+ms*.4:ms);
  health.textContent=(average<100?'İyi':average<220?'Orta':'Gecikmeli')+' · '+average+' ms';
  health.title='Sunucuya gidiş dönüş süresi'
 }
 function ping(){
- if(document.hidden)return;
+ if(document.hidden||!navigator.onLine)return;
  if(!online){health.textContent='';average=0;lastPing=0;return}
- if(lastPing&&Date.now()-lastPing>8000)health.textContent='Yanıt bekleniyor';
- if(lastPing&&Date.now()-lastPing>12000){recover(socket);return}
- if(!lastPing){lastPing=Date.now();send({op:'rtt',at:lastPing})}
+ if(lastPing&&performance.now()-pingStart>4500)health.textContent='Yanıt bekleniyor';
+ if(lastPing&&performance.now()-pingStart>9000){recover(socket);return}
+ if(!lastPing){pingStart=performance.now();lastPing=Date.now();send({op:'rtt',at:lastPing})}
 }
 async function presence(){
  if(document.hidden)return;
@@ -27,7 +28,7 @@ async function presence(){
   Giris.nufus(Math.max(0,active-(online?1:0)))
  }catch{Giris.nufus(null)}
 }
-setInterval(ping,3500);setInterval(presence,15000);presence();
+setInterval(ping,2500);setInterval(presence,15000);presence();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){presence();ping()}});
 const nameOf=p=>icons[p.icon]+' '+p.name;
 const number=v=>v.toLocaleString('tr-TR');
@@ -37,7 +38,7 @@ function action(op,extra={}){send({op,code:room?.code,round:room?.round,rev:room
 function setup(){
  $('icons').innerHTML=icons.map((x,i)=>'<button aria-label="Avatar '+(i+1)+'" data-icon="'+i+'" aria-pressed="'+(icon===i)+'">'+x+'</button>').join('');
  for(const b of document.querySelectorAll('[data-game]'))b.setAttribute('aria-pressed',game===b.dataset.game);
- $('match').textContent=Giris.bul(game);Giris.kur()
+ $('match').textContent=Giris.bul(game);Giris.kur();if(directoryVisible())browse();else if(directory.open)directory.open=false
 }
 $('name').value=get('name')||'Gezgin';
 for(let i=0;i<20;i++)$('level').add(new Option((i+1)+'. oda',i));
@@ -55,6 +56,7 @@ function home(msg){
 readInvite();window.addEventListener("hashchange",readInvite);
 function recover(ws){
  if(!ws||ws!==socket)return;
+ if(!navigator.onLine){online=false;disconnected=true;return}
  socket=null;ws.close();online=false;
  stage?.contentWindow.postMessage({stop:true},location.origin);
  if(room)modal('Yeniden bağlanılıyor…','Odanı geri getiriyoruz.','');
@@ -62,7 +64,9 @@ function recover(ws){
  connect()
 }
 function connect(){
- clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';
+ clearTimeout(retry);online=false;average=0;lastPing=0;health.textContent='';
+ if(!navigator.onLine){disconnected=true;$('status').textContent='İnternet yok';return}
+ disconnected=false;$('status').textContent='Bağlanıyor…';
  const ws=socket=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
  const deadline=setTimeout(()=>recover(ws),12000);
  ws.onopen=()=>{if(socket===ws)send({op:'hello',frames:2,tables:1,token:get('token'),name:$('name').value.trim(),icon})};
@@ -70,7 +74,8 @@ function connect(){
   clearTimeout(deadline);if(socket!==ws)return;
   stage?.contentWindow.postMessage({stop:true},location.origin);
   online=false;$('status').textContent='Bağlantı kesildi';
-  if(e.code===4001||e.code===1008||e.code===4002){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
+  if(e.code===4001||e.code===1008||e.code===4002){disconnected=false;home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
+  if(!navigator.onLine){disconnected=true;$('status').textContent='İnternet yok';return}
   if(!room)say('Bağlanılıyor…');if(room)modal('Yeniden bağlanılıyor…','60 saniye boyunca yerin korunur.','');
   retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
  };
@@ -78,11 +83,12 @@ function connect(){
   if(ws!==socket)return;
   const m=JSON.parse(e.data);
   switch(m.t){
+   case 'directory':rooms(m);break;
    case 'rtt':pong(m.at);break;
    case 'hello':
     clearTimeout(deadline);online=true;delay=500;lastPing=0;ping();presence();clearTimeout(refreshPopulation);refreshPopulation=setTimeout(presence,4800);if($('notice').textContent==='Bağlanılıyor…')say('');set('token',m.token);$('status').textContent='Bağlı';
     if(!m.resume&&room)home('Oda artık açık değil.');
-    if(!m.resume&&pending)send(pending);
+    if(!m.resume&&pending)send(pending);else if(!m.resume&&directoryVisible())browse();
     pending=null;break;
    case 'profile':
     profile=m;if(room?.phase==='wait')render();$('count').textContent=m.friends.length;
@@ -93,16 +99,46 @@ function connect(){
     break;
    case 'info':
    case 'error':say(m.msg);break;
-   case 'room':if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
+   case 'room':if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;directory.open=false;render();break;
    case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
   }
  }
 }
-function enter(op){
+function title(){return Masa.titles[game]||({kutu:'Kutu Kapışması',fener:'Fener ve Poyraz',mac:'Mahalle Maçı',plaka:'Plaka Kapışması'})[game]}
+function browse(){
+ clearTimeout(listTimer);
+ if(!directoryVisible())return;
+ delete list.dataset.signature;list.textContent=title()+' · Odalar aranıyor…';
+ listTimer=setTimeout(()=>{
+  if(!directoryVisible())return;
+  if(online)send({op:'directory',game});
+  else if(!socket||socket.readyState>1)connect()
+ },150)
+}
+function rooms(m){
+ if(!directoryVisible()||m.game!==game||!Array.isArray(m.rooms))return;
+ const signature=JSON.stringify([game,m.rooms]);if(list.dataset.signature===signature)return;list.dataset.signature=signature;
+ const size=game==='okey'?4:2;
+ const children=m.rooms.map((x,j)=>{
+  const b=document.createElement('button');b.type='button';
+  b.textContent=title()+' · '+(j+1)+'. oda · '+x.used+'/'+size+' · Katıl';
+  b.onclick=()=>enter('match',x.id);
+  return b
+ });
+ if(children.length)list.replaceChildren(...children);
+ else list.textContent=title()+' için açık oda yok. Rakip bul ile ilk odayı sen aç.'
+}
+directory.ontoggle=()=>{
+ if(directoryVisible())browse();
+ else{clearTimeout(listTimer);if(online&&!room)send({op:'directory',game:null})}
+};
+$('refreshRooms').onclick=browse;
+new MutationObserver(()=>{if(!directoryVisible()&&directory.open)directory.open=false}).observe($('home'),{attributes:true,attributeFilter:['data-gorunum']});
+function enter(op,target){
  let name=$('name').value.trim();
  if(!/^[\p{L}\p{N} _-]{2,16}$/u.test(name))return say('Takma ad için 2–16 harf veya rakam kullan.');
  set('name',name);set('icon',icon);say('');
- pending={op,game,level:+$('level').value,code:$('code').value};
+ pending={op,game,target,public:op==='match',level:+$('level').value,code:$('code').value};
  if(online&&profile?.name===name&&profile.icon===icon){send(pending);pending=null}
  else{socket?.close();connect()}
 }
@@ -223,6 +259,16 @@ window.onmessage=e=>{
 };
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&room&&['mac','fener'].includes(room.game)&&room.phase==='play')action('pause',{value:true})
+});
+window.addEventListener('offline',()=>{
+ if(!room&&!online&&!pending&&!directoryVisible())return;
+ disconnected=true;online=false;clearTimeout(retry);
+ $('status').textContent='İnternet yok';health.textContent='';
+ stage?.contentWindow.postMessage({stop:true},location.origin);
+ if(room)modal('Bağlantı kesildi','Ağ geri geldiğinde odana dönmeyi deneyeceğiz.','')
+});
+window.addEventListener('online',()=>{
+ if(disconnected){disconnected=false;if(socket)recover(socket);else connect()}else if(online)ping()
 });
 if(get('token'))connect();
 })();

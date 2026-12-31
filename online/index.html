@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17123a"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="/portal/home-fonts.css?v=1"><link rel="stylesheet" href="./style.css?v=5"><link rel="stylesheet" href="./masa.css?v=1"><link rel="stylesheet" href="./giris.css?v=3"></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17123a"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="/portal/home-fonts.css?v=1"><link rel="stylesheet" href="./style.css?v=7"><link rel="stylesheet" href="./masa.css?v=1"><link rel="stylesheet" href="./giris.css?v=3"></head>
 <body><main>
 <header><a href="/" aria-label="Kuzgun Oyun ana sayfa"><img src="/portal/brand/kuzgo-yuz.svg" alt="" width="44" height="44"></a><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
 <div id="health"><small id="population"></small><small id="quality"></small></div>
@@ -21,6 +21,7 @@
 <div class="kapiIs">
 <label id="levelBox" hidden>Başlangıç odası <select id="level"></select></label>
 <div id="yollar"><button class="yol ana" id="create" aria-label="Arkadaşınla oyna, oda kur"><b>Arkadaşınla oyna</b><small>Oda açılır, kodu gönderirsin</small></button><button class="yol" id="matchKutu" type="button"><b id="match">Rakip bul</b><small id="matchAlt">Sıradaki oyuncuyla eşleşirsin</small></button><a class="yol" id="yalniz" href="/"><b></b><small></small></a></div>
+<details id="directory"><summary>Açık odalar</summary><small>Yalnız herkese açık eşleşme odaları listelenir. Arkadaş odaları gizlidir.</small><div id="rooms" aria-live="polite"></div><button type="button" id="refreshRooms">Yenile</button></details>
 <form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required><button>Koda katıl</button></form>
 <details id="kimlik"><summary><span id="kimlikOzet"></span><i>Adını değiştir</i></summary><label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin"><div id="icons" class="row"></div></details>
 <details id="dostlar"><summary>Arkadaşlarım <span id="count"></span></summary><div id="friends"></div></details>
@@ -30,4 +31,4 @@
 </section>
 <section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
 <div id="game"></div><div id="overlay" class="panel" hidden></div></section>
-</main><script src="./masa.js?v=1"></script><script src="./giris.js?v=2"></script><script src="./app.js?v=7"></script></body></html>
+</main><script src="./masa.js?v=1"></script><script src="./giris.js?v=2"></script><script src="./app.js?v=9"></script></body></html>
