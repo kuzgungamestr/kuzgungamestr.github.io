@@ -1,0 +1,6 @@
+kutu2 js ["son",[8400,15500,22500,35500,48500,51000],[["az",10000,true],["az",25000,true],["az",40000,true],["az",60000,true],["az",100000,true],["cok",100000,false]]]
+kutu1 js ["son",[8400,15500,22500,35500,48500,51000],[["az",10000,true],["az",25000,true],["az",40000,true],["az",60000,true],["az",100000,true],["cok",100000,false]]]
+kutu2 js 0
+kutu1 js 0
+kutu1 kare 691 sn 23.0 gecen 189 [[0,"karar"],[4,"sozbas"],[4.4,"sozler"],[10.4,"tamam"],[10.8,"dusun"],[14.2,"sec"],[14.4,"acilis"],[19.03,"bitis"]] 
+kutu2 kare 733 sn 24.4 gecen 198 [[0,"karar"],[4,"sozbas"],[4.4,"sozler"],[10.4,"isaret"],[11.8,"tamam"],[12.2,"dusun"],[15.6,"sec"],[15.8,"acilis"],[20.43,"bitis"]] 
