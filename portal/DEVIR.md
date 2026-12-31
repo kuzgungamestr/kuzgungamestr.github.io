@@ -29,6 +29,18 @@
 
 ---
 
+# 1 Ocak 2027: Sokak yeniden çizildi (Claude, Batuhan'ın isteği)
+- Sokağın çizimi artık elle değiştirilmez. `portal/tools/sokak/uret.py` iki ana sayfadaki sokağı birden yazar (`python3 portal/tools/sokak/uret.py`). Eski çizimi aynen kalan yedi dükkân `parca.json` içinde.
+- Ölçü 4190x660 (y 20'den başlar). Dükkân tabanı 498, üst şerit otobüsün, alt şerit Şerit Kaçışı'nın. Genişlik değişirse `home.css` içindeki `.avenue`, `.layer06` ve `#shuttle` oranları da değişir.
+- Her dükkânda görünmez bir `.alan` var, bütün dükkân dokunulur. Dükkân kimlikleri (`yer-…`), adresler ve okunan adlar aynı.
+- Yeni oyun eklenince: `uret.py` içine çizimi, `portal/yilbasi.js` içine çatı karı eklenir. Tabelaların karı kendiliğinden yerleşir.
+
+# 1 Ocak 2027: Yılbaşı süsü (Claude, Batuhan'ın isteği)
+- Tek dosya: `portal/yilbasi.js`, iki ana sayfada `home.js`ten önce. Tarih, yıl ve aç/kapa ayarı dosyanın başındaki `AYAR` satırında. Şimdi 7 Ocak gecesine kadar açık; seneye yalnız o satır değişir.
+- Deneme: `?yilbasi=1` tarihe bakmadan açar, `?yilbasi=0` kapatır.
+- Kar örtüleri dükkânların `yer-…` kimliklerine ve sahnenin 4190x660 ölçüsüne göre yerleşir. Sokakta bir tabela veya çatı yer değiştirirse `DUKKAN` listesindeki sayılar da değişmeli.
+- Sokak baştan açılır, yer aynı sekmede `sessionStorage` içindeki `kg.street.at` ile hatırlanır.
+
 # 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
 
 - Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).
