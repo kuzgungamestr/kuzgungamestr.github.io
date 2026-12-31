@@ -1,5 +1,17 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## "Mahallede oyun var" sokağı yeniden çizildi (1 Ocak 2027)
+- Dükkânların çoğu oyunların bugünkü haline göre yeniden çizildi: Kelime Rotası kırmızı tramvay, Bilgi Merdiveni deniz feneri, Kutu Kapışması perdeli sahne, Şehir Dedektifi haritalı büro, Mahalle Dolmuşu durak ve yeni otobüs, Şerit Kaçışı sarı araba oldu. Kahve masasındaki dört oyunun kendi resmi var.
+- Tabelalar telefonda büyüdü. Dükkânın her yerine dokununca oyunu açılıyor.
+- Otobüs artık üst şeritte gidiyor, başka tabelanın üstünden geçmiyor.
+- Bölge düğmeleri doğru yere götürüyor ve bulunduğun bölgeyi gösteriyor. Telefonda ilk ekranda sokağın devam ettiğini gösteren bir ok var.
+
+## Mahalleye yılbaşı geldi (1 Ocak 2027)
+- Sokağa kar yağıyor; çatılar, tabelalar ve kaldırım karlı. Dükkânların arasında renkli ampuller, girişte "Mutlu yıllar 2027" afişi, kardan adam ve süslü bir ağaç var. Kuzgo bere ve atkı takıyor.
+- Süs yalnız ana sayfalarda (Türkçe ve İngilizce), oyunların içine girmiyor. 7 Ocak gecesi kendiliğinden kalkıyor.
+- "Hareketi durdur" ve telefonun "hareketi azalt" ayarı karı ve ışıkları da durduruyor.
+- Sokak artık baştan açılıyor. Oyundan geri dönünce kaldığı yerde duruyor.
+
 ## Önizle artık oyunun içinden (31 Aralık 2026)
 - 23 oyunun hepsinde Önizle, oyunun kendi ekranından yakın çekilmiş birkaç saniyelik sessiz film oynatıyor. Eski temsili çizimler kalktı.
 - Düğme "Tüm oyunlar" kartlarına da geldi. Kartın geri kalanına dokununca oyun eskisi gibi açılıyor.
