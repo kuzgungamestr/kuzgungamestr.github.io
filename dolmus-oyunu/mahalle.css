@@ -132,3 +132,4 @@ label input{display:block;width:100%;color:#fff;margin:4px 0 10px;box-sizing:bor
 .ders #hint:not(:empty){background:linear-gradient(#ffdc66,#ffbb30);color:var(--ink);font:400 clamp(17px,5vw,22px)/1.25 'Paytone One',sans-serif;padding:10px 18px;box-shadow:0 4px #ad5a1a}
 @media(min-aspect-ratio:6/5){.ders #hint:not(:empty){position:absolute;top:96px;left:50%;transform:translateX(-50%);margin:0;max-width:44vw}}
 @media(max-height:530px){.ders #hint:not(:empty){top:74px;font-size:16px;padding:7px 14px}}
+@media(pointer:coarse){.tus{display:none}}
