@@ -8,17 +8,24 @@ for(const d of fs.readdirSync(K,{withFileTypes:true}))if(d.isDirectory()&&!d.nam
 for(const d of fs.readdirSync(path.join(K,"en"),{withFileTypes:true}))if(d.isDirectory()&&fs.existsSync(path.join(K,"en",d.name,"index.html")))sayfa.push("en/"+d.name+"/index.html");
 function calistir(host,yol,asil,search=''){const ek=[],w={};vm.runInNewContext(kod,{window:w,URL,location:{hostname:host,pathname:yol,search},document:{title:'baslik',querySelector:()=>asil?{href:asil}:null,createElement:()=>({dataset:{}}),head:{append:x=>{if(String(x.src).startsWith("/portal/imza.js"))imza++;else ek.push(x)}}}});return{ek,g:w.goatcounter}}
 let imza=0;const adlar=new Set();
-// Oda ekranları ve harici ağ erişimi kapalı satranç sayfası ayrı denetlenir.
+// Oda ekranları ayrı denetlenir. Satranç sayfası dış ağa yalnız sayaç ve izinli ölçüm için açıktır.
 const rooms=['mangala-oyna/online.html','online/index.html','online/stage.html'];
 const chess='satranc-aksam-masasi/index.html';
-for(const name of [...rooms,chess]){
+const guvenlik=fs.readFileSync(path.join(K,chess),'utf8').match(/Content-Security-Policy" content="([^"]+)"/)[1];
+assert(guvenlik.includes("default-src 'none'"));
+assert.deepStrictEqual([...new Set(guvenlik.match(/https:\/\/[^\s;]+/g))].sort(),['https://gc.zgo.at','https://kuzgungames.goatcounter.com','https://us.i.posthog.com']);
+// Canonical'ı olmayan ya da klasörü listeye girmeyen sayfalar kendi adresiyle sayılır.
+for(const [name,yol] of [['online/index.html','/online/'],['yayinci-oyunlari/index.html','/yayinci-oyunlari/'],['yayinci-oyunlari/studio.html','/yayinci-oyunlari/studio.html']]){
+ assert.strictEqual(fs.readFileSync(path.join(K,name),'utf8').split('/portal/sayac.js').length-1,1,name);
+ const r=calistir('kuzgungames.com.tr',yol,null);assert.strictEqual(r.g.path,'/kuzgun'+yol);assert.notStrictEqual(r.g.title,'baslik',name);
+}
+imza=0;
+for(const name of rooms.filter(x=>x!=='online/index.html')){
  const html=fs.readFileSync(path.join(K,name),'utf8');
  assert(!/portal\/sayac\.js|gc\.zgo\.at|goatcounter\.com/.test(html),name);
- if(name===chess){
-  assert(html.includes("default-src 'none'")&&html.includes("connect-src 'self' data: blob:")&&html.includes("script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';"),name);
- }else assert(/name="robots" content="noindex"/.test(html),name);
+ assert(/name="robots" content="noindex"/.test(html),name);
 }
-const publicPages=sayfa.filter(name=>!rooms.includes(name)&&name!==chess);
+const publicPages=sayfa.filter(name=>!rooms.includes(name));
 for(const s of publicPages){const h=fs.readFileSync(path.join(K,s),'utf8');
  assert.strictEqual(h.split('/portal/sayac.js').length-1,1,s+': sayac satiri bir kez olmali');
  const c=(h.match(/<link rel="canonical"[^>]*href="([^"]+)"/)||[])[1];assert(c,s+': canonical yok');

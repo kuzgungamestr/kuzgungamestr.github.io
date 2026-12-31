@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {route,GAMES,EN,makeSession,payload,endpoint}=require('../game-session-metrics');
-assert.equal(GAMES.size,20);assert.equal(EN.size,4);
+assert.equal(GAMES.size,22);assert.equal(EN.size,4);
 const fakeToken='phc_'+ 'x'.repeat(32),config={enabled:true,token:fakeToken,host:'https://us.i.posthog.com'};
 assert.equal(endpoint(config),'https://us.i.posthog.com/capture/');assert.equal(endpoint({...config,host:'https://example.com'}),null);
 assert.equal(endpoint({...config,enabled:false}),null);assert.equal(endpoint({...config,token:'phx_no'}),null);
@@ -49,7 +49,7 @@ for(const page of expected){
  // Source assertions: the actual game scripts supply approved state, never user data.
  assert(!code.includes("HrafelGameSession?.watch(()=>({phase:undefined"),page);
 }
-assert.equal(expected.length,24);
+assert.equal(expected.length,26);
 const src=fs.readFileSync('portal/game-session-metrics.js','utf8');
 let requests=0;
 const noDomain={document:{},location:{pathname:'/cati-kuryesi/',hostname:'localhost',protocol:'https:'},fetch:()=>requests++};
@@ -60,7 +60,7 @@ for(const page of [...expected,'refleks-testi','en/refleks-testi']){
  const calls=[];const w={};vm.runInNewContext(stats,{window:w,URL,location:{hostname:'kuzgungames.com.tr',pathname:'/'+page+'/',search:'?hrafel_qa=1'},document:{title:'test',querySelector:()=>null,createElement:()=>({dataset:{}}),head:{append:x=>calls.push(x)}}});
  assert.equal(w.goatcounter,undefined,page);assert(calls.every(x=>!String(x.src).includes('gc.zgo.at')));
 }
-console.log('PASS 20 new game IDs, 24 localized pages, 26 total QA routes, no-consent/host/config, active time, checkpoint, pause, hidden, terminal/restart/abrupt exit, revocation and payload separation');
+console.log('PASS 22 game IDs, 26 localized pages, 28 total QA routes, no-consent/host/config, active time, checkpoint, pause, hidden, terminal/restart/abrupt exit, revocation and payload separation');
 // Runs the real page script with a stand-in for the shared consent line; no external requests.
 function mockBrowser(page,{qa=false,yes=false,privacy=false,line=true}={}){
  const requests=[],timers=[],winListeners={},ticks=[];let ct=0,options=null;
@@ -87,6 +87,23 @@ const again=mockBrowser('/dolmus-oyunu/',{yes:true});again.step(play);assert.equ
 const qa=mockBrowser('/en/cati-kuryesi/',{qa:true});assert.equal(qa.options.qa,true);assert.equal(qa.options.language,'en');qa.options.change(true);qa.step(play);qa.step(play);qa.step({phase:'result'});
 assert.deepEqual(qa.requests.map(x=>x.body.event),['kuzgun_game_start','kuzgun_game_complete']);
 assert(qa.requests.every(x=>x.body.properties.environment==='test'&&x.body.properties.language==='en'));
+// Online oda: oyunun kendi adı ve 'online' modu yazılır, oyunu belli olmayan oda hiç yazılmaz.
+const oda=mockBrowser('/online/',{yes:true}),tur=(phase,game)=>({phase,game,mode:'online',active:true,stage:1});
+oda.step(tur('menu'));oda.step(tur('play','baska'));assert.equal(oda.requests.length,0);
+oda.step(tur('play','tavla-oyna'));oda.step(tur('play','tavla-oyna'));oda.step(tur('result','tavla-oyna'));oda.step(tur('play','okey-oyna'));
+assert.deepEqual(oda.requests.map(x=>[x.body.event,x.body.properties.game_id,x.body.properties.game_mode]),[['kuzgun_game_start','tavla-oyna','online'],['kuzgun_game_complete','tavla-oyna','online'],['kuzgun_game_start','okey-oyna','online']]);
+const {EKRAN,ONLINE}=require('../olcum-ekran');
+for(const g of Object.values(ONLINE))assert(GAMES.has(g),g);
+const sahte=(parca,data={},acik=false)=>({body:{dataset:data},getElementById:i=>parca[i]||null,querySelector:()=>acik?{}:null}),sinif=(...a)=>({classList:{contains:x=>a.includes(x)}});
+assert.equal(EKRAN['/online/'].oku(sahte({room:{hidden:true,dataset:{hal:'play'}}},{oyun:'tavla'})).phase,'menu');
+assert.equal(EKRAN['/online/'].oku(sahte({room:{hidden:false,dataset:{hal:'play'}},overlay:{hidden:true}},{oyun:'tavla'})).phase,'play');
+assert.equal(EKRAN['/online/'].oku(sahte({room:{hidden:false,dataset:{hal:'play'}},overlay:{hidden:false}},{oyun:'okey'})).phase,'pause');
+assert.equal(EKRAN['/online/'].oku(sahte({room:{hidden:false,dataset:{hal:'done'}}},{oyun:'fener'})).phase,'result');
+assert.equal(EKRAN['/online/'].oku(sahte({},{oyun:'mac'})),null,'maç kendi sayfasında sayılır');
+assert.equal(EKRAN['/satranc-aksam-masasi/'].oku(sahte({modeLabel:{textContent:'AYNI CİHAZ · İKİ KİŞİ'}},{view:'playing'})).mode,'duo');
+assert.equal(EKRAN['/satranc-aksam-masasi/'].oku(sahte({},{view:'result'})).phase,'result');
+assert.equal(EKRAN['/kozbekci/'].oku(sahte({title:sinif('scr','on')})).phase,'menu');
+assert.deepEqual((({phase,stage})=>[phase,stage])(EKRAN['/kozbekci/'].oku(sahte({title:sinif('scr'),phase:{textContent:'2. gece, kalan 4'}}))),['play',2]);
 const gpc=mockBrowser('/tavla-oyna/',{yes:true,privacy:true});assert.equal(gpc.options.available(),false);gpc.step(play);assert.equal(gpc.requests.length,0);
 const stale=mockBrowser('/tavla-oyna/',{line:false});stale.step(play);assert.equal(stale.requests.length,0,'an old cached page without the line stays silent');
 assert(!/showModal|createElement\('dialog'\)/.test(src),'no window over the game');
