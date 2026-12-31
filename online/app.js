@@ -44,10 +44,12 @@ for(let i=0;i<20;i++)$('level').add(new Option((i+1)+'. oda',i));
 const selected=new URLSearchParams(location.search).get('oyun');
 if(['mac','fener','plaka',...Object.keys(Masa.titles)].includes(selected))game=selected;
 setup();
-function readInvite(){if(room)return;
+let davetKodu='';
+function readInvite(){
 const invite=location.hash.slice(1);
-if(/^\d{6}$/.test(invite)){$('code').value=invite;history.replaceState(null,'','/online/');Giris.davet()}
+if(/^\d{6}$/.test(invite)){if(room&&!bosOdam(room,invite))return;davetKodu=invite;if(room)action('leave');$('code').value=invite;history.replaceState(null,'','/online/');Giris.davet()}
 }
+const bosOdam=(r,kod)=>!!kod&&r.code!==kod&&r.phase==='wait'&&r.players.length<2;
 function home(msg){
  room=null;stage=null;pending=null;$('game').replaceChildren();$('overlay').hidden=true;
  document.body.className='';$('home').hidden=false;$('room').hidden=true;Giris.odaBitti();say(msg)
@@ -71,7 +73,7 @@ function connect(){
   stage?.contentWindow.postMessage({stop:true},location.origin);
   online=false;$('status').textContent='Bağlantı kesildi';
   if(e.code===4001||e.code===1008||e.code===4002){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
-  if(!room)say('Bağlanılıyor…');if(room)modal('Yeniden bağlanılıyor…','60 saniye boyunca yerin korunur.','');
+  if(!room)say('Bağlanılıyor…');if(room)modal('Yeniden bağlanılıyor…',room.phase==='wait'?'Odan açık duruyor.':'60 saniye boyunca yerin korunur.','');
   retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
  };
  ws.onmessage=e=>{
@@ -87,13 +89,13 @@ function connect(){
    case 'profile':
     profile=m;if(room?.phase==='wait')render();$('count').textContent=m.friends.length;
     $('friends').innerHTML=m.friends.map(x=>'<div class="row"><span>'+nameOf(x)+(x.online?' · Bağlı':'')+'</span><button data-remove="'+x.id+'">Çıkar</button></div>').join('')||'<small>Odadayken karşılıklı arkadaş ekleyebilirsin.</small>';break;
-   case 'home':home(m.msg);break;
+   case 'home':home(davetKodu?'':m.msg);if(davetKodu)Giris.davet();break;
    case 'invite':
     if(!room){game=m.game;setup();$('code').value=m.code;Giris.cagri(game);say(m.from+' seni çağırdı.')}
     break;
    case 'info':
    case 'error':say(m.msg);break;
-   case 'room':if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
+   case 'room':if(bosOdam(m,davetKodu)){room=m;action('leave');room=null;break}davetKodu='';if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
    case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
   }
  }
@@ -101,7 +103,7 @@ function connect(){
 function enter(op){
  let name=$('name').value.trim();
  if(!/^[\p{L}\p{N} _-]{2,16}$/u.test(name))return say('Takma ad için 2–16 harf veya rakam kullan.');
- set('name',name);set('icon',icon);say('');
+ set('name',name);set('icon',icon);say('');if(op!=='join')davetKodu='';
  pending={op,game,level:+$('level').value,code:$('code').value};
  if(online&&profile?.name===name&&profile.icon===icon){send(pending);pending=null}
  else{socket?.close();connect()}
@@ -115,7 +117,7 @@ function modal(title,sub,buttons){
  $('overlay').hidden=false
 }
 const davetSozu=navigator.share?'Daveti gönder':'Daveti kopyala';
-const koltuk=(r,max)=>'<div class="koltuklar">'+Array.from({length:max},(_,j)=>{const x=r.players[j];return x?'<div class="dolu"><i>'+icons[x.icon]+'</i><span>'+x.name+(x.ready?'<b>Hazır</b>':'')+'</span></div>':'<div><i></i>Boş koltuk</div>'}).join('')+'</div>';
+const koltuk=(r,max)=>'<div class="koltuklar">'+Array.from({length:max},(_,j)=>{const x=r.players[j];return x?'<div class="dolu"><i>'+icons[x.icon]+'</i><span>'+x.name+(x.away?'<b>Birazdan dönüyor</b>':x.ready?'<b>Hazır</b>':'')+'</span></div>':'<div><i></i>Boş koltuk</div>'}).join('')+'</div>';
 const ara=r=>{const t=Giris.tek(r.game);return '<p class="ara">'+(r.game==='fener'?'Takım arkadaşı':'Rakip')+' aranıyor…</p><a class="tekGec" href="'+t.yol+'">Beklemeden '+t.ad.toLocaleLowerCase('tr-TR').replace('kuzgo','Kuzgo')+'</a>'};
 function render(){
  const r=room,m=r.players[r.seat],p=r.players[1-r.seat],el=$('game');
@@ -138,7 +140,7 @@ function render(){
     profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
   }else Masa.show(r,el,action)
   const away=r.players.find(x=>x.away)
-  if(away&&r.phase!=='done')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
+  if(away&&r.phase==='play')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
   return
  }
  if(r.phase==='wait'){
@@ -146,7 +148,7 @@ function render(){
   el.innerHTML='<div class="panel center"><h2>'+title+'</h2>'+
    koltuk(r,2)+(p?'<p>'+(quiz?'Aynı 10 soru. Her doğru 1 puan. Hız puanı yok.':football?(r.seat?'Kırmızı':'Mavi')+' takım sensin. İlk 5 gol veya 60 saniye.':r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
    r.random?ara(r):'<small>Oda kodu</small><p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+'<p>Bağlantıyı yalnız arkadaşına gönder.</p>')+
-   '<small>İki dakika içinde başlayın.</small></div>';
+   (r.random?'<small>İki dakika içinde başlayın.</small>':'<small>Oda 30 dakika açık kalır.</small>')+'</div>';
   if(!p&&!r.random)el.innerHTML+=profile.friends.map(x=>'<button '+(x.online?'':'disabled ')+'data-invite="'+x.id+'">'+nameOf(x)+(x.online?' · Davet et':' · Çevrim dışı')+'</button>').join('')
  }else if(r.phase==='done'){
   const d=r.data,k=quiz||r.game==='kutu';
@@ -164,7 +166,7 @@ function render(){
    stage.onload=()=>{if(stage){stage.focus();stage.contentWindow.postMessage({world:room.data},location.origin)}}
   }
  }else boxes(r.data);
- if(p?.away||p?.pause||m.pause){
+ if(p?.away&&r.phase!=='wait'||p?.pause||m.pause){
   stage?.contentWindow.postMessage({stop:true},location.origin);
   modal(p?.away?'Bağlantı koptu':'Mola',p?.away?'60 saniye içinde geri dönebilir.':p?.pause?'Arkadaşın molada.':'Oyun durdu.',m.pause?btn('resume','Devam et','gold'):'')
  }else if(stage){stage.contentWindow.postMessage({resume:true},location.origin);stage.focus()}
