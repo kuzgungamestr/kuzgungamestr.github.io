@@ -477,7 +477,7 @@ async function mikrofonAl(kendi){
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw {name:'yok'};
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
-  const a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const al=k=>navigator.mediaDevices.getUserMedia({audio:k}),a=await al({echoCancellation:true,noiseSuppression:true,autoGainControl:true}).catch(e=>{if(e?.name==='OverconstrainedError'||e?.name==='TypeError')return al(true);throw e});
   // karsi taraf daha acmadi: izin alindi, mikrofon bosuna acik durmasin
   if(n!==nesil||!micIste||!ikili('voice')||document.hidden){a.getTracks().forEach(t=>t.stop());oturumBirak();return}
   akis=a;acilis=Date.now();const iz=a.getAudioTracks()[0];iz.onended=()=>{if(akis===a)mikrofonKis()};
