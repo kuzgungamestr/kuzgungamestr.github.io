@@ -39,7 +39,7 @@ body #ks-cubuk button{height:44px;width:54px}
 body #ks-soz{padding:0!important}body #ks-soz span:not(.ks-nokta){display:none}body #ks-soz img{width:32px;height:35px}
 body #ks #ks-mik.ks-yuvar{width:54px;min-width:0;height:54px;padding:3px 0 0;flex-direction:column;gap:1px;font-size:11px;line-height:1.2;border-radius:20px}
 body #ks-mik svg{width:27px;height:27px}
-body #ks-cubuk{top:26%}body #ks-cay{height:44px}body:not(.stage):has(#ks:not([hidden]) #ks-cubuk:not([hidden])) main{padding-bottom:24px;padding-right:76px}
+body #ks-cubuk,body.stage #ks-cubuk{top:24%}body #ks-cay{height:44px}body:not(.stage):has(#ks:not([hidden]) #ks-cubuk:not([hidden])) main{padding-bottom:24px;padding-right:76px}
 }
 /* bekleme ekraninda yazili mikrofon satiri */
 #ks-kart{margin:12px 0 0;text-align:center}#ks-kart[hidden]{display:none}
@@ -106,10 +106,11 @@ body #ks-cubuk{top:26%}body #ks-cay{height:44px}body:not(.stage):has(#ks:not([hi
 #ks #ks-ses.ks-dokun{pointer-events:auto;min-height:48px;border-radius:24px;background:#ffca62;color:#322212;border-color:#ffca62;font-weight:800;font-size:16px}
 .stage #ks #ks-ses{left:auto;right:calc(74px + env(safe-area-inset-right));bottom:auto;top:49%;translate:0 0;max-width:200px;text-align:left}
 .stage #ks #ks-ses.ks-kucuk span:last-child{display:none}.stage #ks #ks-ses.ks-kucuk{padding:5px 9px}.stage #ks #ks-ses.ks-kucuk:has(.ks-dalga[hidden]){display:none}
-@media(max-height:480px) and (min-width:560px){body #ks #ks-ses{left:auto;right:calc(74px + env(safe-area-inset-right));bottom:auto;top:calc(26% + 52px);translate:0 0;max-width:210px;text-align:left}}
+@media(max-height:480px) and (min-width:560px){body #ks #ks-ses{left:auto;right:calc(74px + env(safe-area-inset-right));bottom:auto;top:calc(24% + 52px);translate:0 0;max-width:210px;text-align:left}}
 .ks-dalga{display:flex;gap:2px;align-items:center;height:16px}.ks-dalga i{width:3px;height:4px;border-radius:2px;background:#5fe0a6;transition:height .1s}
 @media(min-width:700px){.ks-sozler{grid-template-columns:repeat(3,1fr)}#ks-panel{bottom:14px;border-radius:26px}}
 @media(max-height:480px){body.stage:has(#ks:not([hidden])) #health{display:none}#ks-panel{max-height:88dvh;width:min(100%,680px)}.ks-sozler{grid-template-columns:repeat(4,1fr)}.ks-sozler button{min-height:44px;font-size:14px}.ks-soz{top:calc(8px + env(safe-area-inset-top))}.stage .ks-soz{top:calc(56px + env(safe-area-inset-top))}.stage #ks-bardak{bottom:70px;left:40%}}
+@media(max-height:480px) and (min-width:560px){.stage #ks #ks-ses{top:calc(24% + 4px)}}
 @media(prefers-reduced-motion:reduce){#ks *{animation-duration:.01s!important}.ks-buhar path{opacity:.5}}
 .stage #ks #ks-panel{max-height:min(56dvh,430px)}
 @media(max-height:480px){.stage #ks #ks-panel{max-height:88dvh}}
