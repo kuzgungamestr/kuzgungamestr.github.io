@@ -114,10 +114,12 @@ function modal(title,sub,buttons){
  $('overlay').innerHTML='<h2>'+title+'</h2><p>'+sub+'</p>'+buttons+btn('leave','Odadan çık');
  $('overlay').hidden=false
 }
+const davetSozu=navigator.share?'Daveti gönder':'Daveti kopyala';
+const koltuk=(r,max)=>'<div class="koltuklar">'+Array.from({length:max},(_,j)=>{const x=r.players[j];return x?'<div class="dolu"><i>'+icons[x.icon]+'</i><span>'+x.name+(x.ready?'<b>Hazır</b>':'')+'</span></div>':'<div><i></i>Boş koltuk</div>'}).join('')+'</div>';
 const ara=r=>{const t=Giris.tek(r.game);return '<p class="ara">'+(r.game==='fener'?'Takım arkadaşı':'Rakip')+' aranıyor…</p><a class="tekGec" href="'+t.yol+'">Beklemeden '+t.ad.toLocaleLowerCase('tr-TR').replace('kuzgo','Kuzgo')+'</a>'};
 function render(){
  const r=room,m=r.players[r.seat],p=r.players[1-r.seat],el=$('game');
- $('home').hidden=true;$('room').hidden=false;$('overlay').hidden=true;
+ $('home').hidden=true;$('room').hidden=false;$('overlay').hidden=true;document.body.dataset.oyun=r.game;$('room').dataset.hal=r.phase;
  $('vs').textContent=nameOf(m)+(p?' · '+nameOf(p):'');
  $('friend').hidden=!p||r.friends;
  $('friend').textContent=m.request?'İstek gitti':p?.request?'Kabul et':'Arkadaş ekle';
@@ -127,12 +129,12 @@ function render(){
  if(!inStage&&stage){stage.remove();stage=null}
  if(Masa.titles[r.game]){
   const max=r.game==='okey'?4:2,full=r.players.length===max;
-  $('vs').textContent=(r.seat+1)+'. koltuk · '+nameOf(m)
+  $('vs').textContent=nameOf(m)
   $('friend').hidden=max===4||!p||r.friends
   if(r.phase==='wait'){
-   const seats=r.players.map((x,j)=>'<p>'+(j+1)+'. '+nameOf(x)+(x.ready?' ✓':'')+'</p>').join('')
+   const seats=koltuk(r,max)
    el.innerHTML='<div class="panel center"><h2>'+Masa.titles[r.game]+' · '+r.players.length+'/'+max+'</h2>'+seats+'<p>'+Masa.help[r.game]+'</p>'+
-    (full?(m.ready?'Diğer oyuncular bekleniyor…':btn('ready','Hazırım','gold')):r.random?ara(r):'<p class="code">'+r.code+'</p>'+btn('copy','Daveti kopyala','gold')+
+    (full?(m.ready?'Diğer oyuncular bekleniyor…':btn('ready','Hazırım','gold')):r.random?ara(r):'<p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+
     profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
   }else Masa.show(r,el,action)
   const away=r.players.find(x=>x.away)
@@ -142,8 +144,8 @@ function render(){
  if(r.phase==='wait'){
   const title=quiz?'Plaka Kapışması':football?'Mahalle Maçı':r.game==='kutu'?'Kutu Kapışması':'Fener ve Poyraz · '+(r.level+1)+'. oda';
   el.innerHTML='<div class="panel center"><h2>'+title+'</h2>'+
-   (p?'<p>'+nameOf(p)+(p.ready?' hazır.':' odaya katıldı.')+'</p><p>'+(quiz?'Aynı 10 soru. Her doğru 1 puan. Hız puanı yok.':football?(r.seat?'Kırmızı':'Mavi')+' takım sensin. İlk 5 gol veya 60 saniye.':r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
-   r.random?ara(r):'<small>Oda kodu</small><p class="code">'+r.code+'</p>'+btn('copy','Daveti kopyala','gold')+'<p>Bağlantıyı yalnız arkadaşına gönder.</p>')+
+   koltuk(r,2)+(p?'<p>'+(quiz?'Aynı 10 soru. Her doğru 1 puan. Hız puanı yok.':football?(r.seat?'Kırmızı':'Mavi')+' takım sensin. İlk 5 gol veya 60 saniye.':r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
+   r.random?ara(r):'<small>Oda kodu</small><p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+'<p>Bağlantıyı yalnız arkadaşına gönder.</p>')+
    '<small>İki dakika içinde başlayın.</small></div>';
   if(!p&&!r.random)el.innerHTML+=profile.friends.map(x=>'<button '+(x.online?'':'disabled ')+'data-invite="'+x.id+'">'+nameOf(x)+(x.online?' · Davet et':' · Çevrim dışı')+'</button>').join('')
  }else if(r.phase==='done'){
@@ -207,6 +209,7 @@ document.addEventListener('click',async e=>{
  if(!op)return;
  if(op==='copy'){
   const url=location.origin+'/online/#'+room.code;
+  if(navigator.share)try{await navigator.share({title:'Kuzgun Oyun',text:'Oda kodu '+room.code,url});return}catch(x){if(x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('Davet kopyalandı.')}catch{say(url)}
  }else if(op==='resume'){action('pause',{value:false});stage?.focus()}
  else action(op)

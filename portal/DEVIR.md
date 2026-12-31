@@ -29,6 +29,18 @@
 
 ---
 
+# 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
+
+- Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).
+- Gündüz ve gece bütün sayfayı değiştirir. İlk açılışta ziyaretçinin saatine bakılır (07-19 gündüz), düğmeyle seçerse seçimi kalır. Gündüz `color-scheme: light only`, gece `dark`; iPhone'un kendi karartması yazıları bozmasın diye ikisi de hem meta hem `:root` içinde.
+- Tek stil dosyası `portal/home.css`, tek kural yeri. Eski iki tasarım üst üste biniyordu (sarı üstüne beyaz yazı bundan çıktı). Alta yeni bir tasarım ekleme, var olan kuralı değiştir.
+- Sarı yalnız ana düğmede ve sokak tabelalarında. Başlık Paytone One, gövde Rubik.
+- Yeni oyun gelince: `portal/arcade.js` listesine ekle, kapağı 7:5 koy, sokağa bir dükkan çiz (`class="spot" id="yer-..."`). Sokakta yeri olmayan oyun kendiliğinden "Arka sokak" bölümünde çıkar.
+- Online girişi: `/online/?oyun=okey` doğrudan o oyunun kapısını açar (`online/giris.js`, `giris.css`). Oda ve bağlantı `online/app.js`'te. Kapı metinleri `giris.js` içindeki `OYUN` listesinde.
+- Filtreye basınca sayfa yerinde kalır. Arama yapılırken üst bölümler gizlenir.
+
+---
+
 # 26 Aralık 18:14 TRT — Okey kullanıcı geri bildirimi DÜZELTİLDİ, CANLI
 
 - Batuhan 18:00:38'de renkleri ve soldan taş almayı bildirdi. Şekerci dalında güvenle kayıtlıydı. Güncel rehber baştan sona tekrar okundu. Eski canlı 390 masada opak düğme açık taşın üstünü örtüyordu; normal dokunma çalışıyordu fakat sürükleme yoktu.
