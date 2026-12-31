@@ -317,8 +317,8 @@
       "ajan": "Claude",
       "baslik": "Bütün sitenin tasarımı yenileniyor",
       "durum": "bitti",
-      "guncel": "2026-12-31T00:41:24Z",
-      "not": "Ana sayfa (TR ve EN), online girişi, bekleme odası ve yayıncı sayfası yenilendi. Kurallar DEVIR.md en üstte.",
+      "guncel": "2026-12-31T17:41:43Z",
+      "not": "Site tasarımı ve üç eski sayfa yenilendi. 23 oyunun Önizle düğmesi artık oyunun içinden film oynatıyor (portal/film). Kurallar DEVIR.md en üstte.",
       "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
     },
     {

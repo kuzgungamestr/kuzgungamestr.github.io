@@ -36,6 +36,7 @@
 - Tek stil dosyası `portal/home.css`, tek kural yeri. Eski iki tasarım üst üste biniyordu (sarı üstüne beyaz yazı bundan çıktı). Alta yeni bir tasarım ekleme, var olan kuralı değiştir.
 - Sarı yalnız ana düğmede ve sokak tabelalarında. Başlık Paytone One, gövde Rubik.
 - Yeni oyun gelince: `portal/arcade.js` listesine ekle, kapağı 7:5 koy, sokağa bir dükkan çiz (`class="spot" id="yer-..."`). Sokakta yeri olmayan oyun kendiliğinden "Arka sokak" bölümünde çıkar.
+- **Önizle filmi (her oyunda şart):** `portal/film/<oyun-klasörü>.mp4` ve `.webm`, 644×460, 4-8 saniye, sessiz, sonu başına bağlanan döngü. Oyunun kendi ekranından, yakın çekim: oynanan şey kartın çoğunu doldurur, okunmayan küçük yazı kareye girmez. Klasör adını `portal/arcade.js` içindeki `filmler` listesine ekle, filmi yenileyince aynı dosyadaki `?v=` sayısını artır. Denetim: `node portal/tests/onizleme.cjs`. Çizilmiş temsili sahne koyma.
 - Online girişi: `/online/?oyun=okey` doğrudan o oyunun kapısını açar (`online/giris.js`, `giris.css`). Oda ve bağlantı `online/app.js`'te. Kapı metinleri `giris.js` içindeki `OYUN` listesinde.
 - Filtreye basınca sayfa yerinde kalır. Arama yapılırken üst bölümler gizlenir.
 - Çiftini Bul ve Işıkları Söndür artık kendi `oyun.js` ve `stil.css` dosyalarıyla çalışır, ortak kısım `portal/oyun/kucuk.js` ve `kucuk.css`. `portal/arcade.js` içindeki eski sürümleri kullanılmıyor. Kurallar ve kayıt anahtarları aynı.
