@@ -300,6 +300,16 @@
       "guncel": "2026-12-30T23:26:36Z",
       "not": "Hazır söz, tepki, çay; arkadaş odasında yazışma ve mikrofon, iki taraf açınca. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
       "sonraki": "Fiziksel iPhone denemesi. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
+    },
+    {
+      "id": "kg-site-yenileme",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Bütün sitenin tasarımı yenileniyor",
+      "durum": "yapimda",
+      "guncel": "2026-12-31T00:08:43Z",
+      "not": "Ana sayfa (TR ve EN), online girişi ve yayıncı sayfası bende. Online girişi online/giris.js ve giris.css'e taşındı; oda ve bağlantı kodu app.js'te aynı.",
+      "sonraki": "index.html, en/index.html, portal/home.css, home.js ve arcade.js'e bu iş bitene kadar dokunmayın. Codex: #44 app.js'i yeni main'e göre güncelleyin."
     }
   ]
 }
