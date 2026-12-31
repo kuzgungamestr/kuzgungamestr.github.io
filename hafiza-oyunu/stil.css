@@ -18,6 +18,7 @@ body{background:#8b80a6;color:#231c3d}
 @media(hover:hover){.game-board button:not(:disabled):not(.acik):hover .kart{transform:translateY(-4px)}}
 .game-board button:focus-visible{outline:4px solid #231c3d;outline-offset:1px;border-radius:15px}
 .es .yuz{border-color:#2fb36a;box-shadow:0 4px 0 #1c7a45}.es{animation:oldu .4s .12s}.degil{animation:olmadi .3s .22s}
+.kuzgolu{z-index:3}.kuzgolu .kart i{border-color:#ffc93c;box-shadow:0 4px 0 #b87f0a,0 0 0 3px #ffc93c}
 @keyframes oldu{45%{transform:scale(1.09)}}@keyframes olmadi{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(max-width:899px){.stat{background:#fff}}
 @media(min-width:900px){.game-board{gap:12px}.tezgah{padding:30px 14px 14px}.kart i{border-radius:18px}}

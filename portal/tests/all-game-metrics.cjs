@@ -29,7 +29,7 @@ for(const page of expected){
  assert(loc>=0,page);assert(html.indexOf('/portal/posthog-config.js?v=1')<loc,page);
  const izin=html.indexOf('/portal/olcum-izni.js?v=2');assert(izin>=0&&izin<loc,page+' consent line');
  assert.equal(html.split('/portal/game-session-metrics.js').length,2,page);assert(html.includes('/portal/sayac.js?v=4'));
- const rest=html.slice(loc),entry=rest.match(/<script(?: defer)? src="([^"]+\?v=metrics1)"(?: defer)?><\/script>/);
+ const rest=html.slice(loc),entry=rest.match(/<script(?: defer)? src="([^"]+\?v=metrics\d+)"(?: defer)?><\/script>/);
  // Existing rebuilds use distinct, explicit adapters; retain strict checks
  // on all other pages, including their original script version and lifecycle.
  let target,code;

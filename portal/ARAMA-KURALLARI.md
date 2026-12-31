@@ -50,6 +50,8 @@ Google kaynakları: [başlangıç rehberi](https://developers.google.com/search/
 | Refleks | refleks testi |
 | Çatı Kuryesi | zıplama oyunu, parkur oyunu |
 | Şerit Kaçışı | araba yarış oyunu |
+| Çiftini Bul | hafıza oyunu, kart eşleştirme oyunu |
+| Işıkları Söndür | mantık bulmacası |
 | Bilgi Yarışması | bilgi yarışması, genel kültür soruları |
 | Kutu Kapışması | kutu açma oyunu |
 | Günün Nöbeti | güvenlik oyunu |

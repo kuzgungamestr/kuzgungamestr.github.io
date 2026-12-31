@@ -6,6 +6,7 @@ body{--panel:#ffffffeb;--panelYazi:#231c3d;--soluk:#5a5474;overflow-x:hidden}
 .bas p{display:none}
 .tahta{grid-area:tahta;width:min(100%,calc(100svh - 352px));min-width:min(290px,100%);margin:0 auto}
 .kuzgoYer{height:104px;display:flex;justify-content:flex-end;align-items:flex-end;padding:0 10px;position:relative;z-index:2;margin-bottom:-7px}.kuzgoYer .kz-balon{font-size:15px;padding:8px 12px}
+.ucanKuzgo{position:absolute;left:0;top:0;z-index:5;pointer-events:none}.kz-uzak .kz-kus{visibility:hidden}.kz-uzak .kz-balon::before{display:none}
 .game-board{display:grid}.game-board button{border:0;padding:0;aspect-ratio:1;position:relative;background:none}.game-board button:disabled{cursor:default}
 .alt{grid-area:alt;display:grid;align-content:start;gap:14px;padding-top:16px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel);color:var(--panelYazi);border-radius:16px;padding:7px 8px 8px;text-align:center;font:600 13px/1.25 Rubik,sans-serif}.stat b{display:block;font:400 23px/1.1 'Paytone One',Rubik,sans-serif}

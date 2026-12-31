@@ -20,6 +20,12 @@ body{background:#1b1640;color:#fff;--panel:#2c2660;--panelYazi:#fff;--soluk:#c5b
 .game-board button:active .cam{transform:scale(.95)}
 @media(hover:hover){.game-board button:not(:disabled):hover .cam{border-color:#ffd23f}.game-board button:not(:disabled):hover .cam::after{background:#ffd23f}}
 .game-board button:focus-visible{outline:4px solid #fff;outline-offset:-1px;border-radius:11px}
+/* Kuzgo'nun kondugu pencere: karga pervazda durur, rozet kalan hamleyi sayar */
+.konuklu{z-index:2}.konuklu .cam{border-color:#ff8a3c}.konuklu .cam::after{background:#ff8a3c}.konuk{position:absolute;inset:0;pointer-events:none}
+.konuk img{position:absolute;left:3%;bottom:9%;height:122%;width:auto;filter:drop-shadow(0 2px 3px #0007)}
+.konuk b{position:absolute;right:-5px;top:-6px;min-width:26px;height:26px;padding:0 5px;border-radius:99px;background:#e5323a;border:3px solid #fff;color:#fff;font:700 15px/20px Rubik,sans-serif;text-align:center}
+.basiyor .konuk img{animation:gagala .26s ease-in-out 2}@keyframes gagala{50%{transform:translateY(14%) rotate(16deg)}}
+@media(min-width:900px){.konuk b{min-width:32px;height:32px;font-size:18px;line-height:26px}}
 .giris{position:relative;display:flex;justify-content:center;align-items:flex-end;height:58px;margin:4px -12px 0;background:#8e3a2b}.giris::before{content:'';position:absolute;inset:0 0 auto;height:6px;background:#e98a5c}
 .kapi{width:52px;height:46px;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#5b3420 48%,#3f2214 48% 52%,#5b3420 52%);box-shadow:0 0 0 4px #fff0d8}.levha{position:absolute;left:18px;bottom:15px;background:#1f57c8;color:#fff;border:2px solid #fff;border-radius:6px;padding:3px 8px;font:600 13px Rubik,sans-serif}
 .lamba{position:absolute;right:30px;bottom:12px;width:26px;height:26px;border-radius:50%;background:#ffd76a;box-shadow:0 0 22px 8px #ffcf4d73}

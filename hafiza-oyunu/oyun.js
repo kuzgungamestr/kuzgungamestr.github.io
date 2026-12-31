@@ -1,4 +1,4 @@
-/* Çiftini Bul: 16 kart, 8 es. Kural eski surumle ayni: iki kart ac, ayniysa kalir, degilse 0,65 sn sonra kapanir. */
+/* Çiftini Bul: 16 kart, 8 es. Iki kart ac, ayniysa kalir, degilse 0,65 sn sonra kapanir. Kuzgo iki kez iki kartin yerini degistirir. */
 'use strict';
 (()=>{
 const ESYA={
@@ -12,31 +12,54 @@ const ESYA={
  'Uçurtma':['#d3dcff','<path d="M46 66c-8 5 3 9-5 14s2 8-6 11" fill="none" stroke="#4a4370" stroke-width="3" stroke-linecap="round"/><path d="M56 8L82 36 46 68 26 30z" fill="#e5484d"/><path d="M56 8L82 36 50.5 41z" fill="#ffd23f"/><path d="M50.5 41L46 68 26 30z" fill="#2fb36a"/><path d="M56 8L46 68M82 36L26 30" stroke="#fff" stroke-width="2.5"/><path d="M41 74l-8-5v9zM41 74l8-4v9zM36 86l-8-3 1 8zM36 86l8-5v9z" fill="#ff8a3c"/>']
 };
 const ADLAR=Object.keys(ESYA),tahta=document.getElementById('board');
-let saat=0;
+// Kuzgo 2. ve 5. esten sonra iki kapali karti acar, gosterir, gozunun onunde yerlerini degistirir. Izleyen kazanir, bakmayan sasirir.
+const KUZGO_ESLERI=[2,5];
+let saat=0,oyun=0;
 function baslat(){
- clearTimeout(saat);tahta.replaceChildren();
+ clearTimeout(saat);tahta.replaceChildren();const bu=++oyun;
  const deste=Kucuk.karistir(ADLAR.flatMap(a=>[a,a])),kartlar=[];let ilk=-1,kilit=false,hamle=0,es=0,ust=0;
- const yaz=()=>Kucuk.sayilar(['Eş',es+'/8'],hamle);
- yaz();Kucuk.durum('Bir karta dokun.');Kucuk.soyle('Aynı iki eşyayı bul.');
- deste.forEach((ad,i)=>{
-  const b=document.createElement('button');b.type='button';b.style.setProperty('--i',i);
-  b.innerHTML='<span class="kart"><i class="sirt"></i><i class="yuz"></i></span>';
-  const yuz=b.querySelector('.yuz');const kapat=()=>{b.classList.remove('acik','degil');b.setAttribute('aria-label','Kapalı kart '+(i+1));saatler.push(setTimeout(()=>{if(!b.classList.contains('acik'))yuz.innerHTML=''},300))};const saatler=[];
-  b.setAttribute('aria-label','Kapalı kart '+(i+1));b.kapat=kapat;
+ const yaz=()=>Kucuk.sayilar(['Eş',es+'/8'],hamle),bekle=ms=>new Promise(r=>{saat=setTimeout(r,ms)});
+ yaz();Kucuk.durum('Bir karta dokun.');Kucuk.soyle('Eşleri bul, bir gözün bende olsun.');
+ const ac=i=>{const b=kartlar[i],ad=deste[i],yuz=b.querySelector('.yuz');clearTimeout(b.sil);yuz.style.background=ESYA[ad][0];yuz.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+ESYA[ad][1]+'</svg>';b.classList.add('acik');b.setAttribute('aria-label','Kart '+(i+1)+': '+ad);window.Ses?.cal('kart')};
+ const kapat=i=>{const b=kartlar[i];b.classList.remove('acik','degil','kuzgolu');b.setAttribute('aria-label','Kapalı kart '+(i+1));b.sil=setTimeout(()=>{b.querySelector('.yuz').innerHTML=''},300)};
+ async function yerDegistir(){
+  const kapali=Kucuk.karistir(deste.map((_,i)=>i).filter(i=>!kartlar[i].disabled)),i=kapali[0],j=kapali.find(x=>deste[x]!==deste[i]),a=kartlar[i],b=kartlar[j],eskiI=deste[i],eskiJ=deste[j];
+  const ustteki=i<j?a:b,obur=i<j?b:a;await bekle(620);if(bu!==oyun)return;
+  Kucuk.soyle('Bunların yerini değiştiriyorum, iyi bak!');Kucuk.uc(ustteki,480,true);window.Ses?.cal('kanat');
+  await bekle(420);if(bu!==oyun)return;
+  a.classList.add('kuzgolu');b.classList.add('kuzgolu');ac(i);ac(j);Kucuk.durum('Kuzgo iki kart açtı. Kart '+(i+1)+': '+eskiI+'. Kart '+(j+1)+': '+eskiJ+'.');
+  await bekle(1250);if(bu!==oyun)return;
+  a.classList.remove('acik');b.classList.remove('acik');
+  await bekle(300);if(bu!==oyun)return;
+  if(!Kucuk.sakin()){
+   const r=a.getBoundingClientRect(),q=b.getBoundingClientRect(),x=q.x-r.x,y=q.y-r.y,m=Math.hypot(x,y)||1,k=Math.min(34,m*.22),ay={duration:680,easing:'cubic-bezier(.45,.05,.4,1)'};
+   const yol=s=>[{transform:'none'},{transform:`translate(${s*x/2-s*y/m*k}px,${s*y/2+s*x/m*k}px) scale(1.07)`},{transform:`translate(${s*x}px,${s*y}px)`}];
+   a.animate(yol(1),ay);b.animate(yol(-1),ay);Kucuk.uc(obur,640,true);window.Ses?.cal('kanat');
+   await bekle(670);if(bu!==oyun)return;
+   deste[i]=eskiJ;deste[j]=eskiI;
+  }else{ // Hareket azaltilmissa kayma yok: kartlar yeni yerlerinde bir kez daha gorunur
+   deste[i]=eskiJ;deste[j]=eskiI;ac(i);ac(j);await bekle(1250);if(bu!==oyun)return;
+  }
+  kapat(i);kapat(j);Kucuk.durum('Kuzgo yerlerini değiştirdi. Kart '+(i+1)+' şimdi '+eskiJ+', kart '+(j+1)+' şimdi '+eskiI+'.');
+  Kucuk.uc(null,420);kilit=false;Kucuk.soyle(['Gördün mü? Sıra sende.','Aklında tuttun mu?'],{hal:'guler',sure:3000,ses:true});
+ }
+ deste.forEach((_,i)=>{
+  const b=document.createElement('button');b.type='button';
+  b.innerHTML='<span class="kart"><i class="sirt"></i><i class="yuz"></i></span>';b.setAttribute('aria-label','Kapalı kart '+(i+1));
   b.onclick=()=>{
    if(kilit||b.disabled||ilk===i)return;
-   Kucuk.oynandi();window.Ses?.cal('kart');
-   yuz.style.background=ESYA[ad][0];yuz.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+ESYA[ad][1]+'</svg>';b.classList.add('acik');b.setAttribute('aria-label','Kart '+(i+1)+': '+ad);
+   const ad=deste[i];Kucuk.oynandi();ac(i);
    if(ilk<0){ilk=i;return}
-   hamle++;const a=kartlar[ilk];
+   hamle++;const a=kartlar[ilk],once=ilk;
    if(deste[ilk]===ad){
     es++;ust++;a.disabled=b.disabled=true;a.classList.add('es');b.classList.add('es');ilk=-1;yaz();window.Ses?.cal('dogru');Kucuk.durum(ad+' bulundu.');
     if(es===8)Kucuk.bitir(hamle,hamle+' hamlede tamamladın!','Tezgâh tamam!','Hepsi eşleşti. Gak!');
+    else if(KUZGO_ESLERI.includes(es)){kilit=true;yerDegistir()}
     else if(ust>1)Kucuk.soyle(['Hafızan kuvvetli!','Üst üste! Bravo.','Hiç kaçırmıyorsun.'],{hal:'guler',sure:2200});
     else Kucuk.soyle(ad+' tamam!',{hal:'guler',sure:2000});
    }else{
     kilit=true;ust=0;a.classList.add('degil');b.classList.add('degil');yaz();window.Ses?.cal('yanlis');Kucuk.durum('Eş değil.');if(hamle%4===0)Kucuk.soyle(['Yerlerini aklında tut.','Az önce gördün onu.','Acele etme.'],{sure:2400});
-    saat=setTimeout(()=>{a.kapat();b.kapat();ilk=-1;kilit=false},650);
+    saat=setTimeout(()=>{kapat(once);kapat(i);ilk=-1;kilit=false},650);
    }
   };
   kartlar.push(b);tahta.append(b);
