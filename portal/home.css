@@ -95,7 +95,7 @@ h1,h2,.marka{font-family:'Paytone One',Rubik,system-ui,sans-serif;font-weight:40
 .raf{--t1:#ffc93c;--t2:#6a4bc4}[data-vakit=gece] .raf{--t1:#f2b134;--t2:#5a41b4}
 #newReleases{max-width:1320px;margin:auto;padding:0 28px 52px}#newReleases header{display:flex;align-items:center;gap:8px;margin-bottom:20px}#newReleases h2{margin-right:auto}#newReleases header button{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--kutu);color:var(--yazi);font-size:20px}
 #releaseRow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.kgClip{width:100%;aspect-ratio:7/5;border:0;display:block;position:relative;overflow:hidden;padding:0;background:#172143;color:#fff;border-radius:18px}.kgClip :is(img,svg){display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.kgClip:not(.running) svg,.kgClip.running .kgPoster{display:none}
+.kgClip{width:100%;aspect-ratio:7/5;border:0;display:block;position:relative;overflow:hidden;padding:0;background:#172143;color:#fff;border-radius:18px}.kgClip :is(img,svg){display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.kgClip:not(.running) svg,.kgClip.running .kgPoster{display:none}.kgFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.oynuyor .kgFilm{opacity:1}
 .kgStatus{position:absolute;left:10px;bottom:10px;background:#231c3de6;border-radius:20px;font:600 14px Rubik,system-ui;padding:8px 13px}.kgStatus:empty{display:none}
 .kgInfo{padding:12px 2px 0}.kgInfo div{color:var(--soluk);font-size:15px}.kgInfo a{display:flex;align-items:center;gap:8px;min-height:44px}.kgInfo strong{font-size:19px;font-weight:700;line-height:1.15}.kgInfo b{margin-left:auto;font-weight:700;color:var(--vurgu);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
@@ -179,7 +179,7 @@ body:not(.is-filtered) #games:not([data-suz]) .tile-wrap:has([data-fav=plaka],[d
  .kahve-soz h2{font-size:36px}.kahve-soz p{font-size:17px;margin:10px 0 18px}.ana-dugme{width:100%}#koKod{max-width:none;margin-top:18px}
  .kahve-masa{display:flex;overflow-x:auto;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px;scroll-snap-type:x proximity;scrollbar-width:none}.kahve-masa::-webkit-scrollbar,#releaseRow::-webkit-scrollbar{display:none}.kahve-masa a{flex:0 0 42%;scroll-snap-align:start}
  .bugun-liste{gap:14px}.bugun-liste a{padding:7px 7px 12px;border-radius:16px}.bugun-liste strong{font-size:17px;margin-top:9px}.bugun-liste span{font-size:14px}
- #newReleases{padding-bottom:40px}#newReleases header button{display:none}#releaseRow{gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
+ .kgRelease{flex-basis:min(57vw,290px)}#newReleases{padding-bottom:40px}#newReleases header button{display:none}#releaseRow{gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
  .controls{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 20px;padding-inline:16px;scrollbar-width:none}.controls::-webkit-scrollbar{display:none}.chip{flex:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.tile p{display:none}.tile h3{font-size:17px;margin-top:10px}.tile .art{border-radius:16px}.alt{gap:6px;font-size:14px}.alt:has(.koBadge) .tur{display:none}
  #sideGames{grid-template-columns:1fr 1fr}#resumeDesk{gap:10px}#resumeDesk img{width:64px}#resumeDesk strong{font-size:16px}#resumeDesk b{padding:10px 13px;font-size:15px}

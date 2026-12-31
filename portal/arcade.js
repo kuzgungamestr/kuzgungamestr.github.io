@@ -60,6 +60,23 @@ const routes={eslestir:'/hafiza-oyunu/',refleks:'/refleks-testi/',isiklar:'/isik
 const onlineRoutes={satranc:'satranc',tavla:'tavla',okey:'okey',mangala:'mangala',plaka:'plaka',sarnic:'fener',kutu:'kutu',mahalle:'mac'};
 const koHome=!english&&!!$('games')&&!!$('koEntry');
 function tile(g){const online=koHome&&onlineRoutes[g.id],f=preferences.favorites.includes(g.id);return '<article class="tile-wrap"><a class="tile" href="'+(online&&filter==='Online'?'/online/?oyun='+online:href(g))+'" ><div class="art">'+g.art+'<span class="tag">'+label(g.type)+'</span>'+(languageTag(g)?'<span class="game-lang" title="Game in Turkish" aria-label="Game in Turkish">TR</span>':'')+'</div><div class="info"><h3>'+g.title+'</h3><p>'+g.desc+'</p><b>'+(english?'PLAY':'OYNA')+' →</b></div></a>'+'<div class="alt"><span class="tur">'+label(g.cat)+'</span>'+(online?'<a class="koBadge" aria-label="'+g.title+' online oyna" href="/online/?oyun='+online+'">Online</a>':'')+'<button type="button" class="fav-btn"  data-fav="'+g.id+'" aria-label="'+(english?(f?'Remove from favourites: ':'Add to favourites: ')+g.title:g.title+(f?' favorilerden çıkar':' favorilere ekle'))+'" aria-pressed="'+f+'">'+(f?'♥':'♡')+'</button></div></article>'}
+// Onizleme: oyunun kendi ekranindan alinmis kisa sessiz film. Dosya ancak basinca iner, ayni anda bir tane oynar.
+const filmler=new Set(['hafiza-oyunu','isiklari-sondur']);
+const filmAdi=g=>{const s=href(g).split('/').filter(x=>x&&x!=='en')[0];return filmler.has(s)?s:''};
+const onizle=(()=>{
+ let acik=null;
+ const yaz=(b,on)=>{const t=on?(english?'Stop':'Durdur'):(english?'Preview':'Önizle');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',b.dataset.ad+' · '+t);const y=b.querySelector('.kgStatus');if(y)y.textContent=(on?'Ⅱ  ':'▶  ')+t};
+ function kapat(){if(!acik)return;const {b,kutu,v}=acik;acik=null;kutu.classList.remove('oynuyor');yaz(b,false);v.pause();v.replaceChildren();v.load();v.remove()}
+ function ac(b,kutu,ad){
+  kapat();const v=document.createElement('video');v.className='kgFilm';v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;v.tabIndex=-1;
+  for(const [u,t] of [['mp4','video/mp4'],['webm','video/webm']]){const k=document.createElement('source');k.src='/portal/film/'+ad+'.'+u+'?v=1';k.type=t;v.append(k)}
+  const bu=acik={b,kutu,v};v.addEventListener('playing',()=>{if(acik===bu)kutu.classList.add('oynuyor')});v.lastChild.addEventListener('error',()=>{if(acik===bu)kapat()});
+  kutu.append(v);yaz(b,true);v.play()?.catch(()=>{if(acik===bu&&v.paused)kapat()});gozcu?.observe(kutu);
+ }
+ const gozcu=typeof IntersectionObserver==='function'?new IntersectionObserver(l=>{for(const e of l)if(acik?.kutu===e.target&&!e.isIntersecting)kapat()}):null;
+ addEventListener('pagehide',kapat);document.addEventListener('visibilitychange',()=>{if(document.hidden)kapat()});document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
+ return {bagla(b,kutu,ad){yaz(b,false);b.onclick=()=>acik?.b===b?kapat():ac(b,kutu,ad)},ac,kapat,acikMi:b=>acik?.b===b};
+})();
 function bindFav(root){for(const btn of root.querySelectorAll('[data-fav]'))btn.onclick=()=>{const id=btn.dataset.fav;toggleFavorite(id);const newButton=root.querySelector('[data-fav="'+id+'"]');if(newButton)newButton.focus()}}
 // Tek oyunluk turler yakin bir turle birlikte gosterilir.
 const kume={Bulmaca:['Bulmaca','Kelime'],Bilgi:['Bilgi','Yarışma'],Beceri:['Beceri','Platform','Yarış']};
@@ -79,9 +96,11 @@ function reaction(){const board=newBoard();let phase='idle',samples=[],timer=0,s
 function toggle(a,i){const r=Math.floor(i/5),c=i%5;for(const [y,x] of [[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&y<5&&x>=0&&x<5)a[y*5+x]=!a[y*5+x]}
 function lights(){const b=newBoard();b.classList.add('board-grid','lights');let a=Array(25).fill(false);const presses=shuffle(Array.from({length:25},(_,i)=>i)).slice(0,8);presses.forEach(i=>toggle(a,i));if(!a.some(Boolean))toggle(a,12);let moves=0,done=false;const btns=Array.from({length:25},(_,i)=>{const x=makeButton('',()=>{if(done)return;legacyMetricsPhase='play';window.KuzgunSound?.play('click');moves++;toggle(a,i);draw();if(!a.some(Boolean)){done=true;btns.forEach(x=>x.disabled=true);end('isiklar',moves,true,moves+' hamlede tüm ışıkları söndürdün!')}});b.append(x);return x});function draw(){btns.forEach((x,i)=>{x.classList.toggle('lit',a[i]);x.textContent=a[i]?'✦':'·';x.setAttribute('aria-label','Satır '+(Math.floor(i/5)+1)+', sütun '+(i%5+1)+': '+(a[i]?'Açık':'Kapalı'))});stats('Açık: '+a.filter(Boolean).length,'Hamle: '+moves,'Rekor: '+(records().isiklar??'—'))}draw();status('Bir lambayı seç; komşuları da değişir.');cleanup=()=>{}}
 function race(){const b=newBoard(),grid=document.createElement('div');grid.className='race-grid';grid.setAttribute('aria-label','Yarış pisti');const cells=Array.from({length:21},()=>{const c=document.createElement('div');c.className='race-cell';grid.append(c);return c});b.append(grid);let lane=1,rows=Array(7).fill(-1),score=0,tick=0,timer=0,running=false,done=false;const ctr=document.createElement('div');ctr.className='race-controls';const left=makeButton('←',()=>move(-1)),right=makeButton('→',()=>move(1));left.setAttribute('aria-label','Sola geç');right.setAttribute('aria-label','Sağa geç');ctr.append(left,right);b.append(ctr);const start=makeButton('Yarışı başlat',run,'secondary');start.style.width='100%';b.append(start);function draw(){cells.forEach((x,i)=>{const r=Math.floor(i/3),c=i%3,car=r===6&&c===lane,block=rows[r]===c;x.className='race-cell'+(block?' block':'')+(car?' car':'');x.textContent=car?'▲':block?'■':''});stats('Skor: '+score,'Rekor: '+(records().serit??0))}function move(d){if(!running)return;const before=lane;lane=Math.max(0,Math.min(2,lane+d));if(before!==lane)window.KuzgunSound?.play('click');if(rows[6]===lane){crash();return}draw()}function crash(){running=false;done=true;clearTimeout(timer);left.disabled=right.disabled=true;end('serit',score,false,'Yarış bitti · '+score+' puan')}function step(){if(!running)return;const passed=rows.pop();if(passed!==-1)score++;rows.unshift(tick++%2===0?Math.floor(Math.random()*3):-1);if(rows[6]===lane){crash();return}draw();timer=setTimeout(step,Math.max(220,600-score*8))}function run(){if(done||running)return;window.KuzgunSound?.play('confirm');running=true;start.hidden=true;status('Engellerden kaç!');step()}function onkey(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}document.addEventListener('keydown',onkey);draw();status('Ok düğmeleriyle veya klavyeyle şerit değiştir.');cleanup=()=>{running=false;clearTimeout(timer);document.removeEventListener('keydown',onkey)}}
-// The first public catalogue entry sets the order, not the most recent edit.
+// The date a game entered (or came back to) the public catalogue sets the order, not the most recent edit.
 if ($('releaseRow')) {
  const releases=[
+  ['eslestir','2026-12-31T19:08:01+03:00','Kuzgo kart değiştiriyor','Kuzgo swaps cards'],
+  ['isiklar','2026-12-31T19:08:00+03:00','Kuzgo düğmeye basıyor','Kuzgo hits the switch'],
   ['satranc','2026-12-29T12:10:26+03:00','Atını geliştir','Develop your knight'],
   ['dolmus','2026-12-28T12:28:39+03:00','Mavi Ankara V4','Blue Ankara V4'],
   ['kozbekci','2026-12-28T00:34:12+03:00','Prototip','Prototype'],
@@ -115,7 +134,11 @@ if ($('releaseRow')) {
   card.innerHTML='<button type="button" class="kgClip" aria-pressed="false"><span class="kgPoster">'+g.art+'</span><svg viewBox="0 0 320 170" aria-hidden="true">'+(scenes[g.id]?.()||'')+'</svg><span class="kgStatus"></span></button><div class="kgInfo"><div><time datetime="'+date+'">'+time+'</time> · '+(english?en:tr)+'</div><a href="'+href(g)+'"><strong></strong><b>'+(english?'Play':'Oyna')+' ›</b></a></div>';
   card.querySelector('strong').textContent=g.title;
   const btn=card.querySelector('button');
-  if(!scenes[g.id]){btn.disabled=true;btn.querySelector('svg').remove()}
+  const film=filmAdi(g);
+  if(film){btn.querySelector('svg').remove();btn.classList.add('kgFilmli');btn.dataset.ad=g.title;onizle.bagla(btn,btn,film);let hover;
+   btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&!reduced.matches)hover=setTimeout(()=>{if(!onizle.acikMi(btn))onizle.ac(btn,btn,film)},210)};btn.onpointerdown=()=>clearTimeout(hover);
+   btn.onpointerleave=e=>{clearTimeout(hover);if(e.pointerType==='mouse'&&onizle.acikMi(btn))onizle.kapat()}}
+  else if(!scenes[g.id]){btn.disabled=true;btn.querySelector('svg').remove()}
   row.append(card);
  }
  $('newReleases').hidden=!cards.length;
@@ -131,13 +154,13 @@ if ($('releaseRow')) {
   if(active){active.classList.remove('running');label(active,false);active=null}
  }
  function play(btn){
-  stop();active=btn;label(btn,true);btn.classList.add('running');
+  stop();onizle.kapat();active=btn;label(btn,true);btn.classList.add('running');
   timer=setTimeout(stop,6200);
  }
  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
   for(const e of entries)if(active===e.target&&!e.isIntersecting)stop()
  }):null;
- row.querySelectorAll('button:enabled').forEach(btn=>{
+ row.querySelectorAll('button:enabled:not(.kgFilmli)').forEach(btn=>{
   label(btn,false);observer?.observe(btn);
   btn.onclick=()=>active===btn?stop():play(btn);
   let hover;

@@ -1,5 +1,9 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Yeni yayınlananlar (31 Aralık 2026)
+- Çiftini Bul ve Işıkları Söndür "Yeni yayınlananlar"ın başına geldi. Telefonda ikisi de kaydırmadan görünüyor.
+- Bu iki oyunda Önizle, oyunun kendi ekranından alınmış kısa sessiz filmi oynatıyor. Film ancak basınca iniyor.
+
 ## Çiftini Bul ve Işıkları Söndür ana sayfaya döndü (31 Aralık 2026)
 - Çiftini Bul'da Kuzgo ikinci ve beşinci çiftten sonra iki kapalı kartı gösterip yerlerini değiştiriyor.
 - Işıkları Söndür'de Kuzgo yanan bir pencereye konuyor, ışık iki hamlede sönmezse düğmesine kendisi basıyor. Hamle sayılmıyor, eski rekorlar duruyor.
