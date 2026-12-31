@@ -1,0 +1,330 @@
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+GECTI tavla tek basina dugme
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI fener tek basina dugme
+GECTI kutu tek basina dugme
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI mac tek basina dugme
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI kutu onceden acildi
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI mac onceden acildi
+GECTI tavla A soru kendiliginden
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI fener A soru kendiliginden
+GECTI tavla B soru kendiliginden
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI fener B soru kendiliginden
+GECTI kutu B soru kendiliginden
+GECTI tavla iki taraf duyuyor
+GECTI mac B soru kendiliginden
+GECTI fener iki taraf duyuyor
+GECTI kutu iki taraf duyuyor
+GECTI mac iki taraf duyuyor
+GECTI tavla oyunda dugme true
+GECTI tavla oyunda Açık yaziyor
+GECTI tavla cakisma 
+GECTI tavla oyunda ses surer
+GECTI kutu oyunda dugme true
+GECTI kutu oyunda Açık yaziyor
+GECTI tavla kapatinca belli
+sure tavla canli 16
+GECTI kutu cakisma 
+GECTI kutu oyunda ses surer
+GECTI kutu kapatinca belli
+konsol B Failed to load resource: net::ERR_FAILED
+sure kutu canli 16
+konsol A Failed to load resource: net::ERR_FAILED
+konsol B goatcounter: not counting because of: frame
+GECTI fener oyunda dugme true
+konsol A goatcounter: not counting because of: frame
+GECTI fener oyunda Açık yaziyor
+GECTI fener cakisma 
+GECTI fener oyunda ses surer
+GECTI fener kapatinca belli
+sure fener canli 19
+GECTI mac oyunda dugme true
+GECTI mac oyunda Açık yaziyor
+GECTI mac cakisma 
+GECTI mac oyunda ses surer
+GECTI mac kapatinca belli
+sure mac canli 23
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+GECTI plaka tek basina dugme
+GECTI satranc tek basina dugme
+GECTI mac-yatay tek basina dugme
+GECTI mangala tek basina dugme
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI satranc onceden acildi
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI mangala A soru kendiliginden
+GECTI satranc B soru kendiliginden
+GECTI plaka A soru kendiliginden
+GECTI mangala B soru kendiliginden
+GECTI mac-yatay A soru kendiliginden
+GECTI plaka B soru kendiliginden
+GECTI mac-yatay B soru kendiliginden
+GECTI mangala iki taraf duyuyor
+GECTI satranc iki taraf duyuyor
+GECTI plaka iki taraf duyuyor
+GECTI mac-yatay iki taraf duyuyor
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B goatcounter: not counting because of: frame
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A goatcounter: not counting because of: frame
+GECTI plaka oyunda dugme true
+GECTI satranc oyunda dugme true
+GECTI mangala oyunda dugme true
+GECTI plaka oyunda Açık yaziyor
+GECTI satranc oyunda Açık yaziyor
+GECTI mangala oyunda Açık yaziyor
+GECTI plaka cakisma 
+GECTI satranc cakisma 
+GECTI mangala cakisma 
+GECTI plaka oyunda ses surer
+GECTI satranc oyunda ses surer
+GECTI mangala oyunda ses surer
+GECTI satranc kapatinca belli
+GECTI plaka kapatinca belli
+GECTI mangala kapatinca belli
+sure satranc canli 12
+sure plaka canli 12
+sure mangala canli 13
+GECTI mac-yatay oyunda dugme true
+GECTI mac-yatay oyunda Açık yaziyor
+GECTI mac-yatay cakisma 
+GECTI mac-yatay oyunda ses surer
+GECTI mac-yatay kapatinca belli
+sure mac canli-yatay 16
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dfener&rnd=epdh3. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dmac&rnd=vd5fp. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dkutu&rnd=2lbrj. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dokey&rnd=ymybi. Blocked by Web Inspector
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+webkit RTC function AudioWorklet function
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol C Failed to load resource: net::ERR_FAILED
+konsol C Failed to load resource: net::ERR_FAILED
+GECTI kutu webkit+chromium A soru kendiliginden
+konsol D Failed to load resource: net::ERR_FAILED
+GECTI fener webkit+chromium A soru kendiliginden
+konsol D Failed to load resource: net::ERR_FAILED
+GECTI mac webkit+chromium A soru kendiliginden
+GECTI okey webkit+chromium A soru kendiliginden
+GECTI fener webkit+chromium B soru kendiliginden
+GECTI kutu webkit+chromium B soru kendiliginden
+GECTI okey webkit+chromium B soru kendiliginden
+GECTI mac webkit+chromium B soru kendiliginden
+GECTI okey webkit+chromium baglandi: telsiz
+GECTI fener webkit+chromium baglandi: hazir
+GECTI kutu webkit+chromium baglandi: hazir
+GECTI mac webkit+chromium baglandi: hazir
+GECTI okey webkit+chromium oyunda dugme true
+GECTI okey webkit+chromium cakisma 
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI kutu webkit+chromium oyunda dugme true
+GECTI kutu webkit+chromium cakisma 
+GECTI kutu webkit+chromium iki taraf duyuyor
+sure kutu webkit 24
+konsol B goatcounter: not counting because of: frame
+konsol A goatcounter: not counting because of: frame
+GECTI fener webkit+chromium oyunda dugme true
+GECTI fener webkit+chromium cakisma 
+GECTI okey webkit+chromium iPhone tarafindan ses gitti
+GECTI fener webkit+chromium iki taraf duyuyor
+sure fener webkit 29
+GECTI mac webkit+chromium oyunda dugme true
+GECTI mac webkit+chromium cakisma 
+GECTI mac webkit+chromium iki taraf duyuyor
+sure mac webkit 29
+GECTI okey webkit+chromium iPhone tarafi duydu
+sure okey webkit 31
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dplaka&rnd=srdeu. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dmangala&rnd=oyj2q. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dtavla&rnd=2k28a. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dsatranc&rnd=3dwd7. Blocked by Web Inspector
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI plaka webkit+chromium A soru kendiliginden
+GECTI mangala webkit+chromium A soru kendiliginden
+GECTI tavla webkit+chromium A soru kendiliginden
+GECTI plaka webkit+chromium B soru kendiliginden
+GECTI satranc webkit+chromium A soru kendiliginden
+GECTI mangala webkit+chromium B soru kendiliginden
+GECTI tavla webkit+chromium B soru kendiliginden
+GECTI satranc webkit+chromium B soru kendiliginden
+GECTI plaka webkit+chromium baglandi: hazir
+GECTI mangala webkit+chromium baglandi: hazir
+GECTI satranc webkit+chromium baglandi: hazir
+GECTI plaka webkit+chromium oyunda dugme true
+GECTI plaka webkit+chromium cakisma 
+GECTI plaka webkit+chromium iki taraf duyuyor
+sure plaka webkit 12
+GECTI mangala webkit+chromium oyunda dugme true
+GECTI mangala webkit+chromium cakisma 
+GECTI mangala webkit+chromium iki taraf duyuyor
+sure mangala webkit 12
+GECTI satranc webkit+chromium oyunda dugme true
+GECTI satranc webkit+chromium cakisma 
+GECTI satranc webkit+chromium iki taraf duyuyor
+GECTI tavla webkit+chromium baglandi: hazir
+sure satranc webkit 12
+GECTI tavla webkit+chromium oyunda dugme true
+GECTI tavla webkit+chromium cakisma 
+GECTI tavla webkit+chromium iki taraf duyuyor
+sure tavla webkit 15
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=844&b=153&q=%3Foyun%3Dmac&rnd=k2pjo. Blocked by Web Inspector
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=844&b=153&q=%3Foyun%3Dfener&rnd=t9iz2. Blocked by Web Inspector
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+webkit RTC function AudioWorklet function
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+konsol B WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: Close received after close
+GECTI fener-yatay webkit+chromium A soru kendiliginden
+GECTI mac-yatay webkit+chromium A soru kendiliginden
+GECTI fener-yatay webkit+chromium B soru kendiliginden
+GECTI mac-yatay webkit+chromium B soru kendiliginden
+GECTI fener-yatay webkit+chromium baglandi: hazir
+GECTI mac-yatay webkit+chromium baglandi: hazir
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B goatcounter: not counting because of: frame
+konsol A goatcounter: not counting because of: frame
+GECTI fener-yatay webkit+chromium oyunda dugme true
+GECTI fener-yatay webkit+chromium cakisma 
+GECTI fener-yatay webkit+chromium iki taraf duyuyor
+sure fener webkit-yatay 30
+GECTI mac-yatay webkit+chromium oyunda dugme true
+GECTI mac-yatay webkit+chromium cakisma 
+GECTI mac-yatay webkit+chromium iki taraf duyuyor
+sure mac webkit-yatay 31
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol X Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dmac&rnd=8vmbh. Blocked by Web Inspector
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol X Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol A Failed to load resource: net::ERR_FAILED
+konsol X Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI gomulu uyari
+sure gomulu 10
+konsol B Failed to load resource: net::ERR_FAILED
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+konsol B Failed to load resource: net::ERR_FAILED
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI eski odadan davete 300
+sure eski oda 300 14
+GECTI eski odadan davete 1200
+GECTI eski odadan davete 0
+sure eski oda 1200 15
+sure eski oda 0 15
+GECTI ayni anda basinca 1
+sure ayni anda 1 16
+GECTI eski odadan davete 2500
+sure eski oda 2500 16
+GECTI ayni anda basinca 3
+sure ayni anda 3 16
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+GECTI ayni anda basinca 2
+sure ayni anda 2 17
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+konsol A WebSocket connection to 'wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1' failed: WebSocket is closed before the connection is established.
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI kopukken girdi
+GECTI kopma B soru kendiliginden
+GECTI donunce kendiliginden acildi
+sure kopma 34
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B Failed to load resource: net::ERR_FAILED
+GECTI davet ekrani
+GECTI kuran 65 sn uzaktayken girdi
+konsol A Beacon API cannot load https://kuzgungames.goatcounter.com/count?p=%2Fkuzgun%2Fonline%2F&t=Kuzgun%20Online&s=390&b=153&q=%3Foyun%3Dmac&rnd=x1y2t. Blocked by Web Inspector
+GECTI kuran odasina dondu
+GECTI wa A soru kendiliginden
+GECTI wa B soru kendiliginden
+GECTI whatsapp sonrasi iki taraf duyuyor
+konsol B Failed to load resource: net::ERR_FAILED
+konsol B goatcounter: not counting because of: frame
+konsol A goatcounter: not counting because of: frame
+sure whatsapp 92
