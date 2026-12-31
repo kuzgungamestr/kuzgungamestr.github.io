@@ -49,7 +49,7 @@ for(const page of expected){
  // Source assertions: the actual game scripts supply approved state, never user data.
  assert(!code.includes("HrafelGameSession?.watch(()=>({phase:undefined"),page);
 }
-assert.equal(expected.length,26);
+assert.equal(expected.length,28);
 const src=fs.readFileSync('portal/game-session-metrics.js','utf8');
 let requests=0;
 const noDomain={document:{},location:{pathname:'/cati-kuryesi/',hostname:'localhost',protocol:'https:'},fetch:()=>requests++};
@@ -60,7 +60,7 @@ for(const page of [...expected,'refleks-testi','en/refleks-testi']){
  const calls=[];const w={};vm.runInNewContext(stats,{window:w,URL,location:{hostname:'kuzgungames.com.tr',pathname:'/'+page+'/',search:'?hrafel_qa=1'},document:{title:'test',querySelector:()=>null,createElement:()=>({dataset:{}}),head:{append:x=>calls.push(x)}}});
  assert.equal(w.goatcounter,undefined,page);assert(calls.every(x=>!String(x.src).includes('gc.zgo.at')));
 }
-console.log('PASS 23 game IDs, 26 localized pages, 28 total QA routes, no-consent/host/config, active time, checkpoint, pause, hidden, terminal/restart/abrupt exit, revocation and payload separation');
+console.log('PASS 23 game IDs, 28 localized pages, 28 total QA routes, no-consent/host/config, active time, checkpoint, pause, hidden, terminal/restart/abrupt exit, revocation and payload separation');
 // Runs the real page script with a stand-in for the shared consent line; no external requests.
 function mockBrowser(page,{qa=false,yes=false,privacy=false,line=true}={}){
  const requests=[],timers=[],winListeners={},ticks=[];let ct=0,options=null;
