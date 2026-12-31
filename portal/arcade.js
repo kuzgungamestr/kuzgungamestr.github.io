@@ -59,17 +59,17 @@ function toggleFavorite(id){preferences=prefs();const has=preferences.favorites.
 const routes={eslestir:'/hafiza-oyunu/',refleks:'/refleks-testi/',isiklar:'/isiklari-sondur/',serit:'/serit-kacisi/'};function href(g){return g.href||routes[g.id]||'/'}
 const onlineRoutes={satranc:'satranc',tavla:'tavla',okey:'okey',mangala:'mangala',plaka:'plaka',sarnic:'fener',kutu:'kutu',mahalle:'mac'};
 const koHome=!english&&!!$('games')&&!!$('koEntry');
-function tile(g){const online=koHome&&onlineRoutes[g.id],f=preferences.favorites.includes(g.id);return '<article class="tile-wrap"><a class="tile" href="'+(online&&filter==='Online'?'/online/?oyun='+online:href(g))+'" ><div class="art">'+g.art+'<span class="tag">'+label(g.type)+'</span>'+(languageTag(g)?'<span class="game-lang" title="Game in Turkish" aria-label="Game in Turkish">TR</span>':'')+'</div><div class="info"><h3>'+g.title+'</h3><p>'+g.desc+'</p><b>'+(english?'PLAY':'OYNA')+' →</b></div></a>'+'<div class="alt"><span class="tur">'+label(g.cat)+'</span>'+(online?'<a class="koBadge" aria-label="'+g.title+' online oyna" href="/online/?oyun='+online+'">Online</a>':'')+'<button type="button" class="fav-btn"  data-fav="'+g.id+'" aria-label="'+(english?(f?'Remove from favourites: ':'Add to favourites: ')+g.title:g.title+(f?' favorilerden çıkar':' favorilere ekle'))+'" aria-pressed="'+f+'">'+(f?'♥':'♡')+'</button></div></article>'}
+function tile(g){const online=koHome&&onlineRoutes[g.id],f=preferences.favorites.includes(g.id);return '<article class="tile-wrap"><a class="tile" href="'+(online&&filter==='Online'?'/online/?oyun='+online:href(g))+'" ><div class="art">'+g.art+'<span class="tag">'+label(g.type)+'</span>'+(languageTag(g)?'<span class="game-lang" title="Game in Turkish" aria-label="Game in Turkish">TR</span>':'')+'</div><div class="info"><h3>'+g.title+'</h3><p>'+g.desc+'</p><b>'+(english?'PLAY':'OYNA')+' →</b></div></a>'+(filmAdi(g)?'<div class="onizle"><button type="button" data-film="'+filmAdi(g)+'" data-ad="'+g.title+'"><span class="kgStatus"></span></button></div>':'')+'<div class="alt"><span class="tur">'+label(g.cat)+'</span>'+(online?'<a class="koBadge" aria-label="'+g.title+' online oyna" href="/online/?oyun='+online+'">Online</a>':'')+'<button type="button" class="fav-btn"  data-fav="'+g.id+'" aria-label="'+(english?(f?'Remove from favourites: ':'Add to favourites: ')+g.title:g.title+(f?' favorilerden çıkar':' favorilere ekle'))+'" aria-pressed="'+f+'">'+(f?'♥':'♡')+'</button></div></article>'}
 // Onizleme: oyunun kendi ekranindan alinmis kisa sessiz film. Dosya ancak basinca iner, ayni anda bir tane oynar.
-const filmler=new Set(['hafiza-oyunu','isiklari-sondur']);
+const filmler=new Set('satranc-aksam-masasi kozbekci plaka-oyunu sehir-dedektifi fener-ve-poyraz sekerci-dukkani salkim-sacak kutu-yarismasi bilgi-yarismasi cati-kuryesi gunun-nobeti dolmus-oyunu okey-oyna tavla-oyna mangala-oyna iki-kisilik-futbol kazi-var kedi-kuyrugu kelime-bulmaca hafiza-oyunu refleks-testi isiklari-sondur serit-kacisi'.split(' '));
 const filmAdi=g=>{const s=href(g).split('/').filter(x=>x&&x!=='en')[0];return filmler.has(s)?s:''};
 const onizle=(()=>{
  let acik=null;
- const yaz=(b,on)=>{const t=on?(english?'Stop':'Durdur'):(english?'Preview':'Önizle');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',b.dataset.ad+' · '+t);const y=b.querySelector('.kgStatus');if(y)y.textContent=(on?'Ⅱ  ':'▶  ')+t};
+ const yaz=(b,on)=>{const t=on?(english?'Stop':'Durdur'):(english?'Preview':'Önizle');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',b.dataset.ad+' · '+t);const y=b.querySelector('.kgStatus');if(y)y.innerHTML=(on?'Ⅱ':'▶')+'<span>'+t+'</span>'};
  function kapat(){if(!acik)return;const {b,kutu,v}=acik;acik=null;kutu.classList.remove('oynuyor');yaz(b,false);v.pause();v.replaceChildren();v.load();v.remove()}
  function ac(b,kutu,ad){
   kapat();const v=document.createElement('video');v.className='kgFilm';v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;v.tabIndex=-1;
-  for(const [u,t] of [['mp4','video/mp4'],['webm','video/webm']]){const k=document.createElement('source');k.src='/portal/film/'+ad+'.'+u+'?v=1';k.type=t;v.append(k)}
+  for(const [u,t] of [['mp4','video/mp4'],['webm','video/webm']]){const k=document.createElement('source');k.src='/portal/film/'+ad+'.'+u+'?v=2';k.type=t;v.append(k)}
   const bu=acik={b,kutu,v};v.addEventListener('playing',()=>{if(acik===bu)kutu.classList.add('oynuyor')});v.lastChild.addEventListener('error',()=>{if(acik===bu)kapat()});
   kutu.append(v);yaz(b,true);v.play()?.catch(()=>{if(acik===bu&&v.paused)kapat()});gozcu?.observe(kutu);
  }
@@ -77,12 +77,13 @@ const onizle=(()=>{
  addEventListener('pagehide',kapat);document.addEventListener('visibilitychange',()=>{if(document.hidden)kapat()});document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  return {bagla(b,kutu,ad){yaz(b,false);b.onclick=()=>acik?.b===b?kapat():ac(b,kutu,ad)},ac,kapat,acikMi:b=>acik?.b===b};
 })();
+function bindFilm(root){for(const b of root.querySelectorAll('[data-film]'))onizle.bagla(b,b.parentNode,b.dataset.film)}
 function bindFav(root){for(const btn of root.querySelectorAll('[data-fav]'))btn.onclick=()=>{const id=btn.dataset.fav;toggleFavorite(id);const newButton=root.querySelector('[data-fav="'+id+'"]');if(newButton)newButton.focus()}}
 // Tek oyunluk turler yakin bir turle birlikte gosterilir.
 const kume={Bulmaca:['Bulmaca','Kelime'],Bilgi:['Bilgi','Yarışma'],Beceri:['Beceri','Platform','Yarış']};
 const clean=s=>s.toLocaleLowerCase(english?'en':'tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
-function render(){preferences=prefs();if(!$('games')){if(selected)renderRelated();return}const q=clean($('search').value.trim());const shown=games.filter(g=>!g.archived).filter(g=>(filter==='Tümü'||(filter==='Online'?!!onlineRoutes[g.id]:filter==='Favoriler'?preferences.favorites.includes(g.id):(kume[filter]||[filter]).some(k=>g.cat===k||g.type===k||g.tags?.includes(k))))&&clean((koHome&&onlineRoutes[g.id]?'online çevrim içi ':'')+g.title+' '+(g.alias||'')+' '+label(g.cat)+' '+label(g.type)+' '+(g.tags||[]).map(label).join(' ')+' '+g.desc).includes(q));if(q)shown.sort((a,b)=>clean(b.title).includes(q)-clean(a.title).includes(q));document.body.classList.toggle('is-filtered',!!q);$('games').toggleAttribute('data-suz',filter!=='Tümü');$('listingTitle').textContent=english?(filter==='Tümü'?'All games':label(filter)):filter==='Tümü'?'Tüm oyunlar':filter==='Favoriler'?'Favorilerin':filter==='Yeni'?'Yeni oyunlar':filter==='Online'?'Online oyunlar':filter+' oyunları';$('count').textContent=shown.length+(english?(shown.length===1?' game':' games'):' oyun');$('empty').hidden=!!shown.length;$('empty').textContent=english?(filter==='Favoriler'&&!q?'Tap the heart on a game to save it here.':'No games match your search.'):filter==='Favoriler'&&!q?'Henüz favori eklemedin. Oyun kartındaki kalbe dokun.':'Bu aramaya uygun oyun bulunamadı.';$('games').innerHTML=shown.map(tile).join('');bindFav($('games'));const recent=preferences.recent.map(id=>games.find(g=>g.id===id&&!g.archived)).filter(Boolean);$('recentArea').hidden=!recent.length||!!q;$('recentList').innerHTML=recent.map(g=>'<a class="recent-link" href="'+href(g)+'"><span class="mini-art">'+g.art+'</span>'+g.title+languageTag(g)+'</a>').join('');if(typeof selected!=='undefined'&&selected)renderRelated()}
-function renderRelated(){const related=games.filter(g=>!g.archived&&g.id!==selected.id).sort((a,b)=>Number(b.cat===selected.cat)-Number(a.cat===selected.cat)).slice(0,3);$('related').innerHTML=related.map(tile).join('');bindFav($('related'))}
+function render(){preferences=prefs();if(!$('games')){if(selected)renderRelated();return}const q=clean($('search').value.trim());const shown=games.filter(g=>!g.archived).filter(g=>(filter==='Tümü'||(filter==='Online'?!!onlineRoutes[g.id]:filter==='Favoriler'?preferences.favorites.includes(g.id):(kume[filter]||[filter]).some(k=>g.cat===k||g.type===k||g.tags?.includes(k))))&&clean((koHome&&onlineRoutes[g.id]?'online çevrim içi ':'')+g.title+' '+(g.alias||'')+' '+label(g.cat)+' '+label(g.type)+' '+(g.tags||[]).map(label).join(' ')+' '+g.desc).includes(q));if(q)shown.sort((a,b)=>clean(b.title).includes(q)-clean(a.title).includes(q));document.body.classList.toggle('is-filtered',!!q);$('games').toggleAttribute('data-suz',filter!=='Tümü');$('listingTitle').textContent=english?(filter==='Tümü'?'All games':label(filter)):filter==='Tümü'?'Tüm oyunlar':filter==='Favoriler'?'Favorilerin':filter==='Yeni'?'Yeni oyunlar':filter==='Online'?'Online oyunlar':filter+' oyunları';$('count').textContent=shown.length+(english?(shown.length===1?' game':' games'):' oyun');$('empty').hidden=!!shown.length;$('empty').textContent=english?(filter==='Favoriler'&&!q?'Tap the heart on a game to save it here.':'No games match your search.'):filter==='Favoriler'&&!q?'Henüz favori eklemedin. Oyun kartındaki kalbe dokun.':'Bu aramaya uygun oyun bulunamadı.';onizle.kapat();$('games').innerHTML=shown.map(tile).join('');bindFav($('games'));bindFilm($('games'));const recent=preferences.recent.map(id=>games.find(g=>g.id===id&&!g.archived)).filter(Boolean);$('recentArea').hidden=!recent.length||!!q;$('recentList').innerHTML=recent.map(g=>'<a class="recent-link" href="'+href(g)+'"><span class="mini-art">'+g.art+'</span>'+g.title+languageTag(g)+'</a>').join('');if(typeof selected!=='undefined'&&selected)renderRelated()}
+function renderRelated(){const related=games.filter(g=>!g.archived&&g.id!==selected.id).sort((a,b)=>Number(b.cat===selected.cat)-Number(a.cat===selected.cat)).slice(0,3);onizle.kapat();$('related').innerHTML=related.map(tile).join('');bindFav($('related'));bindFilm($('related'))}
 function updateGameFavorite(){const f=preferences.favorites.includes(selected.id);$('gameFavorite').setAttribute('aria-pressed',String(f));$('gameFavorite').textContent=f?'♥ Favorilerden çıkar':'♡ Favorilere ekle'}
 if($('filters'))for(const f of ['Tümü',...(koHome?['Online']:[]),'Günlük','Masa','İki kişilik','Bulmaca','Bilgi','Beceri','Simülasyon','Yeni','Favoriler']){const b=document.createElement('button');b.className='chip'+(f===filter?' active':'');b.textContent=label(f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{const once=b.getBoundingClientRect().top;filter=f;for(const x of $('filters').children){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}render();/* Liste kisalinca basilan dugme ekranda ayni yerde kalir. */scrollTo({top:Math.max(0,scrollY+b.getBoundingClientRect().top-once),behavior:'instant'})};$('filters').append(b)}
 if($('search'))$('search').oninput=render;
@@ -99,29 +100,14 @@ function race(){const b=newBoard(),grid=document.createElement('div');grid.class
 // The date a game entered (or came back to) the public catalogue sets the order, not the most recent edit.
 if ($('releaseRow')) {
  const releases=[
-  ['eslestir','2026-12-31T19:08:01+03:00','Kuzgo kart değiştiriyor','Kuzgo swaps cards'],
-  ['isiklar','2026-12-31T19:08:00+03:00','Kuzgo düğmeye basıyor','Kuzgo hits the switch'],
+  ['eslestir','2026-12-31T19:08:01+03:00','Kuzgo kart değiştirir','Kuzgo swaps cards'],
+  ['isiklar','2026-12-31T19:08:00+03:00','Kuzgo düğmeye basar','Kuzgo hits the switch'],
   ['satranc','2026-12-29T12:10:26+03:00','Atını geliştir','Develop your knight'],
   ['dolmus','2026-12-28T12:28:39+03:00','Mavi Ankara V4','Blue Ankara V4'],
   ['kozbekci','2026-12-28T00:34:12+03:00','Prototip','Prototype'],
   ['sarnic','2026-12-28T00:01:05+03:00','İki kişilik','Co-op']
  ];
  const row=$('releaseRow'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const star=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff7cb"/>';
- const stars=times(30,i=>star(i*71%321,i*43%86,1+i%2*.6));
- const pawn='<path d="M-6 -13a8 8 0 1 1 12 0L9 -3H-9Z M-11 -3h22v5h-22Z" stroke-width="2"/>';
- const wheel='<circle r="12" fill="#16203c"/><circle r="7" fill="#c9dce5"/><path d="M-6 0H6M0 -6V6" stroke="#52617b" stroke-width="3"/>';
- const scenes={
- satranc:()=>'<rect width="320" height="170" fill="#135451"/><rect x="45" y="-5" width="230" height="180" fill="#472e25"/>'+
- '<rect x="50" y="-7" width="222" height="185" fill="url(#kgChecks)"/><defs><pattern id="kgChecks" width="74" height="74" patternUnits="userSpaceOnUse" x="50" y="-7"><path fill="#ae6746" d="M0 0h37v37H0zM37 37h37v37H37z"/><path fill="#ffe2aa" d="M37 0h37v37H37zM0 37h37v37H0z"/></pattern></defs>'+
- times(6,i=>'<g transform="translate('+(68.5+i*37)+' '+(i===3?57:20)+')" fill="#272338" stroke="#15132b">'+pawn+'</g>')+
- times(6,i=>i===1?'':'<g transform="translate('+(68.5+i*37)+' '+(i===3?131:168)+')" fill="#fff7e0" stroke="#693619">'+pawn+'</g>')+
- '<path d="M105 159V85H142" fill="none" stroke="#146854" stroke-width="5" stroke-dasharray="6 5"/><circle cx="142" cy="85" r="16" fill="#3bc98f" opacity=".8"/><g class="kgKnight"><path d="M91 168h29l-3-6h-23zM95 162q0-8 12-14l-11 5-5-5 10-11v-6l7 5q14 0 9 26z" fill="#fffbed" stroke="#41243a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="103" cy="142" r="2"/></g>',
- dolmus:()=>'<rect width="320" height="170" fill="#ffb673"/><circle cx="253" cy="45" r="32" fill="#ffe798"/><path fill="#ba6473" d="M0 89L85 46 150 81 225 59 320 85V130H0Z"/><g class="kgCity">'+times(14,i=>'<g transform="translate('+(i*50)+' '+(47+(i%7)*23%46)+')"><rect width="46" height="91" fill="'+['#574466','#794e69','#975870'][i%3]+'"/><path stroke="#ffd389" stroke-width="9" stroke-dasharray="8 6" d="M6 13h36M6 31h36"/></g>')+'</g><path d="M0 117H320V170H0Z" fill="#34324d"/><path class="kgLines" stroke="#ffe1aa" stroke-width="4" stroke-dasharray="34 26" d="M0 151H420"/><g class="kgBus"><rect x="60" y="55" width="182" height="81" rx="13" fill="#0c469b" stroke="#172346" stroke-width="4"/><path d="M61 108V71Q61 56 74 56H226Q241 56 241 71V108Z" fill="#239bff"/><rect x="104" y="41" width="93" height="19" rx="5" fill="#ffe47b"/><text x="150" y="55" fill="#232039" font-size="14" font-weight="900" text-anchor="middle">ANKARA</text>'+times(4,i=>'<rect x="'+(69+42*i)+'" y="67" width="36" height="32" rx="5" fill="#15395d"/><path d="M'+(75+i*42)+' 89l14-16" stroke="#638cb5" stroke-width="4"/>')+'<path stroke="#ffd75a" stroke-width="6" d="M60 109H242"/><rect x="230" y="116" width="14" height="9" rx="3" fill="#fffbce"/><path fill="#fff6ae" opacity=".38" d="M244 116L320 96V143L244 125Z"/></g><g transform="translate(96 132)"><g class="kgSpin">'+wheel+'</g></g><g transform="translate(205 132)"><g class="kgSpin">'+wheel+'</g></g>',
- kozbekci:()=>'<rect width="320" height="170" fill="#192349"/>'+stars+'<circle cx="251" cy="37" r="21" fill="#ffefbb"/><path d="M0 108L71 46 135 96 221 62 320 115V170H0Z" fill="#425682"/><path fill="#accce0" d="M45 69L71 46 98 67 73 61 68 69 64 61Z"/><path fill="#182a41" d="M0 120Q80 95 190 112T320 100V170H0Z"/>'+times(6,i=>'<path transform="translate('+[6,34,78,235,277,305][i]+' '+(60+i%3*13)+')" d="M0 0l-17 36h8l-15 25h48L9 36h8Z" fill="#0b1c30"/>')+'<ellipse cx="160" cy="141" rx="78" ry="11" fill="#ff7940" opacity=".3"/><g stroke="#89503d" stroke-width="13" stroke-linecap="round"><path d="M124 142l72-16m0 16l-72-16"/></g><g class="kgFlame"><path fill="#ff6636" d="M160 133Q111 130 137 82L147 96Q162 72 154 41Q184 61 178 99L191 79Q209 132 160 133Z"/><path fill="#ffdd54" d="M160 133Q135 132 148 104L154 113 167 80Q190 132 160 133Z"/></g>'+times(9,i=>'<g class="kgSparks" style="animation-delay:-'+i*.24+'s">'+star(130+i*39%62,91+i%4*8,2)+'</g>'),
- sarnic:()=>'<rect width="320" height="170" fill="#172143"/>'+times(3,i=>'<path transform="translate('+(i*116-6)+' 0)" d="M0 170V68Q50 -26 100 68V170" fill="#294269" stroke="#38527a" stroke-width="9"/>')+stars+'<path d="M0 143Q60 133 131 143T320 143V170H0Z" fill="#177692"/>'+times(3,i=>'<g transform="translate('+(10+i*110)+' '+(126-35*i)+')"><rect width="87" height="21" rx="5" fill="#101934"/><rect width="87" height="6" rx="3" fill="#76d3c9"/></g>')+['#ffbe44','#61eeff'].map((c,i)=>'<g class="'+(i?'kgWind':'kgLight')+'"><circle cx="'+(52+i*110)+'" cy="'+(110-i*35)+'" r="30" fill="'+c+'" opacity=".16"/><g transform="translate('+(52+i*110)+' '+(110-i*35)+')"><path d="M-14 15V-2Q0-29 14-2V15L6 11 0 15-7 11Z" fill="'+c+'"/><rect x="-8" y="-5" width="19" height="11" rx="5" fill="#142545"/>'+star(-1,0,2)+star(6,0,2)+'</g></g>').join('')
- };
  for(const g of games){
   if(g.releasedAt && Number.isFinite(Date.parse(g.releasedAt)) && Date.parse(g.releasedAt)<=Date.now() && !releases.some(r=>r[0]===g.id))
    releases.push([g.id,g.releasedAt,g.cat,label(g.cat)]);
@@ -131,48 +117,19 @@ if ($('releaseRow')) {
   const card=document.createElement('article');
   card.className='kgRelease';
   const time=new Intl.DateTimeFormat(english?'en-GB':'tr-TR',{day:'numeric',month:'short',timeZone:'Europe/Istanbul'}).format(new Date(date));
-  card.innerHTML='<button type="button" class="kgClip" aria-pressed="false"><span class="kgPoster">'+g.art+'</span><svg viewBox="0 0 320 170" aria-hidden="true">'+(scenes[g.id]?.()||'')+'</svg><span class="kgStatus"></span></button><div class="kgInfo"><div><time datetime="'+date+'">'+time+'</time> · '+(english?en:tr)+'</div><a href="'+href(g)+'"><strong></strong><b>'+(english?'Play':'Oyna')+' ›</b></a></div>';
+  card.innerHTML='<button type="button" class="kgClip" aria-pressed="false"><span class="kgPoster">'+g.art+'</span><span class="kgStatus"></span></button><div class="kgInfo"><div><time datetime="'+date+'">'+time+'</time> · '+(english?en:tr)+'</div><a href="'+href(g)+'"><strong></strong><b>'+(english?'Play':'Oyna')+' ›</b></a></div>';
   card.querySelector('strong').textContent=g.title;
   const btn=card.querySelector('button');
   const film=filmAdi(g);
-  if(film){btn.querySelector('svg').remove();btn.classList.add('kgFilmli');btn.dataset.ad=g.title;onizle.bagla(btn,btn,film);let hover;
+  if(film){btn.dataset.ad=g.title;onizle.bagla(btn,btn,film);let hover;
    btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&!reduced.matches)hover=setTimeout(()=>{if(!onizle.acikMi(btn))onizle.ac(btn,btn,film)},210)};btn.onpointerdown=()=>clearTimeout(hover);
    btn.onpointerleave=e=>{clearTimeout(hover);if(e.pointerType==='mouse'&&onizle.acikMi(btn))onizle.kapat()}}
-  else if(!scenes[g.id]){btn.disabled=true;btn.querySelector('svg').remove()}
+  else btn.disabled=true;
   row.append(card);
  }
  $('newReleases').hidden=!cards.length;
- let active,timer;
- function label(btn,on){
-  btn.setAttribute('aria-pressed',String(on));
-  const desc=on?(english?'Stop':'Durdur'):(english?'Preview':'Önizle');
-  btn.lastElementChild.textContent=(on?'Ⅱ  ':'▶  ')+desc;
-  btn.setAttribute('aria-label',btn.parentNode.querySelector('strong').textContent+' · '+desc);
- }
- function stop(){
-  clearTimeout(timer);
-  if(active){active.classList.remove('running');label(active,false);active=null}
- }
- function play(btn){
-  stop();onizle.kapat();active=btn;label(btn,true);btn.classList.add('running');
-  timer=setTimeout(stop,6200);
- }
- const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
-  for(const e of entries)if(active===e.target&&!e.isIntersecting)stop()
- }):null;
- row.querySelectorAll('button:enabled:not(.kgFilmli)').forEach(btn=>{
-  label(btn,false);observer?.observe(btn);
-  btn.onclick=()=>active===btn?stop():play(btn);
-  let hover;
-  btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&!reduced.matches)hover=setTimeout(()=>play(btn),210)};
-  btn.onpointerdown=()=>clearTimeout(hover);
-  btn.onpointerleave=e=>{clearTimeout(hover);if(e.pointerType==='mouse'&&active===btn)stop()};
- });
- window.addEventListener('pagehide',stop);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
  for(const b of document.querySelectorAll('#newReleases header button'))b.onclick=()=>{
-  stop();row.scrollBy({left:Number(b.value)*(row.firstElementChild.offsetWidth+14),behavior:reduced.matches?'instant':'smooth'})
+  onizle.kapat();row.scrollBy({left:Number(b.value)*(row.firstElementChild.offsetWidth+14),behavior:reduced.matches?'instant':'smooth'})
  };
 }
 

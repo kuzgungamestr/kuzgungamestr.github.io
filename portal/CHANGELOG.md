@@ -1,5 +1,10 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Önizle artık oyunun içinden (31 Aralık 2026)
+- 23 oyunun hepsinde Önizle, oyunun kendi ekranından yakın çekilmiş birkaç saniyelik sessiz film oynatıyor. Eski temsili çizimler kalktı.
+- Düğme "Tüm oyunlar" kartlarına da geldi. Kartın geri kalanına dokununca oyun eskisi gibi açılıyor.
+- Film ancak basınca iniyor, aynı anda bir tane oynuyor, tekrar basınca kapanıyor.
+
 ## Yeni yayınlananlar (31 Aralık 2026)
 - Çiftini Bul ve Işıkları Söndür "Yeni yayınlananlar"ın başına geldi. Telefonda ikisi de kaydırmadan görünüyor.
 - Bu iki oyunda Önizle, oyunun kendi ekranından alınmış kısa sessiz filmi oynatıyor. Film ancak basınca iniyor.
