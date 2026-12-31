@@ -1,5 +1,10 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Yeni oyun kapakları (31 Aralık 2026)
+- 21 oyunun kapağı oyunun kendi sahnesinden yeniden çizildi. Oyunda olmayan insan ve sokak gösteren eski resimler kalktı.
+- Kapaklar yaklaşık yarı boyuta indi. Bağlantı paylaşınca çıkan 20 resim de aynı tarza geçti.
+- Ana sayfadaki "Kuzgo'nun seçimi" bilgisayarda artık bütün karakterleri gösteriyor.
+
 ## Arama başlıkları (26 Aralık 2026)
 - 13 sayfada yeni başlık ve açıklama, ilgili oyun bağlantıları, Şehir ve Mangala'da "Nasıl oynanır?" penceresi, Plaka'da 81 ilin plaka listesi hazır yazı olarak.
 - Plaka açılırken sayfa artık zıplamıyor. Site haritasında tarihler güncel. Her oyunun uyacağı arama kuralları ve denetleyicisi eklendi.

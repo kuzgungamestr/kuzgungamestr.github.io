@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const E=window.YayinStudio,$=id=>document.getElementById(id),params=new URLSearchParams(location.search);
-const arts={plaka:'/kapaklar/v2/plaka-oyunu.webp',bilgi:'/kapaklar/v2/bilgi-yarismasi.webp',kutu:'/kapaklar/v2/kutu-yarismasi.webp',miras:'/kapaklar/v2/sehir-dedektifi.webp',lezzet:'/sehir-dedektifi/lezzet.svg'};
+const arts={plaka:'/kapaklar/v3/plaka-oyunu.webp',bilgi:'/kapaklar/v3/bilgi-yarismasi.webp',kutu:'/kapaklar/v3/kutu-yarismasi.webp',miras:'/kapaklar/v3/sehir-dedektifi.webp',lezzet:'/sehir-dedektifi/lezzet.svg'};
 const intro={plaka:'Yeni yolculuk: rota, yakıt, vites ve Kuzgo yardımı.',bilgi:'Yeni merdiven: konu kartları, üç joker, sahanlık hediyeleri.',kutu:'Yeni Kutu Kapışması: Kuzgo’nun yalanları, hedef puan ve pazarlık.',miras:'Yeni Şehir Dedektifi: haritada il bul, kanıtları aç ve sahte kanıtı seç.',lezzet:'Yeni harita mekaniğiyle yöresel lezzet kanıtlarını çöz.'};
 let s=null,key='',left=0,last=0,map=null,currentView=null;
 const game=Object.hasOwn(E.games,params.get('oyun'))?params.get('oyun'):'plaka';
