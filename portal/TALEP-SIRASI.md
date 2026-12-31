@@ -2,7 +2,7 @@
 
 Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
 
-**Batuhan'ın kararı, 30 Aralık 2026:** Yeni oyunların tek sırası budur. Önce ortak panoda testte duran yedi iş biter, sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından tablonun kalanı aynen. Yayına giren Salkım Saçak ve Şekerci Dükkânı sıradan çıktı, kayıtları tablonun sonunda.
+**Batuhan'ın kararı, 30 Aralık 2026:** Yeni oyunların tek sırası budur. Dot önce Fener ve Poyraz'ı hızlandırır (1 Ocak), sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından tablonun kalanı aynen. Yayına giren Salkım Saçak ve Şekerci Dükkânı sıradan çıktı, kayıtları tablonun sonunda.
 
 Kedi Kuyruğu tamamlandı. Bu sıra bekleyen 48 özgün fikirdir. Claude/Astra işleri dışarıda. Önce en yüksek, bir oyun yayına girip canlı test ve karşılaştırma gönderilmeden diğerine başlanmaz.
 
