@@ -112,7 +112,8 @@ const yaz=(id,k)=>{const x=$(id);if(x._k!==k){x._k=k;x.innerHTML=k}};
 const al=d=>oyunlar.filter(o=>o.durum===d);
 /* Yeni oyunların tek sırası portal/dot-oncelik.json. Orada yeri olan oyun sayaca girer; yayınlanmadan bağlantı verilmez. */
 const siradaOnayli=o=>!o.gelecek||o.nostalji||!!o.oncelik;
-/* Batuhan'ın kararı (30 Aralık): testteki işler bitmeden yeni oyuna başlanmaz. */
+/* gorevler.json'da once:true olan iş, Dot'un yeni oyunlarından önce gelir (Batuhan, 1 Ocak). Testteki işler öteki ajanların. */
+const onceki=()=>bilgi.gorevler.filter(k=>k.once===true&&!k.iptal&&bilgi.gd[k.id]?.durum!=='bitti').sort((a,b)=>(a.sira||0)-(b.sira||0));
 const testte=()=>(bilgi.ajan||[]).filter(k=>k.durum==='test').sort((x,y)=>zam(y.guncel)-zam(x.guncel));
 const say=d=>al(d).filter(o=>d!=='sira'||siradaOnayli(o)).length;
 const bekler=o=>!!o.onay&&String(o.taslak).startsWith('https://claude.ai/');
@@ -138,12 +139,12 @@ const son=()=>adimlar.length?`<h3>Son adımlar</h3><ul class="son">${adimlar.sli
 const sonraki=()=>{
   const s=bilgi.simdi,o=s&&oyunlar.find(x=>x.yol===s.oyun),p=bilgi.sonraki;
   const aktif=dotAktif&&o&&p?.oyun===o.yol?p.adimlar:[];
-  const kuyruk=al('sira').filter(x=>x.kim==='Dot'&&siradaOnayli(x)&&x.yol!==s?.oyun).slice(0,3),test=testte();
-  return `<div class="sonraki" id="sonraki"><h3>Sonraki adımlar</h3>${aktif.length?`<p class="sonraki-baslik">${e(o.ad)} · tamamlanacak işler</p><ol class="sonraki-liste">${aktif.map(a=>`<li>${e(a)}</li>`).join('')}</ol>`:dotAktif?`<p class="haber">Bu oyunun sonraki adımları henüz yazılmadı.</p>`:''}${test.length?`<p class="sonraki-baslik">Önce bitecekler · testte ${test.length} iş</p><ul class="sonraki-liste">${test.map(x=>`<li>${e(x.baslik)} <small>${e(x.ajan)}</small></li>`).join('')}</ul>`:''}${kuyruk.length?`<p class="sonraki-baslik">${test.length?'Onlar bitince yeni oyunlar':'Sıradaki yeni oyunlar'}</p><ol class="sonraki-liste">${kuyruk.map(x=>`<li><b>${e(x.ad)}</b></li>`).join('')}</ol><a class="sonraki-link" href="#sira">Tüm sırayı gör ↓</a>`:''}</div>`};
+  const kuyruk=al('sira').filter(x=>x.kim==='Dot'&&siradaOnayli(x)&&x.yol!==s?.oyun).slice(0,3),test=testte(),isler=onceki();
+  return `<div class="sonraki" id="sonraki"><h3>Sonraki adımlar</h3>${aktif.length?`<p class="sonraki-baslik">${e(o.ad)} · tamamlanacak işler</p><ol class="sonraki-liste">${aktif.map(a=>`<li>${e(a)}</li>`).join('')}</ol>`:dotAktif?`<p class="haber">Bu oyunun sonraki adımları henüz yazılmadı.</p>`:''}${kuyruk.length||isler.length?`<p class="sonraki-baslik">Dot’un sıradaki işleri</p><ol class="sonraki-liste">${isler.map(k=>`<li><b>${e(k.baslik)}</b></li>`).join('')}${kuyruk.map(x=>`<li><b>${e(x.ad)}</b> <small>Yeni oyun</small></li>`).join('')}</ol>`:''}${test.length?`<p class="sonraki-baslik">Öteki ajanlarda testte · ${test.length} iş</p><ul class="sonraki-liste">${test.map(x=>`<li>${e(x.baslik)} <small>${e(x.ajan)}</small></li>`).join('')}</ul>`:''}${kuyruk.length?`<a class="sonraki-link" href="#sira">Tüm sırayı gör ↓</a>`:''}</div>`};
 const nostaljiListe=()=>{const all=al('sira').filter(o=>o.nostalji),groups=[...new Set(all.map(o=>o.dal))];return all.length?`<h3 id="facebook-nostaljisi">Facebook Nostaljisi · ${all.length} oyun fikri</h3><p class="haber">Mevcut oyunlar bittikten sonra, sıra ile. Henüz yayında değiller. <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar ve araştırma dosyası</a></p>${groups.map((g,i)=>`<details class="nostalji-grup"${i===0?' open':''}><summary>${e(g)} · ${all.filter(o=>o.dal===g).length}</summary><ul class="gelecek">${all.filter(o=>o.dal===g).map(yeniKart).join('')}</ul></details>`).join('')}`:''};
 const talepSirasi=()=>{const all=al('sira').filter(o=>o.gelecek&&siradaOnayli(o));if(!all.length||!all.some(o=>o.oncelik))return null;
  const sorted=[...all].sort((a,b)=>(a.oncelik?.sira??9999)-(b.oncelik?.sira??9999)),n=all.filter(o=>o.nostalji).length;
- return `<h3>Dot’un sırası · Yeni oyunlar · Talebe göre</h3><p class="haber">${testte().length?`Önce testteki ${testte().length} iş biter, sonra bu sırayla başlanır. `:''}Arama sayıları Türkiye'deki aylık tahminlerdir, bizim oyuncu sayımız değil. <a href="/portal/TALEP-SIRASI.md">Araştırma ve ölçümler</a> · <span id="facebook-nostaljisi">Facebook Nostaljisi · ${n} oyun fikri</span> · <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar</a></p><ul class="gelecek">${sorted.map(yeniKart).join('')}</ul>`};
+ return `<h3>Dot’un sırası · Yeni oyunlar · Talebe göre</h3><p class="haber">${onceki().length?`Dot önce şunu bitirir: ${e(onceki().map(k=>k.baslik).join(', '))}. Sonra bu sırayla başlar. `:''}Arama sayıları Türkiye'deki aylık tahminlerdir, bizim oyuncu sayımız değil. <a href="/portal/TALEP-SIRASI.md">Araştırma ve ölçümler</a> · <span id="facebook-nostaljisi">Facebook Nostaljisi · ${n} oyun fikri</span> · <a href="/portal/FACEBOOK-NOSTALJISI.md">Senaryolar</a></p><ul class="gelecek">${sorted.map(yeniKart).join('')}</ul>`};
 const ajanListe=()=>{
   const l=bilgi.ajan||[],a=l.filter(x=>x.durum!=='bitti'),b=l.filter(x=>x.durum==='bitti').sort((x,y)=>zam(y.guncel)-zam(x.guncel)).slice(0,5);
   const sirala={yapimda:0,test:1,takildi:2,onay:3,sirada:4,bitti:5};
