@@ -166,10 +166,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "P0 · 02 · İki kişilik oyunlar",
-      "durum": "test",
-      "guncel": "2026-12-31T22:27:48Z",
-      "not": "Sayfa /iki-kisilik-oyunlar/ hazır: 8 oyun aynı cihazda, 8 oyun online, nasıl oynanır. Ana sayfa ve online sayfası bağlıyor.",
-      "sonraki": "Canlıda telefon ve bilgisayarda dene. Codex: ikinci bir iki kişilik sayfası açmayın, bu sayfayı güncelleyin."
+      "durum": "bitti",
+      "guncel": "2026-12-31T22:58:40Z",
+      "not": "/iki-kisilik-oyunlar/ yayında: 8 oyun aynı cihazda, 8 oyun online. Telefon ve bilgisayar boyutunda denendi.",
+      "sonraki": "Bir oyunun iki kişilik modu değişirse sayfadaki satırı güncelle; ikinci bir sayfa açma."
     },
     {
       "id": "kg-talep-20261230-03",
@@ -356,10 +356,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
-      "durum": "test",
+      "durum": "bitti",
       "not": "Okey, Tavla, Satranç ve Plaka menüsünde Arkadaşınla online oyna düğmesi, odada WhatsApp daveti. Satranç, Közbekçi, Online ve Yayıncı sayılıyor (portal/olcum-ekran.js).",
-      "sonraki": "Canlıda denenecek. Codex: WhatsApp düğmesi online/davet.js, .code ve data-op=copy değişirse orası da değişmeli; #44 online/index.html satırlarını yeni main ile birleştirin.",
-      "guncel": "2026-12-31T22:27:48Z"
+      "sonraki": "Codex: WhatsApp düğmesi online/davet.js, .code ve data-op=copy değişirse orası da değişmeli; #44 online/index.html satırlarını yeni main ile birleştirin.",
+      "guncel": "2026-12-31T22:58:40Z"
     },
     {
       "id": "kg-kozbekci-acilis",
