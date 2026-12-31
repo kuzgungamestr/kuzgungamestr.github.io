@@ -19,7 +19,7 @@ function tile(id,as=null,button=false){
 function menuStatus(){const x=stored();$('dailyPuzzleStatus').textContent=P.ended(x)?(P.stars(x)+'/3 ★ · Sonucunu gör'):x.wrong.length||x.hint?'Kaldığın yerden devam et':'Her gün bir yeni 15 taşlık görev'}
 function show(){
  const done=P.ended(s),solved=s.solved!==null;window.KuzgunMusic?.setActive(active&&!done,!active||done);
- $('puzzleTitle').textContent=p.title;$('puzzleLabel').textContent=mode==='daily'?'GÜNÜN ISTAKASI':mode==='challenge'?'ARKADAŞ HEDEFİ':'ANTRENMAN';
+ $('puzzleTitle').textContent=p.title;$('puzzleLabel').textContent=mode==='daily'?'Günün Istakası':mode==='challenge'?'Arkadaş hedefi':'Antrenman';
  $('puzzleGoal').textContent=p.goal==='pairs'?'Bir taş seç; kalan 14 taşla yedi çift yap.':p.goal==='joker'?'Gerçek okeyi atarak, kalan 14 taşla bit.':'Bir taşı at; kalan 14 taş geçerli perlere ayrılsın.';
  $('puzzleIndicator').replaceChildren(tile(p.indicator));const j=O.joker(p.indicator);$('puzzleJoker').textContent='Okey: '+O.COLORS[O.color(j)]+' '+O.num(j);
  $('puzzleTries').textContent=(3-s.wrong.length)+'/3';$('puzzleHintText').hidden=!s.hint;$('puzzleHintText').textContent=p.hint;
@@ -33,8 +33,11 @@ function show(){
  if(mode==='challenge'){$('puzzleCompare').textContent=(n>incoming.stars?'Hedefi geçtin!':n<incoming.stars?'Hedefe bu kez ulaşamadın.':'Berabere!')+' · Hedef '+incoming.stars+'/3 ★ (oyuncu bildirimi).'}
  $('puzzleReplay').textContent=mode==='challenge'?'Aynı hedefle rövanş':'Aynı ıstakayı yeniden çöz';
  }
- menuStatus();
+ menuStatus();kuzgoSoyle(done?(solved?['Bitirdin! Gak!','Tertemiz bitiş.']:'Yarın yenisi gelir.'):s.wrong.length?['O taş değil.','Bir daha say bakalım.']:'Hangi taş fazla?',done?(solved?'guler':'uzgun'):'');
 }
+// Kuzgo yalniz yorum yapar, bulmacayi etkilemez
+let kuzgo=null,sonSoz='';
+function kuzgoSoyle(soz,hal){if(!window.Kuzgo||!active)return;kuzgo??=Kuzgo.kur($('kuzgoYer'),{boy:104,yan:'sol'});const k=id+mode+s.wrong.length+(s.solved!==null);if(k===sonSoz)return;sonSoz=k;kuzgo.soyle(soz,{hal})}
 function enter(next,i){id=i;p=P.bank[id];mode=next;selected=null;s=mode==='daily'?stored():P.sanitize(p,null);active=true;document.body.dataset.scene='puzzle';$('puzzleScreen').hidden=false;$('puzzleFeedback').textContent='';$('puzzleCopyStatus').textContent='';show();sound('start');window.scrollTo(0,0)}
 $('dailyPuzzle').onclick=()=>enter('daily',daily);
 $('puzzleChallengePlay').onclick=()=>{if(incoming)enter('challenge',incoming.id)};

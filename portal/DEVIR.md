@@ -38,6 +38,8 @@
 - Yeni oyun gelince: `portal/arcade.js` listesine ekle, kapağı 7:5 koy, sokağa bir dükkan çiz (`class="spot" id="yer-..."`). Sokakta yeri olmayan oyun kendiliğinden "Arka sokak" bölümünde çıkar.
 - Online girişi: `/online/?oyun=okey` doğrudan o oyunun kapısını açar (`online/giris.js`, `giris.css`). Oda ve bağlantı `online/app.js`'te. Kapı metinleri `giris.js` içindeki `OYUN` listesinde.
 - Filtreye basınca sayfa yerinde kalır. Arama yapılırken üst bölümler gizlenir.
+- Çiftini Bul ve Işıkları Söndür artık kendi `oyun.js` ve `stil.css` dosyalarıyla çalışır, ortak kısım `portal/oyun/kucuk.js` ve `kucuk.css`. `portal/arcade.js` içindeki eski sürümleri kullanılmıyor. Kurallar ve kayıt anahtarları aynı.
+- Klasik Okey masası (`okey-oyna/eski.html`): görünüş `eski-bahce.css`, yerleşim `style.css`.
 
 ---
 

@@ -1,5 +1,9 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Son üç eski sayfa mahalleye taşındı (31 Aralık 2026)
+- Çiftini Bul çarşıda bir tezgâh, Işıkları Söndür gece vakti bir apartman oldu. Kurallar, adresler, eski rekorlar ve favoriler aynı.
+- Okey'in klasik masası ve Günün Istakası gece çay bahçesi görünümüne geçti. Oyun ve kayıtlar aynı.
+
 ## Yeni oyun kapakları (31 Aralık 2026)
 - 21 oyunun kapağı oyunun kendi sahnesinden yeniden çizildi. Oyunda olmayan insan ve sokak gösteren eski resimler kalktı.
 - Kapaklar yaklaşık yarı boyuta indi. Bağlantı paylaşınca çıkan 20 resim de aynı tarza geçti.

@@ -1,0 +1,30 @@
+/* Işıkları Söndür: gece, bir apartman */
+html{background:#1b1640}
+.yuvar{background:#ffffff24}
+body{background:#1b1640;color:#fff;--panel:#2c2660;--panelYazi:#fff;--soluk:#c5bfe8}
+.sahne{position:relative;overflow:hidden;background:linear-gradient(#17123c,#2f2a78 70%)}
+.zemin{top:calc(100% - 14px);background:linear-gradient(#4a437f 0 20px,#383167 20px 27px,#1b1640 27px)}
+.gok{position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(circle,#fff 0 1.4px,#0000 2px) 0 0/97px 83px,radial-gradient(circle,#ffffffa8 0 1px,#0000 1.600px) 41px 29px/71px 67px;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+.ay{position:absolute;left:max(26px,calc(50% - 480px));top:66px;width:58px;height:58px;border-radius:50%;background:#ffeec2;box-shadow:0 0 0 14px #ffeec214,0 0 0 30px #ffeec20d}.ay::after{content:'';position:absolute;left:14px;top:15px;width:12px;height:12px;border-radius:50%;background:#ead49a;box-shadow:18px 15px 0 -2px #ead49a}
+.tahta{position:relative}
+.dam{position:relative;height:15px;margin:0 -8px;border-radius:7px 7px 2px 2px;background:#e98a5c;box-shadow:inset 0 -6px 0 #a9512f;z-index:1}
+.anten{position:absolute;left:26px;bottom:14px;width:46px;height:52px}
+.bina{position:relative;background:#c4573f;padding:12px 12px 0;box-shadow:inset 9px 0 0 #d66a4e,inset -9px 0 0 #9c3f2e;transition:background .8s}
+.game-board{grid-template-columns:repeat(5,1fr);gap:0 6px}
+.game-board button{padding:4px 0 9px;aspect-ratio:1/1.08}
+.cam{position:absolute;inset:4px 2px 11px;border-radius:9px 9px 4px 4px;background:linear-gradient(135deg,#0000 42%,#ffffff17 42% 56%,#0000 56%),#262253;border:4px solid #fff0d8;overflow:hidden;transition:background-color .16s,box-shadow .2s}
+.cam::after{content:'';position:absolute;left:calc(50% - 1.5px);top:0;bottom:0;width:3px;background:#fff0d8}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;fill:#1b1746;opacity:.75;transition:fill .16s}
+.game-board button::after{content:'';position:absolute;left:-1px;right:-1px;bottom:5px;height:7px;border-radius:3px;background:#fff0d8;box-shadow:0 3px 0 #0003}
+.lit .cam{background:radial-gradient(circle at 50% 30%,#fff2ae,#ffc93c 75%);box-shadow:0 0 16px 1px #ffcf4d9c}.lit .cam svg{fill:#b4622a;opacity:.8}
+.game-board button:active .cam{transform:scale(.95)}
+@media(hover:hover){.game-board button:not(:disabled):hover .cam{border-color:#ffd23f}.game-board button:not(:disabled):hover .cam::after{background:#ffd23f}}
+.game-board button:focus-visible{outline:4px solid #fff;outline-offset:-1px;border-radius:11px}
+.giris{position:relative;display:flex;justify-content:center;align-items:flex-end;height:58px;margin:4px -12px 0;background:#8e3a2b}.giris::before{content:'';position:absolute;inset:0 0 auto;height:6px;background:#e98a5c}
+.kapi{width:52px;height:46px;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#5b3420 48%,#3f2214 48% 52%,#5b3420 52%);box-shadow:0 0 0 4px #fff0d8}.levha{position:absolute;left:18px;bottom:15px;background:#1f57c8;color:#fff;border:2px solid #fff;border-radius:6px;padding:3px 8px;font:600 13px Rubik,sans-serif}
+.lamba{position:absolute;right:30px;bottom:12px;width:26px;height:26px;border-radius:50%;background:#ffd76a;box-shadow:0 0 22px 8px #ffcf4d73}
+.uyudu{background:#7f3a3f}.uyudu .lamba{background:#6d6296;box-shadow:none;transition:background .6s,box-shadow .6s}
+.stat{border:1px solid #ffffff26}.hakkinda .alt-dugmeler{border-color:#fff3}
+@media(min-width:900px){.ay{left:calc(50% + 10px);top:74px}.game-board{gap:2px 14px}.bina{padding:18px 22px 0}.giris{margin:6px -22px 0;height:70px}.kapi{width:64px;height:56px}.cam{border-width:5px;border-radius:12px 12px 5px 5px}.tahta{width:min(100%,calc(100svh - 310px),560px)}}
+@media(max-width:899px){.anten{display:none}.levha{left:12px;font-size:12px}.ay{left:24px}.tahta{width:min(calc(100% - 10px),calc(100svh - 424px))}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:1000px){.tahta{width:calc(100svh - 112px)}.giris{height:26px}.kapi,.levha,.lamba{display:none}.game-board button{padding:2px 0 6px;aspect-ratio:1}.ay{display:none}}
