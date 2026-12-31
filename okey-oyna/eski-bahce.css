@@ -1,7 +1,7 @@
 /* Klasik masa ve Gunun Istakasi: Gece Cay Bahcesi gorunumu. Yerlesim ve olculer style.css'te, burada yalniz renk, yazi ve bicim var. */
 :root{color-scheme:dark;--walnut:#1b1846;--wood:#2f2b6b;--line:#4c4890;--paper:#fff9e9;--quiet:#cfcbea;--felt:#235a6b;--brass:#ffd23f;--b:'Paytone One',Rubik,system-ui,sans-serif}
 html,body{background:#1b1846;font-family:Rubik,system-ui,sans-serif}
-body{background:radial-gradient(circle,#ffffff70 0 1.2px,#0000 1.8px) 0 0/97px 83px,radial-gradient(circle,#ffffff3d 0 1px,#0000 1.6px) 41px 29px/71px 67px,linear-gradient(#14113a,#2a2670) fixed;background-attachment:scroll,scroll,fixed}
+body{background:radial-gradient(circle,#ffffff2e 0 1.2px,#0000 1.8px) 0 0/97px 83px,radial-gradient(circle,#ffffff1f 0 1px,#0000 1.6px) 41px 29px/71px 67px,linear-gradient(#14113a,#2a2670) fixed;background-attachment:scroll,scroll,fixed}
 button,.tile .number{font-family:inherit}
 /* Baslik: diger oyunlardaki yuvarlak dugmeler */
 header{height:auto!important;border:0;padding:calc(10px + env(safe-area-inset-top)) 0 6px;gap:10px}
