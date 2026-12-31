@@ -320,6 +320,16 @@
       "guncel": "2026-12-31T00:41:24Z",
       "not": "Ana sayfa (TR ve EN), online girişi, bekleme odası ve yayıncı sayfası yenilendi. Kurallar DEVIR.md en üstte.",
       "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
+    },
+    {
+      "id": "kg-eski-uc-sayfa",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Çiftini Bul, Işıkları Söndür ve klasik Okey masası yeni görünümde",
+      "durum": "bitti",
+      "guncel": "2026-12-31T15:07:33Z",
+      "not": "Yalnız görünüş, kurallar ve kayıt anahtarları aynı. Ortak dosyalar: portal/oyun/kucuk.css ve kucuk.js. Okey: eski-bahce.css.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. İki küçük oyun hâlâ ana sayfa dışında ve noindex."
     }
   ]
 }
