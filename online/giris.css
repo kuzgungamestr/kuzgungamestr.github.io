@@ -70,3 +70,5 @@ body:not(.stage) main:has(>#room:not([hidden])){max-width:620px}
  #home[data-gorunum=secim] .kapiIs{max-width:560px}
 }
 @media(prefers-reduced-motion:reduce){.ara:before{animation-duration:6s}.yol,.games img,.kapiIs summary:after{transition:none}}
+.wp{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:0 0 10px;padding:8px 18px;border-radius:14px;background:#27c26a;color:#06210f;font-weight:700;font-size:18px;text-decoration:none;touch-action:manipulation}.wp svg{flex:none}.wp:active{transform:translateY(2px)}.wp:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.altSatir{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:15px}.altSatir a,.altSatir button{color:#d9d3ef;min-height:44px;display:inline-flex;align-items:center}

@@ -1,0 +1,9 @@
+/* "Arkadaşınla online oyna" düğmesi. Rengi sitedeki Online etiketiyle aynı yeşil, ana sarı düğmenin önüne geçmez. */
+.online-davet{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:48px;padding:7px 14px;border-radius:12px;background:#17705c;box-shadow:inset 0 0 0 1.5px #ffffff30,0 3px 0 #0b4639;color:#fff;font:600 16px/1.2 Rubik,system-ui,sans-serif;text-align:center;text-decoration:none;touch-action:manipulation}
+.online-davet svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.online-davet:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px #ffffff30}
+.online-davet:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){.online-davet:hover{background:#1c8069}}
+@media(max-height:460px) and (orientation:landscape){.online-davet{min-height:40px;font-size:14px;padding:4px 10px}.online-davet svg{width:20px;height:20px}}
+/* Okey: kısa ekranda iki büyük düğme yan yana durur, oyunun adı menünün altında kalmaz. */
+@media(max-height:620px){#stage[data-view=menu] .menu-bottom{grid-template-columns:1fr 1fr}#stage[data-view=menu] .menu-bottom>.levels,#stage[data-view=menu] .menu-bottom>.menu-links{grid-column:1/-1}#stage[data-view=menu] .menu-bottom>.online-davet{min-height:0;padding:4px 8px;font-size:14px}#stage[data-view=menu] .menu-bottom>.primary{padding-inline:6px}}
