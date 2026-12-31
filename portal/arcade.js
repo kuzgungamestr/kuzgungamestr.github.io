@@ -10,7 +10,6 @@ const art={
 };
 const games=[
 {id:'satranc',title:'Kuzgun Satranç',alias:'Akşam Masası Kahve Masası chess',cat:'Masa',type:'Yeni',tags:['İki kişilik','Günlük'],art:'<img src="/kapaklar/v3/satranc-aksam-masasi.webp" width="840" height="600" alt="">',desc:'Kuzgo’ya karşı oyna, aynı ekranda bir arkadaşınla maç yap veya 300 taktiği çöz.',href:'/satranc-aksam-masasi/'},
-{id:'kozbekci',title:'Közbekçi',cat:'Beceri',type:'Prototip',tags:['Yeni','Simülasyon'],art:'<img src="/kapaklar/v3/kozbekci.webp" width="840" height="600" alt="">',desc:'Bozkırda kaynak topla, ocağını güçlendir ve üç gece Zemheri’ye karşı dayan. Oynanabilir prototip.',href:'/kozbekci/'},
 {id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt="">',desc:'Plakayı oku, 81 ili dolaş. Kuzgo yol arkadaşın.',href:'/plaka-oyunu/'},
 {id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Günlük',tags:['Yarışma'],art:'<img src="/kapaklar/v3/sehir-dedektifi.webp" width="840" height="600" alt="">',desc:'Günde üç gizli paket. Haritaya iğneyi batır, Kuzgo’yu yakala.',href:'/sehir-dedektifi/'},
 {id:'sarnic',title:'Fener ve Poyraz',cat:'Platform',type:'İki kişilik',art:'<img src="/kapaklar/v3/fener-ve-poyraz.webp" width="840" height="600" alt="">',desc:'20 dikey sarnıç odası; ışık ve rüzgârla birlikte yüksel.',href:'/fener-ve-poyraz/'},
@@ -31,7 +30,8 @@ const games=[
 {id:'eslestir',title:'Çiftini Bul',alias:'hafıza oyunu kart eşleştirme',cat:'Bulmaca',type:'Hafıza',art:'<img src="/kapaklar/v3/hafiza-oyunu.webp" width="840" height="600" alt="">',desc:'Eşleri bul, Kuzgo’yu izle: iki kartın yerini gözünün önünde değiştiriyor.',href:'/hafiza-oyunu/'},
 {id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/kapaklar/v3/refleks-testi.webp" width="840" height="600" alt="">',desc:'Kuzgo’dan önce bas: 7 çeşit hızlı tur, refleks testi ve iki kişilik mod.'},
 {id:'isiklar',title:'Işıkları Söndür',alias:'mantık bulmacası lamba pencere',cat:'Bulmaca',type:'Mantık',art:'<img src="/kapaklar/v3/isiklari-sondur.webp" width="840" height="600" alt="">',desc:'Komşu pencereler de değişiyor. Kuzgo konduğu ışığın düğmesine basmadan mahalleyi uyut.',href:'/isiklari-sondur/'},
-{id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/kapaklar/v3/serit-kacisi.webp" width="840" height="600" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'}
+{id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/kapaklar/v3/serit-kacisi.webp" width="840" height="600" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'},
+{id:'kozbekci',title:'Közbekçi',cat:'Beceri',type:'Prototip',tags:['Yeni','Simülasyon'],art:'<img src="/kapaklar/v3/kozbekci.webp" width="840" height="600" alt="">',desc:'Bozkırda kaynak topla, ocağını güçlendir ve üç gece Zemheri’ye karşı dayan. Oynanabilir prototip.',href:'/kozbekci/'}
 ];
 if($('heroArt'))$('heroArt').innerHTML='<img src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt="Plaka Kapışması"><span class="game-caption">81 İL · GÜNÜN YOLU</span>';
 // The English page ships crawlable cards. Reuse their translated copy and URLs.
@@ -81,8 +81,68 @@ function bindFilm(root){for(const b of root.querySelectorAll('[data-film]'))oniz
 function bindFav(root){for(const btn of root.querySelectorAll('[data-fav]'))btn.onclick=()=>{const id=btn.dataset.fav;toggleFavorite(id);const newButton=root.querySelector('[data-fav="'+id+'"]');if(newButton)newButton.focus()}}
 // Tek oyunluk turler yakin bir turle birlikte gosterilir.
 const kume={Bulmaca:['Bulmaca','Kelime'],Bilgi:['Bilgi','Yarışma'],Beceri:['Beceri','Platform','Yarış']};
+// <arama> Site aramasi. Kelimeler oyuncunun yazacagi gunluk sozlerdir; en uygun olan basa yazilir, sira ona gore cikar.
+// Baskasinin oyun ya da marka adi yazilmaz. Denetim: node portal/tests/arama.cjs
+const aranan={
+ satranc:['satranç şah mat vezir taş tahta masa oyunu zeka strateji taktik bulmaca kahve iki kişilik','chess checkmate board strategy brain tactics puzzle two player'],
+ plaka:['plaka kodu il iller şehir türkiye trafik bilgi ezber harita coğrafya yol araba araç yarışma iki kişilik','licence license plate number cities provinces turkey turkiye geography quiz road car two player'],
+ sehir:['şehir bulma harita türkiye coğrafya dedektif il iller konum tahmin bilgi yemek gezi','map geography city cities turkey turkiye guess location detective quiz'],
+ sarnic:['iki kişilik arkadaş birlikte ortak ışık rüzgar platform bulmaca macera sarnıç kule ikili zıplama','two player co-op coop together friend platform light wind puzzle adventure'],
+ sekerci:['şeker patlatma üçlü eşleştirme dükkan tatlı pasta bulmaca çocuk müşteri','candy match three sweets shop puzzle kids'],
+ salkim:['balon patlatma üzüm sapan nişan atış renk eşleştirme meyve top çocuk','bubble shooter balloon grape slingshot aim fruit colour color match kids'],
+ kutu:['kutu açma şans tahmin teklif para ödül yarışma program televizyon risk iki kişilik','box boxes luck deal offer game show guess prize two player'],
+ merdiven:['bilgi yarışması soru cevap genel kültür test quiz tarih coğrafya spor sınav merdiven','quiz trivia question answer general knowledge test'],
+ kurye:['zıplama atlama koşu koşma parkur çatı kurye paket platform engel macera','jump jumping run running parkour roof courier parcel platform'],
+ nobet:['güvenlik bekçi nöbet kimlik kontrol kapı polis görevli memur meslek belge simülasyon','security guard id check gate papers shift job simulation'],
+ dolmus:['minibüs dolmuş otobüs şoför sürücü araba sürme araç yolcu taşıma ankara direksiyon trafik simülasyon meslek','minibus bus driver driving car passenger ankara traffic simulation'],
+ okey:['okey 101 taş ıstaka masa kahve dört kişilik düz okey arkadaş','okey rummy tiles board cafe four player'],
+ tavla:['tavla zar pul masa kahve iki kişilik arkadaş vapur','backgammon dice board two player ferry'],
+ mangala:['mangala taş ceviz kuyu zeka strateji masa geleneksel türk iki kişilik','mancala board strategy brain traditional turkish two player'],
+ mahalle:['futbol maç top gol penaltı şut spor iki kişilik arkadaş kale mahalle','football soccer ball goal sport two player friend street'],
+ kazi:['kazı altın hazine define maden kanca arkeoloji eser toprak müze taş iki kişilik','dig digging gold treasure mine hook archaeology museum two player'],
+ kedi:['kedi yılan hayvan balık toplama kuyruk sokak çocuk','cat cats snake animal fish collect tail kids'],
+ kelime:['bulmaca kelime harf sözcük çapraz türkçe günlük kare zeka','word words letters crossword puzzle daily brain'],
+ eslestir:['hafıza eşleştirme kart eş bulma bellek zeka çocuk resim kağıt','memory cards pairs match brain kids'],
+ refleks:['refleks testi hız tepki hızlı tıklama dokunma süre iki kişilik','reflex reflexes reaction speed test tap click fast two player'],
+ isiklar:['ışık lamba mantık zeka pencere bulmaca elektrik gece çocuk','lights lamp logic brain window puzzle switch night'],
+ serit:['araba yarışı yarış araç sürme hız otoyol trafik kaçış şerit sürücü direksiyon turbo','car cars racing race driving speed highway traffic turbo lane'],
+ kozbekci:['hayatta kalma savunma kule ateş ocak kış kar buz canavar savaş dövüş aksiyon macera 3d üç boyutlu','survival defence defense tower fire winter snow ice monster fight action adventure 3d']
+};
 const clean=s=>s.toLocaleLowerCase(english?'en':'tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
-function render(){preferences=prefs();if(!$('games')){if(selected)renderRelated();return}const q=clean($('search').value.trim());const shown=games.filter(g=>!g.archived).filter(g=>(filter==='Tümü'||(filter==='Online'?!!onlineRoutes[g.id]:filter==='Favoriler'?preferences.favorites.includes(g.id):(kume[filter]||[filter]).some(k=>g.cat===k||g.type===k||g.tags?.includes(k))))&&clean((koHome&&onlineRoutes[g.id]?'online çevrim içi ':'')+g.title+' '+(g.alias||'')+' '+label(g.cat)+' '+label(g.type)+' '+(g.tags||[]).map(label).join(' ')+' '+g.desc).includes(q));if(q)shown.sort((a,b)=>clean(b.title).includes(q)-clean(a.title).includes(q));document.body.classList.toggle('is-filtered',!!q);$('games').toggleAttribute('data-suz',filter!=='Tümü');$('listingTitle').textContent=english?(filter==='Tümü'?'All games':label(filter)):filter==='Tümü'?'Tüm oyunlar':filter==='Favoriler'?'Favorilerin':filter==='Yeni'?'Yeni oyunlar':filter==='Online'?'Online oyunlar':filter+' oyunları';$('count').textContent=shown.length+(english?(shown.length===1?' game':' games'):' oyun');$('empty').hidden=!!shown.length;$('empty').textContent=english?(filter==='Favoriler'&&!q?'Tap the heart on a game to save it here.':'No games match your search.'):filter==='Favoriler'&&!q?'Henüz favori eklemedin. Oyun kartındaki kalbe dokun.':'Bu aramaya uygun oyun bulunamadı.';onizle.kapat();$('games').innerHTML=shown.map(tile).join('');bindFav($('games'));bindFilm($('games'));const recent=preferences.recent.map(id=>games.find(g=>g.id===id&&!g.archived)).filter(Boolean);$('recentArea').hidden=!recent.length||!!q;$('recentList').innerHTML=recent.map(g=>'<a class="recent-link" href="'+href(g)+'"><span class="mini-art">'+g.art+'</span>'+g.title+languageTag(g)+'</a>').join('');if(typeof selected!=='undefined'&&selected)renderRelated()}
+const sozler=s=>clean(s).split(/[^a-z0-9]+/).filter(Boolean);
+const bosSoz=new Set('oyun oyunu oyunlar oyunlari oyna oynama oynamak oyunlarimiz game games play free ucretsiz bedava ve ile icin the a an of and'.split(' '));
+const sozSay={'2':english?'two':'iki','4':english?'four':'dort'};
+// Sozun kendisi, basi ya da ekli hali uyar: "arab", "araba", "arabalar". yakin acikken tek harf yanlis da gecer.
+const tekHarf=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
+const uyar=(soz,q,yakin)=>soz.startsWith(q)||(soz.length>3&&q.startsWith(soz))||(yakin&&q.length>3&&(tekHarf(soz,q)||soz.length>q.length&&tekHarf(soz.slice(0,q.length),q)));
+function aramaKur(q){
+ let t=sozler(q).map(x=>sozSay[x]||x);const dolu=t.filter(x=>!bosSoz.has(x));
+ // Son soz yarim yazilmis olabilir ("araba oy"): baska soz varsa ve "oyun"un basiysa aranmaz.
+ if(dolu.length>1&&/^(oy|oyu|gam)$/.test(dolu.at(-1)))dolu.pop();
+ return dolu
+}
+function puanla(g,dizi,hepsi,yakin){
+ g.arama??=[sozler(g.title),sozler((aranan[g.id]?.[english?1:0]||'')+' '+(g.alias||'')),sozler([label(g.cat),label(g.type),...(g.tags||[]).map(label),koHome&&onlineRoutes[g.id]?'online çevrim içi':'',g.desc].join(' '))];
+ let top=0,tutan=0;
+ for(const q of dizi){
+  const [ad,soz,diger]=g.arama;
+  let p=ad.some(x=>uyar(x,q,yakin))?4:diger.some(x=>uyar(x,q,yakin))?1:0;
+  // Tam ayni soz, yalniz basi tutandan once gelir ("yaris" once araba yarisi, sonra yarisma).
+  soz.forEach((x,i)=>{if(uyar(x,q,yakin))p=Math.max(p,3-i*.04+(x===q?.6:0))});
+  if(p)tutan++;top+=p
+ }
+ return hepsi&&tutan<dizi.length?0:top
+}
+function araOyun(liste,q){
+ const dizi=aramaKur(q);if(!dizi.length)return liste;
+ for(const [hepsi,yakin] of [[true,false],[true,true],[false,false]]){
+  const s=liste.map(g=>[g,puanla(g,dizi,hepsi,yakin)]).filter(x=>x[1]>0);
+  if(s.length)return s.sort((a,b)=>b[1]-a[1]).map(x=>x[0])
+ }
+ return []
+}
+// </arama>
+function render(){preferences=prefs();if(!$('games')){if(selected)renderRelated();return}const q=$('search').value.trim();const uygun=games.filter(g=>!g.archived).filter(g=>(filter==='Tümü'||(filter==='Online'?!!onlineRoutes[g.id]:filter==='Favoriler'?preferences.favorites.includes(g.id):(kume[filter]||[filter]).some(k=>g.cat===k||g.type===k||g.tags?.includes(k)))));const shown=q?araOyun(uygun,q):uygun;document.body.classList.toggle('is-filtered',!!q);$('games').toggleAttribute('data-suz',filter!=='Tümü');$('listingTitle').textContent=english?(filter==='Tümü'?'All games':label(filter)):filter==='Tümü'?'Tüm oyunlar':filter==='Favoriler'?'Favorilerin':filter==='Yeni'?'Yeni oyunlar':filter==='Online'?'Online oyunlar':filter+' oyunları';$('count').textContent=shown.length+(english?(shown.length===1?' game':' games'):' oyun');$('empty').hidden=!!shown.length;$('empty').textContent=english?(filter==='Favoriler'&&!q?'Tap the heart on a game to save it here.':'No games match your search.'):filter==='Favoriler'&&!q?'Henüz favori eklemedin. Oyun kartındaki kalbe dokun.':'Bu aramaya uygun oyun bulunamadı.';onizle.kapat();$('games').innerHTML=shown.map(tile).join('');bindFav($('games'));bindFilm($('games'));const recent=preferences.recent.map(id=>games.find(g=>g.id===id&&!g.archived)).filter(Boolean);$('recentArea').hidden=!recent.length||!!q;$('recentList').innerHTML=recent.map(g=>'<a class="recent-link" href="'+href(g)+'"><span class="mini-art">'+g.art+'</span>'+g.title+languageTag(g)+'</a>').join('');if(typeof selected!=='undefined'&&selected)renderRelated()}
 function renderRelated(){const related=games.filter(g=>!g.archived&&g.id!==selected.id).sort((a,b)=>Number(b.cat===selected.cat)-Number(a.cat===selected.cat)).slice(0,3);onizle.kapat();$('related').innerHTML=related.map(tile).join('');bindFav($('related'));bindFilm($('related'))}
 function updateGameFavorite(){const f=preferences.favorites.includes(selected.id);$('gameFavorite').setAttribute('aria-pressed',String(f));$('gameFavorite').textContent=f?'♥ Favorilerden çıkar':'♡ Favorilere ekle'}
 if($('filters'))for(const f of ['Tümü',...(koHome?['Online']:[]),'Günlük','Masa','İki kişilik','Bulmaca','Bilgi','Beceri','Simülasyon','Yeni','Favoriler']){const b=document.createElement('button');b.className='chip'+(f===filter?' active':'');b.textContent=label(f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{const once=b.getBoundingClientRect().top;filter=f;for(const x of $('filters').children){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}render();/* Liste kisalinca basilan dugme ekranda ayni yerde kalir. */scrollTo({top:Math.max(0,scrollY+b.getBoundingClientRect().top-once),behavior:'instant'})};$('filters').append(b)}

@@ -342,6 +342,26 @@
       "sonraki": "Gerçek iPhone denemesi Batuhan'da. İki küçük oyun ana sayfaya geri kondu, satırı: kg-iki-oyun-geri."
     },
     {
+      "id": "kg-site-eksikler",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
+      "durum": "yapimda",
+      "not": "Site araması günlük kelimelerle doğru oyunu buluyor, Közbekçi listenin sonunda, iki Instagram hesabı ana sayfada.",
+      "sonraki": "Arkadaş daveti, eksik sayaçlar ve İki kişilik oyunlar sayfası.",
+      "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
+      "id": "kg-kozbekci-acilis",
+      "oyun": "kozbekci",
+      "ajan": "Codex · Astra",
+      "baslik": "Közbekçi açılmazsa oyuncuya söylesin",
+      "durum": "sirada",
+      "not": "Üç boyut açılmazsa sayfa Yükleniyor yazısında kalıyor (game.js, WebGLRenderer satırı). Kuzgo da oyunda yok. Düzelene kadar listenin sonunda.",
+      "sonraki": "Açılamadı mesajı ve ana sayfaya dönüş yolu, sonra Kuzgo için oyunu etkileyen küçük bir iş. Bitince Claude listedeki yerini geri alır.",
+      "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
       "id": "kg-hiz-kazi-20270101",
       "oyun": "kazi-var",
       "ajan": "Astra",
