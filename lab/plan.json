@@ -1,0 +1,7 @@
+[{"n":"tel","u":"/iki-kisilik-oyunlar/","full":1,"init":"localStorage.setItem('kg.street.light','day')"},
+{"n":"kucuk","u":"/iki-kisilik-oyunlar/","w":320,"h":600,"init":"localStorage.setItem('kg.street.light','day')"},
+{"n":"gece","u":"/iki-kisilik-oyunlar/","w":1440,"h":900,"b":"c","full":1,"init":"localStorage.setItem('kg.street.light','night')"},
+{"n":"mas","u":"/iki-kisilik-oyunlar/","w":1440,"h":900,"b":"c","init":"localStorage.setItem('kg.street.light','day')"},
+{"n":"ana","u":"/","a":[{"js":"document.querySelector('.iki-git').scrollIntoView({block:'center',behavior:'instant'})"}]},
+{"n":"anam","u":"/","w":1440,"h":900,"b":"c","a":[{"js":"document.querySelector('.iki-git').scrollIntoView({block:'center',behavior:'instant'})"}]},
+{"n":"onl","u":"/online/"},{"n":"oky","u":"/okey-oyna/","w":844,"h":390,"t":2500}]

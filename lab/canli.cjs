@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');module.exports=async()=>{const b=await chromium.launch(),B='https://kuzgungames.com.tr';require('fs').mkdirSync('out',{recursive:true});
+for(const u of ['satranc-aksam-masasi','plaka-oyunu']){const p=await (await b.newContext({viewport:{width:1440,height:900},locale:'tr-TR'})).newPage();try{await p.goto(B+'/'+u+'/?hrafel_qa=1');await p.waitForTimeout(2500);await p.click('a.online-davet',{timeout:8000});await p.waitForTimeout(800);console.log(u,'->',p.url())}catch(e){console.log(u,'DUSTU',String(e).slice(0,900))}}
+await b.close();setTimeout(()=>process.exit(0),500)};
