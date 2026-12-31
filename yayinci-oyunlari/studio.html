@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr" data-sound-profile="plaka">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1c"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
+<title>Kuzgun Oyun · Yayın Stüdyosu</title>
+<link rel="icon" href="/portal/brand/simge-32.png"><link rel="stylesheet" href="/portal/home-fonts.css?v=1">
+<link rel="stylesheet" href="/portal/home.css?v=13"><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+<link rel="stylesheet" href="studio.css?v=1">
+<script>const p=new URLSearchParams(location.search).get('oyun');document.documentElement.dataset.soundProfile=({plaka:'plaka',bilgi:'bilgi',kutu:'kutu',miras:'sehir',lezzet:'sehir'})[p]||'plaka';</script>
+<script defer src="/portal/audio-profiles.js?v=182"></script><script defer src="/portal/game-audio.js?v=182"></script>
+<script defer src="/plaka-oyunu/engine.js?v=3"></script><script defer src="/plaka-oyunu/iller.js?v=2"></script><script defer src="/plaka-oyunu/motor.js?v=2"></script><script defer src="/plaka-oyunu/cizim.js?v=3"></script>
+<script defer src="/bilgi-yarismasi/sorular.js?v=1"></script><script defer src="/bilgi-yarismasi/motor.js?v=1"></script><script defer src="/bilgi-yarismasi/cizim.js?v=1"></script><script defer src="/portal/oyun/kuzgo.js?v=2"></script>
+<script defer src="/kutu-yarismasi/motor.js?v=1"></script>
+<script defer src="/sehir-dedektifi/iller-adlari.js?v=3"></script><script defer src="/sehir-dedektifi/koordinatlar.js?v=3"></script><script defer src="/sehir-dedektifi/data.js?v=147"></script><script defer src="/sehir-dedektifi/food-data.js?v=151"></script><script defer src="/sehir-dedektifi/dedektif-engine.js?v=3"></script><script defer src="/sehir-dedektifi/cizim.js?v=3"></script>
+<script defer src="studio-engine.js?v=1"></script><script defer src="studio.js?v=2"></script>
+</head>
+<body class="portal-home live-studio">
+<header class="studio-bar"><a class="marka" href="/yayinci-oyunlari/"><img src="/portal/brand/kuzgo-yuz.svg" width="40" height="40" alt=""><span>Kuzgun <b>Oyun</b></span></a><a class="back" href="/yayinci-oyunlari/">Yayıncı Odası</a><div class="bar-actions"><button type="button" data-sound-toggle aria-pressed="true">Efekt</button><button type="button" data-music-toggle aria-pressed="false">Müzik</button><button type="button" id="full">Tam ekran</button></div></header>
+<main class="studio-shell">
+<section id="setup" class="setup" aria-labelledby="setup-title">
+<div class="setup-copy"><p class="stage-label">Yayın Stüdyosu</p><h1 id="setup-title">Yayın turunu hazırla</h1><p id="setup-description">İzleyicilerin tahminlerini oku, seçimi işaretle ve onayla. Sohbet otomatik bağlanmaz.</p>
+<form id="settings"><label>Yayın formatı<select id="game"><option value="plaka">Plaka Kapışması</option><option value="miras">Şehir Dedektifi</option><option value="lezzet">Lezzet Dosyaları</option><option value="bilgi">Bilgi Merdiveni</option><option value="kutu">Kutu Kapışması</option></select></label>
+<label id="level-wrap">Seviye<select id="level"><option value="0">Başlangıç</option><option value="1">Orta</option><option value="2">Zor</option></select></label>
+<label id="time-wrap"><span id="time-label">Soru süresi</span><select id="seconds"><option value="30">30 saniye</option><option value="20">20 saniye</option><option value="15">15 saniye</option><option value="0">Manuel · süre yok</option></select></label>
+<button class="primary" type="submit">Yayın turunu başlat</button></form><p class="muted">Bu ekran yayıncı kontrolü içindir. Kişisel oyun kayıtları değişmez.</p></div>
+<img id="setup-art" src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt="">
+</section>
+<section id="stage" hidden aria-labelledby="game-title">
+<div class="stage-head"><div><p class="stage-label">Yayın turu · manuel sohbet seçimi</p><h1 id="game-title">Yayın Stüdyosu</h1></div><div class="stage-toolbar"><button id="pause" type="button" aria-pressed="false">Duraklat</button><button id="exit" type="button">Yeni tur</button></div></div>
+<div id="stats" class="stats" aria-label="Oyun durumu"></div>
+<div class="stage-grid"><div class="scene" id="scene"><img id="scene-art" src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt=""><canvas id="canvas" width="800" height="400" aria-label="Oyun sahnesi" hidden></canvas><div class="scene-status" id="scene-status"></div><div class="timer" id="timer" hidden><span id="time-text"></span><progress id="time-bar" max="30" value="30"></progress></div></div>
+<div class="control" id="control"><p class="stage-label" id="phase-label">Seyirci kararı</p><h2 id="prompt"></h2><p id="message" aria-live="polite"></p><div id="evidence" class="evidence"></div><div id="choices" class="choices"></div><div id="actions" class="actions"></div><button id="confirm" class="primary" type="button" disabled>Seçimi onayla · Enter</button><div id="history" class="history"></div>
+<div id="result-tools" hidden><button id="share" type="button" class="primary">Aynı tur bağlantısını kopyala</button><a href="/yayinci-oyunlari/" class="back">Yayıncı Odası’na dön</a><p id="share-status" role="status"></p></div></div></div>
+<p class="key-help">1–4: seçenek · Enter: onay / devam · Boşluk: duraklat / sürdür. Kutu ve harita seçimlerinde ekrandaki kontrolleri kullan.</p>
+</section>
+<noscript>Yayın turu JavaScript gerektirir. <a href="/yayinci-oyunlari/">Yayıncı Odası’na dön.</a></noscript>
+</main>
+</body></html>

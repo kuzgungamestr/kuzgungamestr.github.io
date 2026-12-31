@@ -1,0 +1,1153 @@
+# Kuzgun ses kaynakları (26 Aralık 2026)
+Bütün efektler gerçek kayıtlardan kesildi ve karıştırıldı. Hepsi CC0 1.0: ticari kullanım serbest, isim yazmak zorunlu değil. Koddan ya da yapay zekâdan üretilmiş efekt yoktur. Oda yankısı ve ses düzeyi sonradan işlendi.
+
+- Freesound kayıtları (CC0): her satırda adresi yazılı.
+- Kenney (CC0): https://kenney.nl/assets
+- Ben Burnes (CC0): https://ben-burnes.gumroad.com/l/MicroPacks2021
+- rubberduck (CC0): https://opengameart.org/users/rubberduck
+- Versilian Community Sample Library (CC0): https://github.com/sgossner/VCSL
+- VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE
+- CC0 metni: https://creativecommons.org/publicdomain/zero/1.0/
+
+Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor. Müzikler listenin sonunda.
+
+## Kutu Kapışması
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Pill Bottles (Jun 2021)): Glucosamine - Shake 1
+- Ben Burnes (bb - Pill Bottles (Jun 2021)): Glucosamine - Shake 2
+- Ben Burnes (bb - Pill Bottles (Jun 2021)): Multivitamin - Shake 1
+- Ben Burnes (bb - Pill Bottles (Jun 2021)): Multivitamin - Shake 2
+- Ben Burnes (bb - Pill Bottles (Jun 2021)): Vitamin D - Shake 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 2
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 3
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 4
+- Cash drawer and receipt (kalisemorrison), https://freesound.org/s/202531/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Copper Bell (Joedozer), https://freesound.org/s/396420/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Duct Tape (djlarson3), https://freesound.org/s/360677/
+- Kenney, Casino Audio: cardOpenPackage1
+- Kenney, Casino Audio: cardOpenPackage2
+- Kenney, Casino Audio: cardTakeOutPackage1
+- Kenney, Casino Audio: cardTakeOutPackage2
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_004
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: handleCoins
+- Kenney, RPG Audio: handleCoins2
+- Microwave bell (Soundscape_Leuphana), https://freesound.org/s/210308/
+- Player Action Phone Pick Up (trullilulli), https://freesound.org/s/422651/
+- Telephone pick up near (_stubb), https://freesound.org/s/406244/
+- Telephone ring mono near (_stubb), https://freesound.org/s/406235/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D#3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_G3_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr4_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr2_Sum
+- Versilian Community Sample Library: Vibes_soft_A4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_C5_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_D4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+- Versilian Community Sample Library: cymbal_crash1_mf1
+
+
+## Kutu Kapışması açılışı (kutu-yarismasi/acilis-v1.mp3)
+Kutu sallama, kapak, kanat ve karga sesleri oyunun kendi paketinden (yukarıda ve Kuzgo bölümünde). Ek kayıtlar:
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 3
+- rubberduck (100-CC0-SFX): slam_01
+- VSCO 2 Community Edition: susCymb1-cresc-Median_v1
+- VSCO 2 Community Edition: BellTree_Stroke1_v1_Sum
+- VSCO 2 Community Edition: Timpani1_Hit_v3_rr1_Sum
+- VSCO 2 Community Edition: pizzT_F2_v2_RR1, pizzT_C3_v2_RR1
+
+## Ana sayfa sokağı
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Pen Cap Clicks 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Bicycle bell (Soundscape_Leuphana), https://freesound.org/s/206081/
+- Bike Bell (Yin_Yang_Jake007), https://freesound.org/s/415298/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Crow (konstantinusz), https://freesound.org/s/348192/
+- Double splash (jamesabels), https://freesound.org/s/166953/
+- Duct Tape (djlarson3), https://freesound.org/s/360677/
+- Engine Start (Eponn), https://freesound.org/s/421000/
+- Kenney, Casino Audio: cardOpenPackage1
+- Kenney, Casino Audio: cardTakeOutPackage1
+- Kenney, Casino Audio: chipLay1
+- Kenney, Casino Audio: chipLay2
+- Kenney, Casino Audio: chipsCollide1
+- Kenney, Casino Audio: chipsCollide2
+- Kenney, Casino Audio: diceThrow1
+- Kenney, Casino Audio: dieThrow1
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace2
+- Pencil Scribbles (chancelombardo), https://freesound.org/s/412155/
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Single splash (Zabuhailo), https://freesound.org/s/143257/
+- Triple knock on door (Tombombadil1988), https://freesound.org/s/351144/
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
+- rubberduck (100-CC0-wood-metal-SFX): metal_sheet_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_rock_hit_01
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+
+## Plaka Kapışması
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Bell (1475061), https://freesound.org/s/411057/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Car Horn Honk (bigmanjoe), https://freesound.org/s/349922/
+- Car horn (LOVEBURD), https://freesound.org/s/329612/
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Clock Tick Tock (Lynx_5969), https://freesound.org/s/418896/
+- Engine Start (Eponn), https://freesound.org/s/421000/
+- Kenney, RPG Audio: metalLatch
+- Versilian Community Sample Library: Vibes_soft_A4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_C5_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_D4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
+- rubberduck (100-CC0-wood-metal-SFX): metal_sheet_01
+- rubberduck (100-CC0-wood-metal-SFX): metal_sheet_03
+
+## Fener ve Poyraz
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 3
+- Double splash (jamesabels), https://freesound.org/s/166953/
+- Kenney, Impact Sounds: footstep_concrete_000
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, Impact Sounds: footstep_concrete_003
+- Kenney, Impact Sounds: footstep_concrete_004
+- Kenney, Impact Sounds: impactMining_001
+- Kenney, Impact Sounds: impactMining_002
+- Kenney, Impact Sounds: impactMining_003
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_004
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: cloth3
+- Kenney, RPG Audio: doorClose_4
+- Rock splash (13GPanska_Kubinova_Karolina), https://freesound.org/s/378262/
+- Versilian Community Sample Library: KSHarp_A4_mf1
+- Versilian Community Sample Library: KSHarp_B5_mf1
+- Versilian Community Sample Library: KSHarp_C3_mf3
+- Versilian Community Sample Library: KSHarp_C5_mf1
+- Versilian Community Sample Library: KSHarp_D6_mf1
+- Versilian Community Sample Library: KSHarp_E5_mf1
+- Versilian Community Sample Library: KSHarp_F4_mf1
+- Versilian Community Sample Library: KSHarp_F6_mf1
+- Versilian Community Sample Library: KSHarp_G5_mf1
+- Versilian Community Sample Library: sus_C4_r01_main
+- Versilian Community Sample Library: sus_F#4_r01_main
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_rock_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_rock_falling_02
+- rubberduck (80-CC0-RPG-SFX): chain_01
+- rubberduck (80-CC0-RPG-SFX): chain_02
+- rubberduck (80-CC0-RPG-SFX): chain_03
+- rubberduck (80-CC0-RPG-SFX): item_gem_01
+- rubberduck (80-CC0-RPG-SFX): item_gem_02
+- rubberduck (80-CC0-RPG-SFX): item_gem_03
+- rubberduck (80-CC0-RPG-SFX): item_stone_01
+- rubberduck (80-CC0-RPG-SFX): item_stone_02
+- rubberduck (80-CC0-RPG-SFX): item_stone_03
+
+## Çatı Kuryesi
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Clank 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 3
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 4
+- Bicycle bell (Soundscape_Leuphana), https://freesound.org/s/206081/
+- Bike Bell (Yin_Yang_Jake007), https://freesound.org/s/415298/
+- Doorbell (vdr3), https://freesound.org/s/393333/
+- Kenney, Casino Audio: cardTakeOutPackage1
+- Kenney, Casino Audio: cardTakeOutPackage2
+- Kenney, Impact Sounds: footstep_concrete_000
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, Impact Sounds: footstep_concrete_003
+- Kenney, Impact Sounds: footstep_concrete_004
+- Kenney, Impact Sounds: impactMetal_heavy_001
+- Kenney, Impact Sounds: impactMetal_heavy_002
+- Kenney, Impact Sounds: impactPlank_medium_001
+- Kenney, Impact Sounds: impactPlank_medium_002
+- Kenney, Impact Sounds: impactPlank_medium_003
+- Kenney, Impact Sounds: impactPlank_medium_004
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_02
+
+## Günün Nöbeti
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Page Turn 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 1
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_003
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: creak1
+- Kenney, RPG Audio: creak2
+- Telephone Ring old German W48 (meisterleise), https://freesound.org/s/332073/
+- Typewriter BELL (mincedbeats), https://freesound.org/s/433596/
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_E3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+
+## Kutu Kapışması yayın sayfası
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Duct Tape (djlarson3), https://freesound.org/s/360677/
+- Kenney, Casino Audio: cardOpenPackage1
+- Kenney, Casino Audio: cardOpenPackage2
+- Kenney, Casino Audio: cardTakeOutPackage1
+- Kenney, Casino Audio: cardTakeOutPackage2
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Player Action Phone Pick Up (trullilulli), https://freesound.org/s/422651/
+- Telephone pick up near (_stubb), https://freesound.org/s/406244/
+- Telephone ring mono near (_stubb), https://freesound.org/s/406235/
+
+## Bilgi Merdiveni
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Kenney, Casino Audio: cardFan1
+- Versilian Community Sample Library: Marimba_hit_Outrigger_B2_med_01
+- Versilian Community Sample Library: Marimba_hit_Outrigger_C2_med_01
+- Versilian Community Sample Library: Marimba_hit_Outrigger_F3_med_01
+- Versilian Community Sample Library: Marimba_hit_Outrigger_G2_med_01
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Vibes_soft_A4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_C5_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_D4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+- Versilian Community Sample Library: sus_C3_r01_main
+- Versilian Community Sample Library: sus_C4_r01_main
+- Versilian Community Sample Library: sus_D4_r01_main
+- Versilian Community Sample Library: sus_E4_r01_main
+- Versilian Community Sample Library: sus_F#3_r01_main
+- Versilian Community Sample Library: sus_F#4_r01_main
+
+## Mahalle Dolmuşu
+- Bus door (zombiechick), https://freesound.org/s/380320/
+- Car Door Open bulky (nmscher), https://freesound.org/s/86229/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Car Horn Honk (bigmanjoe), https://freesound.org/s/349922/
+- Car horn (LOVEBURD), https://freesound.org/s/329612/
+- Flex Horn Shave Haircut (FiddlingAround121), https://freesound.org/s/424603/
+- Kenney, Casino Audio: chipsHandle1
+- Kenney, Casino Audio: chipsHandle3
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, RPG Audio: handleCoins
+- Kenney, RPG Audio: handleCoins2
+- Throwing coins in case (quattrostagii), https://freesound.org/s/361173/
+
+## Mahalle Maçı
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Kenney, Impact Sounds: impactPlank_medium_000
+- Kenney, Impact Sounds: impactPlank_medium_001
+- Kenney, Impact Sounds: impactPlank_medium_002
+- Kenney, Impact Sounds: impactPunch_medium_000
+- Kenney, Impact Sounds: impactPunch_medium_001
+- Kenney, Impact Sounds: impactPunch_medium_002
+- Kenney, Impact Sounds: impactPunch_medium_003
+- Kenney, RPG Audio: clothBelt
+- Kenney, RPG Audio: clothBelt2
+- Versilian Community Sample Library: Main_BallWhistle_Long-001
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick3.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+
+## Kelime Rotası
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Click 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Lines 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Page Turn Fast
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Thicc Tip Lines 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Thicc Tip Scribbles 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Thicc Tip Scribbles 2
+- Pencil Scribbles (chancelombardo), https://freesound.org/s/412155/
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_B3_k12_vl3_rr2
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_C#3_k7_vl3_rr2
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_D#3_k6_vl3_rr2
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_D#4_k13_vl3_rr2
+- Versilian Community Sample Library: Mbira6_Normal_MainSpirit_F#3_k5_vl3_rr2
+
+## Şerit Kaçışı
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 3
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Car Horn Honk (bigmanjoe), https://freesound.org/s/349922/
+- Car horn (LOVEBURD), https://freesound.org/s/329612/
+- Car race Nordschleife VLN single car passing by (Dominik_W), https://freesound.org/s/350674/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Engine start (RichieMcMullen), https://freesound.org/s/386800/
+- Kenney, Impact Sounds: impactMetal_heavy_001
+- Rally car crashing off the track (jrosin), https://freesound.org/s/209965/
+- Skate board screech (pawsound), https://freesound.org/s/154855/
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_01
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_02
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_01
+
+## Okey
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Kenney, Casino Audio: chipLay1
+- Kenney, Casino Audio: chipLay2
+- Kenney, Casino Audio: chipLay3
+- Kenney, Casino Audio: chipsCollide1
+- Kenney, Casino Audio: chipsCollide2
+- Kenney, Casino Audio: chipsCollide3
+- Kenney, Casino Audio: chipsStack1
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Versilian Community Sample Library: Clap_rr1
+- Versilian Community Sample Library: Clap_rr2
+- Versilian Community Sample Library: Clap_rr3
+- Versilian Community Sample Library: Clap_rr4
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: Strumstick_Finger_Str1_Main_E2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str1_Main_F#2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str2_Main_A2_vl2_rr1
+
+## Tavla
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Kenney, Casino Audio: chipLay1
+- Kenney, Casino Audio: chipLay2
+- Kenney, Casino Audio: chipLay3
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_light_004
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, Impact Sounds: impactWood_medium_003
+- Vehicle, Fantasy Accessory SFX (OpenGameArt): accessory-dice-two-roll-01
+- Vehicle, Fantasy Accessory SFX (OpenGameArt): accessory-dice-two-roll-02
+- Vehicle, Fantasy Accessory SFX (OpenGameArt): accessory-dice-two-roll-03
+- Vehicle, Fantasy Accessory SFX (OpenGameArt): accessory-dice-two-roll-04
+- Vehicle, Fantasy Accessory SFX (OpenGameArt): accessory-dice-two-roll-05
+- Versilian Community Sample Library: Clap_rr1
+- Versilian Community Sample Library: Clap_rr2
+- Versilian Community Sample Library: Clap_rr3
+- Versilian Community Sample Library: Clap_rr4
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: Strumstick_Finger_Str1_Main_E2_vl2_rr1
+- rubberduck (100-CC0-wood-metal-SFX): wood_slam_01
+
+## Mangala
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_light_004
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, Impact Sounds: impactWood_medium_003
+- Versilian Community Sample Library: Clap_rr1
+- Versilian Community Sample Library: Clap_rr2
+- Versilian Community Sample Library: Clap_rr3
+- Versilian Community Sample Library: Clap_rr4
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: Strumstick_Finger_Str1_Main_E2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str1_Main_F#2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str2_Main_B2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str3_Main_G3_vl2_rr1
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_rock_hit_01
+- rubberduck (80-CC0-RPG-SFX): stones_04
+
+## Refleks
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Versilian Community Sample Library: SoloClap_vl2
+- Versilian Community Sample Library: SoloClap_vl3
+- Versilian Community Sample Library: SoloClap_vl4
+
+## Şehir Dedektifi
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Camera Shutter (Tony01726), https://freesound.org/s/362817/
+- Churchbell 1 (derjuli), https://freesound.org/s/426217/
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: metalLatch
+- Versilian Community Sample Library: Marimba_hit_Outrigger_C2_med_01
+- Versilian Community Sample Library: Marimba_hit_Outrigger_G2_med_01
+- Versilian Community Sample Library: Vibes_soft_A4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_C5_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_D4_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
+- Versilian Community Sample Library: sus_C3_r01_main
+- Versilian Community Sample Library: sus_E3_r01_main
+- Wood Knock (Mrguff), https://freesound.org/s/369710/
+
+## Kuzgo (ortak)
+- Bird Flap B 02 (Adam_N), https://freesound.org/s/330965/
+- Birds flapping 2 (Adam_N), https://freesound.org/s/164476/
+- Crow (konstantinusz), https://freesound.org/s/348192/
+- Crow caw (josepharaoh99), https://freesound.org/s/361470/
+- Crows Clean (16coreyn), https://freesound.org/s/389609/
+- Raven call (dauser), https://freesound.org/s/328846/
+- Wings2 (Godowan), https://freesound.org/s/240469/
+
+## Çatı Kuryesi yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Lid 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 3
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 3
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 4
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Keyboard - Key 1
+- Bicycle bell (Soundscape_Leuphana), https://freesound.org/s/206081/
+- Bike Bell (Yin_Yang_Jake007), https://freesound.org/s/415298/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Doorbell (vdr3), https://freesound.org/s/393333/
+- Kenney, Casino Audio: cardTakeOutPackage1
+- Kenney, Casino Audio: cardTakeOutPackage2
+- Kenney, Impact Sounds: footstep_concrete_000
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, Impact Sounds: footstep_concrete_003
+- Kenney, Impact Sounds: footstep_concrete_004
+- Kenney, Impact Sounds: impactSoft_heavy_001
+- Kenney, Impact Sounds: impactSoft_heavy_002
+- Kenney, Impact Sounds: impactSoft_heavy_003
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_004
+- Kenney, RPG Audio: beltHandle1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: cloth3
+- Kenney, RPG Audio: creak1
+- Kenney, RPG Audio: creak2
+- Kenney, RPG Audio: metalLatch
+- Pigeon (squashy555), https://freesound.org/s/319512/
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_G3_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: Xylo_Medium_C4_ff_01_far
+- Versilian Community Sample Library: Xylo_Medium_C5_ff_01_far
+- Versilian Community Sample Library: Xylo_Medium_G4_ff_01_far
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- Wings2 (Godowan), https://freesound.org/s/240469/
+- rubberduck (100-CC0-SFX): paper_02
+- rubberduck (100-CC0-SFX): spring_01
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_metal_falling_03
+
+## Günün Nöbeti yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Thunk 2
+- Ben Burnes (Micro Pack - Paper Cutter): Cut Paper 1
+- Ben Burnes (Micro Pack - Paper Cutter): Cut Paper 2
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Click 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Mech Pencil Click 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Braking Car (BlackNeon1234), https://freesound.org/s/348318/
+- Car hand brake slow and fast (hintringer), https://freesound.org/s/250008/
+- City Cars Night (kmyers1316), https://freesound.org/s/344573/
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Driver window up in a suzuki (LOVEBURD), https://freesound.org/s/329611/
+- Footsteps on concrete (callumgrgbrrgbrvb), https://freesound.org/s/431902/
+- Kenney, Casino Audio: cardPlace2
+- Kenney, Casino Audio: cardPlace4
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: cardSlide5
+- Kenney, Impact Sounds: footstep_concrete_000
+- Kenney, Impact Sounds: footstep_concrete_001
+- Kenney, Impact Sounds: footstep_concrete_002
+- Kenney, Impact Sounds: footstep_concrete_003
+- Kenney, Impact Sounds: footstep_concrete_004
+- Kenney, Impact Sounds: impactMetal_light_001
+- Kenney, Impact Sounds: impactMetal_light_002
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_003
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Player Action Phone Pick Up (trullilulli), https://freesound.org/s/422651/
+- Press radio knob (greatsoundstube), https://freesound.org/people/greatsoundstube/sounds/629301/
+- Radio Sign Off / Squelch (JovianSounds), https://freesound.org/people/JovianSounds/sounds/524205/
+- Sound of crickets at night (joanaseabra), https://freesound.org/s/424871/
+- Telephone pick up near (_stubb), https://freesound.org/s/406244/
+- Telephone ring mono near (_stubb), https://freesound.org/s/406235/
+- Typewriter BELL (mincedbeats), https://freesound.org/s/433596/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- Vintage Doorbell Buzz (jph298), https://freesound.org/s/407637/
+- Walkie Talkie famous beep (SEF7), https://freesound.org/people/SEF7/sounds/701326/
+- Walkie Talkie radio static (SEF7), https://freesound.org/people/SEF7/sounds/701330/
+
+## Şerit Kaçışı yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Lid 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Metal Lid 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 2
+- Bicycle bell (Soundscape_Leuphana), https://freesound.org/s/206081/
+- Big Liquid Gurgle Pour Splash (martinimeniscus), https://freesound.org/s/162887/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Car horn (LOVEBURD), https://freesound.org/s/329612/
+- Car race Nordschleife VLN single car passing by (Dominik_W), https://freesound.org/s/350674/
+- Car trunk (jacklmurr27), https://freesound.org/s/433591/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crackle #2 (Agaxly), https://freesound.org/s/348941/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Engine One level 6 (RichieMcMullen), https://freesound.org/s/386789/
+- Engine rev jump (RichieMcMullen), https://freesound.org/s/386801/
+- Engine start (RichieMcMullen), https://freesound.org/s/386800/
+- Fire whoosh (hnhnh), https://freesound.org/s/244926/
+- J3 Car Spinning Out (Iamgiorgio), https://freesound.org/s/371837/
+- Kenney, Impact Sounds: footstep_snow_000
+- Kenney, Impact Sounds: footstep_snow_001
+- Kenney, Impact Sounds: footstep_snow_002
+- Kenney, Impact Sounds: footstep_snow_003
+- Kenney, Impact Sounds: footstep_snow_004
+- Kenney, Impact Sounds: impactMetal_heavy_000
+- Kenney, Impact Sounds: impactMetal_heavy_001
+- Kenney, Impact Sounds: impactMetal_heavy_002
+- Kenney, Impact Sounds: impactMetal_heavy_003
+- Kenney, Impact Sounds: impactMetal_heavy_004
+- Kenney, Impact Sounds: impactPlank_medium_001
+- Kenney, Impact Sounds: impactPlank_medium_002
+- Kenney, Impact Sounds: impactPlate_heavy_000
+- Kenney, Impact Sounds: impactPlate_heavy_004
+- Kenney, Impact Sounds: impactSoft_heavy_001
+- Kenney, Impact Sounds: impactSoft_heavy_002
+- Kenney, Impact Sounds: impactTin_medium_001
+- Kenney, Impact Sounds: impactTin_medium_002
+- Kenney, Impact Sounds: impactTin_medium_003
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Microwave ding (Reitanna), https://freesound.org/s/264152/
+- Rally car crashing off the track (jrosin), https://freesound.org/s/209965/
+- Sheep baa (emilyws), https://freesound.org/s/414541/
+- Sheeplings (edsward), https://freesound.org/s/380042/
+- Single racing car passing by Nuerburg Ring (csmitty), https://freesound.org/s/265992/
+- Skate board screech (pawsound), https://freesound.org/s/154855/
+- Swoosh Sound 1 (Masgame), https://freesound.org/s/347546/
+- Swoosh sound 2 (Masgame), https://freesound.org/s/347550/
+- V8 Supercar Acceleration (FFKoenigsegg20012017), https://freesound.org/s/339137/
+- V8 Supercar fly by (FFKoenigsegg20012017), https://freesound.org/s/339136/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- Woosh 8 (ihitokage), https://freesound.org/s/395352/
+- Woosh 9 (ihitokage), https://freesound.org/s/395353/
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_04
+
+## Plaka Kapışması yeni sürüm
+- Air Conditioner in Car (eraqus), https://freesound.org/s/321442/
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (Micro Pack - Paper Cutter): Floppy Paper
+- Ben Burnes (Micro Pack - Paper Cutter): Paper Flutter 2
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Pen Writing 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Pen Writing 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Keyboard - Key 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Keyboard - Key 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Keyboard - Key 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Keyboard - Key 4
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 2
+- Bicycle bell (Soundscape_Leuphana), https://freesound.org/s/206081/
+- Car Engine Inside Start (GiocoSound), https://freesound.org/s/401554/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Car Horn Honk (bigmanjoe), https://freesound.org/s/349922/
+- Car Starting Gear Shift (kmyers1316), https://freesound.org/s/344574/
+- Car horn (LOVEBURD), https://freesound.org/s/329612/
+- Car passage 1 (SamuelGremaud), https://freesound.org/s/411841/
+- Car passing by (961_Studios), https://freesound.org/s/244407/
+- Car race Nordschleife VLN single car passing by (Dominik_W), https://freesound.org/s/350674/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Deep Horn (Vendarro), https://freesound.org/s/328541/
+- Engine One level 6 (RichieMcMullen), https://freesound.org/s/386789/
+- Hand slaps wall clap (morganveilleux), https://freesound.org/s/389990/
+- Horse eating carrot (niwki), https://freesound.org/s/382290/
+- J3 Car Spinning Out (Iamgiorgio), https://freesound.org/s/371837/
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, Impact Sounds: impactWood_medium_003
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: metalLatch
+- Metal spoon stirring (Caitlin_100), https://freesound.org/s/365505/
+- Skate board screech (pawsound), https://freesound.org/s/154855/
+- Typewriter BELL (mincedbeats), https://freesound.org/s/433596/
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Vehicle Drive By (Anthousai), https://freesound.org/s/336205/
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: Strumstick_Finger_Str2_Main_B2_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str2_Main_D3_vl2_rr1
+- Versilian Community Sample Library: Strumstick_Finger_Str3_Main_G3_vl2_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- rubberduck (100-CC0-wood-metal-SFX): metal_hit_03
+- rubberduck (100-CC0-wood-metal-SFX): metal_sheet_01
+
+## Yıldırım Refleks yeni sürüm
+- A squeaking goose (antique98), https://freesound.org/s/160686/
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Classic Swish 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 1
+- Ben Burnes (bb - Smol Mechanisms (May 2021)): Click Button 2
+- Breaking glass (GN2013), https://freesound.org/s/199906/
+- Breaking glass (reg7783), https://freesound.org/s/204185/
+- Car Horn Beeps (hsaunier10), https://freesound.org/s/254678/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Clap (Kyanite_), https://freesound.org/s/432910/
+- Crackle #2 (Agaxly), https://freesound.org/s/348941/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Flex Horn Shave Haircut (FiddlingAround121), https://freesound.org/s/424603/
+- Glass Bell (Joedozer), https://freesound.org/s/396423/
+- Hand slaps wall clap (morganveilleux), https://freesound.org/s/389990/
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace3
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Impact Sounds: footstep_snow_000
+- Kenney, Impact Sounds: footstep_snow_001
+- Kenney, Impact Sounds: footstep_snow_002
+- Kenney, Impact Sounds: footstep_snow_003
+- Kenney, Impact Sounds: impactGlass_light_000
+- Kenney, Impact Sounds: impactGlass_light_001
+- Kenney, Impact Sounds: impactGlass_light_002
+- Kenney, Impact Sounds: impactGlass_light_003
+- Kenney, Impact Sounds: impactGlass_light_004
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, Impact Sounds: impactWood_medium_003
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: metalLatch
+- Metal spoon stirring (Caitlin_100), https://freesound.org/s/365505/
+- Record Fly (KnightRider1), https://freesound.org/s/71011/
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Thunder at close range (stondi), https://freesound.org/s/354023/
+- Thunder crack (cognito perceptu), https://freesound.org/s/347853/
+- Trapped fly (cognito perceptu), https://freesound.org/s/278985/
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_D4_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_stac_G3_v3_rr1
+- VSCO 2 Community Edition: Sum_SHTrumpet_sus_D4_v3_rr1
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Claves1_Hit_v1_rr1_Mid
+- Versilian Community Sample Library: Claves1_Hit_v2_rr1_Mid
+- Versilian Community Sample Library: Claves2_Hit_v1_rr1_Mid
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Timpani1_Hit_v4_rr1_Sum
+- Versilian Community Sample Library: cymbal_crash1_mf1
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_breaking_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_breaking_04
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_glass_falling_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_03
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_breaking_04
+
+## Bilgi Merdiveni yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Bell clay pot (SnazzySFX), https://freesound.org/s/380669/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Clock Tick (FlashTrauma), https://freesound.org/s/398275/
+- Cowbell (starvingpony), https://freesound.org/s/411786/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Kenney, Casino Audio: cardFan1
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace3
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Impact Sounds: footstep_wood_000
+- Kenney, Impact Sounds: footstep_wood_001
+- Kenney, Impact Sounds: footstep_wood_002
+- Kenney, Impact Sounds: footstep_wood_003
+- Kenney, Impact Sounds: footstep_wood_004
+- Kenney, Impact Sounds: impactPlank_medium_000
+- Kenney, Impact Sounds: impactPlank_medium_001
+- Kenney, Impact Sounds: impactPlank_medium_002
+- Kenney, Impact Sounds: impactPlank_medium_003
+- Kenney, Impact Sounds: impactPlank_medium_004
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_medium_000
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, Impact Sounds: impactWood_medium_002
+- Kenney, RPG Audio: bookFlip1
+- Kenney, RPG Audio: bookFlip2
+- Kenney, RPG Audio: bookFlip3
+- Kenney, RPG Audio: cloth1
+- Kenney, RPG Audio: cloth2
+- Kenney, RPG Audio: cloth3
+- Kenney, RPG Audio: handleSmallLeather
+- Ship Bell Single Ring (Sojan), https://freesound.org/s/353233/
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Clap_rr3
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_1_hit_vl2_rr2
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr1
+- Versilian Community Sample Library: Darbuka_3_hit_vl2_rr2
+- Versilian Community Sample Library: KSHarp_B5_mf1
+- Versilian Community Sample Library: KSHarp_E5_mf1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Versilian Community Sample Library: Vibes_soft_B3_v2_rr1_Main
+- Versilian Community Sample Library: Vibes_soft_F2_v2_rr1_Main
+- rubberduck (100-CC0-wood-metal-SFX): wood_falling_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_falling_02
+- rubberduck (100-CC0-wood-metal-SFX): wood_slam_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_slam_02
+- rubberduck (100-CC0-wood-metal-SFX): wood_squeak_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_squeak_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_01
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_02
+- rubberduck (75-cc0-breaking-falling-hit-sfx): bfh1_wood_hit_03
+
+## Kelime Rotası yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Bird Flap B 02 (Adam_N), https://freesound.org/s/330965/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crowd Oooh (Adam_N), https://freesound.org/s/324890/
+- Depressurization of the brakes of a train (Oscar de Ávila), https://freesound.org/s/140036/
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide2
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: chipLay1
+- Kenney, Casino Audio: chipLay2
+- Kenney, Casino Audio: chipLay3
+- Kenney, Impact Sounds: impactMetal_heavy_000
+- Kenney, Impact Sounds: impactMetal_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_light_000
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, Impact Sounds: impactWood_light_004
+- Kenney, Impact Sounds: impactWood_medium_001
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: metalLatch
+- Ship Bell Single Ring (Sojan), https://freesound.org/s/353233/
+- Squeaking tram departing (dersinnsspace), https://freesound.org/s/417657/
+- Train Rythms 5 (troycavas), https://freesound.org/s/423358/
+- Train Rythms 6 (troycavas), https://freesound.org/s/423357/
+- Train cars (bsumusictech), https://freesound.org/s/62475/
+- Tram Budapest (freesoundjon01), https://freesound.org/s/322203/
+- VSCO 2 Community Edition: Trombone_Fall_B2_1
+- VSCO 2 Community Edition: tenortbn_stac_F1_v3_rr1
+- Versilian Community Sample Library: Timpani1_Hit_v3_rr3_Sum
+- Wings2 (Godowan), https://freesound.org/s/240469/
+
+## Şehir Dedektifi yeni sürüm
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 2
+- Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 3
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 1
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Hardcover Tap 2
+- Ben Burnes (bb - Books Paper Writing (Jan 2021)): Page Turn 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 1
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Kenney, Casino Audio: cardOpenPackage1
+- Kenney, Casino Audio: cardOpenPackage2
+- Kenney, Casino Audio: cardPlace1
+- Kenney, Casino Audio: cardPlace2
+- Kenney, Casino Audio: cardSlide1
+- Kenney, Casino Audio: cardSlide3
+- Kenney, Casino Audio: cardSlide6
+- Kenney, Impact Sounds: impactMetal_light_000
+- Kenney, Impact Sounds: impactMetal_light_001
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_heavy_000
+- Kenney, Impact Sounds: impactWood_heavy_001
+- Kenney, Impact Sounds: impactWood_heavy_002
+- Kenney, Impact Sounds: impactWood_heavy_003
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, RPG Audio: bookPlace1
+- Kenney, RPG Audio: bookPlace2
+- Kenney, RPG Audio: bookPlace3
+- Kenney, RPG Audio: handleSmallLeather
+- Kenney, RPG Audio: metalClick
+- Kenney, RPG Audio: metalLatch
+- String pluck ukulele (Dalesome), https://freesound.org/s/352929/
+- rubberduck (100-CC0-SFX): paper_01
+- rubberduck (100-CC0-SFX): paper_02
+- rubberduck (100-CC0-SFX): paper_04
+- rubberduck (100-CC0-wood-metal-SFX): lock_open_01
+- rubberduck (100-CC0-wood-metal-SFX): wood_cracking_01
+- rubberduck (80-CC0-RPG-SFX): book_01
+
+## Mahalle Maçı yeni sürüm
+- Applause enthusiastic short (peridactyloptrix), https://freesound.org/s/196091/
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 1
+- Bird Flap B 02 (Adam_N), https://freesound.org/s/330965/
+- Cheer short (jayfrosting), https://freesound.org/s/333405/
+- Crow (konstantinusz), https://freesound.org/s/348192/
+- Hand slaps wall clap (morganveilleux), https://freesound.org/s/389990/
+- Kenney, Impact Sounds: impactPunch_medium_000
+- Kenney, Impact Sounds: impactPunch_medium_001
+- Kenney, Impact Sounds: impactPunch_medium_002
+- Kenney, Impact Sounds: impactPunch_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_000
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactWood_light_001
+- Kenney, Impact Sounds: impactWood_light_002
+- Kenney, Impact Sounds: impactWood_light_003
+- Kenney, RPG Audio: dropLeather
+- Kenney, RPG Audio: handleSmallLeather
+- Kenney, RPG Audio: handleSmallLeather2
+- Kenney, RPG Audio: metalLatch
+- Outdoor Basketball Shot (fattirewhitey), https://freesound.org/s/381410/
+- Small crowd cheering (HowardV), https://freesound.org/s/264377/
+- Soft Chilled Crickets Field Recording (rayjensen), https://freesound.org/s/202749/
+- Versilian Community Sample Library: Main_BallWhistle_Long-001
+- Wings2 (Godowan), https://freesound.org/s/240469/
+- rubberduck (100-CC0-SFX): switch_01
+- site arsivi portal/sfx/ball-kick1.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick2.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+- site arsivi portal/sfx/ball-kick3.mp3 (kaynağı portal/sfx/SOURCES.md içinde)
+
+## Mahalle Dolmuşu yeni sürüm
+- Ben Burnes (BB_Retail Therapy Sample Pack): Crinkle Plastic 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Crinkle Plastic 4
+- Ben Burnes (BB_Retail Therapy Sample Pack): Muted Rolling 1
+- Ben Burnes (BB_Retail Therapy Sample Pack): Muted Rolling 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 2
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 3
+- Ben Burnes (bb - Keyboard Sounds (Mar 2021)): Button - Push 4
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 1
+- Ben Burnes (bb - Toolbox Rummaging (Sept 2021)): Flashlight Clicky 2
+- Engine idle (Pól), https://freesound.org/s/385929/
+- Glass Slider Door Closet (afleetingspeck), https://freesound.org/s/151179/
+- Kenney, Impact Sounds: impactMetal_heavy_000
+- Kenney, Impact Sounds: impactMetal_heavy_001
+- Kenney, Impact Sounds: impactSoft_medium_001
+- Kenney, Impact Sounds: impactSoft_medium_002
+- Kenney, Impact Sounds: impactSoft_medium_003
+- Kenney, Impact Sounds: impactSoft_medium_004
+- Restaurant bell (Diego25), https://freesound.org/s/394625/
+- Tram Budapest (freesoundjon01), https://freesound.org/s/322203/
+- Van door (LOVEBURD), https://freesound.org/s/329624/
+- rubberduck (100-CC0-SFX): switch_01
+- rubberduck (100-CC0-SFX): switch_02
+
+## Mangala Çınar altında gerçek ses paketi V1
+- Iamgiorgio, F8_wind leaves.mp3, https://freesound.org/people/Iamgiorgio/sounds/371719/
+- Kenney, Impact Sounds: impactWood_medium_001, https://kenney.nl/assets/impact-sounds
+- Kenney, Impact Sounds: impactWood_medium_002, https://kenney.nl/assets/impact-sounds
+- Kenney, Impact Sounds: impactWood_medium_003, https://kenney.nl/assets/impact-sounds
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:mangala/card (kaynagi bu dosyadaki mangala listesinde)
+- Sitenin kendi kaydi: profil:mangala/pickup (kaynagi bu dosyadaki mangala listesinde)
+- Sitenin kendi kaydi: profil:mangala/win (kaynagi bu dosyadaki mangala listesinde)
+- Yoyodaman234, dirt/gravel footstep 3, https://freesound.org/people/Yoyodaman234/sounds/223154/
+
+## Okey çay bahçesi gerçek ses paketi V1
+- Kenney Impact Sounds: impactGlass_light_000, https://kenney.nl/assets/impact-sounds
+- Kenney Impact Sounds: impactGlass_light_001, https://kenney.nl/assets/impact-sounds
+- Kenney Impact Sounds: impactGlass_light_002, https://kenney.nl/assets/impact-sounds
+- Sitenin kendi kaydi: profil:okey/card (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/pickup (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/win (kaynagi bu dosyadaki okey listesinde)
+- Sitenin kendi kaydi: profil:okey/wrong (kaynagi bu dosyadaki okey listesinde)
+- Waves bouncing on port — Ittaisha, 399652, https://freesound.org/people/Ittaisha/sounds/399652/
+
+## Fener ve Poyraz dikey sarnıç gerçek ses paketi V1
+- KieranKeegan Footsteps_Stone_2 #422756, https://freesound.org/s/422756/
+- KieranKeegan Footsteps_Stone_4 #422762, https://freesound.org/s/422762/
+- NHumphrey Rain Dripping 01 #200972, https://freesound.org/s/200972/
+- SamuelGremaud WIND CROSSING REEDS - 2 #411846, https://freesound.org/s/411846/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:fener/fall (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/gate (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/jump (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/land (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/pickup (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/plate (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: profil:fener/win (kaynagi bu dosyadaki fener listesinde)
+- alegemaate Water Splashes #364701, https://freesound.org/s/364701/
+
+## Klasik Tavla vapur masası gerçek ses paketi V1
+- Ferry Horn — bone666138, https://freesound.org/people/bone666138/sounds/398415/
+- Seagull trill and whine — nigelcoop, https://freesound.org/people/nigelcoop/sounds/75195/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: profil:tavla/confirm (kaynagi bu dosyadaki tavla listesinde)
+- Sitenin kendi kaydi: profil:tavla/move (kaynagi bu dosyadaki tavla listesinde)
+- Sitenin kendi kaydi: profil:tavla/roll (kaynagi bu dosyadaki tavla listesinde)
+- The Black Sea - waves rustle — tomattka, https://freesound.org/people/tomattka/sounds/400660/
+
+## Kazı Var özgün gerçek kazı sesleri
+- Breviceps — Freesound 508178, https://freesound.org/people/Breviceps/sounds/508178/
+- KieranKeegan — Freesound 422743, https://freesound.org/people/KieranKeegan/sounds/422743/
+- Kinoton — Freesound 399080, https://freesound.org/people/Kinoton/sounds/399080/
+- Mediasaur — Freesound 788073, https://freesound.org/people/Mediasaur/sounds/788073/
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- SoundCollectah — Freesound 109360, https://freesound.org/people/SoundCollectah/sounds/109360/
+- Vrymaa — Freesound 802696, https://freesound.org/people/Vrymaa/sounds/802696/
+- Yoyodaman234 — Freesound 166510, https://freesound.org/people/Yoyodaman234/sounds/166510/
+- Yoyodaman234 — Freesound 223154, https://freesound.org/people/Yoyodaman234/sounds/223154/
+- aerror — Freesound 350749, https://freesound.org/people/aerror/sounds/350749/
+- aerror — Freesound 350750, https://freesound.org/people/aerror/sounds/350750/
+- anna_bliss — Freesound 810043, https://freesound.org/people/anna_bliss/sounds/810043/
+- elliott.klein — Freesound 162759, https://freesound.org/people/elliott.klein/sounds/162759/
+- mikewest — Freesound 394222, https://freesound.org/people/mikewest/sounds/394222/
+- peridactyloptrix — Applause enthusiastic short 196091, https://freesound.org/people/peridactyloptrix/sounds/196091/
+
+## Kedi Kuyruğu özgün gerçek mahalle sesleri
+- Dinoroki, Cat Growling and Hissing, https://freesound.org/people/dinoroki/sounds/679954/
+- Ghostlung, Cat Meow, https://freesound.org/people/ghostlung/sounds/381783/
+- Hinzebeat, Plate with cutlery, https://freesound.org/people/hinzebeat/sounds/275585/
+- Iccleste, Throaty dog bark, https://freesound.org/people/iccleste/sounds/260773/
+- Launemax, Walking fast on stones, https://freesound.org/people/launemax/sounds/249922/
+- Lolamadeus, Kitten Meowing, https://freesound.org/people/lolamadeus/sounds/196251/
+- Nigelcoop, Seagull trill and whine, https://freesound.org/people/nigelcoop/sounds/75195/
+- Sitenin kendi kaydi: paket:fener/suya (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Skymary, Cat meow short, https://freesound.org/people/skymary/sounds/412017/
+- Veridiansunrise, Cat Purr, https://freesound.org/people/Veridiansunrise/sounds/337200/
+
+## Salkım Saçak gerçek hasat sesleri
+- Basket Creak by sheepfilms — sheepfilms, https://freesound.org/people/sheepfilms/sounds/202965/
+- Crickets on a hot summer night. by macdaddyno1 — macdaddyno1, https://freesound.org/people/macdaddyno1/sounds/320061/
+- Fruit Impact 1 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209012/
+- Fruit Impact 2 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209015/
+- Fruit Impact 3 by OwlStorm — OwlStorm, https://freesound.org/people/OwlStorm/sounds/209018/
+- Glass Clink by Nightflame — Nightflame, https://freesound.org/people/Nightflame/sounds/397597/
+- Plucking an Elastic Band by dsebeste — dsebeste, https://freesound.org/people/dsebeste/sounds/355041/
+- Pop.wav by aaa008 — aaa008, https://freesound.org/people/aaa008/sounds/416513/
+- Rubber Band Snap.wav by baidonovan — baidonovan, https://freesound.org/people/baidonovan/sounds/187354/
+- Sitenin kendi kaydi: paket:kedi/kazan (kaynagi bu dosyadaki kedi listesinde)
+- Squish impact by Bertsz — Bertsz, https://freesound.org/people/Bertsz/sounds/500912/
+- Twig being snapped (multiple takes) by ZoshP — ZoshP, https://freesound.org/people/ZoshP/sounds/552006/
+- Twigs Breaking by Elements-Library — Elements-Library, https://freesound.org/people/Elements-Library/sounds/683793/
+- Water Drips/drops by acmkyne — acmkyne, https://freesound.org/people/acmkyne/sounds/273331/
+- bubble pop 1 by nomentero — nomentero, https://freesound.org/people/nomentero/sounds/744139/
+- bubble pop 3 by nomentero — nomentero, https://freesound.org/people/nomentero/sounds/744141/
+- suitcase-down-1.aif by toefur — toefur, https://freesound.org/people/toefur/sounds/288940/
+
+## Şekerci Dükkânı gerçek şekerci sesleri
+- rubberduck, 100 CC0 SFX: glass_01 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_02 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_03 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: glass_04 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_01 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_02 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_03 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: paper_04 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+- rubberduck, 100 CC0 SFX: wooded_box_open (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
+
+## Müzikler (26 Aralık 2026)
+`*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
+- Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
+- Mahalle Dolmuşu: Üsküdar'a Gider İken (Uskudara Gideriken), Turku, Nomads of the Silk Road, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Turku_Nomads_of_the_Silk_Road_-_01_-_-Uskudara_Gideriken.ogg
+- Mangala: Yavuz-Akalin-Ney.wav (ney), çalan Yavuz Akalın, kaydeden xserra, CC BY 4.0, https://freesound.org/people/xserra/sounds/115615/
+- Okey: Saz, çalan Chen, kaydeden Hybridkin, CC0 1.0, https://freesound.org/people/Hybridkin/sounds/749332/
+- Fener ve Poyraz: Erik Satie, Gymnopédie No. 1, Robin Alciatore, Musopen, kamu malı, https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
+- Kelime Rotası: J. S. Bach, Goldberg Çeşitlemeleri, Aria, Kimiko Ishizaka, CC0 1.0, https://commons.wikimedia.org/wiki/File:Goldberg_Variations_01_Aria.ogg
+- Bilgi Merdiveni: Scott Joplin, Maple Leaf Rag, ABD Hava Kuvvetleri Bandosu, Strolling Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3
+- Kutu Kapışması: Shields ve Ragas, Clarinet Marmalade, ABD Hava Kuvvetleri Heritage of America Bandosu, Dixie Players, kamu malı, https://commons.wikimedia.org/wiki/File:Clarinet_Marmalade_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3
+- Çatı Kuryesi: Johannes Brahms, Macar Dansı No. 1, ABD Hava Kuvvetleri Bandosu, Strolling Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Hungarian_Dance_No._1_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3
+- Günün Nöbeti: Jazz at the park, Manwithmetalpig, CC0 1.0, https://commons.wikimedia.org/wiki/File:Jazz_at_the_park.ogg
+- Plaka Kapışması: Not On The Bus, ABD Kara Kuvvetleri, U.S. Army Blues, CC0 1.0, https://commons.wikimedia.org/wiki/File:US_Army_Blues_-_04_-_Not_On_The_Bus.ogg
+- Şerit Kaçışı: Swing Low, ABD Hava Kuvvetleri Akademisi Bandosu, Wild Blue Country, kamu malı, https://commons.wikimedia.org/wiki/File:Swing_Low_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3
+- Şehir Dedektifi: Tarantella (geleneksel), ABD Hava Kuvvetleri Bandosu, Air Force Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Tarantella_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3
+- Mahalle Maçı: Georges Bizet, Carmen, Prelüd, Musopen, CC0 1.0, https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
+- Yıldırım Refleks: Rimski-Korsakov, Arının Uçuşu, ABD Hava Kuvvetleri Rockies Bandosu, kamu malı, https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3

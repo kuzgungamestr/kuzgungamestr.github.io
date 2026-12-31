@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict');
+for(const v of [5,6]){
+ const M=require('../v'+v+'/fizik.js'),S=require('../v'+v+'/kayit.js'),A=require('../eserler.js'),day=M.daily(),raw=JSON.stringify({museum:[Object.keys(A.byId)[0]],best:311}),store=new Map([['kuzgun-kazi-var-v1',raw]]),mem={getItem:k=>store.get(k)||null,setItem:(k,value)=>store.set(k,value)};
+ const s=M.game('kazi-test-draft');assert(M.valid(s));assert(S.save(mem,'practice',day,s));const orig=store.get(S.key);assert(S.draft(mem,'practice',day));for(const bad of [a=>a.objects[0]=null,a=>a.found=null,a=>a.holes=null,a=>a.angle='x',a=>a.held={id:'invalid'},a=>a.stats=null,a=>a.goals=[null]]){const j=JSON.parse(orig);bad(j.drafts.practice.state);const b=JSON.stringify(j);store.set(S.key,b);assert.equal(S.draft(mem,'practice',day),null);assert.equal(store.get(S.key),b);assert.equal(store.get('kuzgun-kazi-var-v1'),raw);assert(S.read(mem).museum.includes(Object.keys(A.byId)[0]));}
+ store.set(S.key,'{broken');assert.equal(S.draft(mem,'practice',day),null);assert(S.read(mem).museum.length);const denied={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};assert.equal(S.draft(denied,'practice',day),null);assert.equal(S.save(denied,'practice',day,s),false);assert.equal(S.read(denied).museum.length,0);
+ console.log('V'+v+' valid draft, 7 corrupt nested cases, raw preservation, invalid JSON and blocked storage PASS')
+}

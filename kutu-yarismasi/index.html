@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr" data-sound-profile="kutu"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2360">
+<title>Kutu Açma Oyunu – 20 Kutu, Tek Karar | Kuzgun Oyun</title>
+<meta name="description" content="Ücretsiz kutu açma oyunu: 20 kutudan birini tut, ötekileri aç. Kuzgo teklif verir ve bazen yalan söyler. Yalanı bul, hedef puanı geç. Bahis ve para yok.">
+<link rel="canonical" href="https://kuzgungames.com.tr/kutu-yarismasi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:url" content="https://kuzgungames.com.tr/kutu-yarismasi/">
+<meta property="og:title" content="Kutu Kapışması | Kuzgo'nun yalanını bul">
+<meta property="og:description" content="Kuzgo kutunun içini biliyor, bazen de yalan söylüyor. Teklifi alır mısın? Sadece oyun puanı.">
+<meta property="og:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/kutu-yarismasi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kutu Kapışması oyununun kapak sahnesi ve oyunun adı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/kutu-yarismasi.jpg">
+<meta name="twitter:title" content="Kutu Kapışması | Kuzgo'nun yalanını bul">
+<meta name="twitter:description" content="Kuzgo kutunun içini biliyor, bazen de yalan söylüyor. Teklifi alır mısın? Sadece oyun puanı.">
+<link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<script>if(new URLSearchParams(location.search).get("yayin")==="1")location.replace("/kutu-yarismasi/yayin.html"+location.search+location.hash)</script>
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/ortak.css?v=1"><link rel="stylesheet" href="/kutu-yarismasi/stil.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kutu Kapışması","url":"https://kuzgungames.com.tr/kutu-yarismasi/","description":"20 kutu, altı teklif ve bazen yalan söyleyen Kuzgo. Yalnızca oyun puanı içeren ücretsiz karar oyunu.","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Karar oyunu","inLanguage":"tr","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
+<link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ses" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></symbol>
+</defs></svg>
+<div class="oyun" id="oyun">
+<header class="ust"><a class="yuvar" id="geri" href="/" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="durum" id="durum" hidden><b id="hedefYazi"></b><span class="noktalar" id="noktalar" aria-hidden="true"></span></div>
+<button class="yuvar" data-ses type="button" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></svg></button></header>
+
+<main id="menu" class="menu">
+ <div class="afis"><h1>Kutu Kapışması</h1><div class="afis-resim" aria-hidden="true"><img src="/img/kuzgo.webp" width="432" height="700" alt=""><i class="koli k1"><b>7</b></i><i class="koli k2"><b>20</b></i><i class="koli k3"><b>?</b></i></div></div>
+ <p class="tanit">Kuzgo kutunun içini biliyor. Bazen de yalan söylüyor.</p>
+ <div class="seviyeler" id="seviyeler" role="group" aria-label="Rakip seç"></div>
+ <button class="dugme sari iri" id="basla" type="button">Oyna</button>
+ <a class="dugme koyu" style="display:grid;place-items:center;text-decoration:none;min-height:44px;background:#146156;color:white" href="/online/?oyun=kutu">Online Oyna</a>
+ <button class="dugme koyu" id="surdur" type="button" hidden>Yarım kalan oyun</button>
+ <button class="dugme koyu gunluk" id="gunluk" type="button"><span>Günün kutuları</span><small id="gunlukAlt"></small></button>
+ <dl class="karne" id="karne"></dl>
+ <div class="alt-dugmeler"><button class="duz" id="nasil" type="button">Nasıl oynanır?</button><button class="duz" id="fav" type="button" aria-pressed="false">Favorilere ekle</button><button class="duz" type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button><a class="duz" href="/kutu-yarismasi/?yayin=1">Yayın modu</a></div>
+ <section class="hakkinda"><h2>Kutu açma oyunu nasıl oynanır?</h2><p>Bütün mesele şu: elindeki kutuya mı güveneceksin, teklife mi?</p><p>20 kutudan birini tut, ötekileri sırayla aç. Altı kez Kuzgo arar: kalan puanlara göre bir teklif verir ve kutun hakkında bir söz söyler. Sözlerinden kaçının yalan olduğunu bilirsin, hangileri olduğunu sen bulursun. Teklifi al, bir kez pazarlık et ya da son iki kutuya kadar devam et.</p><p>Puanlar oyun başında karışık dağıtılır ve sonradan değişmez. Teklifler kalan kutuların ortalamasına göre hesaplanır. Üç rakip, her gün herkese aynı gelen kutular ve kişisel rekor var. Rekorun ve yarım kalan oyunun yalnızca bu cihazda durur.</p><p>Ücretsiz tarayıcı oyunu. Üyelik, ödeme, bahis veya gerçek ödül yok; puanların para karşılığı yoktur.</p><p><a href="/plaka-oyunu/">Plaka Kapışması</a> · <a href="/bilgi-yarismasi/">Bilgi Merdiveni</a> · <a href="/">Tüm oyunlar</a></p><p><a href="/#gizlilik">Gizlilik</a> · <a href="/#sartlar">Şartlar</a></p><p class="ilgili">Bunları da dene: <a href="/bilgi-yarismasi/">Bilgi yarışması</a> · <a href="/gunun-nobeti/">Günün Nöbeti</a> · <a href="/okey-oyna/">Okey</a></p></section>
+</main>
+
+<main id="saha" class="saha" hidden>
+ <section class="sahne"><div class="kuzgo" id="kuzgo"><img id="kuzgoResim" src="/img/kuzgo.webp" width="432" height="700" alt="Kuzgo"><img class="goz" src="/img/kuzgo-blink.webp" width="432" height="700" alt="" aria-hidden="true"></div>
+ <svg class="telefon" id="telefon" viewBox="0 0 70 54" aria-hidden="true"><path class="ahize" d="M6 16C6 4 64 4 64 16v6H50v-7H20v7H6z"/><path d="M14 26h42l7 22a4 4 0 0 1-4 5H11a4 4 0 0 1-4-5z" fill="#c8322f"/><circle cx="35" cy="38" r="9" fill="#fff"/><circle cx="35" cy="38" r="3.6" fill="#231c3d"/></svg>
+ <p class="balon" id="balon" role="status" aria-live="polite"></p></section>
+ <ul class="degerler" id="degerler" aria-label="Kalan puanlar"></ul>
+ <section class="orta" id="orta"><div class="kutular" id="kutular" role="group" aria-label="Kutular"></div>
+  <div class="acilis" id="acilis" hidden><div class="isik"></div><strong class="acilan" id="acilan"></strong><div class="buyuk-kutu" id="buyukKutu"><i class="kapak"></i><i class="govde"><b id="buyukNo"></b></i></div></div>
+  <section class="teklif" id="teklif" hidden aria-label="Kuzgo'nun teklifi"></section>
+ </section>
+ <footer class="alt"><div class="benim" id="benim"></div><button class="sozler-ac" id="sozlerAc" type="button">Kuzgo'nun sözleri <b id="sozSayi">0</b></button></footer>
+</main>
+
+<main id="bitis" class="bitis" hidden></main>
+</div>
+<div class="perde" id="perde" hidden><div class="pencere" id="pencere" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=6"></script><script src="/kutu-yarismasi/motor.js?v=1"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-session-metrics.js?v=3"></script><script src="/kutu-yarismasi/oyun.js?v=acilis1"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>

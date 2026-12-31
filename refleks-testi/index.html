@@ -1,0 +1,56 @@
+<!doctype html><html lang="tr" data-sound-profile="refleks"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2360">
+<title>Refleks Testi – Kaç Milisaniyede Basıyorsun? | Kuzgun Oyun</title>
+<meta name="description" content="Ücretsiz refleks testi: beş denemenin ortalamasını milisaniye olarak gör. Sonra Kuzgo ile 7 çeşit hızlı turda kapış ya da aynı ekranda iki kişi yarışın.">
+<link rel="canonical" href="https://kuzgungames.com.tr/refleks-testi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:url" content="https://kuzgungames.com.tr/refleks-testi/">
+<meta property="og:title" content="Yıldırım Refleks | Kuzgo'dan hızlı mısın?">
+<meta property="og:description" content="Kuzgo'dan önce bas. 7 çeşit hızlı tur, her gün yeni kapışma ve iki kişilik mod.">
+<meta property="og:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/refleks-testi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yıldırım Refleks oyununun kapak sahnesi ve oyunun adı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/refleks-testi.jpg">
+<meta name="twitter:title" content="Yıldırım Refleks | Kuzgo'dan hızlı mısın?">
+<meta name="twitter:description" content="Kuzgo'dan önce bas. 7 çeşit hızlı tur, her gün yeni kapışma ve iki kişilik mod.">
+<link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/ortak.css?v=1"><link rel="stylesheet" href="/portal/oyun/kuzgo.css?v=1"><link rel="stylesheet" href="/refleks-testi/stil.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Yıldırım Refleks","url":"https://kuzgungames.com.tr/refleks-testi/","description":"Refleks testi ve refleks oyunu: Kuzgo'dan önce bas. 7 çeşit hızlı tur, 8 rakip, her gün herkese aynı kapışma, iki kişilik mod. İndirmeden oyna.","inLanguage":"tr","genre":"Beceri","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
+<link rel="alternate" hreflang="tr" href="https://kuzgungames.com.tr/refleks-testi/"><link rel="alternate" hreflang="en" href="https://kuzgungames.com.tr/en/refleks-testi/"><link rel="alternate" hreflang="x-default" href="https://kuzgungames.com.tr/refleks-testi/"><link rel="stylesheet" href="/portal/language.css"><script defer src="/portal/language.js"></script><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head><body>
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header class="ust"><a class="yuvar" id="geri" href="/" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="skor" id="skor" hidden role="status" aria-label="Skor"><span id="skorSen">0</span><b id="skorOrta"></b><span id="skorKz">0</span></div>
+<button class="yuvar" data-ses type="button" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></svg></button></header>
+<div class="noktalar" id="noktalar" aria-hidden="true" hidden></div>
+
+<main id="menu" class="menu">
+ <h1>Yıldırım Refleks</h1>
+ <div class="manzara" id="manzara" aria-hidden="true"></div>
+ <div class="panel">
+  <button class="dugme sari iri" id="basla" type="button"><b>Oyna</b><small></small></button>
+  <div class="ikili"><button class="dugme koyu iki" id="rakipAc" type="button"><span>Rakipler</span><small id="yildizToplam"></small></button><button class="dugme koyu iki" id="gunluk" type="button"><span>Günün kapışması</span><small id="gunAlt"></small></button></div>
+  <div class="ikili"><button class="dugme koyu iki" id="testAc" type="button"><span>Refleks testi</span><small id="testAlt"></small></button><button class="dugme koyu iki" id="ikiAc" type="button"><span>İki kişi</span><small>Aynı ekranda</small></button></div>
+  <div class="alt-dugmeler"><button class="duz" id="fav" type="button" aria-pressed="false">Favorilere ekle</button><span class="klang" role="group" aria-label="Dil seçimi"><a lang="tr" hreflang="tr" href="/refleks-testi/" aria-current="page" aria-label="Türkçe">TR</a><a lang="en" hreflang="en" href="/en/refleks-testi/" aria-label="English">EN</a></span><button class="duz" type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></div>
+  <section class="hakkinda"><h2>Refleks testi nasıl yapılır, oyun nasıl oynanır?</h2><p>Yalnız süreni merak ediyorsan "Refleks testi" düğmesine bas: ışık yeşil olunca dokun, beş denemenin ortalaması milisaniye olarak çıkar.</p><p>Karşında Kuzgo var, ikinizin de önünde birer düğme. İşaret gelince ondan önce ekrana dokun. Yeşil ışık, düşen bardak, pencereden çıkan ceviz, baklavaya konan sinek, eş resimler ve ibre: her tur birkaç saniye sürer ve tempo gittikçe artar. Bilgisayarda boşluk tuşu ya da fare yeter.</p><p>Kuzgo dürüst oynamaz. Işık yanmadan "Bas!" diye bağırır, bazen de kendi eli kayar. Kırmızı düğme geldiğinde ise hiç dokunma.</p><p>Sekiz rakip var, her biri öncekinden hızlı. Günün kapışması her gün değişir ve o gün herkese aynı 12 turdur; Kuzgo'nun kaptığı turda puanının yarısı ona gider. Refleks testi beş denemenin ortalamasını milisaniye olarak gösterir. İki kişilik modda telefonu aranıza koyun, bilgisayarda A ve L tuşlarını kullanın.</p><p>Ekran ve cihaz gecikmesi süreyi biraz uzatabilir; sonuç eğlence içindir, sağlık ölçümü değildir. Kayıtların bu tarayıcıda saklanır, üyelik gerekmez.</p><p><a href="/">Bütün oyunlar</a> · <a href="/serit-kacisi/">Şerit Kaçışı</a> · <a href="/#gizlilik">Gizlilik</a></p><p class="ilgili">Bunları da dene: <a href="/cati-kuryesi/">Çatı Kuryesi</a> · <a href="/iki-kisilik-futbol/">İki kişilik futbol</a> · <a href="/serit-kacisi/">Şerit Kaçışı</a></p></section>
+ </div>
+</main>
+
+<main id="rakipler" class="rakipler" hidden><h1>Rakipler</h1><div id="rakipIc"></div></main>
+
+<main id="saha" class="saha" hidden>
+ <div class="tanit" id="tanit" role="status" hidden><small id="tanitUst"></small><b id="tanitAd"></b><span id="tanitKural"></span></div>
+ <p class="sonuc" id="sonuc" role="status" hidden></p>
+ <div class="band" id="band" hidden><em id="bandPuan" hidden></em><span id="bandSen"></span><span id="bandKz"></span></div>
+ <p class="kz-soz" id="kzSoz" role="status" hidden></p>
+</main>
+
+<main id="bitis" class="bitis" hidden></main>
+
+<div class="perde" id="perde" hidden><div class="pencere" role="dialog" aria-modal="true" aria-label="Oyun durdu"><h2>Mola</h2><button class="dugme sari iri" id="devam" type="button">Devam et</button><button class="dugme mavi" id="bastan" type="button">Baştan başla</button><button class="dugme" id="cik" type="button">Çık</button></div></div>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=6"></script><script src="/portal/oyun/kuzgo.js?v=2"></script><script src="/refleks-testi/motor.js?v=1"></script><script src="/refleks-testi/cizim.js?v=1"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-metrics.js?v=6"></script><script src="/refleks-testi/oyun.js?v=3"></script><script src="/portal/sayac.js?v=3" defer></script></body></html>

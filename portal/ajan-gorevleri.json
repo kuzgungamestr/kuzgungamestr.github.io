@@ -1,0 +1,395 @@
+{
+  "surum": 1,
+  "gorevler": [
+    {
+      "id": "hk-vitrin-2145",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Kuzgo seçsin",
+      "durum": "test",
+      "guncel": "2026-12-31T08:21:11.614Z",
+      "not": "TR ve EN önerileri, arama, boş sonuç ve online giriş testleri geçti. Mahalle görünümü korundu.",
+      "sonraki": "Canlı ve fiziksel telefon kontrolü."
+    },
+    {
+      "id": "kg-kuzgun-online",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Online",
+      "durum": "test",
+      "guncel": "2026-12-30T21:05:14.671Z",
+      "not": "Sekiz oyunlu ortak lobi, dört koltuklu Okey ve üç iki kişilik masa. Yayın onaylandı.",
+      "sonraki": "Canlı masalar ve mobil ağ gecikmesi."
+    },
+    {
+      "id": "kg-kapaklar-v3",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Oyun kapakları yenilendi",
+      "durum": "bitti",
+      "guncel": "2026-12-31T02:55:29+03:00",
+      "not": "21 kapak ve 20 paylaşım resmi oyunların kendi çizimlerinden yeniden yapıldı. Yayında, telefon ve bilgisayar genişliğinde canlı bakıldı.",
+      "sonraki": "Oyunun görünüşü değişirse kapağı yenile."
+    },
+    {
+      "id": "kg-fener-v13-1",
+      "oyun": "fener-ve-poyraz",
+      "ajan": "V13.1 geliştiren ajan (teyit bekliyor)",
+      "baslik": "Fener ve Poyraz V13.1",
+      "durum": "bitti",
+      "guncel": "2026-12-28T08:43:00+03:00",
+      "not": "V13.1 rehberi yayında; canlı tarayıcı ve oyuncu teyitleri tamam.",
+      "sonraki": "Yeni geri bildirim olursa değerlendir."
+    },
+    {
+      "id": "kg-kazi-yenileme",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var — baştan sona yenileme",
+      "durum": "test",
+      "guncel": "2026-12-30T22:11:00Z",
+      "not": "Yeni menü #37, tam ekran #39 ve ormana yolculuk/sesli açılış/orman kazı sahnesi #40 canlı. 8/8 HTTPS dosyası doğrulandı.",
+      "sonraki": "Yeni fiziksel cihaz geri bildirimi ve anlatıcı değerlendirmesi; Astra sahipliği ve oyun motoru korunuyor."
+    },
+    {
+      "id": "kg-mac-yenileme",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Codex",
+      "baslik": "Mahalle Maçı — baştan sona yenileme",
+      "durum": "test",
+      "guncel": "2026-12-30T16:04:15.765Z",
+      "not": "Yeni menü ve maç ekranı için yayın onayı alındı. Yedi ekran boyutu ve yerel rövanş geçti.",
+      "sonraki": "Canlı menü, gerçek ağ, fiziksel Safari ve oyuncu kontrolü."
+    },
+    {
+      "id": "kg-dolmus-yenileme",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Codex",
+      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
+      "durum": "test",
+      "guncel": "2026-12-29T10:57:02.196Z",
+      "not": "Mavi Ankara V4 herkese açık testte. V3 Klasik bağlantısında korunuyor.",
+      "sonraki": "Fiziksel Safari koyu mod, oyuncu gözlemleri, görsel ve ses onayı."
+    },
+    {
+      "id": "kg-oyun-ogreticileri",
+      "oyun": "portal",
+      "ajan": "Kuzgo 2",
+      "baslik": "Oyun içi başlangıç öğreticileri",
+      "durum": "sirada",
+      "guncel": "2026-12-28T01:06:02+03:00",
+      "not": "Önce mevcut yenilemeler ve PC uyumu; Mangala/Okey/Tavla öncelikli.",
+      "sonraki": "Etkileşimli, atlanabilir öğreticiler; basit oyunlarda kısa ipucu."
+    },
+    {
+      "id": "kg-seo-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "SEO ve dil seçimi",
+      "durum": "bitti",
+      "guncel": "2026-12-28T06:42:26.034Z",
+      "not": "Dil seçimi ve site haritası yayında, canlı dosyalar doğrulandı.",
+      "sonraki": "Dizin durumunu takip et."
+    },
+    {
+      "id": "kg-satranc-online",
+      "oyun": "satranc-oyna",
+      "ajan": "Kuzgo Business",
+      "baslik": "Kuzgun Satranç — online, öğretici ve rekabet",
+      "durum": "test",
+      "guncel": "2026-12-28T20:24:00Z",
+      "not": "V10 ayrı aday: 38/38 mobil 3D ilk seçim, 0 px kayma, bekleyen okuma ve mat/PGN testleri geçti; görsel ve ses yenilendi. Yayında değil.",
+      "sonraki": "Özel V10 kullanıcı onayı; fiziksel iPhone/PC, gerçek ağ ve gönüllü oyuncu testi."
+    },
+    {
+      "id": "kg-webkit-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Dokunmatik WebKit regresyonu",
+      "durum": "bitti",
+      "guncel": "2026-12-28T16:07:42Z",
+      "not": "Yerel WebKit taramasında 42/42 rota ve 10/10 dokunma kontrolü geçti.",
+      "sonraki": "Fiziksel iPhone Safari kabulü ayrı bekliyor."
+    },
+    {
+      "id": "kg-oyun-acilis-20261228",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Seçili oyunlara yükleme ekranı",
+      "durum": "bitti",
+      "guncel": "2026-12-28T19:29:09.343Z",
+      "not": "Mahalle Maçı ilk uygulama. Yayın doğrulandı.",
+      "sonraki": "Diğer oyunlar yalnız ihtiyaç hâlinde."
+    },
+    {
+      "id": "kg-aksam-masasi-20261228",
+      "oyun": "satranc-aksam-masasi",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Satranç · Akşam Masası",
+      "durum": "test",
+      "guncel": "2026-12-28T20:09:33.249Z",
+      "not": "Ayrı 2D sürümde tek cihaz maçı, Kuzgo, ders, taktik ve analiz yerel tarayıcıda doğrulandı.",
+      "sonraki": "Site ve fiziksel cihaz kontrolü."
+    },
+    {
+      "id": "kg-yayinci-odasi-20261230",
+      "oyun": "yayinci-oyunlari",
+      "ajan": "Kuzgo 3",
+      "baslik": "Yayıncı Odası — güncel portal tasarımı",
+      "durum": "test",
+      "guncel": "2026-12-30T06:07:22.287Z",
+      "not": "5 format yeni stüdyo ekranında güncel 4 motorla çalışıyor; klasik ve solo rotalar korunuyor. 75 tam motor turu, 200 temalı dedektif oturumu ve arayüz bağlantı testi geçti.",
+      "sonraki": "Gerçek masaüstü/mobil tarayıcı ve OBS görsel kabulü, HRAFEL OS eşitleme bekliyor. Main/yayın yok."
+    },
+    {
+      "id": "kg-qa-20261230",
+      "oyun": "portal",
+      "ajan": "Kuzgo 3",
+      "baslik": "HRAFEL QA · 49 rota ilk doğrulama",
+      "durum": "bitti",
+      "guncel": "2026-12-30T12:21:21Z",
+      "not": "9ab3897 adayında 147/147 kontrol geçti. Yayın ve cihaz kabulü ayrıdır.",
+      "sonraki": "Yeni rotalar ve sürümler için aynı denetimleri tekrarla. Ana dal koruması bekliyor."
+    },
+    {
+      "id": "kg-talep-20261230-01",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 01 · Arama ve oyun ölçümü",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Önce mevcut teknik SEO işiyle eşleştir. Oyun sayfalarında Google görünürlüğü ve ilk tur tamamlama ayrı ölçülsün.",
+      "sonraki": "20 oyun adresini kontrol et. İki 28 günlük dönem için sayfa, cihaz, gösterim, tıklama ve izinli oyun ölçümlerini ayır."
+    },
+    {
+      "id": "kg-talep-20261230-02",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 02 · İki kişilik oyunlar",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Fener ve Poyraz, Mahalle Maçı, Mangala, Tavla ve Satranç için aynı cihaz ve çevrim içi seçeneklerini ayır.",
+      "sonraki": "Tek kalıcı kategori belirle. Beş gerçek oyun bağlantısını mobil ve bilgisayarda dene. Çevrim içi modu iki cihazla doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-03",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 03 · Mahalle Dolmuşu arama sayfası",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Ankara minibüsü, yolcu alma ve para üstünü aynı oyun adresinde anlat. Yenileme çalışmasının sahibini koru.",
+      "sonraki": "Mevcut teste bağla. Tek başlık ve açıklama taslağı hazırla. Telefonda ve bilgisayarda ilk durağı doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-04",
+      "oyun": "mangala-oyna",
+      "ajan": "Codex · Plan",
+      "baslik": "P0 · 04 · Mangala ilk hamle ve arama",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Mevcut kuralları ve öğretici çalışmasını kullan. Son taşı hazineye düşürerek ikinci hamleyi öğret.",
+      "sonraki": "Öğretici sahibine bağla. Kural anlatımından örnek hamleye ve kolay maça geçişi iki ekran boyutunda doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-05",
+      "oyun": "isim-sehir",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 05 · İsim Şehir",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "İkinci yeni oyun, Tabela Karıştı'dan sonra. Tek kişi beklemeden başlasın. Türkçe harfleri ve itiraz edilen cevapları açıklamalı değerlendir.",
+      "sonraki": "Önce bir oynanabilir tur ve 100 cevaplık doğrulama seti hazırla. Ardından arkadaş odasını dene."
+    },
+    {
+      "id": "kg-talep-20261230-06",
+      "oyun": "isim-sehir",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 06 · İsim Şehir arkadaş odası",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Aynı projeye 2–4 kişilik davetli oyun ekle. Ayrı kategori için yeterli oyun birikmesini bekle.",
+      "sonraki": "Tek kişilik tur kabulünden sonra 2, 3 ve 4 kişilik odalarda katılma, kopma ve puan eşitliğini dene."
+    },
+    {
+      "id": "kg-talep-20261230-07",
+      "oyun": "kedi-kuyrugu",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 07 · Klasik Yılan denemesi",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Kedi Kuyruğu için ayrı klasik modu değerlendir. Kedi toplama deneyimini ve kayıtları koru.",
+      "sonraki": "Sürekli hareket, uzama, çarpışma ve yeniden oynama testlerini geçir. Klasik mod hazır olmadan başlığı değiştirme."
+    },
+    {
+      "id": "kg-talep-20261230-08",
+      "oyun": "sudoku",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 08 · Günlük Sudoku",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Günlük Türkçe bulmaca, üç zorluk ve nedenini anlatan ipucu. Genel aramada güçlü rakipler var.",
+      "sonraki": "Her seviyeden 30 bulmacayı bağımsız çözücüyle kontrol et. Kaydet ve devam et akışını dene."
+    },
+    {
+      "id": "kg-talep-20261230-09",
+      "oyun": "batak",
+      "ajan": "Codex · Plan",
+      "baslik": "P1 · 09 · Öğreticili Batak",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "İlk sürümde tek kural seti, üç bilgisayar rakibi ve örnek el. Gerçek para ve bahis yok.",
+      "sonraki": "Kural setini yaz. 100 örnek elde sıra, renge uyma ve puan toplamlarını doğrula."
+    },
+    {
+      "id": "kg-talep-20261230-10",
+      "oyun": "kisa-gerilim",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 10 · Kısa Türkçe gerilim",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Web için bağımsız kısa gerilim denemesi. Mevcut büyük korku projesinden içerik taşınmayacak.",
+      "sonraki": "Tek sahne, iki seçim, iki son kur. Sessiz telefonda ve bilgisayarda her iki sona ulaşılabildiğini göster."
+    },
+    {
+      "id": "kg-talep-20261230-11",
+      "oyun": "antik-kartlar",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 11 · Solitaire tür uyumu",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Dot sırasındaki Antik Kartlar fikriyle klasik tek kişilik kart oyununun farkını incele. İkinci üretim işi açma.",
+      "sonraki": "Klasik kurallar ile planlanan oyunu karşılaştır. Farklıysa tek sorguya iki oyunu bağlama."
+    },
+    {
+      "id": "kg-talep-20261230-12",
+      "oyun": "portal",
+      "ajan": "Codex · Plan",
+      "baslik": "P2 · 12 · Dört haftalık SEO kontrolü",
+      "durum": "sirada",
+      "guncel": "2026-12-30T16:07:46Z",
+      "not": "Yayına alınan değişiklikleri yeniden taramadan sonra değerlendir. Arama hacmi, ziyaret ve oynama sayısı ayrı kalsın.",
+      "sonraki": "Yayın günlerini kaydet. Her sayfada önceki ve sonraki 28 günü karşılaştır. Veri yetersizse karar verme."
+    },
+    {
+      "id": "kg-olcum-satiri-20261230",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Oyun ölçümü izni oyunun önünden kalktı",
+      "durum": "test",
+      "guncel": "2026-12-30T17:05:53Z",
+      "not": "Canlıda (PR #34). Oyunlar penceresiz açılıyor, soru ilk tur bitince küçük bir satırda geliyor. Kural portal/ALL-GAME-METRICS.md başında.",
+      "sonraki": "Yeni oyunda olcum-izni.js etiketini ve data-imza satırını ekle. Fiziksel iPhone denemesi yapılmadı."
+    },
+    {
+      "id": "kg-qa2-20261230",
+      "oyun": "portal",
+      "ajan": "Astra",
+      "baslik": "HRAFEL QA · üç profil ve etkileşim",
+      "durum": "bitti",
+      "guncel": "2026-12-30T22:11:13.622Z",
+      "not": "Üç profilde 153/153 kontrol ve 153 görsel karşılaştırma geçti. Ses ve hareket seçili senaryolarda sınandı.",
+      "sonraki": "OS içe aktarımı ve fiziksel cihaz kontrolü ayrı."
+    },
+    {
+      "id": "kg-dolmus-ilk-durak-20261231",
+      "oyun": "dolmus-oyunu",
+      "ajan": "Claude",
+      "baslik": "Mahalle Dolmuşu · ilk yarım dakika",
+      "durum": "bitti",
+      "guncel": "2026-12-30T22:56:06Z",
+      "not": "Batuhan onayladı. İlk iki durakta Kuzgo yardım eder, fren uyarısı yeni oyuncuya erken gelir, 3,7 MB radyo yedeği açılışı bekletmez, müzik açık başlar. Motor ve çizim değişmedi.",
+      "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
+    },
+    {
+      "id": "kg-online-sohbet",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Online odalarda sohbet",
+      "durum": "test",
+      "guncel": "2026-12-30T23:26:36Z",
+      "not": "Hazır söz, tepki, çay; arkadaş odasında yazışma ve mikrofon, iki taraf açınca. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
+      "sonraki": "Fiziksel iPhone denemesi. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
+    },
+    {
+      "id": "kg-site-yenileme",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Bütün sitenin tasarımı yenileniyor",
+      "durum": "bitti",
+      "guncel": "2026-12-31T17:41:43Z",
+      "not": "Site tasarımı ve üç eski sayfa yenilendi. 23 oyunun Önizle düğmesi artık oyunun içinden film oynatıyor (portal/film). Kurallar DEVIR.md en üstte.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
+    },
+    {
+      "id": "kg-iki-oyun-geri",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Çiftini Bul ve Işıkları Söndür ana sayfaya döndü, Kuzgo iki oyunda da işe karışıyor",
+      "durum": "bitti",
+      "guncel": "2026-12-31T15:53:05Z",
+      "not": "Katalog 23 oyun, sokak 3250 birim genişlikte. Kuzgo'nun uçuşu portal/oyun/kucuk.js içinde (Kucuk.uc). Eski rekorlar aynı.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da."
+    },
+    {
+      "id": "kg-eski-uc-sayfa",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Çiftini Bul, Işıkları Söndür ve klasik Okey masası yeni görünümde",
+      "durum": "bitti",
+      "guncel": "2026-12-31T15:07:33Z",
+      "not": "Yalnız görünüş, kurallar ve kayıt anahtarları aynı. Ortak dosyalar: portal/oyun/kucuk.css ve kucuk.js. Okey: eski-bahce.css.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. İki küçük oyun ana sayfaya geri kondu, satırı: kg-iki-oyun-geri."
+    },
+    {
+      "id": "kg-site-eksikler",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
+      "durum": "yapimda",
+      "not": "Site araması günlük kelimelerle doğru oyunu buluyor, Közbekçi listenin sonunda, iki Instagram hesabı ana sayfada.",
+      "sonraki": "Arkadaş daveti, eksik sayaçlar ve İki kişilik oyunlar sayfası.",
+      "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
+      "id": "kg-kozbekci-acilis",
+      "oyun": "kozbekci",
+      "ajan": "Codex · Astra",
+      "baslik": "Közbekçi açılmazsa oyuncuya söylesin",
+      "durum": "sirada",
+      "not": "Üç boyut açılmazsa sayfa Yükleniyor yazısında kalıyor (game.js, WebGLRenderer satırı). Kuzgo da oyunda yok. Düzelene kadar listenin sonunda.",
+      "sonraki": "Açılamadı mesajı ve ana sayfaya dönüş yolu, sonra Kuzgo için oyunu etkileyen küçük bir iş. Bitince Claude listedeki yerini geri alır.",
+      "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
+      "id": "kg-hiz-kazi-20270101",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 60, hedef 90. Ana görüntü 6,2 saniyede geliyor, sayfa açılırken zıplıyor (CLS 0,33). Ses dosyalarına dokunma: efektleri aynı günlerde Claude gerçek kayıtlarla değiştiriyor.",
+      "sonraki": "Açılış resmini küçült ve önce getir (mahalle.webp 322 KB, gorseller.css 316 KB), resim ve sahnelere sabit yer ayır, film ve 3D'yi sonra yükle. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-hiz-mac-20270101",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Codex",
+      "baslik": "Mahalle Maçı · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 78, hedef 90. Ana görüntü 5,9 saniyede geliyor. Sahibi panoda Codex (kg-mac-yenileme), bu iş onun devamı.",
+      "sonraki": "Açılış resmini telefona göre küçült (ankara.webp 527 KB), geri kalan resim ve sesi sonra yükle. Görünüş ve kurallar aynı kalsın. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-satranc-giris-20270101",
+      "oyun": "satranc-aksam-masasi",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Satranç · giriş ekranı",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
+      "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
+    }
+  ]
+}

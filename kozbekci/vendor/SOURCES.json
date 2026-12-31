@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js",
+    "name": "three.min.js",
+    "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js",
+    "name": "BufferGeometryUtils.js",
+    "sha256": "4067811f8e298eab9c49c981f3f3b7db322df21ad523b6b2c26488158cc0cb24"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js",
+    "name": "CopyShader.js",
+    "sha256": "249592106188290488cb9419fc6231b701983cdc23c25c7805536cf06800ff48"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js",
+    "name": "LuminosityHighPassShader.js",
+    "sha256": "3c8552bb514a01009c07eb17e576f14db43cff64ce8cfab01667ab8db2e85afe"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js",
+    "name": "EffectComposer.js",
+    "sha256": "6c8bf2f6b06778fdadf7cfd09ef4c17d881428d1cdee953e3348b3f54df4bc75"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js",
+    "name": "ShaderPass.js",
+    "sha256": "f0d8d767e089c99ad04f6714cd4fac29363d6b0207543cd4335922ea143856a6"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/MaskPass.js",
+    "name": "MaskPass.js",
+    "sha256": "07734485ca2a1b57aa059a45f52af6994948230864ca686ffc42dbb3351fa61a"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js",
+    "name": "RenderPass.js",
+    "sha256": "3c1a07df004b36c1fac6af2a443953ef589f88fb024dd0f01d5f9f6252dfc371"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js",
+    "name": "UnrealBloomPass.js",
+    "sha256": "1a5b8476addc578c179200bed5a0da54bb176c1b41ef89d2174ff76b0a4410e7"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/objects/Water.js",
+    "name": "Water.js",
+    "sha256": "764a94939381742b1b30d02858f292ad1e4040e29190e86422640df800365441"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/three@0.147.0/LICENSE",
+    "name": "LICENSE",
+    "sha256": "fbf3943930dacbf56aabb8dc5d816440bd16aa6f4cc78ddbdf12106ee1807832"
+  }
+]

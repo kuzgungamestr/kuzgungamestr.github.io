@@ -1,0 +1,30 @@
+ :root{color-scheme:dark}
+.rank-badge{display:inline-block;font:700 12px Rubik,sans-serif;letter-spacing:1.6px;background:#ffd23f;color:#261d45;border-radius:18px;padding:6px 13px;margin-top:13px}
+.rank-message{margin:0;text-align:center;min-height:0;color:#ffd9a3;font:600 14px/1.3 Rubik,sans-serif}
+.rank-dialog{color:#fff;background:#1b1846;border:2px solid #645d88;border-radius:22px;width:min(92vw,460px);max-height:90dvh;overflow:auto;padding:20px}
+.rank-dialog::backdrop{background:#100e287d}.rank-dialog h2{font:25px Paytone One;margin:0 0 10px;color:#ffd23f}.rank-dialog p{font:15px/1.45 Rubik;margin:9px 0}.rank-dialog button{width:100%;margin-top:10px}
+.rank-list{max-width:620px;margin:auto;background:#1b1846ed}
+.rank-list h2{font-size:27px;margin-bottom:4px}.rank-date{margin:0 0 14px;color:#e4d9fc;font-size:14px}.rank-filters{display:flex;gap:8px;margin:7px 0}.rank-filters button{min-height:44px;flex:1;border-radius:14px;background:#37316a;font-weight:700;font-size:14px}.rank-filters button[aria-pressed="true"]{background:#ffd23f;color:#261d45}
+#rank-rows{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.rank-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:#37316a;min-height:54px}
+.rank-row strong{font:22px Paytone One;color:#ffd23f}.rank-row span:nth-child(2){font:600 13px Rubik;word-break:break-word}.rank-row b{font:20px Paytone One;color:#fff}.rank-row small{display:block;font:11px Rubik;color:#e6def2}.rank-row.own{outline:2px solid #ffd23f;outline-offset:-2px}
+#rank-mine{margin-top:14px}#rank-empty{font:15px/1.4 Rubik;color:#d9d0ef;text-align:center;margin:16px 0}#rank-back{width:100%;margin-top:15px}
+#network{position:fixed;z-index:8;top:60px;left:50%;transform:translateX(-50%);border-radius:15px;max-width:calc(100vw - 20px);min-width:240px;background:#1b1846;color:#ffdba8;padding:8px 12px;box-shadow:0 3px #100f30;display:flex;gap:9px;align-items:center;font:700 13px Rubik}
+#network button{background:#ffd23f;color:#261d45;border-radius:10px;padding:7px;min-height:44px;font-size:12px;flex-shrink:0}#network span{flex:1}
+#tiles[aria-busy=true]{opacity:.86}
+@media(max-height:650px) and (orientation:portrait){.scene-billboard{height:clamp(280px,49vh,365px)}.rank-badge{margin-top:7px}.menu-buttons{gap:8px}}
+#cells button[data-cursor="true"]:not([disabled]){opacity:1;outline:2px solid #96502f;outline-offset:-5px;background:transparent;box-shadow:inset 0 0 0 6px #ffdbb440}
+.rank-list{background:transparent;padding:0;max-width:620px}.rank-station{height:clamp(205px,34vh,260px);padding:56px 14px 0;text-align:center;position:relative}
+.rank-station h2,.rank-station .rank-date{display:table;margin:0 auto 4px;padding:4px 13px;background:#1b1846e9;border-radius:15px}.rank-station h2{font-size:24px;color:#ffd23f}.rank-station .rank-date{font-size:13px;font-weight:600}
+.rank-board{padding:13px 16px 22px;background:#1b1846;min-height:50vh;border-radius:25px 25px 0 0;position:relative}
+.rank-row{background:#fff1d2;color:#261d45;box-shadow:0 3px #b69b76}.rank-row strong{color:#af6129}.rank-row b{color:#261d45}.rank-row small{color:#745f58}.rank-row.own{outline:3px solid #ffca3c}
+#rank-back{align-items:center;text-align:center}
+.rank-filters button:active{transform:translateY(2px)}
+@media(orientation:landscape) and (max-height:550px){.rank-list{max-width:none}.rank-station{position:fixed;left:0;width:55vw;height:100vh;padding-top:55px}.rank-board{margin-left:55vw;min-height:100vh;border-radius:0}.rank-station h2{font-size:21px}}
+@media(max-height:700px) and (orientation:portrait){
+ .play-panel:has(.q-keyboard){min-height:0;gap:4px;padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+ .play-panel:has(.q-keyboard) .play-meta{font-size:15px}.play-panel:has(.q-keyboard) .stop-pill{padding:4px 10px}
+ .play-panel:has(.q-keyboard) .clue{font-size:16px;line-height:1.15;min-height:34px}
+ .play-panel:has(.q-keyboard) .q-keyboard{gap:3px}
+ .play-panel:has(.q-keyboard) .play-actions button{min-height:44px;padding:4px;font-size:14px}
+}

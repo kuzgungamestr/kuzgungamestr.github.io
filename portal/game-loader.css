@@ -1,0 +1,13 @@
+/* No artificial delay: overlay only while a chosen game actually navigates. */
+#kuzgunLoading[hidden]{display:none!important}
+#kuzgunLoading{position:fixed;inset:0;z-index:9999;background:#10263f;color:#fff3d8;display:grid;place-items:center;pointer-events:none;animation:loader-in .12s ease-out}
+#kuzgunLoading .load-card{display:grid;justify-items:center;gap:12px;font-family:system-ui,sans-serif;text-align:center}
+#kuzgunLoading .load-character{position:relative;width:128px;aspect-ratio:431/699;animation:kuzgo-bob 1.2s ease-in-out infinite}
+#kuzgunLoading .load-kuzgo{width:100%;height:auto;display:block}
+#kuzgunLoading .load-pad{position:absolute;left:50%;top:59%;width:98%;height:auto;transform:translateX(-50%) rotate(-4deg);transform-origin:center;animation:pad-play .7s ease-in-out infinite}
+#kuzgunLoading strong{font:900 18px/1.1 system-ui,sans-serif;letter-spacing:.02em}
+#kuzgunLoading .load-line{width:124px;height:5px;background:#40546c;overflow:hidden;border-radius:3px}
+#kuzgunLoading .load-line:after{content:"";display:block;width:40%;height:100%;background:#ffad3f;animation:loading-line .8s ease-in-out infinite alternate}
+#kuzgunLoading small{font:600 12px system-ui,sans-serif;color:#c5d3e4}
+@keyframes loader-in{from{opacity:0}to{opacity:1}}@keyframes kuzgo-bob{50%{transform:translateY(-3px)}}@keyframes pad-play{50%{transform:translateX(-50%) rotate(4deg)}}@keyframes loading-line{from{transform:translateX(0)}to{transform:translateX(150%)}}
+@media(prefers-reduced-motion:reduce){#kuzgunLoading,#kuzgunLoading .load-character,#kuzgunLoading .load-pad,#kuzgunLoading .load-line:after{animation:none}}

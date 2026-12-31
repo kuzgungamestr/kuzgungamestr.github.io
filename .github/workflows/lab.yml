@@ -1,0 +1,23 @@
+name: acilis-lab
+on:
+  push:
+    branches: [claude/acilis-lab]
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/ms-playwright, key: pw-1561}
+      - run: npm install --prefix "$RUNNER_TEMP/t" --ignore-scripts --no-audit --no-fund playwright@1.56.1 && echo "NODE_PATH=$RUNNER_TEMP/t/node_modules" >> "$GITHUB_ENV" && "$RUNNER_TEMP/t/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - run: node lab/run.cjs 2>&1 | tee lab-out.txt
+      - if: always()
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ 2>/dev/null || true; cp lab-out.txt /tmp/o/
+          cd /tmp/o && git init -q -b k && git add -A && git -c user.name=lab -c user.email=lab@users.noreply.github.com commit -qm "$GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" k:claude/acilis-kareler

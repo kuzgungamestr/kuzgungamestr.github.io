@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Közbekçi – 3D Hayatta Kalma | Kuzgun Oyun</title><meta name="color-scheme" content="dark"><link rel="icon" href="favicon.ico" sizes="any"><meta name="description" content="Gündüz kaynak topla, ocağını güçlendir ve Zemheri buz yaratıklarına karşı üç gece hayatta kal."><link rel="canonical" href="https://kuzgungames.com.tr/kozbekci/"><meta property="og:type" content="website"><meta property="og:title" content="Közbekçi – 3D hayatta kalma prototipi"><meta property="og:description" content="Bozkırda son ocağını üç gece koru. Özgün müzikler ve gerçek kayıt efektleri."><meta property="og:url" content="https://kuzgungames.com.tr/kozbekci/"><meta property="og:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/kozbekci.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Közbekçi oyununun kapak sahnesi ve oyunun adı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/kozbekci.jpg"><meta name="claude:search" content="Tarayıcıda oynanan 3D hayatta kalma ve aksiyon oyunu. Gündüz odun, taş ve köz topla, ocağı güçlendir, üç gece boyunca buz yaratıklarına ve Zemheri adlı boss'a karşı savun. Klavye-fare ve dokunmatik destekler. Low-poly bozkır, peribacaları, göl ve gün batımı.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@900&family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff1e2;--koz:#ff8a3c;--buz:#8fe6f2;--koyu:#2a1330}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3b2146;color:var(--ink);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:800 18px "Alegreya Sans",system-ui,sans-serif;min-height:46px;border:0;border-radius:6px;padding:8px 22px;background:var(--koz);color:#2b0f12;cursor:pointer}
+button:hover{background:#ffa562}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.alt{background:#fff1e222;color:var(--ink)}button.alt:hover{background:#fff1e240}
+button:disabled{background:#fff1e218;color:#fff1e288;cursor:default}
+.scr{position:fixed;inset:0;display:none;z-index:5}.scr.on{display:flex}
+#title{flex-direction:column;justify-content:flex-end;padding:0 max(24px,6vw) max(30px,6vh);background:linear-gradient(0deg,#2a1330e8,#2a133000 62%)}
+h1{font:900 clamp(56px,13vw,150px)/.9 Alegreya,Georgia,serif;margin:0 0 10px;text-shadow:0 4px 30px #2a133099}
+#title p{margin:0 0 18px;max-width:34em;font-size:19px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.keys{margin-top:18px;font-size:15px;opacity:.88}.keys b{color:#ffc391}
+small{font-size:13px;opacity:.75;margin-top:8px}
+.mid{align-items:center;justify-content:center;background:#1d0d28a8;padding:16px}
+.box{background:#2a1330f2;border-radius:10px;padding:24px;width:min(560px,100%);max-height:94vh;overflow:auto}
+h2{font:900 38px/1.05 Alegreya,Georgia,serif;margin:0 0 8px}.box p{margin:0 0 16px}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:11px 0;border-top:1px solid #fff1e226}
+.up b{font-size:18px}.up span{font-size:15px;opacity:.85}.up button{grid-row:1/3;grid-column:2;font-size:15px;padding:8px 14px;min-width:128px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;display:none;text-shadow:0 1px 5px #1d0d28,0 0 2px #1d0d28}
+#hud.on{display:block}.clean #hud,.clean #touch{visibility:hidden}
+#top{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(360px,48vw);text-align:center;font-weight:800;font-size:19px}
+.bar{height:9px;border-radius:5px;background:#1d0d2899;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:100%;background:var(--koz);transform-origin:left}
+#boss{display:none;margin-top:10px;color:var(--buz)}#boss i{background:var(--buz)}
+#left{position:absolute;left:16px;bottom:16px;width:min(250px,42vw);font-weight:700}#left .bar{height:13px;margin:2px 0 8px}#hp{background:#e8485a!important}
+#res{position:absolute;left:16px;top:14px;font-weight:800;font-size:18px;line-height:1.5}#res i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+#map{position:absolute;right:14px;top:14px;width:112px;height:112px;border-radius:50%}
+#msg{position:absolute;top:22%;left:0;right:0;text-align:center;font:900 clamp(30px,6vw,58px)/1.1 Alegreya,Georgia,serif;opacity:0;transition:opacity .5s;padding:0 20px}
+#hint{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);font-weight:800;font-size:19px;text-align:center;width:min(90vw,520px)}
+#cd{position:absolute;right:16px;bottom:16px;font-weight:800;text-align:right}
+.dmg{position:absolute;left:0;top:0;font-weight:800;font-size:22px;will-change:transform}
+#hurt{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 140px 30px #d8213d}
+#touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}.touch #touch.on{display:block}.touch #cd{display:none}
+#touch button{position:absolute;pointer-events:auto;width:66px;height:66px;border-radius:50%;padding:0;font-size:15px;background:#2a1330b0;color:var(--ink);border:2px solid #fff1e255}
+#touch #tA{width:88px;height:88px;right:18px;bottom:24px;background:#ff8a3cd9;color:#2b0f12;font-size:18px}
+#tQ{right:116px;bottom:22px}#tR{right:98px;bottom:98px}#tE{right:20px;bottom:124px}#touch #tP{width:46px;height:46px;right:14px;top:136px}
+#stick{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid #fff1e266;display:none}#stick i{position:absolute;left:31px;top:31px;width:44px;height:44px;border-radius:50%;background:#fff1e2aa}
+.touch #left{bottom:auto;top:104px;width:34vw}.touch #hint{bottom:auto;top:44%;font-size:17px}.touch .kb{display:none}
+.tc{display:none}.touch .tc{display:block}
+@media(max-width:600px){#map{width:88px;height:88px}#top{left:104px;right:112px;width:auto;transform:none;font-size:15px;line-height:1.2}#touch #tP{top:110px}#hint{font-size:17px}}
+#audioToggle{position:fixed;z-index:12;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;font-size:14px;background:#22142ee8;color:#fff1e2;border:1px solid #fff1e255;padding:8px 14px}#audioToggle[aria-pressed="false"]{opacity:.75}#title .homeLink{color:#fff;font-weight:700;text-shadow:0 1px 6px #3a1420;font-size:16px;margin-bottom:12px;display:inline-block;min-height:44px;align-content:center}#title{padding-bottom:max(72px,10vh)}@media(max-height:480px){#title{padding-bottom:55px}.keys{font-size:12px;margin-top:7px}#title h1{font-size:clamp(38px,9vw,74px)}#title p{font-size:16px;margin-bottom:8px}}body.touch:has(#touch.on) #audioToggle{left:14px;transform:none;bottom:max(12px,env(safe-area-inset-bottom));}</style><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "@id": "https://kuzgungames.com.tr/kozbekci/#game", "url": "https://kuzgungames.com.tr/kozbekci/", "name": "Közbekçi", "description": "Gündüz kaynak topla, ocağını güçlendir ve Zemheri buz yaratıklarına karşı üç gece hayatta kal.", "inLanguage": "tr", "isAccessibleForFree": true, "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "image": "https://kuzgungames.com.tr/kapaklar/v3/paylasim/kozbekci.jpg", "publisher": {"@type": "Organization", "@id": "https://hrafel.com/#org", "name": "Hrafel Studio", "url": "https://hrafel.com/"}}</script></head><body>
+<canvas id="c" tabindex="0"></canvas><button id="audioToggle" aria-label="Oyun sesi" aria-pressed="true">Ses açık</button>
+<div id="hud"><div id="hurt"></div>
+ <div id="res"><div><i style="background:#c08a55"></i>Odun <span id="rO">0</span></div><div><i style="background:#c9bcc4"></i>Taş <span id="rT">0</span></div><div><i style="background:#ff7a2c"></i>Köz <span id="rK">0</span></div></div>
+ <div id="top"><span id="phase"></span><div class="bar"><i id="time"></i></div><div id="boss">Zemheri<div class="bar"><i id="bhp"></i></div></div></div>
+ <canvas id="map" width="224" height="224"></canvas>
+ <div id="left">Can<div class="bar"><i id="hp"></i></div>Ocak<div class="bar"><i id="ohp"></i></div></div>
+ <div id="msg"></div><div id="hint"></div><div id="cd"></div><div id="nums"></div></div>
+<div id="touch"><div id="stick"><i></i></div><button id="tA">Vur</button><button id="tQ">Köz</button><button id="tR">Kaç</button><button id="tE">Ocak</button><button id="tP" aria-label="Duraklat">II</button></div>
+<div id="title" class="scr on"><a class="homeLink" href="/">← Kuzgun Oyun</a><h1>Közbekçi</h1><p>Zemheri geliyor. Bozkırda yanan son ocak seninki. Gündüz kaynak topla ve ocağı güçlendir. Üç gece boyunca ateşi koru.</p>
+ <div class="row"><button id="start" disabled>Yükleniyor</button><button id="cont" class="alt" style="display:none">Devam et</button></div>
+ <div class="keys kb"><b>WASD</b> yürü, <b>Shift</b> koş, <b>sol tık</b> vur ve topla, <b>Q</b> köz patlaması, <b>Space</b> yuvarlan, <b>E</b> ocak<br><b>C</b> sinematik kamera, <b>H</b> arayüzü gizle, <b>M</b> ses, <b>P</b> duraklat</div>
+ <div class="keys tc">Sol yarıda sürükle: yürü. Sağ yarıda sürükle: bak.</div><small>Bağımsız oyun prototipi · Ses sürümü 0.2 · <a href="SESLER.html" target="_blank" rel="noopener" style="color:inherit">Ses kaynakları</a></small></div>
+<div id="shop" class="scr mid"><div class="box"><h2>Ocak başı</h2><p id="have"></p><div id="ups"></div><div class="row" style="margin-top:16px"><button id="close">Oyuna dön</button><button id="skip" class="alt">Geceyi başlat</button></div></div></div>
+<div id="pause" class="scr mid"><div class="box"><h2>Ara verdin</h2><p>Ocak bekler. Hazır olunca dön.</p><div class="row"><button id="resume">Devam et</button><button id="quit" class="alt">Baştan başla</button></div></div></div>
+<div id="end" class="scr mid"><div class="box"><h2 id="eT"></h2><p id="eP"></p><div class="row"><button id="again">Tekrar oyna</button><button id="retry" class="alt">Son sabahtan dene</button></div></div></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/MaskPass.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="vendor/Water.js"></script>
+<script src="audio-director.js?v=1"></script><script src="game.js?v=2"></script>
+<script src="/portal/sayac.js?v=4"></script>
+</body></html>

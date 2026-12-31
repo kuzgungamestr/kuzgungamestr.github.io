@@ -1,0 +1,24 @@
+/* Çiftini Bul: carsidaki tezgah */
+html{background:#7a6f95}
+body{background:#8b80a6;color:#231c3d}
+.sahne{position:relative;overflow:hidden;background:linear-gradient(#6cc3ef,#bfe8fb 62%)}
+.zemin{background:linear-gradient(#d9d0e4 0 26px,#c0b5d0 26px 34px,#8b80a6 34px)}
+.bulut{position:absolute;background:#fff;border-radius:99px;width:120px;height:32px;opacity:.9;z-index:0}.bulut::before{content:'';position:absolute;left:28px;top:-22px;width:52px;height:52px;border-radius:50%;background:#fff}.bulut.b1{left:-34px;top:112px}.bulut.b2{right:6%;top:84px;scale:.6}
+.tahta{position:relative}
+.tente{position:relative;z-index:1;height:44px;margin:0 -8px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#e5484d 0 calc(100%/9),#fff3dc calc(100%/9) calc(200%/9));-webkit-mask:linear-gradient(#000 0 0) top/100% 28px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,#0000) 0 28px/calc(100%/9) 16px round no-repeat;mask:linear-gradient(#000 0 0) top/100% 28px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,#0000) 0 28px/calc(100%/9) 16px round no-repeat}
+.tente::after{content:'';position:absolute;inset:0 0 auto;height:7px;background:#ffffff59}
+.tezgah{position:relative;background:#a8612f;border:8px solid #8a4a20;border-width:0 8px 10px;border-radius:0 0 14px 14px;margin-top:-18px;padding:26px 8px 10px;box-shadow:inset 0 26px 0 #7c421d}
+.game-board{grid-template-columns:repeat(4,1fr);gap:8px;perspective:900px}
+.kart{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .26s cubic-bezier(.4,.1,.3,1.2)}.acik .kart{transform:rotateY(180deg)}
+.kart i{position:absolute;inset:0;border-radius:14px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 4px 0 #0000003d}
+/* Yuz yari yolda degisir: 3B gizleme her tarayicida ayni calismaz */
+.sirt{opacity:1}.yuz{opacity:0}.kart i{transition:opacity 0s .1s}.acik .sirt{opacity:0}.acik .yuz{opacity:1}
+.sirt{background:#2b2766 url(/portal/brand/kuzgo-yuz.svg) center/62% no-repeat;border:4px solid #fff3dc}
+.yuz{transform:rotateY(180deg);background:#fff;border:4px solid #fff;display:grid;place-items:center}.yuz svg{width:88%;height:88%;display:block}
+@media(hover:hover){.game-board button:not(:disabled):not(.acik):hover .kart{transform:translateY(-4px)}}
+.game-board button:focus-visible{outline:4px solid #231c3d;outline-offset:1px;border-radius:15px}
+.es .yuz{border-color:#2fb36a;box-shadow:0 4px 0 #1c7a45}.es{animation:oldu .4s .12s}.degil{animation:olmadi .3s .22s}
+.kuzgolu{z-index:3}.kuzgolu .kart i{border-color:#ffc93c;box-shadow:0 4px 0 #b87f0a,0 0 0 3px #ffc93c}
+@keyframes oldu{45%{transform:scale(1.09)}}@keyframes olmadi{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:899px){.stat{background:#fff}}
+@media(min-width:900px){.game-board{gap:12px}.tezgah{padding:30px 14px 14px}.kart i{border-radius:18px}}

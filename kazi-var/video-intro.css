@@ -1,0 +1,35 @@
+#kazi-cinematic[hidden],#kc-play[hidden]{display:none!important}
+#kazi-cinematic{color-scheme:dark;position:fixed;inset:0;z-index:99999;background:#1b1846;display:grid;place-items:center;color:#fff;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.kc-shell{height:100%;max-height:100dvh;max-width:100vw;position:relative;width:min(100vw,75dvh);display:grid;place-items:center;background:#1b1846}
+.kc-shell video{width:100%;height:100%;display:block;object-fit:contain;max-height:100dvh}
+.kc-controls{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between}
+.kc-controls button{font:600 15px Rubik,system-ui,sans-serif;min-height:44px;min-width:68px;border:0;border-radius:12px;background:#1b1846;padding:10px 14px;color:white;outline-offset:3px;box-shadow:0 1px 8px #0005}
+#kc-skip{background:#ffd23f;color:#1b1846}
+body.kc-open{overflow:hidden}
+/* Menüde hareketli kazı önizlemesi değil, hikâye sahnesi. Asıl kanca ve hedefler oyun başlayınca görünür. */
+body[data-view=menu] .stage{background:#1b1846 url('sanat/mahalle.webp') center 40%/cover no-repeat}
+body[data-view=menu] .stage #world,body[data-view=menu] .stage #dede,body[data-view=menu] .stage #kazifx,body[data-view=menu] .stage .stage-bottom,body[data-view=menu] .stage .camera-controls,body[data-view=menu] .stage #object-label,body[data-view=menu] .stage #catch-pop{visibility:hidden;pointer-events:none}
+.kc-shell{width:100%;max-width:100%;height:100%;overflow:hidden}
+.kc-shell canvas{display:block;width:100%;height:100%;touch-action:none}
+.kc-loading{position:absolute;inset:0;display:grid;place-items:center;background:#1b1846;font:600 18px Rubik,sans-serif}
+.kc-loading[hidden]{display:none}
+.kc-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 78%,#11132e88)}
+.kc-controls{z-index:2;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
+
+.kc-shade{background:linear-gradient(transparent 78%,#11132e88),linear-gradient(rgba(22,19,42,var(--cut,0)),rgba(22,19,42,var(--cut,0)))}
+
+/* Story text is tied to the actual shots, not a different menu or loading screen. */
+.kc-caption[hidden],#kc-skip[hidden],#kc-play[hidden]{display:none!important}
+.kc-caption{position:absolute;z-index:2;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 28px));transform:translateX(-50%);text-align:center;pointer-events:none;padding:0 6px}
+.kc-caption-text{display:inline-block;max-width:100%;background:#17152ce8;padding:10px 14px;border-radius:9px;color:#fff9e9;font:600 clamp(16px,2.35vw,23px)/1.35 Rubik,sans-serif;text-shadow:0 1px 1px #000}
+#kc-play{background:#ffd23f;color:#1b1846;min-width:126px}
+.kc-ended .kc-caption-text{background:#16142ef2;border:1px solid #c5a45c;color:#fff2cc}
+.kc-fallback .kc-shell{background:#1b1846 url('sanat/mahalle.webp') center top/cover no-repeat}
+.kc-fallback canvas{visibility:hidden}
+.kc-fallback .kc-shade{background:linear-gradient(0deg,#15132deb,transparent 80%)}
+@media(orientation:landscape) and (max-height:560px){.kc-caption{bottom:calc(62px + env(safe-area-inset-bottom));width:min(580px,calc(100% - 150px))}.kc-caption-text{font-size:16px;padding:7px 10px}}
+
+
+/* The dig arrives in the forest: same field layout and soil depth, new painted landscape.
+   Menu remains the original city setting. */
+body[data-view=play] #field .stage{--kazi-scene:url('sanat/kazi-orman.webp?v=1')}

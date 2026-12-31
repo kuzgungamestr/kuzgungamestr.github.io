@@ -1,0 +1,17 @@
+> 30 Aralık 2026: menüdeki izin kutusu kalktı. Geçerli izin kuralı ALL-GAME-METRICS.md dosyasının başında.
+
+# Yıldırım Refleks · PostHog optional gameplay pilot
+Base: dcba76f2def44e84da2cc6517da6687702fbf3c3. Target project 828187, shared with Kulübe; no new project.
+Status: owner authorized enabling opt-in pilot on 26 Dec 2026; no real requests in development.
+- TR/EN only; explicit opt-in off by default, DNT/GPC block. Consent choice local; random visit and run IDs memory only; no account/score/email, profile, replay, URL/referrer or automatic pageview. PostHog may see network IP; geoip enrichment disabled. Existing GoatCounter tracks site opens unchanged.
+- Official HTTP capture API, no external script or package. Deploy only on approved HTTPS domain, configured with verified host and public ingestion token (never a personal/admin key). Public static configuration generated from environment variables with generate-posthog-config.cjs; no private/admin token. The browser must still explicitly opt in. No real requests from tests.
+- All events prefix kuzgun_game_, properties app_id=kuzgun_oyun, environment=production, game_id=refleks-testi, language, game_mode (lig/gun/test/iki), round, run_id and cumulative active_ms. Start includes repeat_in_visit; exit includes explicit/pagehide reason. Active measurement excludes menu/intro/result, pause, hidden/unfocused or long gaps. Checkpoint every 60 seconds; closure delivery best effort; cap 300 events per visit to limit bursts, not an organization-wide spending cap.
+- HRAFEL OS: filter on exact event allowlist AND app_id AND environment; group by run_id; use max(active_ms), never sum cumulative samples. Count only runs with start; report completion/explicit exit/unknown endpoint separately. Unknown (no terminal event) not confirmed abandonment: latest checkpoint is a lower bound. Break down confirmed exit by last round/mode. Repeat_in_visit is not return retention; cannot infer unique people. Start hourly counts Europe/Istanbul; active minutes by hour need interval timestamps and careful attribution, not ending-hour totals. Never count Kulübe events in this report or vice versa. Use private aggregate read-only snapshot per HRAFEL project; do not expose keys or event/person records.
+- Verified account free, no active subscription, 0/1,000,000 events; US ingestion host. Owner explicitly approved enabling the limited pilot after being informed independent browser and physical tests had not completed. Confirm live delivery and real consented event receipt; expand only after browser/physical QA. Then expand one game at a time with its own start/stop/checkpoint hooks. No claims about player data before receipt.
+- Rollback: set config enabled:false and remove optional hooks if needed; original GoatCounter untouched.
+Docs: https://posthog.com/docs/api/capture and https://posthog.com/docs/data/anonymous-vs-identified-events
+
+- Browser runner prepared; actual headless launch blocked because Chromium executable is absent. Mock DOM and network adapter test passed. Physical device and independent visual QA pending.
+
+## Physical QA candidate
+- Open /refleks-testi/?hrafel_qa=1 or /en/refleks-testi/?hrafel_qa=1 after the candidate is published. The banner identifies QA; separate default-off consent, separate environment=test. The GoatCounter page counter is skipped on this exact QA route; production remains unchanged. Enter via link and run normally, pause then exit; verify only aggregate test events appear. Never relabel them real players.

@@ -1,0 +1,232 @@
+{
+ "ornek": true,
+ "klasor": "iki-kisilik-futbol",
+ "ad": "mahalle-ornek",
+ "baslik": "Mahalle Maçı (örnek tarif)",
+ "olaylar": {
+  "basla": {
+   "duzey": -17,
+   "enuzun": 0.75,
+   "cesit": [
+    [
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.41, "kalinkes": 500, "cikis": 60}
+    ],
+    [
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.15, "db": -1, "kalinkes": 500, "cikis": 60},
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.39, "gecik": 0.21, "kalinkes": 500, "cikis": 60}
+    ]
+   ]
+  },
+  "topAl": {
+   "duzey": -23,
+   "enuzun": 0.24,
+   "cesit": [
+    [
+     {"kayit": "handleSmallLeather", "bas": 0.06, "sure": 0.18, "db": -2, "incekes": 4500, "cikis": 80},
+     {"kayit": "impactSoft_medium_000", "bas": 0.0, "sure": 0.118, "perde": -2, "incekes": 1800}
+    ],
+    [
+     {"kayit": "handleSmallLeather2", "bas": 0.076, "sure": 0.169, "db": -2, "incekes": 4500, "cikis": 80},
+     {"kayit": "impactSoft_medium_001", "bas": 0.0, "sure": 0.14, "perde": -2, "incekes": 1800}
+    ]
+   ]
+  },
+  "sut": {
+   "duzey": -14.5,
+   "enuzun": 0.4,
+   "cesit": [
+    [
+     {"kayit": "ball-kick1", "bas": 0.027, "sure": 0.168},
+     {"kayit": "impactPunch_medium_001", "bas": 0.0, "sure": 0.275, "db": -5, "incekes": 1800},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.236, "sure": 0.2, "db": -9, "perde": -2, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90}
+    ],
+    [
+     {"kayit": "ball-kick2", "bas": 0.024, "sure": 0.166},
+     {"kayit": "impactPunch_medium_002", "bas": 0.003, "sure": 0.307, "db": -5, "incekes": 1800},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.676, "sure": 0.2, "db": -9, "perde": -3, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90}
+    ],
+    [
+     {"kayit": "ball-kick3", "bas": 0.036, "sure": 0.169},
+     {"kayit": "impactPunch_medium_003", "bas": 0.0, "sure": 0.285, "db": -5, "incekes": 1800},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 6.786, "sure": 0.2, "db": -9, "perde": -1, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90}
+    ]
+   ]
+  },
+  "kurtaris": {
+   "duzey": -16.5,
+   "enuzun": 0.35,
+   "cesit": [
+    [
+     {"kayit": "hand-slaps-wall-clap-389990", "bas": 0.417, "sure": 0.108, "db": -4, "perde": -3, "incekes": 3200, "cikis": 70},
+     {"kayit": "impactPunch_medium_000", "bas": 0.0, "sure": 0.2, "perde": 1, "incekes": 2600},
+     {"kayit": "dropLeather", "bas": 0.006, "sure": 0.249, "gecik": 0.01, "db": -6, "incekes": 3500}
+    ],
+    [
+     {"kayit": "hand-slaps-wall-clap-389990", "bas": 0.417, "sure": 0.108, "db": -4, "perde": -3, "incekes": 3200, "cikis": 70},
+     {"kayit": "impactPunch_medium_003", "bas": 0.0, "sure": 0.2, "perde": 1, "incekes": 2600},
+     {"kayit": "dropLeather", "bas": 0.006, "sure": 0.249, "gecik": 0.01, "db": -6, "incekes": 3500}
+    ]
+   ]
+  },
+  "duvar": {
+   "duzey": -19,
+   "enuzun": 0.32,
+   "cesit": [
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 3.386, "sure": 0.22, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90},
+     {"kayit": "impactPunch_medium_000", "bas": 0.0, "sure": 0.18, "db": -3, "perde": -2, "incekes": 1500}
+    ],
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.236, "sure": 0.22, "perde": -1, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90},
+     {"kayit": "impactPunch_medium_001", "bas": 0.0, "sure": 0.18, "db": -3, "perde": -2, "incekes": 1500}
+    ],
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.676, "sure": 0.22, "perde": 0.7, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90},
+     {"kayit": "impactPunch_medium_002", "bas": 0.003, "sure": 0.177, "db": -3, "perde": -2, "incekes": 1500}
+    ],
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 6.786, "sure": 0.22, "perde": -0.5, "kalinkes": 70, "incekes": 4200, "giris": 2, "cikis": 90},
+     {"kayit": "impactPunch_medium_003", "bas": 0.0, "sure": 0.18, "db": -3, "perde": -2, "incekes": 1500}
+    ]
+   ]
+  },
+  "gol": {
+   "duzey": -13,
+   "enuzun": 1.6,
+   "cesit": [
+    [
+     {"kayit": "small-crowd-cheering-264377", "bas": 9.55, "sure": 1.5, "gecik": 0.02, "kalinkes": 220, "giris": 25, "cikis": 600},
+     {"kayit": "cheer-short-333405", "bas": 0.03, "sure": 1.3, "gecik": 0.02, "db": -9, "giris": 30, "cikis": 600},
+     {"kayit": "metalLatch", "bas": 0.039, "sure": 0.151, "gecik": 0.12, "db": -9, "perde": -4, "incekes": 5000}
+    ],
+    [
+     {"kayit": "small-crowd-cheering-264377", "bas": 12.0, "sure": 1.5, "gecik": 0.02, "kalinkes": 220, "giris": 25, "cikis": 600},
+     {"kayit": "cheer-short-333405", "bas": 0.6, "sure": 1.3, "gecik": 0.02, "db": -9, "giris": 30, "cikis": 600},
+     {"kayit": "metalLatch", "bas": 0.039, "sure": 0.151, "gecik": 0.12, "db": -9, "perde": -4, "incekes": 5000}
+    ],
+    [
+     {"kayit": "small-crowd-cheering-264377", "bas": 6.3, "sure": 1.5, "gecik": 0.02, "kalinkes": 220, "giris": 25, "cikis": 600},
+     {"kayit": "cheer-short-333405", "bas": 1.2, "sure": 1.3, "gecik": 0.02, "db": -9, "giris": 30, "cikis": 600},
+     {"kayit": "metalLatch", "bas": 0.039, "sure": 0.151, "gecik": 0.12, "db": -9, "perde": -4, "incekes": 5000}
+    ]
+   ]
+  },
+  "sonGol": {
+   "duzey": -14,
+   "enuzun": 2.9,
+   "cesit": [
+    [
+     {"kayit": "small-crowd-cheering-264377", "bas": 9.55, "sure": 2.6, "gecik": 0.02, "db": 2, "kalinkes": 220, "giris": 25, "cikis": 1000},
+     {"kayit": "cheer-short-333405", "bas": 0.03, "sure": 2.6, "gecik": 0.02, "db": -3, "giris": 30, "cikis": 1000},
+     {"kayit": "applause-enthusiastic-short-196091", "bas": 1.2, "sure": 2.2, "gecik": 0.35, "db": -7, "giris": 200, "cikis": 1000},
+     {"kayit": "metalLatch", "bas": 0.039, "sure": 0.151, "gecik": 0.12, "db": -9, "perde": -4, "incekes": 5000}
+    ]
+   ]
+  },
+  "lamba": {
+   "duzey": -24,
+   "enuzun": 0.9,
+   "cesit": [
+    [
+     {"kayit": "switch_01", "bas": 0.023, "sure": 0.152, "perde": -3, "incekes": 5000},
+     {"kayit": "Flashlight-Clicky-1", "bas": 0.001, "sure": 0.119, "gecik": 0.08, "db": -5, "incekes": 6000},
+     {"kayit": "soft-chilled-crickets-field-recording-202749", "bas": 2.0, "sure": 0.75, "gecik": 0.1, "db": -6, "kalinkes": 900, "giris": 120, "cikis": 350}
+    ]
+   ]
+  },
+  "kuzgoKon": {
+   "duzey": -21,
+   "enuzun": 0.65,
+   "cesit": [
+    [
+     {"kayit": "wings2-240469", "bas": 0.016, "sure": 0.489, "incekes": 6000, "cikis": 160},
+     {"kayit": "impactWood_light_001", "bas": 0.0, "sure": 0.08, "gecik": 0.42, "db": -8, "perde": 2},
+     {"kayit": "impactWood_light_003", "bas": 0.0, "sure": 0.08, "gecik": 0.5, "db": -9, "perde": 3}
+    ],
+    [
+     {"kayit": "bird-flap-b-02-330965", "bas": 0.068, "sure": 0.497, "incekes": 6000, "cikis": 160},
+     {"kayit": "impactWood_light_002", "bas": 0.0, "sure": 0.08, "gecik": 0.42, "db": -8, "perde": 2},
+     {"kayit": "impactWood_light_001", "bas": 0.0, "sure": 0.08, "gecik": 0.51, "db": -9, "perde": 3}
+    ]
+   ]
+  },
+  "kuzgoSek": {
+   "duzey": -17,
+   "enuzun": 0.55,
+   "cesit": [
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 3.386, "sure": 0.2, "db": -1, "perde": 2, "kalinkes": 70, "incekes": 3000, "giris": 2, "cikis": 90},
+     {"kayit": "impactSoft_medium_001", "bas": 0.0, "sure": 0.15, "db": -2, "incekes": 2200},
+     {"kayit": "crow-348192", "bas": 0.807, "sure": 0.293, "gecik": 0.1, "db": -3, "perde": 2, "cikis": 60}
+    ],
+    [
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.676, "sure": 0.2, "db": -1, "perde": 2.5, "kalinkes": 70, "incekes": 3000, "giris": 2, "cikis": 90},
+     {"kayit": "impactSoft_medium_003", "bas": 0.0, "sure": 0.14, "db": -2, "incekes": 2200},
+     {"kayit": "crow-348192", "bas": 2.428, "sure": 0.297, "gecik": 0.1, "db": -3, "perde": 2.4, "cikis": 60}
+    ]
+   ]
+  },
+  "kuzgoGetir": {
+   "duzey": -23,
+   "enuzun": 0.75,
+   "cesit": [
+    [
+     {"kayit": "bird-flap-b-02-330965", "bas": 0.068, "sure": 0.417, "incekes": 6000, "cikis": 140},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.236, "sure": 0.14, "gecik": 0.26, "db": -4, "kalinkes": 70, "incekes": 2600, "giris": 2, "cikis": 90},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 6.786, "sure": 0.12, "gecik": 0.46, "db": -8, "kalinkes": 70, "incekes": 2200, "giris": 2, "cikis": 90},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 3.386, "sure": 0.1, "gecik": 0.59, "db": -12, "kalinkes": 70, "incekes": 2000, "giris": 2, "cikis": 90}
+    ],
+    [
+     {"kayit": "wings2-240469", "bas": 0.016, "sure": 0.409, "incekes": 6000, "cikis": 140},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.676, "sure": 0.14, "gecik": 0.26, "db": -4, "kalinkes": 70, "incekes": 2600, "giris": 2, "cikis": 90},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 3.386, "sure": 0.12, "gecik": 0.45, "db": -8, "kalinkes": 70, "incekes": 2200, "giris": 2, "cikis": 90},
+     {"kayit": "outdoor-basketball-shot-381410", "bas": 4.236, "sure": 0.1, "gecik": 0.57, "db": -12, "kalinkes": 70, "incekes": 2000, "giris": 2, "cikis": 90}
+    ]
+   ]
+  },
+  "macBitis": {
+   "duzey": -14,
+   "enuzun": 3.3,
+   "cesit": [
+    [
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.19, "db": -3, "kalinkes": 500, "cikis": 60},
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.19, "gecik": 0.27, "db": -3, "kalinkes": 500, "cikis": 60},
+     {"kayit": "Main_BallWhistle_Long-001", "bas": 0.01, "sure": 0.54, "gecik": 0.54, "db": -2, "kalinkes": 500, "cikis": 60},
+     {"kayit": "applause-enthusiastic-short-196091", "bas": 1.2, "sure": 2.4, "gecik": 0.75, "db": -3, "giris": 300, "cikis": 1200},
+     {"kayit": "small-crowd-cheering-264377", "bas": 9.55, "sure": 2.0, "gecik": 0.8, "db": -1, "kalinkes": 220, "giris": 150, "cikis": 1000}
+    ]
+   ]
+  }
+ },
+ "kayitlar": {
+  "Flashlight-Clicky-1": {"ad": "Ben Burnes: Flashlight Clicky 1", "sayfa": "https://ben-burnes.gumroad.com/l/MicroPacks2021", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Flashlight%20Clicky%201.wav", "lisans": "CC0"},
+  "Main_BallWhistle_Long-001": {"ad": "Versilian Community Sample Library: Main_BallWhistle_Long-001", "sayfa": "https://github.com/sgossner/VCSL", "indir": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ball%20Whistle/Main_BallWhistle_Long-001.wav", "lisans": "CC0"},
+  "applause-enthusiastic-short-196091": {"ad": "Applause enthusiastic short (peridactyloptrix)", "sayfa": "https://freesound.org/s/196091/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/applause-enthusiastic-short-196091.ogg", "lisans": "CC0"},
+  "ball-kick1": {"ad": "Ball Kicked (sitede zaten duran kayit)", "sayfa": "https://bigsoundbank.com/ball-kicked-s1044.html", "dosya": "portal/sfx/ball-kick1.mp3", "lisans": "CC0"},
+  "ball-kick2": {"ad": "Ball Kicked (sitede zaten duran kayit)", "sayfa": "https://bigsoundbank.com/ball-kicked-s1044.html", "dosya": "portal/sfx/ball-kick2.mp3", "lisans": "CC0"},
+  "ball-kick3": {"ad": "Ball Kicked (sitede zaten duran kayit)", "sayfa": "https://bigsoundbank.com/ball-kicked-s1044.html", "dosya": "portal/sfx/ball-kick3.mp3", "lisans": "CC0"},
+  "bird-flap-b-02-330965": {"ad": "Bird Flap B 02 (Adam_N)", "sayfa": "https://freesound.org/s/330965/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/bird-flap-b-02-330965.ogg", "lisans": "CC0"},
+  "cheer-short-333405": {"ad": "Cheer short (jayfrosting)", "sayfa": "https://freesound.org/s/333405/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/cheer-short-333405.ogg", "lisans": "CC0"},
+  "crow-348192": {"ad": "Crow (konstantinusz)", "sayfa": "https://freesound.org/s/348192/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/crow-348192.ogg", "lisans": "CC0"},
+  "dropLeather": {"ad": "Kenney, RPG Audio: dropLeather", "sayfa": "https://kenney.nl/assets/rpg-audio", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/dropLeather.ogg", "lisans": "CC0"},
+  "hand-slaps-wall-clap-389990": {"ad": "Hand slaps wall clap (morganveilleux)", "sayfa": "https://freesound.org/s/389990/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/hand-slaps-wall-clap-389990.ogg", "lisans": "CC0"},
+  "handleSmallLeather": {"ad": "Kenney, RPG Audio: handleSmallLeather", "sayfa": "https://kenney.nl/assets/rpg-audio", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg", "lisans": "CC0"},
+  "handleSmallLeather2": {"ad": "Kenney, RPG Audio: handleSmallLeather2", "sayfa": "https://kenney.nl/assets/rpg-audio", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather2.ogg", "lisans": "CC0"},
+  "impactPunch_medium_000": {"ad": "Kenney, Impact Sounds: impactPunch_medium_000", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_000.ogg", "lisans": "CC0"},
+  "impactPunch_medium_001": {"ad": "Kenney, Impact Sounds: impactPunch_medium_001", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_001.ogg", "lisans": "CC0"},
+  "impactPunch_medium_002": {"ad": "Kenney, Impact Sounds: impactPunch_medium_002", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_002.ogg", "lisans": "CC0"},
+  "impactPunch_medium_003": {"ad": "Kenney, Impact Sounds: impactPunch_medium_003", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_003.ogg", "lisans": "CC0"},
+  "impactSoft_medium_000": {"ad": "Kenney, Impact Sounds: impactSoft_medium_000", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactSoft_medium_000.ogg", "lisans": "CC0"},
+  "impactSoft_medium_001": {"ad": "Kenney, Impact Sounds: impactSoft_medium_001", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactSoft_medium_001.ogg", "lisans": "CC0"},
+  "impactSoft_medium_003": {"ad": "Kenney, Impact Sounds: impactSoft_medium_003", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactSoft_medium_003.ogg", "lisans": "CC0"},
+  "impactWood_light_001": {"ad": "Kenney, Impact Sounds: impactWood_light_001", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_001.ogg", "lisans": "CC0"},
+  "impactWood_light_002": {"ad": "Kenney, Impact Sounds: impactWood_light_002", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_002.ogg", "lisans": "CC0"},
+  "impactWood_light_003": {"ad": "Kenney, Impact Sounds: impactWood_light_003", "sayfa": "https://kenney.nl/assets/impact-sounds", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_003.ogg", "lisans": "CC0"},
+  "metalLatch": {"ad": "Kenney, RPG Audio: metalLatch", "sayfa": "https://kenney.nl/assets/rpg-audio", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/metalLatch.ogg", "lisans": "CC0"},
+  "outdoor-basketball-shot-381410": {"ad": "Outdoor Basketball Shot (fattirewhitey)", "sayfa": "https://freesound.org/s/381410/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/outdoor-basketball-shot-381410.ogg", "lisans": "CC0"},
+  "small-crowd-cheering-264377": {"ad": "Small crowd cheering (HowardV)", "sayfa": "https://freesound.org/s/264377/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/small-crowd-cheering-264377.ogg", "lisans": "CC0"},
+  "soft-chilled-crickets-field-recording-202749": {"ad": "Soft Chilled Crickets Field Recording (rayjensen)", "sayfa": "https://freesound.org/s/202749/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/soft-chilled-crickets-field-recording-202749.ogg", "lisans": "CC0"},
+  "switch_01": {"ad": "rubberduck, 100 CC0 SFX: switch_01", "sayfa": "https://opengameart.org/content/100-cc0-sfx", "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/switch_01.ogg", "lisans": "CC0"},
+  "wings2-240469": {"ad": "Wings2 (Godowan)", "sayfa": "https://freesound.org/s/240469/", "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/wings2-240469.ogg", "lisans": "CC0"}
+ }
+}

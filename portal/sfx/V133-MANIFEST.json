@@ -1,0 +1,98 @@
+[
+  {
+    "file": "ball-kick1.mp3",
+    "sha256": "d42ac90a9ecf654e42dd777c705fb3800445210fa0d6515b0d320cdef4783e71",
+    "bytes": 3548,
+    "duration": 0.261
+  },
+  {
+    "file": "ball-kick2.mp3",
+    "sha256": "3d8800de91571d445931127237ea0db1a68b08649f582a7c49be4d4ebffecd73",
+    "bytes": 3548,
+    "duration": 0.261
+  },
+  {
+    "file": "ball-kick3.mp3",
+    "sha256": "36a1a070bd1d0c667e7939e21b5ac378ac39a319a78b33249341543aa9124531",
+    "bytes": 3548,
+    "duration": 0.261
+  },
+  {
+    "file": "booth-vent.mp3",
+    "sha256": "80808ab1657beb2b3c2c9fe15051e356da078c855b12c9e98ac0169c6ba99fd6",
+    "bytes": 72558,
+    "duration": 9.038
+  },
+  {
+    "file": "ceramic-tap.mp3",
+    "sha256": "14994badf7f3cff1278666a5096b20c641b4136f002922c8171866b82f4cd023",
+    "bytes": 4175,
+    "duration": 0.313
+  },
+  {
+    "file": "ceramic-tap2.mp3",
+    "sha256": "15666cfbaa67faec3c532390884ca9b4ca0ff3e198ef52445d12d2814898c1b3",
+    "bytes": 3861,
+    "duration": 0.287
+  },
+  {
+    "file": "dice-roll1.mp3",
+    "sha256": "0d06d9989817b07814027a6e6f44301eb81a0fa2f37cad74791b78229d1be6e6",
+    "bytes": 8211,
+    "duration": 0.653
+  },
+  {
+    "file": "dice-roll2.mp3",
+    "sha256": "c294461a2322f4a710d960a05be06230fbf9cb9cadd7607d500a4a0a377cea8d",
+    "bytes": 13226,
+    "duration": 1.071
+  },
+  {
+    "file": "match-finish.mp3",
+    "sha256": "4fbd0714bf7e55d6cd8f153108d60851e58c340b7b70b18092584c83c39b2e2e",
+    "bytes": 6996,
+    "duration": 0.549
+  },
+  {
+    "file": "match-whistle.mp3",
+    "sha256": "869dd1c91ddc8639b685d2414eaf65bc9f3c665868871d77f15b139c57ce2a18",
+    "bytes": 6055,
+    "duration": 0.47
+  },
+  {
+    "file": "pencil-mark.mp3",
+    "sha256": "528ed08a3e68c6cc2b193b4e3861dbf52352afeec2b452b9fbfbc3660706230e",
+    "bytes": 5373,
+    "duration": 0.418
+  },
+  {
+    "file": "road-interior.mp3",
+    "sha256": "f684876c8b2c0dd1d2fc6444952b907938a95e7274312f24de1b417800f943f7",
+    "bytes": 72635,
+    "duration": 9.038
+  },
+  {
+    "file": "stone-tap.mp3",
+    "sha256": "f542526184445efcb9f44fb54421e308d8de9ae91ddf96a1d606ecb73a0899e2",
+    "bytes": 4175,
+    "duration": 0.313
+  },
+  {
+    "file": "stone-tap2.mp3",
+    "sha256": "7e64bf4ceac12b48704dff42f854b8856fc8417fe6201bc0af5995a92f2c4beb",
+    "bytes": 6369,
+    "duration": 0.496
+  },
+  {
+    "file": "traffic-horn.mp3",
+    "sha256": "6f972025946dc74813a14ef8ae592966b3a0f66cc40ca2da76bf0c29e4c685e7",
+    "bytes": 7270,
+    "duration": 0.575
+  },
+  {
+    "file": "wood-tap.mp3",
+    "sha256": "7e6f7e67a5f33a039b7a27644da97bf133676e4e3cc45ccea11db06a7d5098d3",
+    "bytes": 2921,
+    "duration": 0.209
+  }
+]

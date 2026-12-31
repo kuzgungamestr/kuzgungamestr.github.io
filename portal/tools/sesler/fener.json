@@ -1,0 +1,609 @@
+{
+  "ad": "fener",
+  "klasor": "fener-ve-poyraz",
+  "baslik": "Fener ve Poyraz dikey sarnıç gerçek ses paketi V1",
+  "surum": 1,
+  "olaylar": {
+    "zipla": {
+      "duzey": -23,
+      "enuzun": 0.25,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/jump#1",
+            "sure": 0.19,
+            "incekes": 3800
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/jump#2",
+            "sure": 0.19,
+            "incekes": 3800
+          },
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/jump#3",
+            "sure": 0.19,
+            "incekes": 3800
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ]
+      ]
+    },
+    "in": {
+      "duzey": -22,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/land#1",
+            "sure": 0.22,
+            "incekes": 3700
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -6,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/land#2",
+            "sure": 0.22,
+            "incekes": 3700
+          },
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -6,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/land#3",
+            "sure": 0.22,
+            "incekes": 3700
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -6,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/land#4",
+            "sure": 0.22,
+            "incekes": 3700
+          },
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -6,
+            "incekes": 3300
+          }
+        ]
+      ]
+    },
+    "isik": {
+      "duzey": -21,
+      "enuzun": 0.3,
+      "cesit": [
+        [
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": 0,
+            "incekes": 3300
+          },
+          {
+            "kayit": "profil:fener/plate#1",
+            "sure": 0.18,
+            "gecik": 0.08,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": 0,
+            "incekes": 3300
+          },
+          {
+            "kayit": "profil:fener/plate#2",
+            "sure": 0.18,
+            "gecik": 0.08,
+            "db": -8
+          }
+        ]
+      ]
+    },
+    "muhur": {
+      "duzey": -18,
+      "enuzun": 0.35,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/pickup#1",
+            "sure": 0.29,
+            "incekes": 5200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/pickup#2",
+            "sure": 0.29,
+            "incekes": 5200
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/pickup#3",
+            "sure": 0.29,
+            "incekes": 5200
+          }
+        ]
+      ]
+    },
+    "kapi": {
+      "duzey": -17,
+      "enuzun": 0.92,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/gate",
+            "sure": 0.76,
+            "incekes": 5000
+          },
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -8,
+            "incekes": 3300
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 2.4,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/win",
+            "sure": 2.0
+          },
+          {
+            "kayit": "profil:fener/gate",
+            "sure": 0.6,
+            "gecik": 0.25,
+            "db": -10,
+            "incekes": 2400
+          }
+        ]
+      ]
+    },
+    "ufle": {
+      "duzey": -20,
+      "enuzun": 0.63,
+      "cesit": [
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.55,
+            "bas": 0.02,
+            "db": 0,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.55,
+            "bas": 2.5,
+            "db": 0,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.55,
+            "bas": 6.2,
+            "db": 0,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          }
+        ]
+      ]
+    },
+    "tasi": {
+      "duzey": -21,
+      "enuzun": 0.52,
+      "cesit": [
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.48,
+            "bas": 0.02,
+            "db": -2,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/jump#1",
+            "sure": 0.19,
+            "gecik": 0.08,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.48,
+            "bas": 2.5,
+            "db": -2,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/jump#2",
+            "sure": 0.19,
+            "gecik": 0.08,
+            "db": -7
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.48,
+            "bas": 6.2,
+            "db": -2,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/jump#3",
+            "sure": 0.19,
+            "gecik": 0.08,
+            "db": -7
+          }
+        ]
+      ]
+    },
+    "yelken": {
+      "duzey": -18,
+      "enuzun": 0.73,
+      "cesit": [
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.6,
+            "bas": 0.02,
+            "db": -5,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/plate#1",
+            "sure": 0.27,
+            "gecik": 0.18,
+            "db": -1
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.6,
+            "bas": 2.5,
+            "db": -5,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/plate#2",
+            "sure": 0.27,
+            "gecik": 0.18,
+            "db": -1
+          }
+        ],
+        [
+          {
+            "kayit": "ruzgar",
+            "sure": 0.6,
+            "bas": 6.2,
+            "db": -5,
+            "incekes": 2800,
+            "kalinkes": 100,
+            "giris": 30,
+            "cikis": 110
+          },
+          {
+            "kayit": "profil:fener/plate#3",
+            "sure": 0.27,
+            "gecik": 0.18,
+            "db": -1
+          }
+        ]
+      ]
+    },
+    "levha": {
+      "duzey": -20,
+      "enuzun": 0.35,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/plate#1",
+            "sure": 0.26
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/plate#2",
+            "sure": 0.26
+          },
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/plate#3",
+            "sure": 0.26
+          },
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": -10,
+            "incekes": 3300
+          }
+        ]
+      ]
+    },
+    "cark": {
+      "duzey": -19,
+      "enuzun": 0.68,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/gate",
+            "sure": 0.47,
+            "incekes": 3800
+          },
+          {
+            "kayit": "profil:fener/plate#1",
+            "sure": 0.18,
+            "gecik": 0.27,
+            "db": -6
+          }
+        ],
+        [
+          {
+            "kayit": "profil:fener/gate",
+            "sure": 0.47,
+            "incekes": 3800
+          },
+          {
+            "kayit": "profil:fener/plate#2",
+            "sure": 0.18,
+            "gecik": 0.27,
+            "db": -6
+          }
+        ]
+      ]
+    },
+    "suya": {
+      "duzey": -17,
+      "enuzun": 0.82,
+      "cesit": [
+        [
+          {
+            "kayit": "su",
+            "sure": 0.73,
+            "bas": 0,
+            "incekes": 5300,
+            "kalinkes": 80
+          },
+          {
+            "kayit": "profil:fener/fall#1",
+            "sure": 0.26,
+            "db": -10
+          }
+        ],
+        [
+          {
+            "kayit": "su",
+            "sure": 0.7,
+            "bas": 2.24,
+            "incekes": 5300,
+            "kalinkes": 80
+          },
+          {
+            "kayit": "profil:fener/fall#2",
+            "sure": 0.26,
+            "db": -10
+          }
+        ],
+        [
+          {
+            "kayit": "su",
+            "sure": 0.69,
+            "bas": 4.125,
+            "incekes": 5300,
+            "kalinkes": 80
+          },
+          {
+            "kayit": "profil:fener/fall#1",
+            "sure": 0.26,
+            "db": -10
+          }
+        ]
+      ]
+    },
+    "diken": {
+      "duzey": -22,
+      "enuzun": 0.24,
+      "cesit": [
+        [
+          {
+            "kayit": "tas1",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": 0,
+            "incekes": 3300
+          },
+          {
+            "kayit": "profil:fener/fall#1",
+            "sure": 0.21,
+            "db": -8,
+            "incekes": 2600
+          }
+        ],
+        [
+          {
+            "kayit": "tas2",
+            "sure": 0.15,
+            "bas": 0.04,
+            "db": 0,
+            "incekes": 3300
+          },
+          {
+            "kayit": "profil:fener/fall#2",
+            "sure": 0.21,
+            "db": -8,
+            "incekes": 2600
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -14,
+      "enuzun": 1.3,
+      "cesit": [
+        [
+          {
+            "kayit": "profil:fener/fall#1",
+            "sure": 0.48,
+            "incekes": 3400
+          },
+          {
+            "kayit": "su",
+            "sure": 0.7,
+            "bas": 2.24,
+            "gecik": 0.45,
+            "db": -5,
+            "incekes": 3500
+          }
+        ]
+      ]
+    }
+  },
+  "kayitlar": {
+    "tas1": {
+      "ad": "KieranKeegan Footsteps_Stone_4 #422762",
+      "sayfa": "https://freesound.org/s/422762/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/footsteps-stone-422762.ogg"
+    },
+    "tas2": {
+      "ad": "KieranKeegan Footsteps_Stone_2 #422756",
+      "sayfa": "https://freesound.org/s/422756/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/footsteps-stone-422756.ogg"
+    },
+    "ruzgar": {
+      "ad": "SamuelGremaud WIND CROSSING REEDS - 2 #411846",
+      "sayfa": "https://freesound.org/s/411846/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/wind-crossing-reeds-2-411846.ogg"
+    },
+    "su": {
+      "ad": "alegemaate Water Splashes #364701",
+      "sayfa": "https://freesound.org/s/364701/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/water-splashes-364701.ogg"
+    },
+    "damla": {
+      "ad": "NHumphrey Rain Dripping 01 #200972",
+      "sayfa": "https://freesound.org/s/200972/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/rain-dripping-200972.ogg"
+    }
+  },
+  "donguler": {
+    "damla": {
+      "duzey": -31,
+      "sure": 6,
+      "kayit": {
+        "kayit": "damla",
+        "bas": 4.1,
+        "sure": 7.5,
+        "incekes": 2600,
+        "kalinkes": 80
+      }
+    }
+  }
+}

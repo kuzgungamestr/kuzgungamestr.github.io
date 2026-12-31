@@ -1,0 +1,38 @@
+<!doctype html><html lang="tr" data-sound-profile="sehir"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Türkiye haritasında şehir bulma oyunu: ipuçlarını oku, ili haritada bul, iğneyi batır. Yanılırsan kaç kilometre uzakta olduğunu söyler. Her gün üç yeni vaka."><title>Şehir Bulma Oyunu – Türkiye Haritasında İli Bul | Kuzgun Oyun</title><link rel="canonical" href="https://kuzgungames.com.tr/sehir-dedektifi/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal-fonts.css"><link rel="stylesheet" href="dedektif.css?v=3">
+<meta property="og:title" content="Şehir Dedektifi | Kuzgo'yu yakala"><meta property="og:description" content="Haritaya iğneyi batır, sahte eşyayı bul ve arkadaşına meydan oku."><meta property="og:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/sehir-dedektifi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Şehir Dedektifi oyununun kapak sahnesi ve oyunun adı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/sehir-dedektifi.jpg"><meta property="og:url" content="https://kuzgungames.com.tr/sehir-dedektifi/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Şehir Dedektifi","url":"https://kuzgungames.com.tr/sehir-dedektifi/","inLanguage":"tr","operatingSystem":"Web","isAccessibleForFree":true}</script>
+<script>if(new URLSearchParams(location.search).has('set')||new URLSearchParams(location.search).has('tema')||new URLSearchParams(location.search).get('yayin')==='1')location.replace('eski.html'+location.search+location.hash)</script><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head>
+<body><main id="game" data-scene="menu">
+<div class="scene" id="scene"><canvas id="desk" aria-label="Türkiye il haritası ve dedektif masası"></canvas>
+<header class="top"><a id="exit" href="/" aria-label="Oyun salonuna dön">‹</a><div class="progress" id="progress" hidden></div><button data-ses id="speaker" aria-label="Ses" type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path class="muteSlash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></header>
+<div id="menuTitle"><span>GİZLİ DOSYA · TÜRKİYE</span><h1>Şehir<br>Dedektifi</h1></div>
+<div id="menuStamp" class="stamp">GÜNÜN<br>PAKETİ <b id="dateStamp"></b></div>
+<div id="objectLabels" hidden></div>
+</div>
+<section class="menu bottom" id="menu">
+<div class="speech"><img src="/img/kuzgo.webp" alt=""><p>Bu kez nereye kaçtım, bakalım bulabilecek misin?</p></div>
+<button class="primary" id="play">Paketi aç<span>Günün üç vakası · En çok 390 puan</span></button>
+<button class="secondary" id="hard">Üç bavul <span>6 eşya, 3 şehir, tek karar.</span></button>
+<div class="duo"><button id="practice">Yeni paket</button><button id="collection">Yakalananlar <strong id="count">0/37</strong></button></div>
+<p id="dailyRecord"></p><style>#nasilDialog p{font-size:15px;line-height:1.45;margin:0 0 10px}#nasilAc{background:none;min-height:44px;margin:-14px 0;padding:0;font-size:12px;font-weight:400;text-decoration:underline}</style><div class="links"><button id="nasilAc" type="button">Nasıl oynanır?</button><a href="?yayin=1">Yayıncı modu</a><a href="?tema=lezzet">Eski dosyalar</a></div>
+</section>
+<section class="bottom playPanel" id="playPanel" hidden>
+<div class="statusRow"><b id="caseNo">1. vaka</b><strong id="score">100 puan</strong></div>
+<div id="clue" aria-live="polite"></div><a id="source" target="_blank" rel="noopener noreferrer" hidden></a>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div id="actions"><button id="search">İl adından seç</button><button id="suspect" class="primary" hidden>Sahte olarak işaretle</button><button id="next" class="primary" hidden>Sonraki paket</button></div>
+</section>
+<section class="bottom" id="result" hidden><h2>Dosya kapandı!</h2><div class="ticket"><span id="endLabel">GÜNÜN VAKALARI</span><strong id="total">390<span> / 390</span></strong><div id="stamps"></div></div><p id="endSummary"></p><div class="speech resultSpeech"><img src="/img/kuzgo.webp" alt="Kuzgo"><p id="resultSpeech"></p></div><button class="primary" id="again">Bir paket daha</button><div class="duo"><button id="share">Paylaş</button><button id="home">Menü</button></div><p id="shareStatus" role="status"></p></section>
+<section class="bottom hardPanel" id="hardPanel" hidden><h2>Üç bavul</h2><p>Her ile iki eşya bırak. Üçü birlikte doğruysa açılır.</p><div id="baggage"></div><button class="primary" id="checkBags" disabled>Bavulları aç</button><p id="hardFeedback" role="status"></p></section>
+<dialog id="modal"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Kapat">×</button></div><div id="dialogBody"></div></dialog>
+</main>
+<dialog id="nasilDialog" aria-labelledby="nasilBaslik"><div class="dialogHead"><h2 id="nasilBaslik">Şehir bulma oyunu nasıl oynanır?</h2><button id="nasilKapat" type="button" aria-label="Kapat">×</button></div><p>Kuzgo bir ile kaçtı. Paketteki eşyanın ipucunu oku, hangi şehri anlattığını düşün ve iğneyi Türkiye haritasında o ilin üstüne batır. Yerini bilmiyorsan ili adından da seçebilirsin.</p><p>Yanlış ili seçersen oyun sana doğru şehrin kaç kilometre uzakta ve hangi yönde olduğunu söyler, 15 puan gider. Yeni bir eşya açmak 20 puandır. Süre yoktur, acele etme.</p><p>Doğru ili bulunca son bir iş kalır: dört eşyadan biri başka ilden gelmiştir. Sahteyi bulursan 30 puan daha alırsın.</p><p>Her gün herkese aynı üç vaka gelir. Üç bavulda altı eşyayı üç ile dağıtırsın. Yakaladığın şehirler bu cihazda saklanır, üyelik gerekmez.</p><p>Bunları da dene: <a href="/plaka-oyunu/">Plaka oyunu</a> · <a href="/bilgi-yarismasi/">Bilgi yarışması</a> · <a href="/kelime-bulmaca/">Kelime bulmaca</a></p></dialog>
+<script>(()=>{const d=document.getElementById("nasilDialog");document.getElementById("nasilAc").onclick=()=>d.showModal();document.getElementById("nasilKapat").onclick=()=>d.close()})()</script>
+
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=8"></script><script src="iller.js?v=3"></script><script src="iller-adlari.js?v=3"></script><script src="koordinatlar.js?v=3"></script><script src="data.js?v=147"></script><script src="food-data.js?v=151"></script><script src="dedektif-engine.js?v=3"></script><script src="cizim.js?v=3"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-session-metrics.js?v=3"></script><script src="dedektif-ui.js?v=metrics1"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>

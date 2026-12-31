@@ -1,0 +1,747 @@
+{
+  "ad": "sekerci",
+  "klasor": "sekerci-dukkani",
+  "baslik": "Şekerci Dükkânı gerçek şekerci sesleri",
+  "surum": 1,
+  "olaylar": {
+    "dokun": {
+      "duzey": -25,
+      "enuzun": 0.2,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.16,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 3000
+          }
+        ],
+        [
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.16,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 3000
+          }
+        ],
+        [
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.16,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 3000
+          }
+        ]
+      ]
+    },
+    "basla": {
+      "duzey": -20,
+      "enuzun": 0.6,
+      "cesit": [
+        [
+          {
+            "kayit": "wooded_box_open",
+            "bas": 0.03,
+            "sure": 0.31,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500
+          },
+          {
+            "kayit": "paper_02",
+            "bas": 0.015,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.24,
+            "db": -6
+          }
+        ]
+      ]
+    },
+    "takas": {
+      "duzey": -23,
+      "enuzun": 0.26,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900
+          }
+        ],
+        [
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200
+          }
+        ],
+        [
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          }
+        ]
+      ]
+    },
+    "geri": {
+      "duzey": -21,
+      "enuzun": 0.35,
+      "cesit": [
+        [
+          {
+            "kayit": "paper_01",
+            "bas": 0.01,
+            "sure": 0.25,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5000
+          },
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900,
+            "gecik": 0.12,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "paper_02",
+            "bas": 0.015,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.12,
+            "db": -8
+          }
+        ]
+      ]
+    },
+    "esle": {
+      "duzey": -17,
+      "enuzun": 0.48,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.085,
+            "db": -3
+          },
+          {
+            "kayit": "paper_01",
+            "bas": 0.01,
+            "sure": 0.25,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5000,
+            "gecik": 0.14,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200
+          },
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.1,
+            "db": -3
+          },
+          {
+            "kayit": "paper_02",
+            "bas": 0.015,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.16,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          },
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900,
+            "gecik": 0.09,
+            "db": -3
+          },
+          {
+            "kayit": "paper_03",
+            "bas": 0.035,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4600,
+            "gecik": 0.15,
+            "db": -8
+          }
+        ]
+      ]
+    },
+    "dus": {
+      "duzey": -23,
+      "enuzun": 0.3,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900
+          },
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.09,
+            "db": -5
+          }
+        ],
+        [
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200
+          },
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900,
+            "gecik": 0.11,
+            "db": -6
+          }
+        ],
+        [
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.08,
+            "db": -5
+          }
+        ]
+      ]
+    },
+    "kusgetir": {
+      "duzey": -19,
+      "enuzun": 0.55,
+      "cesit": [
+        [
+          {
+            "kayit": "paper_04",
+            "bas": 0.035,
+            "sure": 0.3,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.2,
+            "db": -3
+          }
+        ],
+        [
+          {
+            "kayit": "paper_03",
+            "bas": 0.035,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4600
+          },
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900,
+            "gecik": 0.2,
+            "db": -3
+          }
+        ]
+      ]
+    },
+    "kutu": {
+      "duzey": -17,
+      "enuzun": 0.8,
+      "cesit": [
+        [
+          {
+            "kayit": "wooded_box_open",
+            "bas": 0.03,
+            "sure": 0.31,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500
+          },
+          {
+            "kayit": "paper_01",
+            "bas": 0.01,
+            "sure": 0.25,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5000,
+            "gecik": 0.18,
+            "db": -5
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.39,
+            "db": -4
+          }
+        ],
+        [
+          {
+            "kayit": "wooded_box_open",
+            "bas": 0.03,
+            "sure": 0.31,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500
+          },
+          {
+            "kayit": "paper_04",
+            "bas": 0.035,
+            "sure": 0.3,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500,
+            "gecik": 0.2,
+            "db": -5
+          },
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.43,
+            "db": -4
+          }
+        ]
+      ]
+    },
+    "karistir": {
+      "duzey": -22,
+      "enuzun": 0.55,
+      "cesit": [
+        [
+          {
+            "kayit": "paper_02",
+            "bas": 0.015,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          },
+          {
+            "kayit": "paper_03",
+            "bas": 0.035,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4600,
+            "gecik": 0.16,
+            "db": -4
+          },
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.27,
+            "db": -8
+          }
+        ]
+      ]
+    },
+    "ozel": {
+      "duzey": -18,
+      "enuzun": 0.7,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_04",
+            "bas": 0.09,
+            "sure": 0.75,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4800
+          },
+          {
+            "kayit": "paper_04",
+            "bas": 0.035,
+            "sure": 0.3,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500,
+            "gecik": 0.18,
+            "db": -8
+          }
+        ],
+        [
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700
+          },
+          {
+            "kayit": "glass_04",
+            "bas": 0.09,
+            "sure": 0.75,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4800,
+            "gecik": 0.11,
+            "db": -4
+          }
+        ]
+      ]
+    },
+    "zincir": {
+      "duzey": -17,
+      "enuzun": 0.8,
+      "cesit": [
+        [
+          {
+            "kayit": "glass_01",
+            "bas": 0,
+            "sure": 0.24,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4900
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.07,
+            "db": -5
+          },
+          {
+            "kayit": "glass_03",
+            "bas": 0.02,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4700,
+            "gecik": 0.14,
+            "db": -5
+          },
+          {
+            "kayit": "glass_04",
+            "bas": 0.09,
+            "sure": 0.75,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4800,
+            "gecik": 0.23,
+            "db": -5
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 1.5,
+      "cesit": [
+        [
+          {
+            "kayit": "wooded_box_open",
+            "bas": 0.03,
+            "sure": 0.31,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500
+          },
+          {
+            "kayit": "paper_04",
+            "bas": 0.035,
+            "sure": 0.3,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500,
+            "gecik": 0.27,
+            "db": -6
+          },
+          {
+            "kayit": "glass_04",
+            "bas": 0.09,
+            "sure": 0.75,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4800,
+            "gecik": 0.55,
+            "db": -3
+          },
+          {
+            "kayit": "glass_02",
+            "bas": 0,
+            "sure": 0.26,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5200,
+            "gecik": 0.98,
+            "db": -7
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -14,
+      "enuzun": 0.9,
+      "cesit": [
+        [
+          {
+            "kayit": "paper_03",
+            "bas": 0.035,
+            "sure": 0.27,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4600
+          },
+          {
+            "kayit": "wooded_box_open",
+            "bas": 0.03,
+            "sure": 0.31,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 4500,
+            "gecik": 0.27,
+            "db": -5
+          },
+          {
+            "kayit": "paper_01",
+            "bas": 0.01,
+            "sure": 0.25,
+            "giris": 2,
+            "cikis": 35,
+            "kalinkes": 75,
+            "incekes": 5000,
+            "gecik": 0.52,
+            "db": -7
+          }
+        ]
+      ]
+    }
+  },
+  "kayitlar": {
+    "paper_01": {
+      "ad": "rubberduck, 100 CC0 SFX: paper_01 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg"
+    },
+    "paper_02": {
+      "ad": "rubberduck, 100 CC0 SFX: paper_02 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_02.ogg"
+    },
+    "paper_03": {
+      "ad": "rubberduck, 100 CC0 SFX: paper_03 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_03.ogg"
+    },
+    "paper_04": {
+      "ad": "rubberduck, 100 CC0 SFX: paper_04 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_04.ogg"
+    },
+    "glass_01": {
+      "ad": "rubberduck, 100 CC0 SFX: glass_01 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/glass_01.ogg"
+    },
+    "glass_02": {
+      "ad": "rubberduck, 100 CC0 SFX: glass_02 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/glass_02.ogg"
+    },
+    "glass_03": {
+      "ad": "rubberduck, 100 CC0 SFX: glass_03 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/glass_03.ogg"
+    },
+    "glass_04": {
+      "ad": "rubberduck, 100 CC0 SFX: glass_04 (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/glass_04.ogg"
+    },
+    "wooded_box_open": {
+      "ad": "rubberduck, 100 CC0 SFX: wooded_box_open (Android gerçek kayıt)",
+      "sayfa": "https://opengameart.org/content/100-cc0-sfx",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/lavender-cc0-sounds/100-CC0-SFX/wooded_box_open.ogg"
+    }
+  }
+}

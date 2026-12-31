@@ -1,0 +1,55 @@
+<!doctype html><html lang="tr" data-sound-profile="bilgi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2360">
+<title>Bilgi Yarışması Oyna – 285 Genel Kültür Sorusu | Kuzgun Oyun</title>
+<meta name="description" content="Ücretsiz bilgi yarışması: tarih, coğrafya, bilim, spor ve daha fazlasından 285 soru. Konunu seç, soruyu bil, merdiveni tırman. Her gün yeni merdiven.">
+<link rel="canonical" href="https://kuzgungames.com.tr/bilgi-yarismasi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Kuzgun Oyun">
+<meta property="og:url" content="https://kuzgungames.com.tr/bilgi-yarismasi/">
+<meta property="og:title" content="Bilgi Merdiveni | Kaçıncı basamağa çıkarsın?">
+<meta property="og:description" content="Konunu seç, bil ve tırman. 6 merdiven, 3 joker ve her gün herkese aynı kartlar.">
+<meta property="og:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/bilgi-yarismasi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bilgi Merdiveni oyununun kapak sahnesi ve oyunun adı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuzgungames.com.tr/kapaklar/v3/paylasim/bilgi-yarismasi.jpg">
+<meta name="twitter:title" content="Bilgi Merdiveni | Kaçıncı basamağa çıkarsın?">
+<meta name="twitter:description" content="Konunu seç, bil ve tırman. 6 merdiven, 3 joker ve her gün herkese aynı kartlar.">
+<link rel="icon" href="/favicon.ico?v=kuzgo" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/portal/brand/simge-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/portal/brand/simge-192.png"><link rel="apple-touch-icon" href="/portal/brand/simge-180.png">
+<link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="/portal/oyun/ortak.css?v=1"><link rel="stylesheet" href="/portal/oyun/kuzgo.css?v=1"><link rel="stylesheet" href="/bilgi-yarismasi/stil.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bilgi Merdiveni","url":"https://kuzgungames.com.tr/bilgi-yarismasi/","description":"Bilgi yarışması oyunu: konunu seç, soruyu bil, gerçekten bir basamak tırman. 285 soru, 6 merdiven, Kuzgo'nun cevizli soruları ve her gün yeni merdiven. İndirmeden oyna.","inLanguage":"tr","genre":"Bilgi","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Kuzgun Oyun","url":"https://kuzgungames.com.tr/"}}</script>
+<script>(q=>{const p=q.get('yayin')==='1'?'yayin':q.has('tur')?'tur':'';if(p)location.replace('/bilgi-yarismasi/'+p+'.html'+location.search+location.hash)})(new URLSearchParams(location.search))</script><link rel="stylesheet" href="/portal/game-touch.css?v=1">
+</head><body>
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header class="ust"><a class="yuvar" id="geri" href="/" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="durum" id="durum" hidden><div class="can-satir"><span class="canlar" id="canlar" role="img"></span><span class="basamak" id="basamak"></span></div><span class="puan-ust"><span id="puan">0</span> puan</span></div>
+<button class="yuvar" data-ses type="button" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="carpi" d="M16 10l4 4M20 10l-4 4"/></svg></button></header>
+
+<main id="menu" class="menu">
+ <h1>Bilgi Merdiveni</h1>
+ <div class="manzara" id="manzara" aria-hidden="true"></div>
+ <div class="panel">
+  <button class="dugme sari iri" id="basla" type="button"><b>Tırman</b><small></small></button>
+  <button class="dugme koyu iki" id="gunluk" type="button"><span>Günün merdiveni</span><small id="gunAlt"></small></button>
+  <div class="ikili"><button class="dugme koyu iki" id="yerAc" type="button"><span>Merdivenler</span><small id="yildizToplam"></small></button><button class="dugme koyu iki" id="konuAc" type="button"><span>Konularım</span><small id="konuAlt"></small></button></div>
+  <div class="alt-dugmeler"><button class="duz" id="fav" type="button" aria-pressed="false">Favorilere ekle</button><button class="duz" type="button" data-music-toggle aria-pressed="false">♫ Müzik kapalı</button></div>
+  <section class="hakkinda"><h2>Bilgi yarışması nasıl oynanır?</h2><p>Sorular tarih, coğrafya, bilim, doğa, sanat, spor, matematik ve günlük yaşamdan gelir.</p><p>Her basamakta iki konudan birini seçersin. Soruyu bilirsen bir basamak tırmanırsın, yanılırsan bir can gider ve son sahanlığa düşersin. Üç canın var, her üç basamakta bir güvenli sahanlık. Süre soru gelince başlar; bilgisayarda A, B, C, D tuşları da çalışır.</p><p>Kuzgo yanında uçar. Cevizini koyduğu konu daha zordur ama iki basamak kazandırır. Ona akıl da danışabilirsin: doğayı ve bilimi iyi bilir, matematikte sallar. Sahanlıkta sana iki hediye gösterir, birini alırsın.</p><p>Bakkalın rafından aya kadar altı merdiven, sekiz konuda 285 soru var. Günün merdiveninde kartlar o gün herkese aynıdır. İlerlemen ve konu rütbelerin bu tarayıcıda saklanır, üyelik gerekmez. Puanlar yalnız oyun içindir, para ya da ödül karşılığı yoktur.</p><p><a href="/bilgi-yarismasi/yayin.html">Yayıncı modu</a> · <a href="/">Bütün oyunlar</a> · <a href="/sehir-dedektifi/">Şehir Dedektifi</a> · <a href="/#gizlilik">Gizlilik</a></p><p class="ilgili">Bunları da dene: <a href="/sehir-dedektifi/">Haritada şehir bulma</a> · <a href="/plaka-oyunu/">Plaka oyunu</a> · <a href="/kelime-bulmaca/">Kelime bulmaca</a></p></section>
+ </div>
+</main>
+
+<main id="yerler" class="yerler" hidden><h1>Merdivenler</h1><div id="yerIc"></div></main>
+<main id="konular" class="konular" hidden><h1>Konularım</h1><div id="konuIc"></div></main>
+
+<main id="saha" class="saha" hidden>
+ <div class="ekler" id="ekler" aria-hidden="true"></div>
+ <p class="kz-soz" id="kzSoz" role="status" hidden></p>
+ <section class="panel-alt" id="panel" aria-live="polite"></section>
+</main>
+
+<main id="bitis" class="bitis" hidden></main>
+
+<div class="perde" id="perde" hidden><div class="pencere" role="dialog" aria-modal="true" aria-label="Oyun durdu"><h2>Mola</h2><button class="dugme sari iri" id="devam" type="button">Devam et</button><button class="dugme mavi" id="bastan" type="button">Baştan başla</button><button class="dugme" id="cik" type="button">Çık</button></div></div>
+<script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=6"></script><script src="/portal/oyun/kuzgo.js?v=2"></script><script src="/bilgi-yarismasi/sorular.js?v=1"></script><script src="/bilgi-yarismasi/motor.js?v=1"></script><script src="/bilgi-yarismasi/cizim.js?v=1"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-session-metrics.js?v=3"></script><script src="/bilgi-yarismasi/oyun.js?v=metrics1"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>

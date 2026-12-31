@@ -1,0 +1,527 @@
+{
+  "ad": "kazi",
+  "klasor": "kazi-var",
+  "baslik": "Kazı Var özgün gerçek kazı sesleri",
+  "surum": 1,
+  "olaylar": {
+    "sal": {
+      "duzey": -22,
+      "enuzun": 0.33,
+      "cesit": [
+        [
+          {
+            "kayit": "rope",
+            "bas": 0.245,
+            "sure": 0.26,
+            "incekes": 3800,
+            "giris": 2,
+            "cikis": 48
+          }
+        ],
+        [
+          {
+            "kayit": "rope",
+            "bas": 1.36,
+            "sure": 0.26,
+            "incekes": 3800,
+            "giris": 2,
+            "cikis": 48
+          }
+        ],
+        [
+          {
+            "kayit": "rope",
+            "bas": 2.43,
+            "sure": 0.26,
+            "incekes": 3800,
+            "giris": 2,
+            "cikis": 48
+          }
+        ]
+      ]
+    },
+    "toprak": {
+      "duzey": -22,
+      "enuzun": 0.27,
+      "cesit": [
+        [
+          {
+            "kayit": "dirt1",
+            "bas": 0.01,
+            "sure": 0.24,
+            "incekes": 4600,
+            "cikis": 65
+          }
+        ],
+        [
+          {
+            "kayit": "dirt2",
+            "bas": 0.01,
+            "sure": 0.23,
+            "incekes": 4600,
+            "cikis": 65
+          }
+        ],
+        [
+          {
+            "kayit": "dirt3",
+            "bas": 0.0,
+            "sure": 0.26,
+            "incekes": 4700,
+            "cikis": 65
+          }
+        ]
+      ]
+    },
+    "tut": {
+      "duzey": -19,
+      "enuzun": 0.32,
+      "cesit": [
+        [
+          {
+            "kayit": "stone1",
+            "bas": 0.43,
+            "sure": 0.2,
+            "incekes": 3400,
+            "perde": -1,
+            "cikis": 60
+          },
+          {
+            "kayit": "rope",
+            "bas": 3.58,
+            "sure": 0.23,
+            "db": -10,
+            "incekes": 2700
+          }
+        ],
+        [
+          {
+            "kayit": "stone2",
+            "bas": 0.91,
+            "sure": 0.2,
+            "incekes": 3700,
+            "perde": -1,
+            "cikis": 60
+          },
+          {
+            "kayit": "rope",
+            "bas": 4.59,
+            "sure": 0.22,
+            "db": -8,
+            "incekes": 2800
+          }
+        ],
+        [
+          {
+            "kayit": "stone1",
+            "bas": 0.635,
+            "sure": 0.23,
+            "incekes": 4200,
+            "perde": 1,
+            "cikis": 55
+          }
+        ]
+      ]
+    },
+    "silk": {
+      "duzey": -21,
+      "enuzun": 0.35,
+      "cesit": [
+        [
+          {
+            "kayit": "rope",
+            "bas": 1.36,
+            "sure": 0.3,
+            "incekes": 4100
+          },
+          {
+            "kayit": "dirt1",
+            "bas": 0.01,
+            "sure": 0.17,
+            "db": -10,
+            "incekes": 2800,
+            "gecik": 0.05
+          }
+        ],
+        [
+          {
+            "kayit": "rope",
+            "bas": 3.575,
+            "sure": 0.3,
+            "incekes": 4100
+          },
+          {
+            "kayit": "dirt2",
+            "bas": 0.01,
+            "sure": 0.17,
+            "db": -10,
+            "incekes": 2800,
+            "gecik": 0.07
+          }
+        ]
+      ]
+    },
+    "tas": {
+      "duzey": -20,
+      "enuzun": 0.34,
+      "cesit": [
+        [
+          {
+            "kayit": "stone1",
+            "bas": 0.63,
+            "sure": 0.3,
+            "incekes": 4100,
+            "cikis": 60
+          }
+        ],
+        [
+          {
+            "kayit": "stone2",
+            "bas": 1.515,
+            "sure": 0.29,
+            "incekes": 4100,
+            "cikis": 60
+          }
+        ],
+        [
+          {
+            "kayit": "stone2",
+            "bas": 1.94,
+            "sure": 0.25,
+            "incekes": 3900,
+            "cikis": 55
+          }
+        ]
+      ]
+    },
+    "catlak": {
+      "duzey": -17,
+      "enuzun": 0.72,
+      "cesit": [
+        [
+          {
+            "kayit": "crack",
+            "bas": 0,
+            "sure": 0.64,
+            "incekes": 4800,
+            "cikis": 100
+          },
+          {
+            "kayit": "dirt3",
+            "bas": 0.25,
+            "sure": 0.25,
+            "db": -11,
+            "gecik": 0.12,
+            "incekes": 3000
+          }
+        ]
+      ]
+    },
+    "kir": {
+      "duzey": -16,
+      "enuzun": 0.8,
+      "cesit": [
+        [
+          {
+            "kayit": "pot1",
+            "bas": 0.76,
+            "sure": 0.6,
+            "incekes": 6200,
+            "cikis": 110
+          }
+        ],
+        [
+          {
+            "kayit": "pot2",
+            "bas": 0.5,
+            "sure": 0.62,
+            "incekes": 6500,
+            "cikis": 90
+          }
+        ],
+        [
+          {
+            "kayit": "pot2",
+            "bas": 2.885,
+            "sure": 0.75,
+            "incekes": 6500,
+            "cikis": 120
+          }
+        ]
+      ]
+    },
+    "su": {
+      "duzey": -22,
+      "enuzun": 2.7,
+      "cesit": [
+        [
+          {
+            "kayit": "water",
+            "bas": 0.03,
+            "sure": 2.6,
+            "kalinkes": 90,
+            "incekes": 5300,
+            "cikis": 190
+          }
+        ]
+      ]
+    },
+    "sikke": {
+      "duzey": -19,
+      "enuzun": 0.28,
+      "cesit": [
+        [
+          {
+            "kayit": "coin",
+            "bas": 0,
+            "sure": 0.25,
+            "incekes": 6800,
+            "cikis": 50
+          }
+        ],
+        [
+          {
+            "kayit": "coin",
+            "bas": 0,
+            "sure": 0.24,
+            "perde": -1,
+            "incekes": 6500,
+            "cikis": 55
+          }
+        ]
+      ]
+    },
+    "esya": {
+      "duzey": -22,
+      "enuzun": 0.29,
+      "cesit": [
+        [
+          {
+            "kayit": "stone2",
+            "bas": 0.91,
+            "sure": 0.18,
+            "incekes": 2300,
+            "perde": 2,
+            "cikis": 55
+          }
+        ],
+        [
+          {
+            "kayit": "stone1",
+            "bas": 0.635,
+            "sure": 0.23,
+            "incekes": 2400,
+            "perde": 2,
+            "cikis": 64
+          }
+        ],
+        [
+          {
+            "kayit": "dirt2",
+            "bas": 0.01,
+            "sure": 0.25,
+            "incekes": 3300,
+            "cikis": 70
+          }
+        ]
+      ]
+    },
+    "hedef": {
+      "duzey": -17,
+      "enuzun": 0.76,
+      "cesit": [
+        [
+          {
+            "kayit": "clap3",
+            "bas": 0.245,
+            "sure": 0.72,
+            "incekes": 5700,
+            "giris": 8,
+            "cikis": 120
+          }
+        ]
+      ]
+    },
+    "yika": {
+      "duzey": -23,
+      "enuzun": 0.44,
+      "cesit": [
+        [
+          {
+            "kayit": "wash",
+            "bas": 0.335,
+            "sure": 0.35,
+            "incekes": 4200,
+            "giris": 2,
+            "cikis": 85
+          }
+        ],
+        [
+          {
+            "kayit": "wash",
+            "bas": 2.7,
+            "sure": 0.36,
+            "incekes": 4400,
+            "giris": 2,
+            "cikis": 95
+          }
+        ]
+      ]
+    },
+    "durak": {
+      "duzey": -19,
+      "enuzun": 0.55,
+      "cesit": [
+        [
+          {
+            "kayit": "stone2",
+            "bas": 1.515,
+            "sure": 0.25,
+            "incekes": 2300,
+            "perde": -2,
+            "cikis": 75
+          },
+          {
+            "kayit": "rope",
+            "bas": 0.245,
+            "sure": 0.26,
+            "db": -7,
+            "gecik": 0.12,
+            "incekes": 2700
+          }
+        ]
+      ]
+    },
+    "kazan": {
+      "duzey": -14,
+      "enuzun": 2.4,
+      "cesit": [
+        [
+          {
+            "kayit": "clap3",
+            "bas": 0.245,
+            "sure": 2.25,
+            "incekes": 6700,
+            "giris": 15,
+            "cikis": 220
+          }
+        ]
+      ]
+    },
+    "kaybet": {
+      "duzey": -20,
+      "enuzun": 0.49,
+      "cesit": [
+        [
+          {
+            "kayit": "stone1",
+            "bas": 0.635,
+            "sure": 0.4,
+            "incekes": 2200,
+            "perde": -3,
+            "cikis": 130
+          }
+        ]
+      ]
+    }
+  },
+  "donguler": {
+    "cikrik": {
+      "duzey": -31,
+      "sure": 3.1,
+      "kayit": {
+        "kayit": "pulley",
+        "bas": 2.0,
+        "sure": 3.65,
+        "kalinkes": 65,
+        "incekes": 3400
+      }
+    }
+  },
+  "kayitlar": {
+    "clap3": {
+      "ad": "peridactyloptrix — Applause enthusiastic short 196091",
+      "sayfa": "https://freesound.org/people/peridactyloptrix/sounds/196091/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/196/196091_2737063-hq.mp3"
+    },
+    "coin": {
+      "ad": "Mediasaur — Freesound 788073",
+      "sayfa": "https://freesound.org/people/Mediasaur/sounds/788073/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/788/788073_10164671-hq.mp3"
+    },
+    "crack": {
+      "ad": "SoundCollectah — Freesound 109360",
+      "sayfa": "https://freesound.org/people/SoundCollectah/sounds/109360/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/109/109360_1868848-hq.mp3"
+    },
+    "dirt1": {
+      "ad": "Yoyodaman234 — Freesound 223154",
+      "sayfa": "https://freesound.org/people/Yoyodaman234/sounds/223154/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/223/223154_2792951-hq.mp3"
+    },
+    "dirt2": {
+      "ad": "Yoyodaman234 — Freesound 166510",
+      "sayfa": "https://freesound.org/people/Yoyodaman234/sounds/166510/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/166/166510_2792951-hq.mp3"
+    },
+    "dirt3": {
+      "ad": "KieranKeegan — Freesound 422743",
+      "sayfa": "https://freesound.org/people/KieranKeegan/sounds/422743/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/422/422743_6616210-hq.mp3"
+    },
+    "pot1": {
+      "ad": "anna_bliss — Freesound 810043",
+      "sayfa": "https://freesound.org/people/anna_bliss/sounds/810043/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/810/810043_17435303-hq.mp3"
+    },
+    "pot2": {
+      "ad": "Kinoton — Freesound 399080",
+      "sayfa": "https://freesound.org/people/Kinoton/sounds/399080/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/399/399080_2247456-hq.mp3"
+    },
+    "pulley": {
+      "ad": "mikewest — Freesound 394222",
+      "sayfa": "https://freesound.org/people/mikewest/sounds/394222/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/394/394222_109726-hq.mp3"
+    },
+    "rope": {
+      "ad": "Vrymaa — Freesound 802696",
+      "sayfa": "https://freesound.org/people/Vrymaa/sounds/802696/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/802/802696_13973196-hq.mp3"
+    },
+    "stone1": {
+      "ad": "aerror — Freesound 350750",
+      "sayfa": "https://freesound.org/people/aerror/sounds/350750/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/350/350750_2472895-hq.mp3"
+    },
+    "stone2": {
+      "ad": "aerror — Freesound 350749",
+      "sayfa": "https://freesound.org/people/aerror/sounds/350749/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/350/350749_2472895-hq.mp3"
+    },
+    "wash": {
+      "ad": "Breviceps — Freesound 508178",
+      "sayfa": "https://freesound.org/people/Breviceps/sounds/508178/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/508/508178_9159316-hq.mp3"
+    },
+    "water": {
+      "ad": "elliott.klein — Freesound 162759",
+      "sayfa": "https://freesound.org/people/elliott.klein/sounds/162759/",
+      "lisans": "CC0",
+      "indir": "https://cdn.freesound.org/previews/162/162759_2816253-hq.mp3"
+    }
+  }
+}

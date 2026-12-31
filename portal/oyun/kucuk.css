@@ -1,0 +1,29 @@
+/* Kucuk mahalle oyunlari (Ciftini Bul, Isiklari Sondur): tek ekran, baslik ustte, tahta dukkanin ya da binanin icinde. */
+body{--panel:#ffffffeb;--panelYazi:#231c3d;--soluk:#5a5474;overflow-x:hidden}
+.oyun{position:relative;display:grid;grid-template:"bas" auto "tahta" auto "alt" 1fr/minmax(0,1fr);width:min(430px,100%);min-height:100vh;min-height:100svh;margin:auto;padding:0 16px calc(22px + env(safe-area-inset-bottom));z-index:1}
+.kose{position:absolute;top:calc(10px + env(safe-area-inset-top));z-index:3}.kose.sol{left:14px}.kose.sag{right:14px}.yuvar{background:#1c1740;color:#fff}
+.bas{grid-area:bas;text-align:center;padding:calc(13px + env(safe-area-inset-top)) 50px 0}.bas h1{font-size:clamp(25px,7.4vw,32px)}.bas h1 small{display:block;font:600 14px/1.3 Rubik,sans-serif;margin-top:3px}
+.bas p{display:none}
+.tahta{grid-area:tahta;width:min(100%,calc(100svh - 352px));min-width:min(290px,100%);margin:0 auto}
+.kuzgoYer{height:104px;display:flex;justify-content:flex-end;align-items:flex-end;padding:0 10px;position:relative;z-index:2;margin-bottom:-7px}.kuzgoYer .kz-balon{font-size:15px;padding:8px 12px}
+.ucanKuzgo{position:absolute;left:0;top:0;z-index:5;pointer-events:none}.kz-uzak .kz-kus{visibility:hidden}.kz-uzak .kz-balon::before{display:none}
+.game-board{display:grid}.game-board button{border:0;padding:0;aspect-ratio:1;position:relative;background:none}.game-board button:disabled{cursor:default}
+.alt{grid-area:alt;display:grid;align-content:start;gap:14px;padding-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel);color:var(--panelYazi);border-radius:16px;padding:7px 8px 8px;text-align:center;font:600 13px/1.25 Rubik,sans-serif}.stat b{display:block;font:400 23px/1.1 'Paytone One',Rubik,sans-serif}
+.tuslar{display:grid;grid-template-columns:1fr auto;gap:10px}.tuslar .yuvar{width:52px;height:52px;border-radius:16px}.tuslar [aria-pressed=true] svg{fill:currentColor}
+.bitti .dugme{width:100%}.bitti{text-align:center;justify-items:center;overflow:visible}.bitti img{height:128px;width:auto;margin-top:-92px}.bitti h2{font-size:29px}.bitti p{font-size:17px}.bitti p b{font-weight:700}.bitti .rekor{background:#ffd23f;border-radius:99px;padding:5px 15px;font-weight:700}.bitti .duz{color:inherit;padding:10px;font-weight:600}
+.perde{animation:belir .2s}.perde .pencere{animation:zipla .34s cubic-bezier(.3,1.5,.6,1)}@keyframes belir{from{opacity:0}}@keyframes zipla{from{transform:translateY(26px) scale(.94)}}
+.hakkinda{position:relative;z-index:1;background:var(--panel);color:var(--panelYazi);padding:26px 0 calc(26px + env(safe-area-inset-bottom))}.hakkinda>div{width:min(720px,100%);margin:auto;padding:0 20px;display:grid;gap:9px}.hakkinda h2{font-size:25px}.hakkinda h3{font-size:17px;margin:8px 0 0}.hakkinda a{color:inherit;text-underline-offset:3px;display:inline-block;padding:5px 0}.hakkinda .alt-dugmeler{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;border-top:1px solid #0002;padding-top:12px;margin-top:8px;font-size:15px}.hakkinda button{border:0;background:none;padding:10px 0;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.hakkinda footer{font-size:14px;color:var(--soluk)}
+.arka{position:absolute;left:50%;bottom:20px;width:3900px;display:flex;translate:-50% 0;z-index:-1;pointer-events:none}.arka svg{display:block;width:1300px;height:360px;flex:none;overflow:visible}
+.zemin{position:absolute;left:-100vw;right:-100vw;top:calc(100% - 22px);height:1200px;z-index:-1}
+@media(max-height:640px) and (max-width:899px){.kuzgoYer{height:78px}.tahta{width:min(100%,calc(100svh - 326px))}}
+@media(min-width:900px){
+ .oyun{width:min(1040px,100% - 48px);grid-template:"bas tahta" minmax(0,1fr) "alt tahta" minmax(0,1.25fr)/minmax(300px,380px) minmax(0,1fr);column-gap:64px;padding-bottom:0}
+ .kose.sol{left:0}.kose.sag{right:0;top:22px}.kose.sol{top:22px}
+ .bas{text-align:left;padding:0;align-self:end}.bas h1{font-size:54px}.bas h1 small{font-size:20px;margin-top:8px}.bas p{display:block;font-size:17px;margin-top:14px}
+ .tahta{align-self:end;width:min(100%,calc(100svh - 236px),590px);margin-bottom:44px}.alt{padding-top:26px}.stat{padding:12px}.stat b{font-size:30px}
+ .kuzgoYer{height:128px;padding:0 22px}.kuzgoYer .kz-balon{font-size:17px}
+}
+/* Telefon yan cevrilince: tahta sagda, geri kalani solda */
+@media(orientation:landscape) and (max-height:520px) and (max-width:1000px){.oyun{width:min(760px,100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));grid-template:"bas tahta" minmax(0,1fr) "alt tahta" minmax(0,1.3fr)/minmax(230px,320px) minmax(0,1fr);column-gap:32px;padding:0}.bas{padding:0;text-align:left;align-self:end}.bas h1{font-size:30px}.bas p{display:none}.alt{padding:12px 0}.kose{top:8px}.kose.sol{left:0}.kose.sag{right:auto;left:56px}.arka{display:none}.kuzgoYer{height:22px}.kuzgoYer>*{display:none}.tahta{align-self:center;min-width:0;margin:0 auto;width:calc(100svh - 84px)}}

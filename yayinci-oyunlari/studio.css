@@ -1,0 +1,55 @@
+/* Sahne ve kumanda: ayrı, okunaklı pencere yakalama düzeni. */
+.live-studio{min-height:100vh;background:radial-gradient(ellipse at 80% 0,#163958 0,transparent 55%),var(--bg)}
+.live-studio .studio-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(3vw,calc((100vw - 1440px)/2));border-bottom:1px solid var(--edge);background:#0a1422}
+.live-studio .studio-bar .marka{font-size:22px;flex:none}
+.live-studio .bar-actions,.live-studio .stage-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.live-studio button,.live-studio select,.live-studio input{min-height:44px;border:1px solid #63748d;background:#1c2b42;color:#f7f9ff;border-radius:10px;padding:10px 14px;font:600 15px Rubik,system-ui,sans-serif;touch-action:manipulation}
+.live-studio button:hover:not(:disabled){border-color:#ffcd51}.live-studio button:disabled{opacity:.55;cursor:not-allowed}
+.live-studio :focus-visible{outline:3px solid #ffcd51;outline-offset:3px}
+.live-studio .primary{background:#ffcd51;color:#080f1c;border-color:#ffcd51;font-weight:700}
+.live-studio .back{color:#d4e0f1;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.live-studio .studio-shell{max-width:1500px;width:94%;margin:22px auto}
+.live-studio .setup{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden;min-height:min(580px,75vh);border:1px solid var(--edge);border-radius:22px;background:#122137}
+.live-studio .setup-copy{padding:clamp(20px,4vw,58px);align-self:center}
+.live-studio .setup h1{font-size:clamp(30px,4.6vw,60px);line-height:1.05}
+.live-studio .setup p{color:#c8d5e9}.live-studio .setup form{display:grid;gap:12px;margin-top:25px}
+.live-studio .setup label{display:grid;gap:6px;font-weight:600}
+.live-studio .setup img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.live-studio .muted{font-size:13px}
+.live-studio .stage-label{font-weight:600;color:#ffcd51;text-transform:none;margin:0 0 6px;font-size:13px}
+.live-studio .stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.live-studio .stage-head h1{font-size:clamp(24px,3vw,38px)}
+.live-studio .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.live-studio .stats>div{min-width:100px;flex:1;background:#162840;padding:9px 14px;border-radius:10px;border:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-studio .stats small{color:#b7c7dc;font-size:13px}.live-studio .stats strong{font-size:18px;line-height:1.15;color:#ffcd51;text-align:right}
+.live-studio .stage-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:14px;align-items:stretch}
+.live-studio .scene,.live-studio .control{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:18px;background:#111f33}
+.live-studio .scene{min-height:330px;display:grid;align-items:center;background:#101a2c}
+.live-studio .scene img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.live-studio .scene canvas{width:100%;height:auto;position:relative;z-index:1;display:block}
+.live-studio .scene-status{position:absolute;z-index:2;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:7px 12px;border-radius:9px;background:#071224ee;color:white;font-size:13px}
+.live-studio .timer{position:absolute;top:10px;right:10px;z-index:3;background:#091527ed;padding:6px 10px;border-radius:10px;display:flex;gap:8px;align-items:center;color:#ffcd51;font-weight:700}
+.live-studio progress{width:90px;accent-color:#ffcd51}
+.live-studio .control{padding:clamp(12px,2vw,25px);overflow:visible;display:flex;flex-direction:column;gap:10px}
+.live-studio .control h2{font-size:clamp(22px,2.7vw,34px);line-height:1.18;overflow-wrap:anywhere}
+.live-studio .control p{margin:0;color:#d0dcee}
+.live-studio .choices,.live-studio .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.live-studio .choices button{display:flex;align-items:center;gap:8px;text-align:left;min-height:52px}
+.live-studio .choices button[aria-pressed=true]{border-color:#ffcd51;background:#394231;box-shadow:inset 0 0 0 2px #ffcd51;color:#fff}
+.live-studio .choices button small{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:5px;background:#0a1424;color:#ffcd51}
+.live-studio .choices.boxes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.live-studio .choices.boxes button{justify-content:center;flex-direction:column;min-height:48px;padding:6px;background:linear-gradient(#315b83,#1a3657);border:2px solid #6a9cb9;font-size:14px;overflow-wrap:anywhere}
+.live-studio .choices.boxes button[aria-pressed=true]{background:#6c5127;border-color:#ffcd51}
+.live-studio .choices input,.live-studio .choices select{grid-column:1/-1;width:100%}
+.live-studio .evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.live-studio .evidence p{background:#1b2f47;border-radius:9px;padding:9px;font-size:13px}
+.live-studio .history{display:grid;gap:4px}.live-studio .history p{font-size:13px;color:#bdcce2}
+.live-studio .key-help{color:#a5b6ce;font-size:13px}
+.live-studio #result-tools{display:grid;gap:10px}
+.live-studio #stage[data-paused=true] .scene:after{position:absolute;inset:0;content:"Yayın duraklatıldı";display:grid;place-items:center;color:white;font-size:clamp(20px,3vw,38px);font-weight:700;background:#08101de0;z-index:4}
+@media(max-width:840px){.live-studio .stage-grid{grid-template-columns:1fr}.live-studio .scene{min-height:220px;max-height:350px}.live-studio .scene canvas{max-height:350px;object-fit:contain}.live-studio .setup{grid-template-columns:1fr}.live-studio .setup img{max-height:220px;min-height:0}.live-studio .studio-bar{flex-wrap:wrap}.live-studio .stats>div{min-width:130px}.live-studio .stage-head{flex-wrap:wrap}}
+@media(max-width:460px){.live-studio .studio-bar{padding:8px 10px}.live-studio .studio-bar .marka{font-size:19px}.live-studio .bar-actions{width:100%;justify-content:space-between;gap:4px}.live-studio .bar-actions button{font-size:12px;padding:6px 8px}.live-studio .studio-shell{margin:12px auto}.live-studio .choices.boxes{grid-template-columns:repeat(4,minmax(0,1fr))}.live-studio .stage-toolbar button{min-height:44px;font-size:12px}.live-studio .stats strong{font-size:15px}.live-studio .stats>div{padding:8px;min-width:115px}}
+@media(prefers-reduced-motion:reduce){.live-studio *{scroll-behavior:auto}}
+.live-studio .history a{color:#ffcd51;text-decoration:underline;font-size:13px;min-height:28px;display:inline-flex;align-items:center}
+
+@media(min-width:841px) and (max-height:820px){.live-studio .studio-shell{margin:10px auto}.live-studio .studio-bar{padding-block:8px}.live-studio .stage-head{margin-bottom:7px}.live-studio .stats{margin-bottom:8px}.live-studio .stats>div{padding:7px 10px}.live-studio .control{max-height:calc(100vh - 190px);overflow:auto;padding:14px;gap:7px}.live-studio .scene{min-height:270px;max-height:calc(100vh - 190px)}.live-studio .choices.boxes button{min-height:44px}.live-studio .history{max-height:100px;overflow:auto}}
