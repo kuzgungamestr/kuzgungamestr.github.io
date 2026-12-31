@@ -300,6 +300,16 @@
       "guncel": "2026-12-30T23:26:36Z",
       "not": "Hazır söz, tepki, çay; arkadaş odasında yazışma ve mikrofon, iki taraf açınca. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
       "sonraki": "Fiziksel iPhone denemesi. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
+    },
+    {
+      "id": "kg-site-yenileme",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Bütün sitenin tasarımı yenileniyor",
+      "durum": "bitti",
+      "guncel": "2026-12-31T00:41:24Z",
+      "not": "Ana sayfa (TR ve EN), online girişi, bekleme odası ve yayıncı sayfası yenilendi. Kurallar DEVIR.md en üstte.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
     }
   ]
 }
