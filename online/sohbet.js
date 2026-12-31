@@ -125,7 +125,7 @@ const yalniz=()=>!!oda&&oda.players.length<2,actim=()=>!!anahtar&&istiyor===anah
 function kartYaz(){
  if(!ACIK.ses)return;
  const goruyor=!!oda&&(oda.phase==='wait'||oda.phase==='done')&&!document.getElementById('room').hidden;
- if(!goruyor){if(kart)kart.hidden=true;return}
+ if(!goruyor){if(kart&&!kart.hidden){kart.hidden=true;sesKutuYaz()}return}
  if(!kart){kart=el('div');kart.id='ks-kart';document.getElementById('game').after(kart)}
  kart.hidden=false;
  let yazi='',d='',is=()=>ac('ses');
@@ -526,7 +526,7 @@ function sesYazi(){
  return karsiMik?k+' konuşuyor, seninki kapalı':''
 }
 function sesKutuYaz(){
- if(!kok)return;const yazi=oda&&pc?sesYazi():'';
+ if(!kok)return;const yazi=oda&&pc&&(tikali||!kart||kart.hidden)?sesYazi():'';
  if(!yazi){sesKutu?.remove();sesKutu=null;return}
  if(!sesKutu){sesKutu=dugme('',()=>cal());sesKutu.id='ks-ses';const d=el('span','ks-dalga');d.append(el('i'),el('i'),el('i'),el('i'));sesKutu.append(d,el('span'));kok.append(sesKutu)}
  sesKutu.firstChild.hidden=!karsiMik;sesKutu.classList.toggle('ks-dokun',tikali);

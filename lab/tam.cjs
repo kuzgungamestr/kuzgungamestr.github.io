@@ -10,9 +10,10 @@ async function cakisma(p){const c=await p.locator('#ks-cubuk').boundingBox();con
  const l=await f.evaluate(()=>[...document.querySelectorAll('button,a')].map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width&&s.visibility!=='hidden'&&s.opacity!=='0'&&e.checkVisibility?.()!==false?[(e.id||e.textContent).trim().slice(0,14),r.x,r.y,r.right,r.bottom]:0}).filter(Boolean));
  return l.filter(([,x,y,x2,y2])=>x<c.x+c.width&&x2>c.x&&y<c.y+c.height&&y2>c.y).map(x=>x[0])}
 // Playwright WebKit'te gercek mikrofon yok: yerine ses ureten bir akis verilir, geri kalan her sey WebKit'in kendisi
-const sahteMik=p=>p.addInitScript(()=>{const C=window.AudioContext||window.webkitAudioContext;const f=async()=>{const c=new C();await c.resume().catch(()=>{});const o=c.createOscillator(),g=c.createGain(),d=c.createMediaStreamDestination();g.gain.value=.3;o.connect(g);g.connect(d);o.start();return d.stream};
+const sahteMik=p=>p.addInitScript(()=>{const C=window.AudioContext||window.webkitAudioContext;let c,o;const ac=()=>{if(!c){c=new C();o=c.createOscillator();const g=c.createGain();g.gain.value=.3;o.connect(g);o.start();c.g=g}c.resume().catch(()=>{})};
+ for(const e of ['pointerdown','click','touchend'])document.addEventListener(e,ac,true);const f=async()=>{if(!c)ac();const d=c.createMediaStreamDestination();c.g.connect(d);return d.stream};
  if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{},configurable:true});Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:f,configurable:true})});
-const dinle=p=>p.addInitScript(()=>addEventListener('ks-telsiz',e=>window.__tel=e.detail.n));
+const dinle=p=>p.addInitScript(()=>{const R=window.RTCPeerConnection;if(R)window.RTCPeerConnection=class extends R{constructor(...a){super(...a);window.__pc=this}}})&&p.addInitScript(()=>addEventListener('ks-telsiz',e=>window.__tel=e.detail.n));
 async function sayfa(tar,ad,B,w){const p=await ac(tar,ad,B);if(w)await sahteMik(p);else await p.context().grantPermissions(['microphone'],{origin:O});await dinle(p);return p}
 const kur=async(a,g)=>{await a.goto(O+'/online/?oyun='+g);await adi(a,'Deneme A');await a.click('#create');await a.waitForSelector('.code',{timeout:25000});return (await a.textContent('.code')).trim()};
 const gir=async(b,kod,n)=>{await b.goto(O+'/online/#'+kod);await adi(b,'Deneme '+n);await b.click('#join button')};
@@ -39,7 +40,7 @@ const karma=(g,B={},ek='')=>adim(g+' webkit'+ek,async()=>{const N=g==='okey'?4:2
  await hazir(d);await a.waitForTimeout(g==='mac'||g==='fener'?4500:2500);await a.kare('q1-'+g+ek);const u=await ustte(a,'#ks-mik');ok(n+' oyunda dugme '+u,u===true);const cak=await cakisma(a);ok(n+' cakisma '+cak,!cak.length);
  if(h==='telsiz'){for(const x of [a,b])if(!(await x.evaluate(()=>KsDurum().mik))){await x.click('#ks-mik');await x.waitForTimeout(900)}
   await bas(a,1800);ok(n+' iPhone tarafindan ses gitti',await bekle(b,()=>window.__tel>9000));await b.waitForTimeout(2200);await bas(b,1800);ok(n+' iPhone tarafi duydu',await bekle(a,()=>window.__tel>9000));if(!(await a.evaluate(()=>window.__tel)))console.log(await dur(a),await dur(b))}
- else ok(n+' iki taraf duyuyor',await canliMi(a)&&await canliMi(b));
+ else{const c=await canliMi(a)&&await canliMi(b);ok(n+' iki taraf duyuyor',c);if(!c)for(const x of [a,b])console.log(await dur(x),await x.evaluate(async()=>{const l=[];const s=window.__pc&&await window.__pc.getStats();s?.forEach(r=>{if(/rtp|media-source/.test(r.type))l.push([r.type,r.kind,r.packetsReceived,r.packetsSent,r.audioLevel])});return JSON.stringify(l)}))}
  for(const x of d)await x.context().close()});
 const TUR=process.env.TUR||'123';
 if(TUR.includes('1')){
