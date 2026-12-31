@@ -666,6 +666,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Sesler sitedeki gerçek kayıtlardan kesildi: çay bardağı Plaka paketinden, telsiz sesleri Nöbet paketinden. `portal/oyun/ses/sohbet-v1.mp3`.
 - Düzeltme: Fener online odası "Oda yüklenemedi" diyordu, çünkü `online/stage.html` Fener sayfasının parmak izini bekliyor ve sayfa ölçüm satırıyla değişmişti. Yeni iz eklendi.
 - Denendi: gerçek sunucuyla iki ayrı Chromium ve WebKit penceresi, telefon dikey ve yatay ekran. Fiziksel iPhone'da denenmedi.
+- 1 Ocak 2027: Mahalle Maçı ve Mangala'nın kendi menüsündeki online düğmesi artık mikrofonlu odaya (`/online/?oyun=`) gider. Tayfa, Teke tek ve eski Mangala masası durur, onlarda mikrofon yoktur (sunucu tarafında `ko_live` odası değiller). Mikrofon oda kurulunca görünür, arkadaş girince iki tarafa tek soru çıkar. Doğrudan hat 10 saniyede kurulmazsa bas konuşa geçer. `ko_live_v2`: arkadaş odası artık 30 dakika açık kalır, kuran kişi WhatsApp'a geçse de kodla girilir (eskiden 10 saniyede kapanıyordu); rastgele eşleşme ve süren maç aynı. #44 kendi sunucu sürümünü getirirse bu kural orada da olmalı. 1 Ocak'ta iki gerçek iPhone'da, ayrı şehirlerde ses duyuldu.
 
 
 ## 31 Aralık 2026 · Kapaklar V3 (Claude)
