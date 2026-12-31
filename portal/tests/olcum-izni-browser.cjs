@@ -47,7 +47,7 @@ async function test(browser,page){
    await p.locator(LINE+' #yes').click({timeout:15000});assert(await p.locator(LINE).evaluate(e=>e.hidden),'closes');
   }else await p.evaluate(()=>{localStorage.setItem('hrafel.game.measurement.v2','yes');window.dispatchEvent(new StorageEvent('storage',{key:'hrafel.game.measurement.v2'}))});
   assert.equal(sent.length,0,'old round');
-  await p.evaluate(()=>window.__git('play'));await p.waitForTimeout(700);assert.equal(sent[0]?.event,'kuzgun_game_start');assert.equal(sent[0].properties.environment,'production');
+  await p.evaluate(()=>window.__git('play'));for(let i=0;i<20&&!sent.length;i++)await p.waitForTimeout(i?500:700);/* Közbekçi'nin 3D sahnesi ekran kartı olmayan makinede yavaş döner. */assert.equal(sent[0]?.event,'kuzgun_game_start');assert.equal(sent[0].properties.environment,'production');
   // İkinci ziyaret: soru yok, menüde küçük düğme var.
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
   // Yükleme ekranı olan oyunda (Mahalle Maçı) yavaş makinede ekran 2,5 saniyede kalkmıyor ve düğmeyi örtüyor: önce kalksın.
