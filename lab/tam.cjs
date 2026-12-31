@@ -47,6 +47,7 @@ if(TUR.includes('1')){
 await Promise.all([canli('mac',1),canli('fener',0),canli('kutu',1),canli('tavla',0)]);
 await Promise.all([canli('plaka',0),canli('satranc',1),canli('mangala',0),canli('mac',0,{en:844,boy:390},'-yatay')]);
 }
+if(TUR==='d')await Promise.all([karma('mac'),karma('tavla')]);
 if(TUR.includes('2')){
 await Promise.all([karma('mac'),karma('fener'),karma('kutu'),karma('okey')]);
 await Promise.all([karma('plaka'),karma('satranc'),karma('mangala'),karma('tavla')]);

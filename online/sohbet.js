@@ -484,7 +484,7 @@ async function mikrofonAl(kendi){
   iz.onmute=()=>{if(akis===a)balon('Telefon mikrofonu durdurdu. Kapatıp yeniden aç.','Kuzgo')};
   if(sesHal==='telsiz'){await telsizHazirla();if(!kendi)balon('Basılı tut, konuş, bırak.','Kuzgo')}else parcaTak()
  }catch(e){
-  akis?.getTracks().forEach(t=>t.stop());akis=null;oturumBirak();micIste=false;if(n!==nesil)return;
+  console.warn('MIKHATA',kendi,sesHal,e?.name,e?.message,e?.stack?.slice(0,300));  akis?.getTracks().forEach(t=>t.stop());akis=null;oturumBirak();micIste=false;if(n!==nesil)return;
   if(kendi)balon('Konuşmak için mikrofon düğmesine dokun.','Kuzgo');else sorun(e?.name)
  }finally{aliyor=false;mikYaz();sesKutuYaz();if(micIste&&!akis&&ikili('voice')&&(sesHal==='hazir'||sesHal==='telsiz')&&!document.hidden&&n===nesil)mikrofonAl(true)}
 }
