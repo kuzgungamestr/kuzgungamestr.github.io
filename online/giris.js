@@ -24,9 +24,9 @@ function yaz(){
  $('yollar').hidden=!o||davetli;$('digerleri').hidden=!o&&!davetli;
  $('kapiGeri').href=o?'/'+o.yol+'/':'/online/';
  if(o||davetli){
-  $('kapiResim').src=o?'/kapaklar/v3/'+o.yol+'.webp':'/portal/brand/paylasim-mahalle.jpg';
+  $('kapiResim').src=o?'/kapaklar/v3/'+o.yol+'.webp':'/portal/brand/kuzgo-gamer.webp';
   $('kapiAd').textContent=davetli?'Oda seni bekliyor':o.ad;
-  $('kapiAlt').textContent=davetli?'Kod yazılı. Adını seç, Koda katıl’a bas.':o.alt
+  $('kapiAlt').textContent=davetli?(o?o.ad+' odası.':'Kod yazılı.')+' Adını seç, Koda katıl’a bas.':o.alt
  }
  if(o){
   const a=$('yalniz');a.href='/'+o.yol+'/';a.firstElementChild.textContent=o.tek;a.lastElementChild.textContent=o.tekAlt;

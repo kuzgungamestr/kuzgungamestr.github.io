@@ -208,7 +208,7 @@ document.addEventListener('click',async e=>{
  if(box!=null&&room)action(room.data.phase,{n:+box});
  if(!op)return;
  if(op==='copy'){
-  const url=location.origin+'/online/#'+room.code;
+  const url=location.origin+'/online/?oyun='+room.game+'#'+room.code;
   if(navigator.share)try{await navigator.share({title:'Kuzgun Oyun',text:'Oda kodu '+room.code,url});return}catch(x){if(x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('Davet kopyalandı.')}catch{say(url)}
  }else if(op==='resume'){action('pause',{value:false});stage?.focus()}

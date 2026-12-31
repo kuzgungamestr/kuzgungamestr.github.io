@@ -306,8 +306,8 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Bütün sitenin tasarımı yenileniyor",
-      "durum": "test",
-      "guncel": "2026-12-31T00:28:52Z",
+      "durum": "bitti",
+      "guncel": "2026-12-31T00:41:24Z",
       "not": "Ana sayfa (TR ve EN), online girişi, bekleme odası ve yayıncı sayfası yenilendi. Kurallar DEVIR.md en üstte.",
       "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
     }
