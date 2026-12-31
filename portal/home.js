@@ -15,7 +15,7 @@ ara.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ara.bl
 // Klavye odagi sokakta gezerken yer gorunur kalsin.
 for(const y of document.querySelectorAll('.spot,.kuzgo,.oneri-dugme'))y.addEventListener('focus',()=>{const a=y.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.left<b.left||a.right>b.right)kaydir.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
 // Telefonda sokak kahvehanenin onunden acilir.
-if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*.28)-kaydir.clientWidth/2;
+if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*0.248)-kaydir.clientWidth/2;
 // Sokak sesleri: ses acikken yere basinca kisa ses calar, oyun hemen ardindan acilir. Ses kapaliyken baglantilar oldugu gibi calisir.
 const sesAcik=()=>document.querySelector('[data-sound-toggle]')?.getAttribute('aria-pressed')==='true',cal=ad=>window.KuzgunSound?.play(ad);
 let gidiyor=0;

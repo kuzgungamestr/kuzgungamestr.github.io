@@ -28,15 +28,15 @@ const games=[
 {id:'kazi',title:'Kazı Var',cat:'Beceri',type:'Yeni',tags:['İki kişilik','Günlük'],art:'<img src="/kapaklar/v3/kazi-var.webp" width="840" height="600" alt="">',desc:'Kancayı sal, taşı hafiflet, kırılgan eserleri koru. 5 çukur, 40 eser.',href:'/kazi-var/'},
 {id:'kedi',title:'Kedi Kuyruğu',cat:'Beceri',type:'Yeni',tags:['Günlük'],art:'<img src="/kapaklar/v3/kedi-kuyrugu.webp" width="840" height="600" alt="">',desc:'Balık pazarı sokaklarında kedileri topla, avluya taşı. Kuzgo balığını kapmasın!',href:'/kedi-kuyrugu/'},
 {id:'kelime',title:'Kelime Rotası',cat:'Kelime',type:'Günlük',art:'<img src="/kapaklar/v3/kelime-bulmaca.webp" width="840" height="600" alt="">',desc:'Altı günlük kelime, 24 aktarma hattı. Rayları döşe, Kuzgo’yu geç.',href:'/kelime-bulmaca/'},
-{id:'eslestir',archived:true,title:'Çiftini Bul',cat:'Hafıza',type:'Bulmaca',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-memory.svg"><img src="/portal/cover-memory.svg" alt=""></picture>',desc:'16 kart, 8 eş. En az hamleyle tamamla.'},
+{id:'eslestir',title:'Çiftini Bul',alias:'hafıza oyunu kart eşleştirme',cat:'Bulmaca',type:'Hafıza',art:'<img src="/kapaklar/v3/hafiza-oyunu.webp" width="840" height="600" alt="">',desc:'Eşleri bul, Kuzgo’yu izle: iki kartın yerini gözünün önünde değiştiriyor.',href:'/hafiza-oyunu/'},
 {id:'refleks',title:'Yıldırım Refleks',cat:'Beceri',type:'Günlük',tags:['İki kişilik'],art:'<img src="/kapaklar/v3/refleks-testi.webp" width="840" height="600" alt="">',desc:'Kuzgo’dan önce bas: 7 çeşit hızlı tur, refleks testi ve iki kişilik mod.'},
-{id:'isiklar',archived:true,title:'Işıkları Söndür',cat:'Bulmaca',type:'Mantık',art:'<picture><source media="(max-width:580px)" srcset="/portal/mobile-lights.svg"><img src="/portal/cover-lights.svg" alt=""></picture>',desc:'Komşu lambaları da etkileyen düğmelerle tüm ışıkları söndür.'},
+{id:'isiklar',title:'Işıkları Söndür',alias:'mantık bulmacası lamba pencere',cat:'Bulmaca',type:'Mantık',art:'<img src="/kapaklar/v3/isiklari-sondur.webp" width="840" height="600" alt="">',desc:'Komşu pencereler de değişiyor. Kuzgo konduğu ışığın düğmesine basmadan mahalleyi uyut.',href:'/isiklari-sondur/'},
 {id:'serit',title:'Şerit Kaçışı',cat:'Yarış',type:'Günlük',art:'<img src="/kapaklar/v3/serit-kacisi.webp" width="840" height="600" alt="">',desc:'Kıl payı geç, ceviz kır, turboyla yolu aç. Kuzgo tavanda.',href:'/serit-kacisi/'}
 ];
 if($('heroArt'))$('heroArt').innerHTML='<img src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt="Plaka Kapışması"><span class="game-caption">81 İL · GÜNÜN YOLU</span>';
 // The English page ships crawlable cards. Reuse their translated copy and URLs.
 const english = document.documentElement.lang === 'en' && !!$('games');
-const labels = {'Tümü':'All','Favoriler':'Favourites','İki kişilik':'Two players','Masa':'Board','Platform':'Platform','Simülasyon':'Simulation','Kelime':'Word','Bilgi':'Trivia','Beceri':'Skill','Yarış':'Racing','Yarışma':'Game shows','Günlük':'Daily','Yeni':'New','Prototip':'Prototype','Futbol':'Football','Bulmaca':'Puzzle'};
+const labels = {'Tümü':'All','Favoriler':'Favourites','İki kişilik':'Two players','Masa':'Board','Platform':'Platform','Simülasyon':'Simulation','Kelime':'Word','Bilgi':'Trivia','Beceri':'Skill','Yarış':'Racing','Yarışma':'Game shows','Günlük':'Daily','Yeni':'New','Prototip':'Prototype','Futbol':'Football','Bulmaca':'Puzzle','Hafıza':'Memory','Mantık':'Logic'};
 const label = value => english ? labels[value] || value : value;
 if (english) {
   for (const card of document.querySelectorAll('#games [data-game-id]')) {

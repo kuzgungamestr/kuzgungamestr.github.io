@@ -322,6 +322,16 @@
       "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
     },
     {
+      "id": "kg-iki-oyun-geri",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Çiftini Bul ve Işıkları Söndür ana sayfaya döndü, Kuzgo iki oyunda da işe karışıyor",
+      "durum": "bitti",
+      "guncel": "2026-12-31T15:53:05Z",
+      "not": "Katalog 23 oyun, sokak 3250 birim genişlikte. Kuzgo'nun uçuşu portal/oyun/kucuk.js içinde (Kucuk.uc). Eski rekorlar aynı.",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da."
+    },
+    {
       "id": "kg-eski-uc-sayfa",
       "oyun": "portal",
       "ajan": "Claude",
@@ -329,7 +339,7 @@
       "durum": "bitti",
       "guncel": "2026-12-31T15:07:33Z",
       "not": "Yalnız görünüş, kurallar ve kayıt anahtarları aynı. Ortak dosyalar: portal/oyun/kucuk.css ve kucuk.js. Okey: eski-bahce.css.",
-      "sonraki": "Gerçek iPhone denemesi Batuhan'da. İki küçük oyun hâlâ ana sayfa dışında ve noindex."
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. İki küçük oyun ana sayfaya geri kondu, satırı: kg-iki-oyun-geri."
     }
   ]
 }

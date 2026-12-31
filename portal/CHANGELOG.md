@@ -1,5 +1,10 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Çiftini Bul ve Işıkları Söndür ana sayfaya döndü (31 Aralık 2026)
+- Çiftini Bul'da Kuzgo ikinci ve beşinci çiftten sonra iki kapalı kartı gösterip yerlerini değiştiriyor.
+- Işıkları Söndür'de Kuzgo yanan bir pencereye konuyor, ışık iki hamlede sönmezse düğmesine kendisi basıyor. Hamle sayılmıyor, eski rekorlar duruyor.
+- Sokağa bir tezgâh ve bir apartman eklendi, katalog 23 oyun oldu, iki yeni kapak çizildi. İki sayfa yeniden aramaya açık.
+
 ## Son üç eski sayfa mahalleye taşındı (31 Aralık 2026)
 - Çiftini Bul çarşıda bir tezgâh, Işıkları Söndür gece vakti bir apartman oldu. Kurallar, adresler, eski rekorlar ve favoriler aynı.
 - Okey'in klasik masası ve Günün Istakası gece çay bahçesi görünümüne geçti. Oyun ve kayıtlar aynı.
