@@ -50,6 +50,8 @@ async function test(browser,page){
   await p.evaluate(()=>window.__git('play'));await p.waitForTimeout(700);assert.equal(sent[0]?.event,'kuzgun_game_start');assert.equal(sent[0].properties.environment,'production');
   // İkinci ziyaret: soru yok, menüde küçük düğme var.
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+  // Yükleme ekranı olan oyunda (Mahalle Maçı) yavaş makinede ekran 2,5 saniyede kalkmıyor ve düğmeyi örtüyor: önce kalksın.
+  await p.waitForFunction(()=>!document.querySelector('[data-kg-loading]'),null,{timeout:15000});
   assert.equal(await p.locator(ROW).count(),1,'row');
   const s=await p.locator(ROW).evaluate(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);return {seen:r.width>0,fixed:getComputedStyle(e).position==='fixed',hit:!r.width||y>innerHeight||y<0||!!e.closest('details:not([open])')||t===e,box:[r.left,r.top,r.width,r.height].map(Math.round).join(',')}});
   row.row=s.seen?s.box:'kapalı bölümde';row.hit=s.hit;assert(!s.fixed);assert(s.hit,'row covered');row.overflow=[before,await over()];assert(row.overflow[1]<=before,'overflow '+row.overflow);
