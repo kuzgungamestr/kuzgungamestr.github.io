@@ -15,7 +15,7 @@ jobs:
       - uses: actions/cache@v4
         with: {path: ~/.cache/ms-playwright, key: pw-1561}
       - run: npm install --prefix "$RUNNER_TEMP/t" --ignore-scripts --no-audit --no-fund playwright@1.56.1 && echo "NODE_PATH=$RUNNER_TEMP/t/node_modules" >> "$GITHUB_ENV" && "$RUNNER_TEMP/t/node_modules/.bin/playwright" install --with-deps chromium webkit
-      - run: (TUR=1 node lab/tam.cjs > l1 2>&1 & TUR=4 node lab/tam.cjs > l2 2>&1 & TUR=3 node lab/tam.cjs > l3 2>&1 & wait); cat l1 l2 l3 | tee lab-out.txt
+      - run: (TUR=1 node lab/tam.cjs > l1 2>&1 & TUR=4 node lab/tam.cjs > l2 2>&1 & TUR=0 node lab/tam.cjs > l3 2>&1 & wait); cat l1 l2 l3 | tee lab-out.txt
       - if: always()
         run: |
           mkdir -p /tmp/o && cp -r out/. /tmp/o/ 2>/dev/null || true; cp lab-out.txt /tmp/o/

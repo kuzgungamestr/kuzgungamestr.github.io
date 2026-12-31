@@ -63,6 +63,9 @@ if(TUR.includes('3'))await Promise.all([
  adim('yabanci',async()=>{const a=await sayfa(t,'A'),b=await sayfa(t,'B');for(const p of [a,b]){await p.goto(O+'/online/?oyun=mangala');await adi(p,'Yabanci');await p.click('#matchKutu')}ok('yabanci satiri',await bekle(a,()=>/Tanımadığın/.test(document.getElementById('ks-kart')?.textContent||'')&&!document.getElementById('ks-cubuk').hidden,30000)&&!(await a.$('#ks-kart button'))&&await a.isHidden('#ks-mik')&&!(await a.$('#ks-panel')));for(const p of [a,b])await p.context().close()}),
  adim('kucuk',async()=>{const a=await sayfa(t,'A'),b=await sayfa(t,'B');const kod=await kur(a,'tavla');await a.click('#ks-kart button');await a.click('#ks-panel .ks-altin');await a.click('text=14 ve altı');await gir(b,kod,'B');await a.waitForTimeout(3500);ok('14 alti kapali',/15 yaş ve üstü/.test(await kart(a))&&await a.isHidden('#ks-mik')&&!(await a.evaluate(()=>KsDurum().micIste)));for(const p of [a,b])await p.context().close()})]);
 if(TUR.includes('4'))await Promise.all([
+ ...[1,2,3].map(i=>adim('ayni anda '+i,async()=>{const a=await sayfa(t,'A'),b=await sayfa(t,'B');const kod=await kur(a,'plaka');await gir(b,kod,'B');for(const p of [a,b]){await p.waitForSelector('#ks-panel .ks-altin',{timeout:20000});await p.click('#ks-panel .ks-altin')}
+  if(i>1)await a.route('**/kuzgun-sohbet-v1',async r=>{const c=await r.fetch();await new Promise(z=>setTimeout(z,1200));await r.fulfill({response:c})});
+  await Promise.all([a,b].map(p=>p.click('text=15 ve üstü')));ok('ayni anda basinca '+i,await canliMi(a)&&await canliMi(b));for(const x of [a,b])await x.context().close()})),
  adim('whatsapp',async()=>{const a=await sayfa(w,'A',{},1),b=await sayfa(t,'B');const kod=await kur(a,'mac');
   // B'nin elinde eski bos bir odasi da olsun
   const eski=await kur(b,'tavla');await a.goto('about:blank');await a.waitForTimeout(65000);

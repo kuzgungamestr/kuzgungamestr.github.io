@@ -165,7 +165,12 @@ function durumDegisti(){
  if(!ozel()){sesKapat(true);if(panel&&sekme!=='kisi')ac('soz');return}
  // odada tek basinayken acmistim: arkadasim girdi, izin burada gecerli olur
  if(ACIK.ses&&istiyor===anahtar&&!ben('voice')&&!aciliyor){aciliyor=true;kipAc('voice',true).then(o=>{aciliyor=false;if(!o){istiyor='';goster()}});return}
- if(ACIK.ses&&ben('voice')&&ikili('voice'))sesKur();else sesKapat(false);
+ if(ACIK.ses&&ben('voice')&&ikili('voice')){yokla=0;sesKur()}
+ else{
+  sesKapat(false);clearTimeout(yoklaZ);
+  // ikisi ayni anda basarsa haber cevaptan once gelip ezilebilir: beklerken durumu yeniden sor
+  if(ben('voice')&&oda.players.length>1&&yokla<12){const n=nesil;yoklaZ=setTimeout(()=>{if(n===nesil&&oda&&!ikili('voice')&&!document.hidden)katil()},Math.min(15000,1500*2**yokla++))}
+ }
  // arkadas girdi: iki tarafa da bekleme ekraninda bir kez ayni soru
  if(ACIK.ses&&oda.phase==='wait'&&!actim()&&!sorulan.has(anahtar+'voice')&&!panel){sorulan.add(anahtar+'voice');ac('ses');return}
  // karsi taraf acti, ben acmadim: bir kez sor
@@ -173,7 +178,7 @@ function durumDegisti(){
  if(panel&&sekme==='yaz')ac('yaz');
  if(panel&&sekme==='ses'&&!panel.dataset.adim){if(ikili('voice'))kapat();else ac('ses')}
 }
-const sorulan=new Set();
+const sorulan=new Set();let yokla=0,yoklaZ=0;
 function istekSil(){istek?.remove();istek=null}
 function istekGoster(k,j){
  istekSil();istek=el('div');istek.id='ks-istek';istek.setAttribute('role','alert');
@@ -399,7 +404,7 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platf
 const GOMULU=/Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/.test(navigator.userAgent),TARAYICI=IOS?'Safari’de':'Chrome’da';
 if(ACIK.ses&&/^#\d{6}$/.test(location.hash)&&(GOMULU||!navigator.mediaDevices?.getUserMedia)){
  const u=location.href,d=el('div');d.id='ks-uyari';const b=dugme('Bağlantıyı kopyala',async()=>{try{await navigator.clipboard.writeText(u);b.textContent='Kopyalandı'}catch{b.replaceWith(el('p','',u))}});
- d.append(el('p','','Mikrofonla konuşmak için bağlantıyı '+TARAYICI+' aç.'),b);document.getElementById('join').after(d)
+ d.append(el('p','','Mikrofonla konuşmak için bağlantıyı '+TARAYICI+' aç.'),b);document.addEventListener('DOMContentLoaded',()=>document.getElementById('join')?.after(d))
 }
 /* Acilmayinca sebebi ve cikis yolu */
 function sorun(ad_){
@@ -463,7 +468,8 @@ function koptu(p){
  else{sesHalYap('bagla');clearTimeout(sesZ);sesZ=setTimeout(()=>{if(sesHal==='bagla')telsizeGec()},14000)}
 }
 async function sinyalGeldi(d){
- let m;try{m=JSON.parse(d)}catch{return}if(!ikili('voice')||!ikiKisi())return;
+ let m;try{m=JSON.parse(d)}catch{return}if(!ikiKisi())return;
+ if(!ikili('voice')){if(ben('voice'))katil();return}
  if(m.t==='telsiz'){if(sesHal!=='telsiz')telsizeGec();return}
  if(m.t==='yeniden'&&bilgi.seat===0){if(sesHal!=='telsiz'&&pc?.connectionState!=='connected'){deneme=0;sesHalYap('bagla');teklif()}else if(sesHal==='telsiz')iste('sinyal',{d:'{"t":"telsiz"}'});else{sesHalYap('bagla');deneme=0;teklif()}return}
  try{
