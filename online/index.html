@@ -1,31 +1,33 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="./style.css?v=4"><link rel="stylesheet" href="./masa.css?v=1"></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17123a"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="/portal/home-fonts.css?v=1"><link rel="stylesheet" href="./style.css?v=5"><link rel="stylesheet" href="./masa.css?v=1"><link rel="stylesheet" href="./giris.css?v=3"></head>
 <body><main>
-<header><img src="/img/kuzgo.webp" alt=""><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
-<div id="health"><small id="population" title="Son 14 saniyede sunucuyla iletişim kuran bağlı misafir profilleri">Oyuncular sayılıyor…</small><small id="quality"></small></div>
+<header><a href="/" aria-label="Kuzgun Oyun ana sayfa"><img src="/portal/brand/kuzgo-yuz.svg" alt="" width="44" height="44"></a><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
+<div id="health"><small id="population"></small><small id="quality"></small></div>
 <p id="notice"  role="alert" hidden></p>
-<link rel="stylesheet" href="./sohbet.css?v=1"><script src="./sohbet.js?v=3"></script>
-<section id="home">
-<h1>Bugün kimle oynuyorsun?</h1>
+<link rel="stylesheet" href="./sohbet.css?v=2"><script src="./sohbet.js?v=4"></script>
+<section id="home" data-gorunum="secim">
+<div id="kapi" hidden><img id="kapiResim" alt="" width="840" height="600"><a id="kapiGeri" href="/" aria-label="Geri dön"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
+<div id="secimBas"><h1>Kahvede hangi oyun?</h1><p>Oyunu seç, sonra arkadaşını çağır ya da rakip bul.</p></div>
 <div class="games">
-<button data-game="kutu" aria-pressed="true"><span class="art gift">?</span>Kutu Kapışması<small>1’e 1 · Aynı kutular</small></button>
-<button data-game="mac" aria-pressed="false"><span class="art ball">⚽</span>Mahalle Maçı<small>1’e 1 · 60 saniye</small></button>
-<button data-game="fener"  aria-pressed="false"><span class="art flame">✦</span>Fener ve Poyraz<small>Birlikte · 20 oda</small></button>
-<button data-game="plaka" aria-pressed="false"><span class="art plateIcon">06</span>Plaka Kapışması<small>1’e 1 · 10 soru</small></button>
-<button data-game="satranc" aria-pressed="false"><span class="art">♞</span>Satranç<small>2 kişilik masa</small></button>
-<button data-game="tavla" aria-pressed="false"><span class="art">⚄</span>Tavla<small>2 kişilik masa</small></button>
-<button data-game="mangala" aria-pressed="false"><span class="art">◉</span>Mangala<small>2 kişilik masa</small></button>
-<button data-game="okey" aria-pressed="false"><span class="art">13</span>Okey<small>4 kişilik masa</small></button>
+<button data-game="kutu" aria-pressed="true"><img src="/kapaklar/v3/kutu-yarismasi.webp" alt="" width="840" height="600"><b>Kutu Kapışması</b><small>1’e 1, aynı kutular</small></button>
+<button data-game="mac" aria-pressed="false"><img src="/kapaklar/v3/iki-kisilik-futbol.webp" alt="" width="840" height="600"><b>Mahalle Maçı</b><small>1’e 1, 60 saniye</small></button>
+<button data-game="okey" aria-pressed="false"><img src="/kapaklar/v3/okey-oyna.webp" alt="" width="840" height="600"><b>Okey</b><small>4 kişilik masa</small></button>
+<button data-game="tavla" aria-pressed="false"><img src="/kapaklar/v3/tavla-oyna.webp" alt="" width="840" height="600"><b>Tavla</b><small>2 kişilik masa</small></button>
+<button data-game="satranc" aria-pressed="false"><img src="/kapaklar/v3/satranc-aksam-masasi.webp" alt="" width="840" height="600"><b>Satranç</b><small>2 kişilik masa</small></button>
+<button data-game="mangala" aria-pressed="false"><img src="/kapaklar/v3/mangala-oyna.webp" alt="" width="840" height="600"><b>Mangala</b><small>2 kişilik masa</small></button>
+<button data-game="fener" aria-pressed="false"><img src="/kapaklar/v3/fener-ve-poyraz.webp" alt="" width="840" height="600"><b>Fener ve Poyraz</b><small>Birlikte, 20 oda</small></button>
+<button data-game="plaka" aria-pressed="false"><img src="/kapaklar/v3/plaka-oyunu.webp" alt="" width="840" height="600"><b>Plaka Kapışması</b><small>1’e 1, 10 soru</small></button>
 </div>
+<div id="kapiSoz" hidden><h1 id="kapiAd"></h1><p id="kapiAlt"></p></div>
+<div class="kapiIs">
 <label id="levelBox" hidden>Başlangıç odası <select id="level"></select></label>
-<div class="panel">
-<label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin">
-<div id="icons" class="row"></div>
-<div class="row"><button class="gold" id="create">Oda kur</button><button id="match">Rakip bul</button></div>
-<form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button>Katıl</button></form>
-<small>Odaya girince takma adın ve avatarın diğer oyuncuya görünür. Arkadaşlar çevrim içi durumunu görebilir. Takma adını kişisel bilgi içermeyecek şekilde seç. Bağlantı ve oyun verileri Supabase üzerinden işlenir. Misafir anahtarın bu tarayıcıda kalır. 30 gün kullanılmayan profiller silinir.</small>
+<div id="yollar"><button class="yol ana" id="create" aria-label="Arkadaşınla oyna, oda kur"><b>Arkadaşınla oyna</b><small>Kodu gönder, mikrofonla konuşarak oynayın</small></button><button class="yol" id="matchKutu" type="button"><b id="match">Rakip bul</b><small id="matchAlt">Sıradaki oyuncuyla eşleşirsin</small></button><a class="yol" id="yalniz" href="/"><b></b><small></small></a></div>
+<form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required><button>Koda katıl</button></form>
+<details id="kimlik"><summary><span id="kimlikOzet"></span><i>Adını değiştir</i></summary><label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin"><div id="icons" class="row"></div></details>
+<details id="dostlar"><summary>Arkadaşlarım <span id="count"></span></summary><div id="friends"></div></details>
+<a id="digerleri" href="/online/">Diğer online oyunlar</a>
+<details class="ince"><summary>Online oynarken neler görünür?</summary><small>Odaya girince takma adın ve avatarın diğer oyuncuya görünür. Arkadaşlar çevrim içi durumunu görebilir. Takma adını kişisel bilgi içermeyecek şekilde seç. Bağlantı ve oyun verileri Supabase üzerinden işlenir. Misafir anahtarın bu tarayıcıda kalır. 30 gün kullanılmayan profiller silinir. <a href="/#gizlilik">Gizlilik</a></small></details>
 </div>
-<details class="panel"><summary>Arkadaşlarım <span id="count"></span></summary><div id="friends"></div></details>
 </section>
 <section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
 <div id="game"></div><div id="overlay" class="panel" hidden></div></section>
-</main><script src="./masa.js?v=1"></script><script src="./app.js?v=4"></script></body></html>
+</main><script src="./masa.js?v=1"></script><script src="./giris.js?v=2"></script><script src="./app.js?v=7"></script></body></html>

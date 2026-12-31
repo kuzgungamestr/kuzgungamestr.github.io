@@ -2,10 +2,10 @@
 (()=>{
 const en=document.documentElement.lang==='en';
 const kok=document.documentElement,dugme=document.getElementById('vakit'),kaydir=document.getElementById('kaydir');
-// İlk açılış gece. Sonraki açılışlarda ziyaretçinin seçimini koru.
-let gece=true;
-try{gece=localStorage.getItem('kg.street.light')!=='day'}catch{}
-function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.textContent=en?(gece?'Day mode':'Night mode'):gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content='#080f1c'}}
+// Mahallede saat kaçsa sayfa da o vakitte açılır. Ziyaretçi kendisi seçtiyse o seçim kalır.
+const saat=new Date().getHours();let gece=saat<7||saat>=19;
+try{const x=localStorage.getItem('kg.street.light');if(x)gece=x!=='day'}catch{}
+function boya(){kok.dataset.vakit=gece?'gece':'gunduz';dugme.title=en?(gece?'Day mode':'Night mode'):gece?'Gündüze geç':'Geceye geç';dugme.setAttribute('aria-label',dugme.title);dugme.setAttribute('aria-pressed',String(gece));const m=document.querySelector('meta[name="theme-color"]');if(m){for(const x of document.querySelectorAll('meta[name="theme-color"]'))x.content=gece?'#1b2360':'#6cc6ee';const c=document.querySelector('meta[name="color-scheme"]');if(c)c.content=gece?'dark':'light only'}}
 dugme.onclick=()=>{gece=!gece;boya();try{localStorage.setItem('kg.street.light',gece?'night':'day')}catch{}};boya();
 const tarih=document.getElementById('bugunTarih');
 if(tarih)tarih.textContent=new Intl.DateTimeFormat(en?'en-GB':'tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(new Date())+(en?'. Four fresh challenges every day.':'. Bu dördü her gün yenilenir.');
@@ -15,7 +15,7 @@ ara.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ara.bl
 // Klavye odagi sokakta gezerken yer gorunur kalsin.
 for(const y of document.querySelectorAll('.spot,.kuzgo,.oneri-dugme'))y.addEventListener('focus',()=>{const a=y.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.left<b.left||a.right>b.right)kaydir.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
 // Telefonda sokak kahvehanenin onunden acilir.
-if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*.444)-kaydir.clientWidth/2;
+if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*0.248)-kaydir.clientWidth/2;
 // Sokak sesleri: ses acikken yere basinca kisa ses calar, oyun hemen ardindan acilir. Ses kapaliyken baglantilar oldugu gibi calisir.
 const sesAcik=()=>document.querySelector('[data-sound-toggle]')?.getAttribute('aria-pressed')==='true',cal=ad=>window.KuzgunSound?.play(ad);
 let gidiyor=0;
@@ -70,6 +70,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  if(!street||!stops.length)return;
  const less=matchMedia('(prefers-reduced-motion: reduce)');
  let current=1;
+ const sol=document.getElementById('okSol'),sag=document.getElementById('okSag');
+ if(sol)for(const [b,y] of [[sol,-1],[sag,1]])b.onclick=()=>street.scrollBy({left:y*street.clientWidth*.6,behavior:less.matches?'instant':'smooth'});
  function center(i){
   const box=document.getElementById('yer-'+stops[i].dataset.stop).getBoundingClientRect();
   const offset=i===1?-box.width*.45:0;
@@ -81,6 +83,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
   current=stops.map((_,i)=>Math.abs(center(i)-x)).reduce((j,v,i,d)=>v<d[j]?i:j,0);
   if(street.scrollLeft<=1)current=0;else if(street.scrollLeft+street.clientWidth>=street.scrollWidth-1)current=stops.length-1;
   stops.forEach((el,i)=>el.setAttribute('aria-pressed',current===i));
+  if(sol){sol.disabled=street.scrollLeft<=2;sag.disabled=street.scrollLeft+street.clientWidth>=street.scrollWidth-2}
  }
  function go(i,animated){
   street.scrollTo({left:center(i)-street.clientWidth/2,behavior:animated&&!less.matches?'smooth':'instant'});
@@ -119,3 +122,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  media.addEventListener?.('change',update);
  update();
 })();
+
+// Kahvedeki kod kutusu: online girisini kod yazili acar.
+document.getElementById('koKod')?.addEventListener('submit',e=>{e.preventDefault();const k=document.getElementById('koKodu').value.trim();if(/^\d{6}$/.test(k))location.href='/online/#'+k});

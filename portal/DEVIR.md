@@ -29,6 +29,23 @@
 
 ---
 
+# 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
+
+- Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).
+- Gündüz ve gece bütün sayfayı değiştirir. İlk açılışta ziyaretçinin saatine bakılır (07-19 gündüz), düğmeyle seçerse seçimi kalır. Gündüz `color-scheme: light only`, gece `dark`; iPhone'un kendi karartması yazıları bozmasın diye ikisi de hem meta hem `:root` içinde.
+- Tek stil dosyası `portal/home.css`, tek kural yeri. Eski iki tasarım üst üste biniyordu (sarı üstüne beyaz yazı bundan çıktı). Alta yeni bir tasarım ekleme, var olan kuralı değiştir.
+- Sarı yalnız ana düğmede ve sokak tabelalarında. Başlık Paytone One, gövde Rubik.
+- Yeni oyun gelince: `portal/arcade.js` listesine ekle, kapağı 7:5 koy, sokağa bir dükkan çiz (`class="spot" id="yer-..."`). Sokakta yeri olmayan oyun kendiliğinden "Arka sokak" bölümünde çıkar.
+- **Önizle filmi (her oyunda şart):** `portal/film/<oyun-klasörü>.mp4` ve `.webm`, 644×460, 4-8 saniye, sessiz, sonu başına bağlanan döngü. Oyunun kendi ekranından, yakın çekim: oynanan şey kartın çoğunu doldurur, okunmayan küçük yazı kareye girmez. Klasör adını `portal/arcade.js` içindeki `filmler` listesine ekle, filmi yenileyince aynı dosyadaki `?v=` sayısını artır. Denetim: `node portal/tests/onizleme.cjs`. Çizilmiş temsili sahne koyma.
+- Online girişi: `/online/?oyun=okey` doğrudan o oyunun kapısını açar (`online/giris.js`, `giris.css`). Oda ve bağlantı `online/app.js`'te. Kapı metinleri `giris.js` içindeki `OYUN` listesinde.
+- **Arama sözleri:** her oyunun günlük arama kelimeleri `portal/arcade.js` içindeki `aranan` listesinde (Türkçe, İngilizce). Yeni oyun gelince bir satır ekle, en uygun kelimeyi başa yaz, başkasının oyun ya da marka adını yazma. Denetim: `node portal/tests/arama.cjs`.
+- Filtreye basınca sayfa yerinde kalır. Arama yapılırken üst bölümler gizlenir.
+- Çiftini Bul ve Işıkları Söndür artık kendi `oyun.js` ve `stil.css` dosyalarıyla çalışır, ortak kısım `portal/oyun/kucuk.js` ve `kucuk.css`. `portal/arcade.js` içindeki eski sürümleri kullanılmıyor. Kurallar ve kayıt anahtarları aynı.
+- 31 Aralık akşamı ikisi ana sayfaya döndü (katalog 23 oyun, sokak `viewBox` 3250 genişlik, kapaklar `kapaklar/v3`). Kuzgo'nun işi: Çiftini Bul'da 2. ve 5. çiftten sonra iki kapalı kartı gösterip yerlerini değiştirir. Işıkları Söndür'de 3. hamlede ve sonra her 8 hamlede yanan bir pencereye konar; o ışık iki hamlede sönmezse düğmesine basar, hamle sayılmaz. Uçuş: `Kucuk.uc(hedef, ms)`. Sokağa bina eklerken `portal/home.css` içindeki yüzdeler (`#shuttle`, `.layer06`, `.avenue`) genişlikle birlikte değişir.
+- Klasik Okey masası (`okey-oyna/eski.html`): görünüş `eski-bahce.css`, yerleşim `style.css`.
+
+---
+
 # 26 Aralık 18:14 TRT — Okey kullanıcı geri bildirimi DÜZELTİLDİ, CANLI
 
 - Batuhan 18:00:38'de renkleri ve soldan taş almayı bildirdi. Şekerci dalında güvenle kayıtlıydı. Güncel rehber baştan sona tekrar okundu. Eski canlı 390 masada opak düğme açık taşın üstünü örtüyordu; normal dokunma çalışıyordu fakat sürükleme yoktu.

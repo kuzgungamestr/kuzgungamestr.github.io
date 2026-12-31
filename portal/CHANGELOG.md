@@ -1,5 +1,23 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Önizle artık oyunun içinden (31 Aralık 2026)
+- 23 oyunun hepsinde Önizle, oyunun kendi ekranından yakın çekilmiş birkaç saniyelik sessiz film oynatıyor. Eski temsili çizimler kalktı.
+- Düğme "Tüm oyunlar" kartlarına da geldi. Kartın geri kalanına dokununca oyun eskisi gibi açılıyor.
+- Film ancak basınca iniyor, aynı anda bir tane oynuyor, tekrar basınca kapanıyor.
+
+## Yeni yayınlananlar (31 Aralık 2026)
+- Çiftini Bul ve Işıkları Söndür "Yeni yayınlananlar"ın başına geldi. Telefonda ikisi de kaydırmadan görünüyor.
+- Bu iki oyunda Önizle, oyunun kendi ekranından alınmış kısa sessiz filmi oynatıyor. Film ancak basınca iniyor.
+
+## Çiftini Bul ve Işıkları Söndür ana sayfaya döndü (31 Aralık 2026)
+- Çiftini Bul'da Kuzgo ikinci ve beşinci çiftten sonra iki kapalı kartı gösterip yerlerini değiştiriyor.
+- Işıkları Söndür'de Kuzgo yanan bir pencereye konuyor, ışık iki hamlede sönmezse düğmesine kendisi basıyor. Hamle sayılmıyor, eski rekorlar duruyor.
+- Sokağa bir tezgâh ve bir apartman eklendi, katalog 23 oyun oldu, iki yeni kapak çizildi. İki sayfa yeniden aramaya açık.
+
+## Son üç eski sayfa mahalleye taşındı (31 Aralık 2026)
+- Çiftini Bul çarşıda bir tezgâh, Işıkları Söndür gece vakti bir apartman oldu. Kurallar, adresler, eski rekorlar ve favoriler aynı.
+- Okey'in klasik masası ve Günün Istakası gece çay bahçesi görünümüne geçti. Oyun ve kayıtlar aynı.
+
 ## Yeni oyun kapakları (31 Aralık 2026)
 - 21 oyunun kapağı oyunun kendi sahnesinden yeniden çizildi. Oyunda olmayan insan ve sokak gösteren eski resimler kalktı.
 - Kapaklar yaklaşık yarı boyuta indi. Bağlantı paylaşınca çıkan 20 resim de aynı tarza geçti.

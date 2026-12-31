@@ -25,3 +25,4 @@
 - Batuhan: dört kişilik masanın üç rakibi tam karşı, sol ve sağ olmalı; çok beklerse amcalar baloncukla konuşsun.
 - Portre sahne: Kuzgo üstte, Halil ve Rıza yan kenarlarda; ıstakaları dikey ve içe bakar, çayları aşağıda. Bilgisayar sahnesi aynı. 13 sn hareketsiz oyuncu sırası için Halil, 32 sn için Rıza; kısa dört saniye, gerçek taş çekme/atma aşamasına özgü, en fazla iki, ceza yok. Dokunma ve klavye, sıra geçişi, mola, sekme, hızlı mod ve hareket beklemeyi sıfırlar.
 - Gerçek 390 tarayıcıda Halil çekiş ve atış mesajları, Rıza ikinci mesajı, Diz ile kapanma, mola ile kapanma, 9 tur ve sonuç doğrulandı. 320/430 ve 1000 PC ölçüleri korundu. Motor, sesler ve kayıt anahtarları değişmedi.
+- 31 Aralık: eski.html gece çay bahçesi görünümüne geçti (eski-bahce.css, style.css üstüne gelir). Motor, bulmacalar ve kayıt anahtarları değişmedi. Istaka ekranındaki Kuzgo yalnız yorum yapar.

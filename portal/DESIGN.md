@@ -1,5 +1,7 @@
 # Kuzgun Oyun — tasarım sistemi (taslak v1.1)
 
+**Geçerli tasarım (31 Aralık 2026):** Sayfa bir mahalle sokağı, her bölüm bir dükkan. Kurallar [devir notunda](DEVIR.md) "Site tasarımı yenilendi" başlığında. Aşağıdaki eski sürümler tarihçedir.
+
 Oyun geliştirmeden önce [oyun rehberini](DOT-OYUN-KURMA-REHBERI.md) ve [yedi tasarım başlığını](OYUN-KALITE-STANDARDI.md) oku. Sekiz yayın ölçütü bu çalışmalarda da geçerlidir.
 
 Batuhan 24 Aralık'ta siteyi AI slop hissinden kurtarmayı, Adobe ya da özgün uygulama ile daha karakterli yapmayı istedi. KralOyun keşif mantığını al, görsel kimliğini kopyalama.
