@@ -83,8 +83,8 @@ let sayim=null,sayimT=0;
 
 /* ---- gorunum ---- */
 function gorun(a){for(const x of ['menu','saha','bitis'])$(x).hidden=x!==a;document.body.dataset.gorunum=a;const oy=a==='saha';window.KuzgunMusic?.setActive(oy,!oy);$('geri').setAttribute('aria-label',a==='menu'?Y.geri:oy?Y.dur:Y.menuye);$('gosterge').hidden=!oy}
-let sonSaat='',sonAdet=-1;
-function hud(zipla){const kal=Math.ceil(M.kalan(s)),x=YILBASI?(kal>0?'23:59:'+String(60-Math.min(60,kal)).padStart(2,'0').replace('60','59'):'00:00:00'):(kal>0?'05:59:'+String(Math.min(59,60-kal)).padStart(2,'0'):'06:00:00');if(x!==sonSaat)$('saat').textContent=sonSaat=x;if(s.hediye!==sonAdet){$('adet').textContent=sonAdet=s.hediye;if(zipla){const a=$('adet').parentNode;a.classList.remove('zip');void a.offsetWidth;a.classList.add('zip')}}$('seri').textContent=s.seri>2?'×'+s.seri:''}
+let sonSaat='',sonAdet=-1,sonSeri='';
+function hud(zipla){const kal=Math.ceil(M.kalan(s)),x=YILBASI?(kal>0?'23:59:'+String(60-Math.min(60,kal)).padStart(2,'0').replace('60','59'):'00:00:00'):(kal>0?'05:59:'+String(Math.min(59,60-kal)).padStart(2,'0'):'06:00:00');if(x!==sonSaat)$('saat').textContent=sonSaat=x;if(s.hediye!==sonAdet){$('adet').textContent=sonAdet=s.hediye;if(zipla){const a=$('adet').parentNode;a.classList.remove('zip');void a.offsetWidth;a.classList.add('zip')}}const c=s.seri>2?'×'+s.seri:'';if(c!==sonSeri)$('seri').textContent=sonSeri=c}
 function ipucu(m){if($('ipucu').textContent!==m)$('ipucu').textContent=m;$('ipucu').hidden=!m}
 function vitrin(){evre='vitrin';s=M.yeni(4+Math.floor(Math.random()*40),{sure:1e9});s.x=300;s.basladi=true;parca=[];balon=[];kamY=kamHedef=-70;sayim=null}
 function vitrinOyna(){const h=M.hedef(s);if(!s.elde)return;if(s.elde.tip==='altin'&&!s.elde.gevsek&&s.saat-s.elde.t>.3){M.birak(s,o);return}if(h&&h.fark<=(h.b.hata??=(Math.random()<.16?.2:0))){if(M.birak(s,o))h.b.atildi=1}}
@@ -116,6 +116,7 @@ function guncelle(dt){
  kamY+=(kamHedef-kamY)*Math.min(1,dt*4);
  for(const p of parca){p.t+=dt;if(p.t<0)continue;p.vy+=p.g*dt;if(p.tip==='kivilcim'){p.vx*=1-dt*1.7;p.vy*=1-dt*1.7}p.x+=p.vx*dt;p.y+=p.vy*dt}parca=parca.filter(p=>p.t<p.s);
  for(const b of balon)b.t+=dt;balon=balon.filter(b=>b.t<b.s);
+ if(evre==='saha')hud();
  if(evre==='son')finAdim(dt);
 }
 function calistir(){if(donuyor)return;donuyor=true;onceki=performance.now();requestAnimationFrame(dongu)}
