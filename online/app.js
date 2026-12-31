@@ -44,7 +44,8 @@ for(let i=0;i<20;i++)$('level').add(new Option((i+1)+'. oda',i));
 const selected=new URLSearchParams(location.search).get('oyun');
 if(['mac','fener','plaka',...Object.keys(Masa.titles)].includes(selected))game=selected;
 setup();
-let davetKodu='';
+// davetKodu: linkle gelinen oda. Eski bos odam aciksa once ondan cikilir, sonra davete girilir
+let davetKodu='',katiliyor=false;
 function readInvite(){
 const invite=location.hash.slice(1);
 if(/^\d{6}$/.test(invite)){if(room&&!bosOdam(room,invite))return;davetKodu=invite;if(room)action('leave');$('code').value=invite;history.replaceState(null,'','/online/');Giris.davet()}
@@ -89,13 +90,13 @@ function connect(){
    case 'profile':
     profile=m;if(room?.phase==='wait')render();$('count').textContent=m.friends.length;
     $('friends').innerHTML=m.friends.map(x=>'<div class="row"><span>'+nameOf(x)+(x.online?' · Bağlı':'')+'</span><button data-remove="'+x.id+'">Çıkar</button></div>').join('')||'<small>Odadayken karşılıklı arkadaş ekleyebilirsin.</small>';break;
-   case 'home':home(davetKodu?'':m.msg);if(davetKodu)Giris.davet();break;
+   case 'home':home(davetKodu?'':m.msg);if(davetKodu){Giris.davet();if(katiliyor)send({op:'join',game,code:davetKodu})}break;
    case 'invite':
     if(!room){game=m.game;setup();$('code').value=m.code;Giris.cagri(game);say(m.from+' seni çağırdı.')}
     break;
    case 'info':
    case 'error':say(m.msg);break;
-   case 'room':if(bosOdam(m,davetKodu)){room=m;action('leave');room=null;break}davetKodu='';if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
+   case 'room':if(bosOdam(m,davetKodu)){room=m;action('leave');room=null;break}davetKodu='';katiliyor=false;if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');room=m;render();break;
    case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
   }
  }
@@ -103,7 +104,7 @@ function connect(){
 function enter(op){
  let name=$('name').value.trim();
  if(!/^[\p{L}\p{N} _-]{2,16}$/u.test(name))return say('Takma ad için 2–16 harf veya rakam kullan.');
- set('name',name);set('icon',icon);say('');if(op!=='join')davetKodu='';
+ set('name',name);set('icon',icon);say('');katiliyor=op==='join';if(!katiliyor)davetKodu='';
  pending={op,game,level:+$('level').value,code:$('code').value};
  if(online&&profile?.name===name&&profile.icon===icon){send(pending);pending=null}
  else{socket?.close();connect()}
