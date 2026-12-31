@@ -4,7 +4,7 @@
 (()=>{
 const SUNUCU='https://zlzxqfovwymihraukyui.supabase.co',ANAHTAR='sb_publishable_lFUjmp_vfXuYWmHWCQlrag_rsGflat2';
 // Tek tek kapatilabilir: false olan ozellik hic gorunmez.
-const ACIK={yazi:true,ses:false};
+const ACIK={yazi:true,ses:true};
 const YUZ=['🦊','🐺','🐼','🦉','🐯','🐸'],TEPKI=['👏','😂','😮','🥲','🔥','👍'];
 const ORTAK={o1:'Selam komşu!',o2:'İyi oyunlar!',o3:'Eline sağlık',o4:'Helal olsun!',o5:'Kıl payı!',o6:'Eyvah!',o7:'Nasıl ya?',o8:'Gülmekten öldüm',o9:'Hadi bakalım',o10:'Rövanş isterim!',o11:'Bir saniye',o12:'Kolay gelsin'};
 const OYUN={

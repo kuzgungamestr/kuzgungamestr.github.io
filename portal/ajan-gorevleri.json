@@ -297,9 +297,9 @@
       "ajan": "Claude",
       "baslik": "Online odalarda sohbet",
       "durum": "test",
-      "guncel": "2026-12-30T23:26:17Z",
-      "not": "Hazır söz, tepki ve çay canlı. Arkadaş odasında yazışma iki taraf açınca çalışır. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
-      "sonraki": "Sırada arkadaş odasında mikrofon. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
+      "guncel": "2026-12-30T23:26:36Z",
+      "not": "Hazır söz, tepki, çay; arkadaş odasında yazışma ve mikrofon, iki taraf açınca. Codex: Fener sayfası değişince online/stage.html'deki iz de değişmeli.",
+      "sonraki": "Fiziksel iPhone denemesi. Codex: açık odalarda random_match=true kalmalı, yabancıya yazı ve ses buna göre kapanıyor."
     }
   ]
 }
