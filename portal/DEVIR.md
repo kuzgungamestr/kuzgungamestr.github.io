@@ -29,6 +29,14 @@
 
 ---
 
+# 1 Ocak 2027: Tam Bacadan (Claude, Batuhan'ın onayıyla)
+- `/tam-bacadan/` ve `/en/tam-bacadan/` (Chimney Crow) aynı `motor.js`, `cizim.js`, `oyun.js`, `stil.css` dosyalarını kullanır. Kurallar `motor.js` içinde, ekran bilmez, aynı tohum aynı sokağı kurar.
+- Yılbaşı yazıları 15 Aralık ile 7 Ocak arasında çıkar, sonra oyun kış oyunu olur ("Günaydın!"). Ayar `oyun.js` içindeki `YILBASI`.
+- Aranan söz: yılbaşı oyunu. Başlık "Yılbaşı Oyunu – Tam Bacadan, Hediyeyi Yetiştir". Yerel telefon ölçümü 90 (LCP 2,9 sn, CLS 0,007).
+- Ana sayfada `.yeni-serit` başlığın altındaki ince şerittir. Sıradaki yeni oyunda yalnız adresi, resmi ve iki satırı değişir; kaldırmak için o tek `<a>` silinir.
+- Sokakta `yer-bacadan`: `uret.py` içindeki `bacadan`, resim `portal/brand/sokak-bacadan.webp`.
+- Gerçek iPhone'da denenmedi, sesler kulakla dinlenmedi.
+
 # 1 Ocak 2027: Sokak yeniden çizildi (Claude, Batuhan'ın isteği)
 - Sokağın çizimi artık elle değiştirilmez. `portal/tools/sokak/uret.py` iki ana sayfadaki sokağı birden yazar (`python3 portal/tools/sokak/uret.py`). Eski çizimi aynen kalan yedi dükkân `parca.json` içinde.
 - Ölçü 4190x660 (y 20'den başlar). Dükkân tabanı 498, üst şerit otobüsün, alt şerit Şerit Kaçışı'nın. Genişlik değişirse `home.css` içindeki `.avenue`, `.layer06` ve `#shuttle` oranları da değişir.

@@ -1,8 +1,8 @@
 /* Kuzgun Oyun · consented per-game lifecycle analytics. No SDK, profile or replay. */
 (function(root){
 'use strict';
-const GAMES=new Set(['bilgi-yarismasi','cati-kuryesi','dolmus-oyunu','fener-ve-poyraz','gunun-nobeti','hafiza-oyunu','iki-kisilik-futbol','isiklari-sondur','kazi-var','kedi-kuyrugu','kelime-bulmaca','kozbekci','kutu-yarismasi','mangala-oyna','okey-oyna','plaka-oyunu','salkim-sacak','satranc-aksam-masasi','sehir-dedektifi','sekerci-dukkani','serit-kacisi','tavla-oyna']);
-const EN=new Set(['cati-kuryesi','fener-ve-poyraz','iki-kisilik-futbol','tavla-oyna']);
+const GAMES=new Set(['bilgi-yarismasi','cati-kuryesi','dolmus-oyunu','fener-ve-poyraz','gunun-nobeti','hafiza-oyunu','iki-kisilik-futbol','isiklari-sondur','kazi-var','kedi-kuyrugu','kelime-bulmaca','kozbekci','kutu-yarismasi','mangala-oyna','okey-oyna','plaka-oyunu','salkim-sacak','satranc-aksam-masasi','sehir-dedektifi','sekerci-dukkani','serit-kacisi','tam-bacadan','tavla-oyna']);
+const EN=new Set(['cati-kuryesi','fener-ve-poyraz','iki-kisilik-futbol','tam-bacadan','tavla-oyna']);
 const MODES=new Set(['standard','daily','level','practice','challenge','solo','duo','duel','cup','career','marathon','hard','transfer','online']);
 /* Online odada oyun, sayfa değil oda belirler: game_id oyunun kendi adı, game_mode 'online'. */
 function route(path){if(path==='/online/')return{game:'online',language:'tr',online:true};const m=/^\/(en\/)?([a-z-]+)\/$/.exec(path);if(!m||!GAMES.has(m[2])||(m[1]&&!EN.has(m[2])))return null;return{game:m[2],language:m[1]?'en':'tr'}}

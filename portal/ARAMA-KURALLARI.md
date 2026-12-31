@@ -49,6 +49,7 @@ Google kaynakları: [başlangıç rehberi](https://developers.google.com/search/
 | Kelime Rotası | kelime bulmaca oyunu, kelime oyunu |
 | Refleks | refleks testi |
 | Çatı Kuryesi | zıplama oyunu, parkur oyunu |
+| Tam Bacadan | yılbaşı oyunu, yeni yıl oyunu |
 | Şerit Kaçışı | araba yarış oyunu |
 | Çiftini Bul | hafıza oyunu, kart eşleştirme oyunu |
 | Işıkları Söndür | mantık bulmacası |

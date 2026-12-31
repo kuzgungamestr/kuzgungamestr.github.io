@@ -400,6 +400,16 @@
       "guncel": "2026-12-31T22:06:05Z",
       "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
       "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
+    },
+    {
+      "id": "kg-tam-bacadan-20270101",
+      "oyun": "tam-bacadan",
+      "ajan": "Claude",
+      "baslik": "Tam Bacadan · yılbaşı oyunu",
+      "durum": "test",
+      "guncel": "2026-12-31T23:10:00Z",
+      "not": "Batuhan onayladı, ana sayfada en önde. Kuzgo mahallenin bacalarına hediye bırakıyor, tur 60 saniye. Sesler gerçek kayıt.",
+      "sonraki": "Batuhan iPhone'da sesiyle dener. Yılbaşı geçince kış oyunu olarak kalıp kalmayacağını o seçer."
     }
   ]
 }

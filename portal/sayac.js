@@ -18,6 +18,7 @@
     '/en/refleks-testi/': 'Lightning Reflexes',
     '/en/tavla-oyna/': 'Classic Backgammon',
     '/en/cati-kuryesi/': 'Rooftop Courier',
+    '/en/tam-bacadan/': 'Chimney Crow',
     '/': 'Kuzgun Oyun ana sayfa',
     '/online/': 'Kuzgun Online',
     '/yayinci-oyunlari/': 'Yayıncı Odası',
@@ -48,6 +49,7 @@
     '/refleks-testi/': 'Yıldırım Refleks',
     '/sehir-dedektifi/': 'Şehir Dedektifi',
     '/serit-kacisi/': 'Şerit Kaçışı',
+    '/tam-bacadan/': 'Tam Bacadan',
     '/tavla-oyna/': 'Klasik Tavla',
     '/tavla-oyna/taktik.html': 'Tavla: Günün Hamlesi'
   };
