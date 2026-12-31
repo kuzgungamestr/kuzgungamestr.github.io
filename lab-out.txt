@@ -1,0 +1,7 @@
+dol2 js 0
+dol1 js 0
+dol1 js [0,0,"drive"]
+dol2 js [7,1,"drive"]
+dol2 js 0
+dol1 kare 895 sn 29.8 gecen 199 [[0,"yanas"],[2.63,"soru1"],[6.17,"soru1-cevap"],[6.47,"soru1-binis"],[7.2,"yol"],[24.07,"soru2"],[26.3,"soru2-cevap"],[26.6,"soru2-binis"],[27.83,"son"]] 
+dol2 kare 1006 sn 33.5 gecen 231 [[0,"yol"],[27.37,"soru"],[29.67,"soru-cevap"],[29.97,"soru-binis"],[31.03,"son"]] 
