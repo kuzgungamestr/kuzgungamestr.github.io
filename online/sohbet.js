@@ -477,14 +477,14 @@ async function mikrofonAl(kendi){
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw {name:'yok'};
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
-  const a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const al=k=>navigator.mediaDevices.getUserMedia({audio:k}),a=await al({echoCancellation:true,noiseSuppression:true,autoGainControl:true}).catch(e=>{if(e?.name==='OverconstrainedError'||e?.name==='TypeError')return al(true);throw e});
   // karsi taraf daha acmadi: izin alindi, mikrofon bosuna acik durmasin
   if(n!==nesil||!micIste||!ikili('voice')||document.hidden){a.getTracks().forEach(t=>t.stop());oturumBirak();return}
   akis=a;acilis=Date.now();const iz=a.getAudioTracks()[0];iz.onended=()=>{if(akis===a)mikrofonKis()};
   iz.onmute=()=>{if(akis===a)balon('Telefon mikrofonu durdurdu. Kapatıp yeniden aç.','Kuzgo')};
   if(sesHal==='telsiz'){await telsizHazirla();if(!kendi)balon('Basılı tut, konuş, bırak.','Kuzgo')}else parcaTak()
  }catch(e){
-  console.warn('MIKHATA',kendi,sesHal,e?.name,e?.message,e?.stack?.slice(0,300));  akis?.getTracks().forEach(t=>t.stop());akis=null;oturumBirak();micIste=false;if(n!==nesil)return;
+  akis?.getTracks().forEach(t=>t.stop());akis=null;oturumBirak();micIste=false;if(n!==nesil)return;
   if(kendi)balon('Konuşmak için mikrofon düğmesine dokun.','Kuzgo');else sorun(e?.name)
  }finally{aliyor=false;mikYaz();sesKutuYaz();if(micIste&&!akis&&ikili('voice')&&(sesHal==='hazir'||sesHal==='telsiz')&&!document.hidden&&n===nesil)mikrofonAl(true)}
 }

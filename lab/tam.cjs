@@ -12,7 +12,7 @@ async function cakisma(p){const c=await p.locator('#ks-cubuk').boundingBox();con
 // Playwright WebKit'te gercek mikrofon yok: yerine ses ureten bir akis verilir, geri kalan her sey WebKit'in kendisi
 const sahteMik=p=>p.addInitScript(()=>{const C=window.AudioContext||window.webkitAudioContext;let c,o;const ac=()=>{if(!c){c=new C();o=c.createOscillator();const g=c.createGain();g.gain.value=.3;o.connect(g);o.start();c.g=g}c.resume().catch(()=>{})};
  for(const e of ['pointerdown','click','touchend'])document.addEventListener(e,ac,true);const f=async()=>{if(!c)ac();const d=c.createMediaStreamDestination();c.g.connect(d);return d.stream};
- if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{},configurable:true});Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:f,configurable:true})});
+ const M=window.MediaDevices;if(M&&navigator.mediaDevices)M.prototype.getUserMedia=f;else Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:f},configurable:true})});
 const dinle=p=>p.addInitScript(()=>{const R=window.RTCPeerConnection;if(R)window.RTCPeerConnection=class extends R{constructor(...a){super(...a);window.__pc=this}}})&&p.addInitScript(()=>addEventListener('ks-telsiz',e=>window.__tel=e.detail.n));
 async function sayfa(tar,ad,B,w){const p=await ac(tar,ad,B);if(w)await sahteMik(p);else await p.context().grantPermissions(['microphone'],{origin:O});await dinle(p);return p}
 const kur=async(a,g)=>{await a.goto(O+'/online/?oyun='+g);await adi(a,'Deneme A');await a.click('#create');await a.waitForSelector('.code',{timeout:25000});return (await a.textContent('.code')).trim()};
