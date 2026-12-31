@@ -395,11 +395,11 @@
       "id": "kg-satranc-giris-20270101",
       "oyun": "satranc-aksam-masasi",
       "ajan": "Codex",
-      "baslik": "Kuzgun Satranç · giriş ekranı",
+      "baslik": "Kuzgun Satranç · giriş, görüntü ve oynanış",
       "durum": "sirada",
-      "guncel": "2026-12-31T22:06:05Z",
-      "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
-      "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
+      "guncel": "2026-12-31T23:31:39Z",
+      "not": "Batuhan 1 Ocak: görüntüsü de oynanışı da zayıf, ikisi de iyileşsin. Bugün menü düz bir liste, tahtanın çevresi boş, Kuzgo yalnız hamleyi söylüyor, müzik yok. Giriş onaylı: akşam kahvesi sahnesi, Kuzgo da masada. Örnek düzey: Kutu Kapışması.",
+      "sonraki": "Dosyaya tek ajan yazar: Codex. Astra alacaksa önce bu satırda adı değişsin. Başlarken kg-aksam-masasi-20261228 kapansın. Kurallar, kayıtlar ve hız (99) korunsun, yeni ses gerçek kayıt olsun. Batuhan telefonunda bakıp \"harika\" demeden iş bitmiş sayılmaz."
     },
     {
       "id": "kg-tam-bacadan-20270101",
