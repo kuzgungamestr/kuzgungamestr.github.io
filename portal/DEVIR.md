@@ -12,7 +12,7 @@
 
 **Pano sonraki adımlar (Batuhan 16:55):** Her anlamlı adım değişiminde `portal/dot-sonraki.json` dosyasına yalnız aktif Dot oyununun `oyun` ve tamamlanmamış en çok altı kısa `adimlar` dizisini yaz. `dot-simdi.json` dört alan kuralı aynen. Pano eski oyunun planını yeni oyunda göstermez; sonraki üç oyunu mevcut talep sırasından kendisi çeker. Biten adımı listeden kaldır. Claude/Astra dosyalarına ve sırasına dokunma.
 
-**Yeni oyunların tek sırası (Batuhan'ın kararı, 30 Aralık 19:30):** Önce `portal/ajan-gorevleri.json` içinde testte duran yedi iş biter. Sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından `portal/TALEP-SIRASI.md` sırasının kalanı aynen. Sırayı tek yerde tutan dosya `portal/dot-oncelik.json`; pano da oradan okur. Yeni oyun fikri bu dosyaya girmeden sıraya girmiş sayılmaz. `main` korumalı: değişiklik dal ve PR ile girer, `quality` denetimi geçmeden birleşmez.
+**Yeni oyunların tek sırası (Batuhan'ın kararı, 30 Aralık 19:30; 1 Ocak'ta güncellendi):** Dot önce Fener'in hız işini bitirir (`gorevler.json`, hiz-fener), testteki işleri beklemez, onlar öteki ajanların. Sonra Tabela Karıştı, İsim Şehir, Kuzgo Çiftliği, ardından `portal/TALEP-SIRASI.md` sırasının kalanı aynen. Sırayı tek yerde tutan dosya `portal/dot-oncelik.json`; pano da oradan okur. Yeni oyun fikri bu dosyaya girmeden sıraya girmiş sayılmaz. `main` korumalı: değişiklik dal ve PR ile girer, `quality` denetimi geçmeden birleşmez.
 
 ---
 
@@ -652,6 +652,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Sesler sitedeki gerçek kayıtlardan kesildi: çay bardağı Plaka paketinden, telsiz sesleri Nöbet paketinden. `portal/oyun/ses/sohbet-v1.mp3`.
 - Düzeltme: Fener online odası "Oda yüklenemedi" diyordu, çünkü `online/stage.html` Fener sayfasının parmak izini bekliyor ve sayfa ölçüm satırıyla değişmişti. Yeni iz eklendi.
 - Denendi: gerçek sunucuyla iki ayrı Chromium ve WebKit penceresi, telefon dikey ve yatay ekran. Fiziksel iPhone'da denenmedi.
+- 1 Ocak 2027: Mahalle Maçı ve Mangala'nın kendi menüsündeki online düğmesi artık mikrofonlu odaya (`/online/?oyun=`) gider. Tayfa, Teke tek ve eski Mangala masası durur, onlarda mikrofon yoktur (sunucu tarafında `ko_live` odası değiller). Mikrofon oda kurulunca görünür, arkadaş girince iki tarafa tek soru çıkar. Doğrudan hat 10 saniyede kurulmazsa bas konuşa geçer.
 
 
 ## 31 Aralık 2026 · Kapaklar V3 (Claude)

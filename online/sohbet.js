@@ -394,14 +394,21 @@ async function sesAc(){
  await izin;mikYaz()
 }
 async function sesVazgec(){istiyor='';micIste=false;sesKapat(true);if(bilgi&&ben('voice'))await kipAc('voice',false);mikYaz()}
-/* Acilmayinca sebebi ve cikis yolu */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1,ANDROID=/Android/.test(navigator.userAgent);
+// Instagram gibi uygulamalarin icindeki tarayici mikrofonu acmayabilir: odaya girmeden once soyle
+const GOMULU=/Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/.test(navigator.userAgent),TARAYICI=IOS?'Safari’de':'Chrome’da';
+if(ACIK.ses&&/^#\d{6}$/.test(location.hash)&&(GOMULU||!navigator.mediaDevices?.getUserMedia)){
+ const u=location.href,d=el('div');d.id='ks-uyari';const b=dugme('Bağlantıyı kopyala',async()=>{try{await navigator.clipboard.writeText(u);b.textContent='Kopyalandı'}catch{b.replaceWith(el('p','',u))}});
+ d.append(el('p','','Mikrofonla konuşmak için bağlantıyı '+TARAYICI+' aç.'),b);document.getElementById('join').after(d)
+}
+/* Acilmayinca sebebi ve cikis yolu */
 function sorun(ad_){
+ if(ad_==='NotAllowedError'&&GOMULU)ad_='yok';
  const m={
   NotAllowedError:['Mikrofon izni kapalı',IOS?(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'iPhone’da Ayarlar’ı aç, bu tarayıcıyı bul ve Mikrofon’a izin ver.':'Adres çubuğundaki sayfa simgesine dokun, Web Sitesi Ayarları’nda Mikrofon’a izin ver.'):ANDROID?'Adres çubuğunun solundaki simgeye dokun, İzinler’den Mikrofon’u aç.':'Adres çubuğundaki simgeye tıkla, Mikrofon’a izin ver.'],
   NotReadableError:['Mikrofon meşgul','Başka bir uygulama ya da telefon görüşmesi kullanıyor olabilir. Onu kapatıp yeniden dene.'],
   NotFoundError:['Mikrofon bulunamadı','Mikrofonunu ya da kulaklığını takıp yeniden dene.'],
-  yok:['Burada mikrofon açılmıyor','Bağlantıyı '+(IOS?'Safari':'Chrome')+'’da aç, oradan konuşabilirsin.']
+  yok:['Burada mikrofon açılmıyor','Bu sayfa başka bir uygulamanın içinde açık. '+TARAYICI+' aç, arkadaşın yeni davet göndersin.']
  }[ad_]||['Mikrofon açılmadı','Birazdan yeniden dene. Olmazsa sayfayı yenile, odan 60 saniye seni bekler.'];
  ac('ses');panel.dataset.adim='sorun';const g=govdeTemiz(),d=el('div','ks-sor'),i=el('div','ks-ikili');
  d.append(el('h2','',m[0]),el('p','',m[1]+(ikili('voice')?' Arkadaşını yine de duyarsın.':'')));

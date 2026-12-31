@@ -26,11 +26,12 @@ function yaz(){
  if(o||davetli){
   $('kapiResim').src=o?'/kapaklar/v3/'+o.yol+'.webp':'/portal/brand/kuzgo-gamer.webp';
   $('kapiAd').textContent=davetli?'Oda seni bekliyor':o.ad;
-  $('kapiAlt').textContent=davetli?(o?o.ad+' odası.':'Kod yazılı.')+' Adını seç, Koda katıl’a bas.':o.alt
+  $('kapiAlt').textContent=davetli?(o?o.ad+' odası.':'Kod yazılı.')+' Adını seç, odaya gir.':o.alt
  }
  if(o){
   const a=$('yalniz');a.href='/'+o.yol+'/';a.firstElementChild.textContent=o.tek;a.lastElementChild.textContent=o.tekAlt;
  }
+ $('join').querySelector('button').textContent=davetli?'Odaya gir':'Koda katıl';
  $('levelBox').hidden=simdi!=='fener'||davetli;
  document.title=(o&&!davetli?o.ad+' online':'Kuzgun Online · Oyun odaları');
  say()
@@ -58,7 +59,7 @@ return{
  kur(){ozet();yaz()},
  nufus(n){kisi=n;say()},
  davet(){davetli=true;yaz()},
- cagri(g){simdi=g;davetli=true;yaz();const o=OYUN[g];$('kapiAd').textContent=o.ad;$('kapiAlt').textContent='Arkadaşın seni çağırdı. Koda katıl’a bas.'},
+ cagri(g){simdi=g;davetli=true;yaz();const o=OYUN[g];$('kapiAd').textContent=o.ad;$('kapiAlt').textContent='Arkadaşın seni çağırdı. Odaya gir’e bas.'},
  odaBitti(){davetli=false;yaz()},
  tek:g=>OYUN[g]&&{yol:'/'+OYUN[g].yol+'/',ad:OYUN[g].tek},
  bul:g=>OYUN[g]?.bul||'Rakip bul'
