@@ -4,7 +4,7 @@ html{background:#1b1640}
 body{background:#1b1640;color:#fff;--panel:#2c2660;--panelYazi:#fff;--soluk:#c5bfe8}
 .sahne{position:relative;overflow:hidden;background:linear-gradient(#17123c,#2f2a78 70%)}
 .zemin{top:calc(100% - 14px);background:linear-gradient(#4a437f 0 20px,#383167 20px 27px,#1b1640 27px)}
-.gok{position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(circle,#fff 0 1.4px,#0000 2px) 0 0/97px 83px,radial-gradient(circle,#ffffffa8 0 1px,#0000 1.600px) 41px 29px/71px 67px;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+.gok{position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(circle,#fff 0 1.4px,#0000 2px) 0 0/97px 83px,radial-gradient(circle,#ffffffa8 0 1px,#0000 1.600px) 41px 29px/71px 67px;-webkit-mask:linear-gradient(#0000 74px,#000 84px,#0000);mask:linear-gradient(#0000 74px,#000 84px,#0000)}
 .ay{position:absolute;left:max(26px,calc(50% - 480px));top:66px;width:58px;height:58px;border-radius:50%;background:#ffeec2;box-shadow:0 0 0 14px #ffeec214,0 0 0 30px #ffeec20d}.ay::after{content:'';position:absolute;left:14px;top:15px;width:12px;height:12px;border-radius:50%;background:#ead49a;box-shadow:18px 15px 0 -2px #ead49a}
 .tahta{position:relative}
 .dam{position:relative;height:15px;margin:0 -8px;border-radius:7px 7px 2px 2px;background:#e98a5c;box-shadow:inset 0 -6px 0 #a9512f;z-index:1}
