@@ -138,6 +138,10 @@ def m_satranc():
     o+=P('M54 6L20 80H92z','#ffe9a8','opacity=".2"')+P('M36 10q2 -10 18 -10t18 10z','#d8392b')
     o+=P('M38 66q-2 -8 6 -14q6 -6 4 -11q-6 3 -9 7q-5 3 -8 -2q1 -8 9 -14l2 -9l7 5q17 3 17 24q0 7 2 14z','bw','stroke="#231c3d" stroke-width="2.6" stroke-linejoin="round"')+R(34,65,38,7,'bw',3,'stroke="#231c3d" stroke-width="2.6"')+C(45,37,1.9,'sd')
     return o+G(86,60,P('M-7 0h14l-3 -12h3l-2 -6h-10l-2 6h3z','#231c3d')+C(0,-22,5,'#231c3d'))
+def bacadan(x,s):
+    """Yilbasi oyunu: girisin ustunde ucan Kuzgo ve tabelasi. Kis bitince spot kalkarsa zemin degismez."""
+    w=en(s['bacadan'],25)+30
+    return spot('bacadan',(x,30,270,134),f'<image href="/portal/brand/sokak-bacadan.webp" x="{n(x+2)}" y="34" width="104" height="120"/>'+tabela(x+108+w/2,82,s['bacadan'],'k-sari',p=25,h=44),s)
 def kahve(x,s):
     w=494
     o=R(10,-160,w-20,160,'k-yesil')+R(0,-174,w,20,'k-yesil2',4)+R(10,-26,w-20,26,'k-yesil2')
@@ -314,7 +318,7 @@ def zemin():
     return o
 def sokak(s):
     o=zemin()
-    o+=nobet(10,s)+cati(312,s)+tramvay(302,s)+durak(628,s)+kahve(866,s)+plaka(880,s)
+    o+=bacadan(16,s)+nobet(10,s)+cati(312,s)+tramvay(302,s)+durak(628,s)+kahve(866,s)+plaka(880,s)
     ek=kuzgo(1222,s)
     o+=saha(1384,s)+sarnic(1712,s)+kutu(1920,s)+fenerkule(2168,s)+sehir(2374,s)+refleks(2582,s)
     o+=carsi(s)+'<g aria-hidden="true">'+kamyon(3340)+'</g>'+yaris(1700,s)+ek
@@ -323,8 +327,8 @@ def sokak(s):
     ad,adres=s['yer']['dolmus']
     return f'<div class="avenue">{svg}{kus}<a href="{adres}" id="shuttle" aria-label="{s["dolmus"]}" tabindex="-1">{OTOBUS}</a></div>'
 
-TR=dict(nobet='Günün Nöbeti',kimlik='KİMLİK',kurye='Çatı Kuryesi',harf='KELİME',kelime='Kelime Rotası',dolmus='Mahalle Dolmuşu',kahve='Kahve Masası',okey='Okey',tavla='Tavla',mangala='Mangala',satranc='Satranç',plaka='Plaka Kapışması',il1='İZMİR',il2='ANKARA',ne='Ne oynasam?',gak='Gak! Bunu oyna:',ilkoneri=('Tavla','/tavla-oyna/'),oyna='Oyna',baska='Başka oyun',baskaad='Başka bir oyun öner',kuzgo='Kuzgo, bana bir oyun öner',mahalle='Mahalle Maçı',sarnic='Fener ve Poyraz',kutu='Kutu Kapışması',merdiven='Bilgi Merdiveni',sehir='Şehir Dedektifi',refleks=('Yıldırım','Refleks'),sekerci='Şekerci Dükkânı',kedi='Kedi Kuyruğu',salkim='Salkım Saçak',kazi='Kazı Var',kozbekci='Közbekçi',eslestir='Çiftini Bul',isiklar='Işıkları Söndür',serit='Şerit Kaçışı',sahne='Oyun mahallesi')
-EN=dict(TR,nobet='Daily Shift',kimlik='ID CARD',kurye='Rooftop Courier',harf='PUZZLE',kelime='Word Route',dolmus='Minibus Driver',kahve='Game Café',tavla='Backgammon',satranc='Chess',plaka='Plate Challenge',ne='What to play?',gak='Caw! Try this!',ilkoneri=('Backgammon','/en/tavla-oyna/'),oyna='Play',baska='Another',mahalle='Street Football',sarnic='Fener and Poyraz',kutu='Box Battle',merdiven='Quiz Ladder',sehir='City Detective',refleks=('Lightning','Reflexes'),sekerci='Candy Shop',kedi='Cat Parade',salkim='Grape Harvest',kazi='Dig Site',eslestir='Memory Match',isiklar='Lights Off',serit='Lane Escape')
+TR=dict(bacadan='Tam Bacadan',nobet='Günün Nöbeti',kimlik='KİMLİK',kurye='Çatı Kuryesi',harf='KELİME',kelime='Kelime Rotası',dolmus='Mahalle Dolmuşu',kahve='Kahve Masası',okey='Okey',tavla='Tavla',mangala='Mangala',satranc='Satranç',plaka='Plaka Kapışması',il1='İZMİR',il2='ANKARA',ne='Ne oynasam?',gak='Gak! Bunu oyna:',ilkoneri=('Tavla','/tavla-oyna/'),oyna='Oyna',baska='Başka oyun',baskaad='Başka bir oyun öner',kuzgo='Kuzgo, bana bir oyun öner',mahalle='Mahalle Maçı',sarnic='Fener ve Poyraz',kutu='Kutu Kapışması',merdiven='Bilgi Merdiveni',sehir='Şehir Dedektifi',refleks=('Yıldırım','Refleks'),sekerci='Şekerci Dükkânı',kedi='Kedi Kuyruğu',salkim='Salkım Saçak',kazi='Kazı Var',kozbekci='Közbekçi',eslestir='Çiftini Bul',isiklar='Işıkları Söndür',serit='Şerit Kaçışı',sahne='Oyun mahallesi')
+EN=dict(TR,bacadan='Chimney Crow',nobet='Daily Shift',kimlik='ID CARD',kurye='Rooftop Courier',harf='PUZZLE',kelime='Word Route',dolmus='Minibus Driver',kahve='Game Café',tavla='Backgammon',satranc='Chess',plaka='Plate Challenge',ne='What to play?',gak='Caw! Try this!',ilkoneri=('Backgammon','/en/tavla-oyna/'),oyna='Play',baska='Another',mahalle='Street Football',sarnic='Fener and Poyraz',kutu='Box Battle',merdiven='Quiz Ladder',sehir='City Detective',refleks=('Lightning','Reflexes'),sekerci='Candy Shop',kedi='Cat Parade',salkim='Grape Harvest',kazi='Dig Site',eslestir='Memory Match',isiklar='Lights Off',serit='Lane Escape')
 BOLGE=dict(tr=(('nobet','Çatılar'),('okey','Kahve'),('mahalle','Saha'),('kutu','Stüdyo'),('sekerci','Çarşı')),en=(('nobet','Rooftops'),('okey','Café'),('mahalle','Pitch'),('kutu','Studio'),('sekerci','Market')))
 def yaz(dosya,s,dil):
     global PARCA
@@ -332,7 +336,7 @@ def yaz(dosya,s,dil):
     yol=os.path.join(KOK,dosya);h=open(yol,encoding='utf8').read()
     s=dict(s,yer={m[0]:(m[2],m[1]) for m in re.findall(r'<a class="spot" id="yer-([^"]*)" href="([^"]*)" aria-label="([^"]*)"',h)})
     for k,d in(('sahne',r'<svg class="sahne"[^>]*aria-label="([^"]*)"'),('kuzgo',r'id="kuzgo"[^>]*aria-label="([^"]*)"'),('baskaad',r'id="oneriBaska"[^>]*aria-label="([^"]*)"')):s[k]=re.search(d,h)[1]
-    assert len(s['yer'])==23
+    s['yer'].setdefault('bacadan',('Chimney Crow' if dil=='en' else 'Tam Bacadan','/en/tam-bacadan/' if dil=='en' else '/tam-bacadan/'));assert len(s['yer'])==24
     i=h.index('<div class="avenue">');j=h.index('<p class="gizli" id="kuzgoDuyuru"')
     yeni=sokak(s);h=h[:i]+yeni+'</div>'+h[j:]
     h=re.sub(r'(<div class="stops"[^>]*>).*?</div>',lambda m:m[1]+''.join(f'<button type="button" data-stop="{a}" aria-pressed="{"true" if k==0 else "false"}">{b}</button>' for k,(a,b) in enumerate(BOLGE[dil]))+'</div>',h,count=1,flags=re.S)

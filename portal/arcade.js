@@ -9,6 +9,7 @@ const art={
  race:svg('#26354b','<rect x="101" y="0" width="98" height="160" fill="#454c5b"/><path d="M128 0v160M172 0v160" stroke="#f4ddb5" stroke-width="3" stroke-dasharray="12 14"/><path d="M95 0v160M205 0v160" stroke="#cfaf70" stroke-width="3"/><rect x="139" y="111" width="22" height="32" rx="4" fill="#eeb55d"/><rect x="143" y="117" width="14" height="9" rx="2" fill="#263a52"/><rect x="135" y="118" width="4" height="9" fill="#121c28"/><rect x="161" y="118" width="4" height="9" fill="#121c28"/><rect x="177" y="48" width="18" height="27" rx="3" fill="#d96863"/><rect x="104" y="16" width="18" height="25" rx="3" fill="#87aaa8"/><rect x="139" y="0" width="18" height="26" rx="3" fill="#b85f60"/><path d="M68 16h15M68 49h15M68 82h15M68 115h15" stroke="#728ba7" stroke-width="4" stroke-linecap="round"/><text x="22" y="19" fill="#f3c781" font-family="monospace" font-size="10">SKOR</text><text x="24" y="41" fill="#fff" font-family="monospace" font-size="23" font-weight="bold">12</text>')
 };
 const games=[
+{id:'bacadan',title:'Tam Bacadan',alias:'Chimney Crow yılbaşı',cat:'Beceri',type:'Yeni',releasedAt:'2027-01-01T02:10:00+03:00',art:'<img src="/kapaklar/v3/tam-bacadan.webp" width="840" height="600" alt="">',desc:'Gece yarısına 60 saniye. Kuzgo uçar, sen dokun, hediye bacadan girsin.',href:'/tam-bacadan/'},
 {id:'satranc',title:'Kuzgun Satranç',alias:'Akşam Masası Kahve Masası chess',cat:'Masa',type:'Yeni',tags:['İki kişilik','Günlük'],art:'<img src="/kapaklar/v3/satranc-aksam-masasi.webp" width="840" height="600" alt="">',desc:'Kuzgo’ya karşı oyna, aynı ekranda bir arkadaşınla maç yap veya 300 taktiği çöz.',href:'/satranc-aksam-masasi/'},
 {id:'plaka',title:'Plaka Kapışması',cat:'Bilgi',type:'Günlük',tags:['İki kişilik'],art:'<img src="/kapaklar/v3/plaka-oyunu.webp" width="840" height="600" alt="">',desc:'Plakayı oku, 81 ili dolaş. Kuzgo yol arkadaşın.',href:'/plaka-oyunu/'},
 {id:'sehir',title:'Şehir Dedektifi',cat:'Bilgi',type:'Günlük',tags:['Yarışma'],art:'<img src="/kapaklar/v3/sehir-dedektifi.webp" width="840" height="600" alt="">',desc:'Günde üç gizli paket. Haritaya iğneyi batır, Kuzgo’yu yakala.',href:'/sehir-dedektifi/'},
@@ -61,7 +62,7 @@ const onlineRoutes={satranc:'satranc',tavla:'tavla',okey:'okey',mangala:'mangala
 const koHome=!english&&!!$('games')&&!!$('koEntry');
 function tile(g){const online=koHome&&onlineRoutes[g.id],f=preferences.favorites.includes(g.id);return '<article class="tile-wrap"><a class="tile" href="'+(online&&filter==='Online'?'/online/?oyun='+online:href(g))+'" ><div class="art">'+g.art+'<span class="tag">'+label(g.type)+'</span>'+(languageTag(g)?'<span class="game-lang" title="Game in Turkish" aria-label="Game in Turkish">TR</span>':'')+'</div><div class="info"><h3>'+g.title+'</h3><p>'+g.desc+'</p><b>'+(english?'PLAY':'OYNA')+' →</b></div></a>'+(filmAdi(g)?'<div class="onizle"><button type="button" data-film="'+filmAdi(g)+'" data-ad="'+g.title+'"><span class="kgStatus"></span></button></div>':'')+'<div class="alt"><span class="tur">'+label(g.cat)+'</span>'+(online?'<a class="koBadge" aria-label="'+g.title+' online oyna" href="/online/?oyun='+online+'">Online</a>':'')+'<button type="button" class="fav-btn"  data-fav="'+g.id+'" aria-label="'+(english?(f?'Remove from favourites: ':'Add to favourites: ')+g.title:g.title+(f?' favorilerden çıkar':' favorilere ekle'))+'" aria-pressed="'+f+'">'+(f?'♥':'♡')+'</button></div></article>'}
 // Onizleme: oyunun kendi ekranindan alinmis kisa sessiz film. Dosya ancak basinca iner, ayni anda bir tane oynar.
-const filmler=new Set('satranc-aksam-masasi kozbekci plaka-oyunu sehir-dedektifi fener-ve-poyraz sekerci-dukkani salkim-sacak kutu-yarismasi bilgi-yarismasi cati-kuryesi gunun-nobeti dolmus-oyunu okey-oyna tavla-oyna mangala-oyna iki-kisilik-futbol kazi-var kedi-kuyrugu kelime-bulmaca hafiza-oyunu refleks-testi isiklari-sondur serit-kacisi'.split(' '));
+const filmler=new Set('satranc-aksam-masasi kozbekci plaka-oyunu sehir-dedektifi fener-ve-poyraz sekerci-dukkani salkim-sacak kutu-yarismasi bilgi-yarismasi cati-kuryesi gunun-nobeti dolmus-oyunu okey-oyna tavla-oyna mangala-oyna iki-kisilik-futbol kazi-var kedi-kuyrugu kelime-bulmaca hafiza-oyunu refleks-testi isiklari-sondur serit-kacisi tam-bacadan'.split(' '));
 const filmAdi=g=>{const s=href(g).split('/').filter(x=>x&&x!=='en')[0];return filmler.has(s)?s:''};
 const onizle=(()=>{
  let acik=null;
@@ -84,6 +85,7 @@ const kume={Bulmaca:['Bulmaca','Kelime'],Bilgi:['Bilgi','Yarışma'],Beceri:['Be
 // <arama> Site aramasi. Kelimeler oyuncunun yazacagi gunluk sozlerdir; en uygun olan basa yazilir, sira ona gore cikar.
 // Baskasinin oyun ya da marka adi yazilmaz. Denetim: node portal/tests/arama.cjs
 const aranan={
+ bacadan:['yılbaşı yeni yıl noel kış kar hediye baca çatı kuzgo tek dokunuş nişan','new year christmas winter snow gift present chimney drop one touch'],
  satranc:['satranç şah mat vezir taş tahta masa oyunu zeka strateji taktik bulmaca kahve iki kişilik','chess checkmate board strategy brain tactics puzzle two player'],
  plaka:['plaka kodu il iller şehir türkiye trafik bilgi ezber harita coğrafya yol araba araç yarışma iki kişilik','licence license plate number cities provinces turkey turkiye geography quiz road car two player'],
  sehir:['şehir bulma harita türkiye coğrafya dedektif il iller konum tahmin bilgi yemek gezi','map geography city cities turkey turkiye guess location detective quiz'],
@@ -160,6 +162,7 @@ function race(){const b=newBoard(),grid=document.createElement('div');grid.class
 // The date a game entered (or came back to) the public catalogue sets the order, not the most recent edit.
 if ($('releaseRow')) {
  const releases=[
+  ['bacadan','2027-01-01T02:10:00+03:00','Yılbaşı oyunu','New Year game'],
   ['eslestir','2026-12-31T19:08:01+03:00','Kuzgo kart değiştirir','Kuzgo swaps cards'],
   ['isiklar','2026-12-31T19:08:00+03:00','Kuzgo düğmeye basar','Kuzgo hits the switch'],
   ['satranc','2026-12-29T12:10:26+03:00','Atını geliştir','Develop your knight'],

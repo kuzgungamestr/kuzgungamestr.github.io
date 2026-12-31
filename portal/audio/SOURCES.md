@@ -1123,6 +1123,38 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - rubberduck, 100 CC0 SFX: paper_04 (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
 - rubberduck, 100 CC0 SFX: wooded_box_open (Android gerçek kayıt), https://opengameart.org/content/100-cc0-sfx
 
+## Tam Bacadan
+- Freesound: Carriage chimes 6 (jmdh), https://freesound.org/s/388311/
+- Freesound: Clock Tick Tock (Lynx_5969), https://freesound.org/s/418896/
+- Freesound: Firework blast (nfrae), https://freesound.org/s/167242/
+- Freesound: Foley Snow Footsteps (jamesrodavidson), https://freesound.org/s/187381/
+- Freesound: MXL993 Yarstick Swoosh 1 (Wdfourtee), https://freesound.org/s/192053/
+- Freesound: MXL993 Yarstick Swoosh 6 (Wdfourtee), https://freesound.org/s/192054/
+- Freesound: Pigeon take off (sinewave1kHz), https://freesound.org/s/207387/
+- Freesound: Single firework (johnnyguitar01), https://freesound.org/s/422079/
+- Freesound: Single firework (morganpurkis), https://freesound.org/s/394174/
+- Freesound: Waving torch (spookymodem), https://freesound.org/s/249809/
+- Freesound: Wind Chime G 003 (GnoteSoundz), https://freesound.org/s/169855/
+- Freesound: Wind Chime G 006 (GnoteSoundz), https://freesound.org/s/169853/
+- Freesound: Woosh stick swung in the air (Dalesome), https://freesound.org/s/352719/
+- Sitenin kendi kaydi: paket:bilgi/basamak (kaynagi bu dosyadaki bilgi listesinde)
+- Sitenin kendi kaydi: paket:bilgi/hediye (kaynagi bu dosyadaki bilgi listesinde)
+- Sitenin kendi kaydi: paket:bilgi/kazan (kaynagi bu dosyadaki bilgi listesinde)
+- Sitenin kendi kaydi: paket:cati/kus (kaynagi bu dosyadaki cati listesinde)
+- Sitenin kendi kaydi: paket:fener/isik (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: paket:fener/kaybet (kaynagi bu dosyadaki fener listesinde)
+- Sitenin kendi kaydi: paket:football/basla (kaynagi bu dosyadaki football listesinde)
+- Sitenin kendi kaydi: paket:football/duvar (kaynagi bu dosyadaki football listesinde)
+- Sitenin kendi kaydi: paket:kazi/sikke (kaynagi bu dosyadaki kazi listesinde)
+- Sitenin kendi kaydi: paket:kazi/tas (kaynagi bu dosyadaki kazi listesinde)
+- Sitenin kendi kaydi: paket:kedi/miyav (kaynagi bu dosyadaki kedi listesinde)
+- Sitenin kendi kaydi: paket:kedi/tepsi (kaynagi bu dosyadaki kedi listesinde)
+- Sitenin kendi kaydi: paket:kelime/kap (kaynagi bu dosyadaki kelime listesinde)
+- Sitenin kendi kaydi: paket:kutu/dokun (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: paket:kutu/para (kaynagi bu dosyadaki kutu listesinde)
+- Sitenin kendi kaydi: paket:salkim/pat (kaynagi bu dosyadaki salkim listesinde)
+- Sitenin kendi kaydi: paket:sehir/ipKop (kaynagi bu dosyadaki sehir listesinde)
+
 ## Müzikler (26 Aralık 2026)
 `*-music-v2.mp3` dosyaları gerçek müzisyenlerin kayıtlarından kesildi; kısaltıldı, ses düzeyi eşitlendi. Eski `*-music-v1.mp3` dosyaları yapay üretimdi, artık çalınmıyor. CC BY 4.0 olanlarda ad yazmak zorunlu: ana sayfadaki `#muzikler` bölümü ve oyunların altındaki bağlantı silinmez.
 - Tavla: turkish-baglama.wav (bağlama), kaydeden xserra, İstanbul Beyoğlu, CC BY 4.0, https://freesound.org/people/xserra/sounds/115227/
@@ -1140,3 +1172,4 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Şehir Dedektifi: Tarantella (geleneksel), ABD Hava Kuvvetleri Bandosu, Air Force Strings, kamu malı, https://commons.wikimedia.org/wiki/File:Tarantella_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3
 - Mahalle Maçı: Georges Bizet, Carmen, Prelüd, Musopen, CC0 1.0, https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
 - Yıldırım Refleks: Rimski-Korsakov, Arının Uçuşu, ABD Hava Kuvvetleri Rockies Bandosu, kamu malı, https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+- Tam Bacadan: Leon Jessel, Tahta Askerlerin Geçidi (Parade of the Wooden Soldiers), ABD Hava Kuvvetleri Mid-America Bandosu, 2007, kamu malı, https://commons.wikimedia.org/wiki/File:Parade_of_the_Wooden_Soldiers_-_Concert_Band_-_United_States_Air_Force_Band_of_Mid-America.mp3
