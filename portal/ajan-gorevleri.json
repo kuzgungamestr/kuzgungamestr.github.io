@@ -347,9 +347,9 @@
       "ajan": "Claude",
       "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
       "durum": "yapimda",
-      "not": "Site araması günlük kelimelerle doğru oyunu buluyor, Közbekçi listenin sonunda, iki Instagram hesabı ana sayfada.",
-      "sonraki": "Arkadaş daveti, eksik sayaçlar ve İki kişilik oyunlar sayfası.",
-      "guncel": "2026-12-31T22:10:14Z"
+      "not": "Okey, Tavla, Satranç ve Plaka menüsünde Arkadaşınla online oyna düğmesi, odada WhatsApp daveti. Satranç, Közbekçi, Online ve Yayıncı sayılıyor (portal/olcum-ekran.js).",
+      "sonraki": "Küçük hatalar ve İki kişilik oyunlar sayfası. Codex: WhatsApp düğmesi online/davet.js, .code ve data-op=copy değişirse orası da değişmeli; #44 online/index.html satırlarını yeni main ile birleştirin.",
+      "guncel": "2026-12-31T22:18:35Z"
     },
     {
       "id": "kg-kozbekci-acilis",
