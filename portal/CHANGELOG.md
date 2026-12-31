@@ -1,5 +1,9 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Kutu Kapışması kısa bir sahneyle açılıyor (1 Ocak 2027)
+- İlk "Oyna"da dört saniyelik sahne: kutu aralanır, Kuzgo içini görür ve kapağı çarpar. "Gördüm. Ama söylemem!"
+- Her cihazda bir kez çıkar, dokununca geçilir. Hareketi azalt ayarında çıkmaz. Sesleri gerçek kayıt.
+
 ## Önizle artık oyunun içinden (31 Aralık 2026)
 - 23 oyunun hepsinde Önizle, oyunun kendi ekranından yakın çekilmiş birkaç saniyelik sessiz film oynatıyor. Eski temsili çizimler kalktı.
 - Düğme "Tüm oyunlar" kartlarına da geldi. Kartın geri kalanına dokununca oyun eskisi gibi açılıyor.

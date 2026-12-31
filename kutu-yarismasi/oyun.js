@@ -2,7 +2,7 @@
 (()=>{
 const K=window.KutuMotor,$=id=>document.getElementById(id),say=n=>n.toLocaleString('tr-TR'),bekle=ms=>new Promise(r=>setTimeout(r,ms)),ses=ad=>window.Ses?.cal(ad);
 const KAYIT='kuzgun-kutu-v2',SURER='kuzgun-kutu-surer',PORTAL='kuzgun-portal-preferences-v1',azHareket=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let s=null,mod='serbest',isaret={},mesgul=false,gec=null,oyunNo=0,seciliSeviye=0;
+let acilista=false,s=null,mod='serbest',isaret={},mesgul=false,gec=null,oyunNo=0,seciliSeviye=0;
 const oku=(a,y)=>{try{return JSON.parse(localStorage.getItem(a))??y}catch{return y}},yaz=(a,v)=>{try{v===null?localStorage.removeItem(a):localStorage.setItem(a,JSON.stringify(v))}catch{}};
 const kayit={rekor:0,sen:0,kuzgo:0,seri:0,galibiyet:[0,0,0],gun:null,gunSeri:0,tanidi:false,...oku(KAYIT,{})};
 const kaydet=()=>yaz(KAYIT,kayit);
@@ -48,7 +48,8 @@ function basla(m){window.HrafelGameSession?.restart();
  s=m==='gun'?K.yeni(K.gunTohumu(bugun()),1):K.yeni((Math.random()*4294967296)>>>0,seciliSeviye);
  sahaKur();const v=K.SEVIYELER[s.seviye];
  konus('Bir kutu seç, senin olsun. İçinde ne olduğunu ben biliyorum!');ses('gak');
- if(!kayit.tanidi)nasil();
+ if(!kayit.tanidi){if(acilista){const bu=oyunNo;setTimeout(()=>{if(bu===oyunNo&&$('perde').hidden)nasil()},1300)}else nasil()}
+ acilista=false;
 }
 function surdur(d){window.HrafelGameSession?.restart();oyunNo++;mesgul=false;s=d.s;mod=d.mod;isaret=d.isaret||{};sahaKur();if(s.evre==='teklif')teklifGoster(true);else if(s.evre==='son')sonGoster();else konus(s.evre==='sec'?'Bir kutu seç, senin olsun.':'Nerede kalmıştık?')}
 function sahaKur(){
@@ -177,7 +178,11 @@ function sozPencere(){
 function kalp(){const v=oku(PORTAL,{}).favorites?.includes?.('kutu')===true;$('fav').setAttribute('aria-pressed',String(v));$('fav').textContent=v?'Favorilerden çıkar':'Favorilere ekle'}
 $('fav').onclick=()=>{const p=oku(PORTAL,{}),f=Array.isArray(p.favorites)?p.favorites:[];p.favorites=f.includes('kutu')?f.filter(x=>x!=='kutu'):[...f,'kutu'];if(!Array.isArray(p.recent))p.recent=[];yaz(PORTAL,p);ses('dokun');kalp()};kalp();
 $('sozlerAc').onclick=()=>{if(!mesgul)sozPencere()};$('nasil').onclick=nasil;
-$('basla').onclick=()=>{ses('dokun');basla('serbest')};$('gunluk').onclick=()=>{ses('dokun');basla('gun')};$('surdur').onclick=()=>{const d=oku(SURER,null);if(d)surdur(d)};
+// Acilis sahnesi (acilis.js) bu cihazda yalniz ilk "Oyna"da oynar; gormus olana dosyasi bile inmez.
+const acilisla=m=>{ses('dokun');acilista=!!window.KutuAcilis?.oyna({sesli:window.Ses?.acik!==false,arka:()=>basla(m)});if(acilista)window.KuzgunMusic?.setActive(false);else basla(m)};
+{const gordu=()=>{try{return localStorage.getItem('kuzgun-acilis-kutu')==='1'}catch{return false}},al=()=>setTimeout(()=>{const d=document.createElement('script');d.src='/kutu-yarismasi/acilis.js?v=1';d.onload=()=>window.KutuAcilis?.hazirla({kuzgo:'/img/kuzgo.webp',sokak:'/kutu-yarismasi/sokak.svg',ses:'/kutu-yarismasi/acilis-v1.mp3'});document.head.append(d)},300);
+ if(!azHareket&&!gordu()&&!navigator.connection?.saveData)document.readyState==='complete'?al():window.addEventListener('load',al,{once:true})}
+$('basla').onclick=()=>acilisla('serbest');$('gunluk').onclick=()=>acilisla('gun');$('surdur').onclick=()=>{const d=oku(SURER,null);if(d)surdur(d)};
 $('geri').addEventListener('click',e=>{if(document.body.dataset.gorunum!=='menu'){e.preventDefault();ses('dokun');sakla();menu()}});
 const sicak=window.claude?.hot;sicak?.snapshot?.(()=>s&&s.evre!=='bitti'&&!$('saha').hidden?{s,mod,isaret}:{});
 function ilk(d){if(d?.s)surdur(d);else menu()}

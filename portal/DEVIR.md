@@ -29,6 +29,16 @@
 
 ---
 
+# 1 Ocak 2027: Kutu Kapışması'na kısa açılış sahnesi (Claude, Batuhan'ın onayı)
+
+- `kutu-yarismasi/acilis.js` (tek tuval) ve `acilis-v1.mp3` (gerçek kayıt karışımı). 4,2 saniye. Resimler oyunun kendi dosyaları, yeni resim yok.
+- Bu cihazda yalnız ilk "Oyna" ya da "Günün kutuları" basışında oynar (`localStorage` `kuzgun-acilis-kutu`). Dokununca ya da tuşla geçilir. Hareketi azalt ayarında, veri tasarrufunda ve "Yarım kalan oyun"da çıkmaz. Online ve yayın modu ayrı sayfalar, onlara dokunmaz.
+- Dosyalar sayfa yüklendikten sonra iner, görmüş olana hiç inmez. Hazır değilse oyun beklemeden açılır; kareler durursa beş saniyede kendiliğinden biter.
+- Sahne `KutuAcilis.kur(...).ciz(ctx, saniye)` ile çizilir: aynı an hep aynı kareyi verir. Denetim: `node portal/tests/kutu-acilis.cjs`.
+- Öbür oyunlara açılış ekleme kararı Batuhan'ın, daha verilmedi.
+
+---
+
 # 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
 
 - Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).

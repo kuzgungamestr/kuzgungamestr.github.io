@@ -74,6 +74,17 @@ Eski `*-fx-v1.mp3` dosyaları yapay üretimdi, artık hiçbir sayfa kullanmıyor
 - Versilian Community Sample Library: Vibes_soft_F4_v2_rr1_Main
 - Versilian Community Sample Library: cymbal_crash1_mf1
 
+
+## Kutu Kapışması açılışı (kutu-yarismasi/acilis-v1.mp3)
+Kutu sallama, kapak, kanat ve karga sesleri oyunun kendi paketinden (yukarıda ve Kuzgo bölümünde). Ek kayıtlar:
+- Ben Burnes (BB_Retail Therapy Sample Pack): Beefy Thud 1
+- Ben Burnes (Micro Pack - Organic Wooshes): Swish 3
+- rubberduck (100-CC0-SFX): slam_01
+- VSCO 2 Community Edition: susCymb1-cresc-Median_v1
+- VSCO 2 Community Edition: BellTree_Stroke1_v1_Sum
+- VSCO 2 Community Edition: Timpani1_Hit_v3_rr1_Sum
+- VSCO 2 Community Edition: pizzT_F2_v2_RR1, pizzT_C3_v2_RR1
+
 ## Ana sayfa sokağı
 - Ben Burnes (BB_Retail Therapy Sample Pack): Good Thunk 1
 - Ben Burnes (bb - Books Paper Writing (Jan 2021)): Pen Cap Clicks 1
