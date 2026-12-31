@@ -1,10 +1,11 @@
 /* Kuzgun Oyun · consented per-game lifecycle analytics. No SDK, profile or replay. */
 (function(root){
 'use strict';
-const GAMES=new Set(['bilgi-yarismasi','cati-kuryesi','dolmus-oyunu','fener-ve-poyraz','gunun-nobeti','hafiza-oyunu','iki-kisilik-futbol','isiklari-sondur','kazi-var','kedi-kuyrugu','kelime-bulmaca','kutu-yarismasi','mangala-oyna','okey-oyna','plaka-oyunu','salkim-sacak','sehir-dedektifi','sekerci-dukkani','serit-kacisi','tavla-oyna']);
+const GAMES=new Set(['bilgi-yarismasi','cati-kuryesi','dolmus-oyunu','fener-ve-poyraz','gunun-nobeti','hafiza-oyunu','iki-kisilik-futbol','isiklari-sondur','kazi-var','kedi-kuyrugu','kelime-bulmaca','kozbekci','kutu-yarismasi','mangala-oyna','okey-oyna','plaka-oyunu','salkim-sacak','satranc-aksam-masasi','sehir-dedektifi','sekerci-dukkani','serit-kacisi','tavla-oyna']);
 const EN=new Set(['cati-kuryesi','fener-ve-poyraz','iki-kisilik-futbol','tavla-oyna']);
-const MODES=new Set(['standard','daily','level','practice','challenge','solo','duo','duel','cup','career','marathon','hard','transfer']);
-function route(path){const m=/^\/(en\/)?([a-z-]+)\/$/.exec(path);if(!m||!GAMES.has(m[2])||(m[1]&&!EN.has(m[2])))return null;return{game:m[2],language:m[1]?'en':'tr'}}
+const MODES=new Set(['standard','daily','level','practice','challenge','solo','duo','duel','cup','career','marathon','hard','transfer','online']);
+/* Online odada oyun, sayfa değil oda belirler: game_id oyunun kendi adı, game_mode 'online'. */
+function route(path){if(path==='/online/')return{game:'online',language:'tr',online:true};const m=/^\/(en\/)?([a-z-]+)\/$/.exec(path);if(!m||!GAMES.has(m[2])||(m[1]&&!EN.has(m[2])))return null;return{game:m[2],language:m[1]?'en':'tr'}}
 function normalizeMode(v){return MODES.has(v)?v:'standard'}
 function validStage(v){return Number.isInteger(v)&&v>=1&&v<=10000}
 function makeSession({clock,visible,allowed,uuid,emit,checkpoint=30000}) {
@@ -42,16 +43,16 @@ const qa=new URLSearchParams(loc.search).get('hrafel_qa')==='1',env=qa?'test':'p
 const ready=!!url&&typeof root.crypto?.randomUUID==='function'&&typeof root.fetch==='function';
 if(!ready&&!qa)return;
 const blocked=()=>root.navigator.globalPrivacyControl===true||['1','yes'].includes(root.navigator.doNotTrack)||root.doNotTrack==='1';
-let visit=null,events=0,read=null,timer=null,optIn=false;
+let visit=null,events=0,read=null,timer=null,optIn=false,oda=null;
 /* İzin satırı ortak dosyada: portal/olcum-izni.js. O dosya yoksa (eski sayfa önbellekte kaldıysa) ölçüm kapalı kalır. */
 const consent=root.HrafelConsent?.create({language:r.language,qa,oldKey:'hrafel.game.measurement.v1.'+r.game,available:()=>ready&&!blocked(),change:value=>{optIn=value;if(!value){session.disable();visit=null}}});
 const permitted=()=>optIn&&ready&&!blocked()&&events<300;
 const session=makeSession({clock:()=>root.performance.now(),visible:()=>!doc.hidden&&doc.hasFocus(),allowed:permitted,uuid:()=>root.crypto.randomUUID(),emit:(event,props)=>{
  if(!permitted())return;visit??=root.crypto.randomUUID();events++;
- root.fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(config,visit,r,env,event,props)),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+ root.fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(config,visit,r.online?{...r,game:oda}:r,env,event,props)),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
 }});
 optIn=!!consent?.yes;
-function poll(){if(!read)return;try{const s=read();if(!s)return;session.sync(s);consent?.tick(s.phase,s.active!==false&&!doc.hidden)}catch{session.pause()}}
+function poll(){if(!read)return;try{const s=read();if(!s)return;if(r.online&&!session.running&&s.phase==='play'){if(!GAMES.has(s.game))return;oda=s.game}session.sync(s);consent?.tick(s.phase,s.active!==false&&!doc.hidden)}catch{session.pause()}}
 root.HrafelGameSession={watch(fn){if(read)return;read=fn;timer=root.setInterval(poll,100);poll()},restart(reason){session.restart(r.game==='fener-ve-poyraz'&&r.language==='tr'&&reason==='next_room'?'next_room':undefined)},complete(){session.stop('complete')},exit(){session.stop('exit')}};
 for(const e of ['pointerdown','keydown','touchstart'])doc.addEventListener(e,ev=>{if(ev.isTrusted)session.input()},{passive:true});
 doc.addEventListener('visibilitychange',()=>session.pause());root.addEventListener('blur',()=>session.pause());
