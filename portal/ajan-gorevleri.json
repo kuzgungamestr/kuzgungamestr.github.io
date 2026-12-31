@@ -164,12 +164,12 @@
     {
       "id": "kg-talep-20261230-02",
       "oyun": "portal",
-      "ajan": "Codex · Plan",
+      "ajan": "Claude",
       "baslik": "P0 · 02 · İki kişilik oyunlar",
-      "durum": "sirada",
-      "guncel": "2026-12-30T16:07:46Z",
-      "not": "Fener ve Poyraz, Mahalle Maçı, Mangala, Tavla ve Satranç için aynı cihaz ve çevrim içi seçeneklerini ayır.",
-      "sonraki": "Tek kalıcı kategori belirle. Beş gerçek oyun bağlantısını mobil ve bilgisayarda dene. Çevrim içi modu iki cihazla doğrula."
+      "durum": "test",
+      "guncel": "2026-12-31T22:27:48Z",
+      "not": "Sayfa /iki-kisilik-oyunlar/ hazır: 8 oyun aynı cihazda, 8 oyun online, nasıl oynanır. Ana sayfa ve online sayfası bağlıyor.",
+      "sonraki": "Canlıda telefon ve bilgisayarda dene. Codex: ikinci bir iki kişilik sayfası açmayın, bu sayfayı güncelleyin."
     },
     {
       "id": "kg-talep-20261230-03",
@@ -302,6 +302,16 @@
       "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
     },
     {
+      "id": "kg-gercek-ses-20270101",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Kazı Var ve Mahalle Dolmuşu · yalnız ses dosyaları",
+      "durum": "yapimda",
+      "guncel": "2026-12-31T22:17:16Z",
+      "not": "Yapay müzik ve efektler gerçek kayıtla değişiyor. Dokunulan: kazi-var/v7/ses.js, sanat/v7 mp3'leri, video-intro.js'te ses adı; dolmus-oyunu/radyo.js, radyo/, yedek.js. Oyun ve çizim aynı.",
+      "sonraki": "Batuhan dinleyip onaylayınca tek PR. O gelene dek bu ses dosyalarını değiştirmeyin; oyunların sahipliği Astra ve Codex'te kalıyor."
+    },
+    {
       "id": "kg-online-sohbet",
       "oyun": "portal",
       "ajan": "Claude",
@@ -346,10 +356,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
-      "durum": "yapimda",
-      "not": "Site araması günlük kelimelerle doğru oyunu buluyor, Közbekçi listenin sonunda, iki Instagram hesabı ana sayfada.",
-      "sonraki": "Arkadaş daveti, eksik sayaçlar ve İki kişilik oyunlar sayfası.",
-      "guncel": "2026-12-31T22:10:14Z"
+      "durum": "test",
+      "not": "Okey, Tavla, Satranç ve Plaka menüsünde Arkadaşınla online oyna düğmesi, odada WhatsApp daveti. Satranç, Közbekçi, Online ve Yayıncı sayılıyor (portal/olcum-ekran.js).",
+      "sonraki": "Canlıda denenecek. Codex: WhatsApp düğmesi online/davet.js, .code ve data-op=copy değişirse orası da değişmeli; #44 online/index.html satırlarını yeni main ile birleştirin.",
+      "guncel": "2026-12-31T22:27:48Z"
     },
     {
       "id": "kg-kozbekci-acilis",
@@ -360,6 +370,36 @@
       "not": "Üç boyut açılmazsa sayfa Yükleniyor yazısında kalıyor (game.js, WebGLRenderer satırı). Kuzgo da oyunda yok. Düzelene kadar listenin sonunda.",
       "sonraki": "Açılamadı mesajı ve ana sayfaya dönüş yolu, sonra Kuzgo için oyunu etkileyen küçük bir iş. Bitince Claude listedeki yerini geri alır.",
       "guncel": "2026-12-31T22:10:14Z"
+    },
+    {
+      "id": "kg-hiz-kazi-20270101",
+      "oyun": "kazi-var",
+      "ajan": "Astra",
+      "baslik": "Kazı Var · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 60, hedef 90. Ana görüntü 6,2 saniyede geliyor, sayfa açılırken zıplıyor (CLS 0,33). Ses dosyalarına dokunma: efektleri aynı günlerde Claude gerçek kayıtlarla değiştiriyor.",
+      "sonraki": "Açılış resmini küçült ve önce getir (mahalle.webp 322 KB, gorseller.css 316 KB), resim ve sahnelere sabit yer ayır, film ve 3D'yi sonra yükle. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-hiz-mac-20270101",
+      "oyun": "iki-kisilik-futbol",
+      "ajan": "Codex",
+      "baslik": "Mahalle Maçı · telefonda hız",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Telefon hız puanı 78, hedef 90. Ana görüntü 5,9 saniyede geliyor. Sahibi panoda Codex (kg-mac-yenileme), bu iş onun devamı.",
+      "sonraki": "Açılış resmini telefona göre küçült (ankara.webp 527 KB), geri kalan resim ve sesi sonra yükle. Görünüş ve kurallar aynı kalsın. Canlıda yeniden ölç."
+    },
+    {
+      "id": "kg-satranc-giris-20270101",
+      "oyun": "satranc-aksam-masasi",
+      "ajan": "Codex",
+      "baslik": "Kuzgun Satranç · giriş ekranı",
+      "durum": "sirada",
+      "guncel": "2026-12-31T22:06:05Z",
+      "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
+      "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
     }
   ]
 }

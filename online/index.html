@@ -1,12 +1,12 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17123a"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="/portal/home-fonts.css?v=1"><link rel="stylesheet" href="./style.css?v=5"><link rel="stylesheet" href="./masa.css?v=1"><link rel="stylesheet" href="./giris.css?v=3"></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kuzgun Online · Oyun odaları</title><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:site_name" content="Kuzgun Oyun"><meta property="og:title" content="Arkadaşın seni oyuna çağırıyor"><meta property="og:description" content="Bağlantıya dokun, adını seç, odaya gir. Üyelik ve indirme yok."><meta property="og:image" content="https://kuzgungames.com.tr/portal/brand/paylasim-mahalle.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17123a"><link rel="stylesheet" href="/portal/game-touch.css?v=1"><link rel="stylesheet" href="/portal/home-fonts.css?v=1"><link rel="stylesheet" href="./style.css?v=5"><link rel="stylesheet" href="./masa.css?v=1"><link rel="stylesheet" href="./giris.css?v=4"></head>
 <body><main>
 <header><a href="/" aria-label="Kuzgun Oyun ana sayfa"><img src="/portal/brand/kuzgo-yuz.svg" alt="" width="44" height="44"></a><strong>Kuzgun <em>Online</em></strong><small id="status" role="status">Hazır</small></header>
 <div id="health"><small id="population"></small><small id="quality"></small></div>
 <p id="notice"  role="alert" hidden></p>
-<link rel="stylesheet" href="./sohbet.css?v=1"><script src="./sohbet.js?v=3"></script>
+<link rel="stylesheet" href="./sohbet.css?v=2"><script src="./sohbet.js?v=4"></script>
 <section id="home" data-gorunum="secim">
 <div id="kapi" hidden><img id="kapiResim" alt="" width="840" height="600"><a id="kapiGeri" href="/" aria-label="Geri dön"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
-<div id="secimBas"><h1>Kahvede hangi oyun?</h1><p>Oyunu seç, sonra arkadaşını çağır ya da rakip bul.</p></div>
+<div id="secimBas"><h1>Kahvede hangi oyun?</h1><p>Oyunu seç, sonra arkadaşını çağır ya da rakip bul. Yan yanaysanız <a href="/iki-kisilik-oyunlar/">aynı telefonda oynanan oyunlar</a> burada.</p></div>
 <div class="games">
 <button data-game="kutu" aria-pressed="true"><img src="/kapaklar/v3/kutu-yarismasi.webp" alt="" width="840" height="600"><b>Kutu Kapışması</b><small>1’e 1, aynı kutular</small></button>
 <button data-game="mac" aria-pressed="false"><img src="/kapaklar/v3/iki-kisilik-futbol.webp" alt="" width="840" height="600"><b>Mahalle Maçı</b><small>1’e 1, 60 saniye</small></button>
@@ -20,14 +20,15 @@
 <div id="kapiSoz" hidden><h1 id="kapiAd"></h1><p id="kapiAlt"></p></div>
 <div class="kapiIs">
 <label id="levelBox" hidden>Başlangıç odası <select id="level"></select></label>
-<div id="yollar"><button class="yol ana" id="create" aria-label="Arkadaşınla oyna, oda kur"><b>Arkadaşınla oyna</b><small>Oda açılır, kodu gönderirsin</small></button><button class="yol" id="matchKutu" type="button"><b id="match">Rakip bul</b><small id="matchAlt">Sıradaki oyuncuyla eşleşirsin</small></button><a class="yol" id="yalniz" href="/"><b></b><small></small></a></div>
+<div id="yollar"><button class="yol ana" id="create" aria-label="Arkadaşınla oyna, oda kur"><b>Arkadaşınla oyna</b><small>Kodu gönder, mikrofonla konuşarak oynayın</small></button><button class="yol" id="matchKutu" type="button"><b id="match">Rakip bul</b><small id="matchAlt">Sıradaki oyuncuyla eşleşirsin</small></button><a class="yol" id="yalniz" href="/"><b></b><small></small></a></div>
 <form id="join" class="row"><input aria-label="Altı haneli oda kodu" id="code" placeholder="6 haneli kod" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required><button>Koda katıl</button></form>
 <details id="kimlik"><summary><span id="kimlikOzet"></span><i>Adını değiştir</i></summary><label for="name">Takma adın</label><input id="name" maxlength="16" autocomplete="off" value="Gezgin"><div id="icons" class="row"></div></details>
 <details id="dostlar"><summary>Arkadaşlarım <span id="count"></span></summary><div id="friends"></div></details>
 <a id="digerleri" href="/online/">Diğer online oyunlar</a>
 <details class="ince"><summary>Online oynarken neler görünür?</summary><small>Odaya girince takma adın ve avatarın diğer oyuncuya görünür. Arkadaşlar çevrim içi durumunu görebilir. Takma adını kişisel bilgi içermeyecek şekilde seç. Bağlantı ve oyun verileri Supabase üzerinden işlenir. Misafir anahtarın bu tarayıcıda kalır. 30 gün kullanılmayan profiller silinir. <a href="/#gizlilik">Gizlilik</a></small></details>
+<div class="altSatir" data-imza></div>
 </div>
 </section>
 <section id="room" hidden><div class="row" id="toolbar"><strong id="vs"></strong><button id="friend">Arkadaş ekle</button><button id="leave">Çık</button></div>
 <div id="game"></div><div id="overlay" class="panel" hidden></div></section>
-</main><script src="./masa.js?v=1"></script><script src="./giris.js?v=2"></script><script src="./app.js?v=7"></script></body></html>
+</main><script src="./masa.js?v=1"></script><script src="./giris.js?v=2"></script><script src="./app.js?v=7"></script><script src="./davet.js?v=1"></script><script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-session-metrics.js?v=3"></script><script src="/portal/olcum-ekran.js?v=metrics1"></script><script src="/portal/sayac.js?v=6" defer></script></body></html>

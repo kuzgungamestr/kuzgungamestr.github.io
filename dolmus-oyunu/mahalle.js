@@ -296,7 +296,7 @@ function hud(cmd){
  if(!parked&&!talk&&r.delta<44&&r.delta>28&&s.people.some(p=>p.to===s.index))talk='Müsait bir yerde kaptan!';
  const j=a.junction-s.position,arrow=a.angle<0?'↰':'↱',next=s.manual&&a.angle&&j>=0;
  if(next&&j<=30&&j>0&&focus!=='brake'&&!(r.signal&&dist>0&&(r.red||r.amber))&&(!r.bump||dist<0)&&!r.can){
-  hint=s.speed>8.35?'Dönüş · 30 km/sa altına in':s.aligned?'Sinyal tamam · Dönüşe gir':(a.angle<0?'← Sola · A':'Sağa · D →');
+  hint=s.speed>8.35?'Dönüş · 30 km/sa altına in':s.aligned?'Sinyal tamam · Dönüşe gir':(a.angle<0?(touch.matches?'← Sola':'← Sola · A'):(touch.matches?'Sağa →':'Sağa · D →'));
   focus=s.speed>8.35?'brake':s.aligned?'':a.angle<0?'left':'right'
  }
  if(parked&&s.time<until&&notify.includes('₺')&&f?.answer==null)hint=notify;

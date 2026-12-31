@@ -65,7 +65,7 @@ function vitrinBas(){ // menudeki kurye kendi kendine kosar
 
 function menu(){
  gorun('menu');vitrin();const p=paketSay(),bit=k.acik>SON;$('basla').querySelector('b').textContent=k.acik||p?'Continue':'Play';$('basla').querySelector('small').textContent=bit?'All levels unlocked':ad(Math.min(k.acik,SON));
- $('paketToplam').textContent=p+' / '+(SON+1)*3;const g=k.gun?.tarih===tarih()?k.gun:null;$('gunAlt').textContent=g?say(g.metre)+' m'+(k.gunSeri>1?', '+k.gunSeri+' days in a row':''):'Same route for all';
+ $('paketToplam').textContent=p+' / '+(SON+1)*3+' parcels';const g=k.gun?.tarih===tarih()?k.gun:null;$('gunAlt').textContent=g?say(g.metre)+' m'+(k.gunSeri>1?', '+k.gunSeri+' days in a row':''):'Same route for all';
  $('semsiyeler').replaceChildren(...C.SEMSIYE.map((s,i)=>{const b=document.createElement('button'),kilit=p<SEM_GEREK[i];b.type='button';b.className='semsiye';b.disabled=kilit;b.setAttribute('aria-pressed',String(i===k.sem));b.setAttribute('aria-label',s.ad+' umbrella'+(kilit?', '+SEM_GEREK[i]+' parcels to unlock':''));b.style.setProperty('--a',s.c[0]);b.style.setProperty('--b',s.c[1]);b.innerHTML='<i></i><span>'+(kilit?SEM_GEREK[i]+' parcels':s.ad)+'</span>';b.onclick=()=>{k.sem=i;kaydet();ses('semsiye');menu()};return b}));
  favori();calistir();
 }

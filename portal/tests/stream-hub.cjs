@@ -4,9 +4,11 @@ const h=fs.readFileSync(path.join(root,'yayinci-oyunlari/index.html'),'utf8'),ho
 assert(h.includes('<html lang="tr">'));assert(h.includes('<link rel="canonical" href="https://kuzgungames.com.tr/yayinci-oyunlari/">'));
 assert.equal((h.match(/<h1>/g)||[]).length,1);assert.equal((h.match(/class="launch"/g)||[]).length,5);assert.equal((h.match(/class="solo"/g)||[]).length,5);
 
-// The hub stays static. Allow exactly one inline data block, with no src or other attributes.
+// The hub stays static. Allow exactly one inline data block, with no src or other attributes,
+// and the shared visit counter (1 Jan 2027).
 const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
-assert.equal((h.match(/<script\b/gi) || []).length, 1);
+assert.equal((h.match(/<script\b/gi) || []).length, 2);
+assert.equal((h.match(/<script src="\/portal\/sayac\.js\?v=\d+" defer><\/script>/g) || []).length, 1);
 const block = h.match(ld);
 assert(block && block.index < h.indexOf('</head>'), 'Expected inline JSON-LD in head');
 const data = JSON.parse(block[1]);

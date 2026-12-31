@@ -9,6 +9,7 @@ Bu bölüm aşağıdaki ve REFLEKS-METRICS-PILOT.md içindeki eski izin penceres
 - Cevap bütün oyunlar için ortaktır (`hrafel.game.measurement.v2`). Eski, oyuna özel "evet" yalnız kendi oyununda sayılır; eski "hayır" her yerde geçerlidir.
 - Cevaptan sonra menüdeki küçük bağlantı satırında "Ölçüm: açık/kapalı" düğmesi olur. Yeni oyunda bu satıra `data-imza` ver.
 - `?hrafel_qa=1` aynı akışı deneme verisiyle (environment=test, ayrı kayıt) çalıştırır.
+- 1 Ocak 2027'den beri Satranç, Közbekçi ve online odalar da sayılır (toplam 23 oyun kimliği). Bu üç sayfanın kendi kodu değişmedi: `portal/olcum-ekran.js` açık ekrana bakar. Online turda `game_id` oyunun kendi adı, `game_mode` ise `online`. Mahalle Maçı online turunu kendi sayfası sayar (`duel`).
 - Sayıları okurken: yeni oyuncunun ilk turu sayılarda yoktur, yalnız izin verenler görünür. 30 Aralık öncesiyle doğrudan karşılaştırma.
 - Denemeler: `portal/tests/olcum-izni.cjs`, `all-game-metrics.cjs`, `fener-room-metrics.cjs`, `game-metrics.cjs`; gerçek tarayıcı `olcum-izni-browser.cjs` (quality işinde, 26 sayfa, sahte ağ).
 
