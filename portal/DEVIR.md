@@ -29,6 +29,12 @@
 
 ---
 
+# 1 Ocak 2027: Yılbaşı süsü (Claude, Batuhan'ın isteği)
+- Tek dosya: `portal/yilbasi.js`, iki ana sayfada `home.js`ten önce. Tarih, yıl ve aç/kapa ayarı dosyanın başındaki `AYAR` satırında. Şimdi 7 Ocak gecesine kadar açık; seneye yalnız o satır değişir.
+- Deneme: `?yilbasi=1` tarihe bakmadan açar, `?yilbasi=0` kapatır.
+- Kar örtüleri dükkânların `yer-…` kimliklerine ve sahnenin 3250x640 ölçüsüne göre yerleşir. Sokakta bir tabela veya çatı yer değiştirirse `DUKKAN` listesindeki sayılar da değişmeli.
+- Sokak baştan açılır, yer aynı sekmede `sessionStorage` içindeki `kg.street.at` ile hatırlanır.
+
 # 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
 
 - Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).

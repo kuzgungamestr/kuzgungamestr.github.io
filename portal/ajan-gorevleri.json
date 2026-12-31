@@ -316,10 +316,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Bütün sitenin tasarımı yenileniyor",
-      "durum": "bitti",
-      "guncel": "2026-12-31T17:41:43Z",
-      "not": "Site tasarımı ve üç eski sayfa yenilendi. 23 oyunun Önizle düğmesi artık oyunun içinden film oynatıyor (portal/film). Kurallar DEVIR.md en üstte.",
-      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
+      "durum": "yapimda",
+      "guncel": "2026-12-31T22:21:11Z",
+      "not": "Yılbaşı süsü eklendi (portal/yilbasi.js, 7 Ocak gecesi kendiliğinden kalkar). Sırada ana sayfadaki sokağın geliştirilmesi var.",
+      "sonraki": "index.html ve en/index.html içindeki sokak bölümü, home.js ve home.css sokak kuralları Claude'da. Başka bölümlere dokunulmuyor."
     },
     {
       "id": "kg-iki-oyun-geri",

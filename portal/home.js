@@ -14,8 +14,6 @@ const ara=document.getElementById('search');
 ara.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ara.blur();document.getElementById('tum-oyunlar').scrollIntoView({block:'start'})}});
 // Klavye odagi sokakta gezerken yer gorunur kalsin.
 for(const y of document.querySelectorAll('.spot,.kuzgo,.oneri-dugme'))y.addEventListener('focus',()=>{const a=y.getBoundingClientRect(),b=kaydir.getBoundingClientRect();if(a.left<b.left||a.right>b.right)kaydir.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
-// Telefonda sokak kahvehanenin onunden acilir.
-if(kaydir.scrollWidth>kaydir.clientWidth+40)kaydir.scrollLeft=(kaydir.scrollWidth*0.248)-kaydir.clientWidth/2;
 // Sokak sesleri: ses acikken yere basinca kisa ses calar, oyun hemen ardindan acilir. Ses kapaliyken baglantilar oldugu gibi calisir.
 const sesAcik=()=>document.querySelector('[data-sound-toggle]')?.getAttribute('aria-pressed')==='true',cal=ad=>window.KuzgunSound?.play(ad);
 let gidiyor=0;
@@ -69,7 +67,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  const dots=[...document.querySelectorAll('#spotlight .pager button')];
  if(!street||!stops.length)return;
  const less=matchMedia('(prefers-reduced-motion: reduce)');
- let current=1;
+ let current=0;
  const sol=document.getElementById('okSol'),sag=document.getElementById('okSag');
  if(sol)for(const [b,y] of [[sol,-1],[sag,1]])b.onclick=()=>street.scrollBy({left:y*street.clientWidth*.6,behavior:less.matches?'instant':'smooth'});
  function center(i){
@@ -90,8 +88,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  }
  stops.forEach((btn,i)=>btn.onclick=()=>go(i,true));
  street.addEventListener('scroll',sync,{passive:true});
- go(1,false);
- if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(street.clientWidth)go(current,false)}).observe(street);
+ // Sokak hep bastan acilir; oyundan geri donen ayni sekmede kaldigi yeri bulur. Ekran donunce de ayni yerde kalir.
+ const yerAnahtar='kg.street.at';let oran=0,en=street.clientWidth;
+ try{oran=Math.min(1,Math.max(0,+sessionStorage.getItem(yerAnahtar)||0))}catch{}
+ function yerles(){street.scrollTo({left:oran*street.scrollWidth,behavior:'instant'});sync()}
+ yerles();
+ street.addEventListener('scroll',()=>{if(street.clientWidth===en)oran=street.scrollLeft/street.scrollWidth},{passive:true});
+ window.addEventListener('pagehide',()=>{try{sessionStorage.setItem(yerAnahtar,oran.toFixed(4))}catch{}});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(street.clientWidth&&street.clientWidth!==en){en=street.clientWidth;yerles()}}).observe(street);
  dots.forEach((d,i)=>d.onclick=()=>{
   picks.forEach((p,j)=>{p.hidden=j!==i; dots[j].setAttribute('aria-pressed',i===j)});
  });

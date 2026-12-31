@@ -1,5 +1,11 @@
 # Kuzgun Oyun değişiklik günlüğü
 
+## Mahalleye yılbaşı geldi (1 Ocak 2027)
+- Sokağa kar yağıyor; çatılar, tabelalar ve kaldırım karlı. Dükkânların arasında renkli ampuller, girişte "Mutlu yıllar 2027" afişi, kardan adam ve süslü bir ağaç var. Kuzgo bere ve atkı takıyor.
+- Süs yalnız ana sayfalarda (Türkçe ve İngilizce), oyunların içine girmiyor. 7 Ocak gecesi kendiliğinden kalkıyor.
+- "Hareketi durdur" ve telefonun "hareketi azalt" ayarı karı ve ışıkları da durduruyor.
+- Sokak artık baştan açılıyor. Oyundan geri dönünce kaldığı yerde duruyor.
+
 ## Önizle artık oyunun içinden (31 Aralık 2026)
 - 23 oyunun hepsinde Önizle, oyunun kendi ekranından yakın çekilmiş birkaç saniyelik sessiz film oynatıyor. Eski temsili çizimler kalktı.
 - Düğme "Tüm oyunlar" kartlarına da geldi. Kartın geri kalanına dokununca oyun eskisi gibi açılıyor.
