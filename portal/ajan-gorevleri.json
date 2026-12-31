@@ -2,6 +2,16 @@
   "surum": 1,
   "gorevler": [
     {
+      "id": "hk-vitrin-2145",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Kuzgo seçsin",
+      "durum": "test",
+      "guncel": "2026-12-31T08:21:11.614Z",
+      "not": "TR ve EN önerileri, arama, boş sonuç ve online giriş testleri geçti. Mahalle görünümü korundu.",
+      "sonraki": "Canlı ve fiziksel telefon kontrolü."
+    },
+    {
       "id": "kg-kuzgun-online",
       "oyun": "portal",
       "ajan": "Codex",
