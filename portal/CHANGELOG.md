@@ -9,7 +9,7 @@
 
 ## "Mahallede oyun var" sokağı yeniden çizildi (1 Ocak 2027)
 - Dükkânların çoğu oyunların bugünkü haline göre yeniden çizildi: Kelime Rotası kırmızı tramvay, Bilgi Merdiveni deniz feneri, Kutu Kapışması perdeli sahne, Şehir Dedektifi haritalı büro, Mahalle Dolmuşu durak ve yeni otobüs, Şerit Kaçışı sarı araba oldu. Kahve masasındaki dört oyunun kendi resmi var.
-- Tabelalar telefonda büyüdü. Dükkânın her yerine dokununca oyunu açılıyor.
+- Sokak ve tabelalar telefonda büyüdü. Dükkânın her yerine dokununca oyunu açılıyor.
 - Otobüs artık üst şeritte gidiyor, başka tabelanın üstünden geçmiyor.
 - Bölge düğmeleri doğru yere götürüyor ve bulunduğun bölgeyi gösteriyor. Telefonda ilk ekranda sokağın devam ettiğini gösteren bir ok var.
 
