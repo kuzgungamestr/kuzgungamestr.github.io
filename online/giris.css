@@ -1,0 +1,65 @@
+/* Kuzgun Online girisi. Her oyunun kapisi kendi renginde; sari yalniz ana dugmede. */
+:root{color-scheme:dark;--zemin:#17123a;--yuz:#2a2359;--yuz2:#382f73;--soz:#fff6e2;--soluk:#cfc6ee;--sari:#ffc93c}
+[data-oyun=kutu]{--zemin:#3a1a52;--yuz:#532a70;--yuz2:#683a8a;--soluk:#e4cdf2}
+[data-oyun=mac]{--zemin:#152a63;--yuz:#234089;--yuz2:#3153a8;--soluk:#c9d8fb}
+[data-oyun=okey]{--zemin:#0d4147;--yuz:#175a60;--yuz2:#21737a;--soluk:#c3e8e4}
+[data-oyun=tavla]{--zemin:#54281a;--yuz:#743c28;--yuz2:#8e4c33;--soluk:#f3d5c2}
+[data-oyun=satranc]{--zemin:#0f4036;--yuz:#1a594c;--yuz2:#247262;--soluk:#c4e8da}
+[data-oyun=mangala]{--zemin:#4b2c12;--yuz:#69411d;--yuz2:#855427;--soluk:#f3dcba}
+[data-oyun=fener]{--zemin:#0c3444;--yuz:#174d62;--yuz2:#21647e;--soluk:#c1e4ec}
+[data-oyun=plaka]{--zemin:#143a72;--yuz:#215298;--yuz2:#2d67b9;--soluk:#cbdffb}
+html{background:var(--zemin)}
+body{font-family:Rubik,system-ui,sans-serif;font-weight:500;color:var(--soz);background:var(--zemin)}
+main{max-width:760px;padding:10px 16px 40px}
+h1,h2,header strong{font-family:'Paytone One',Rubik,system-ui,sans-serif;font-weight:400;letter-spacing:0;line-height:1.08}
+em,#notice{color:var(--sari)}small{color:var(--soluk)}
+header{font-size:21px}header a{display:block;line-height:0}header img{width:44px;height:44px}
+#health{color:var(--soluk);padding:0}#health:has(#population:empty):has(#quality:empty){display:none}
+button,select,summary{background:var(--yuz)}input,select{background:#0005;border:0;box-shadow:inset 0 0 0 2px #ffffff2e}
+.panel{background:var(--yuz);border:0;box-shadow:none}
+.gold{color:#2a1c0c;background:var(--sari);box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* secim */
+#secimBas{margin:14px 0 16px}#secimBas h1{font-size:clamp(29px,8vw,42px);margin:0}#secimBas p{margin:6px 0 0;color:var(--soluk)}
+.games{gap:18px 14px;margin-bottom:22px}
+.games button{display:block;text-align:left;padding:0;margin:0;border:0;border-radius:18px;background:none;box-shadow:none;font-size:17px;line-height:1.2}
+.games button[aria-pressed=true]{outline:0;background:none}.games button:focus-visible{outline:3px solid #fff}
+.games img{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:18px;transition:transform .18s ease}
+.games b{display:block;font-weight:700;margin:9px 2px 0}.games small{font-size:14px;margin:2px 2px 0}
+@media(hover:hover){.games button:hover img{transform:translateY(-4px)}}
+/* oyunun kapisi */
+#kapi{position:relative;margin:0 -16px}
+#kapiResim{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+#kapiGeri{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--zemin);color:var(--soz)}
+main:has(#home[data-gorunum=oyun]:not([hidden]),#home[data-gorunum=davet]:not([hidden])){padding-top:0}
+main:has(#home[data-gorunum=oyun]:not([hidden]),#home[data-gorunum=davet]:not([hidden]))>:is(header,#health){display:none}
+#kapiSoz{position:relative;margin-top:-26px}#kapiSoz h1{font-size:clamp(34px,10vw,52px);margin:0}#kapiSoz p{margin:6px 0 0;font-size:17px;color:var(--soluk)}
+#levelBox{display:flex;align-items:center;gap:12px;margin-top:16px}#levelBox select{flex:1}
+#yollar{display:grid;gap:10px;margin:18px 0 10px}
+.yol{display:block;width:100%;text-align:left;text-decoration:none;color:inherit;background:var(--yuz);border-radius:20px;padding:13px 18px 14px;min-height:68px;transition:transform .12s ease}
+.yol b{display:block;font-weight:700;font-size:19px;line-height:1.2}.yol small{font-size:15px;margin-top:2px;line-height:1.3}
+.yol:active{transform:scale(.98)}.yol.ana{background:var(--sari);color:#2a1c0c}.yol.ana small{color:#5b3d0e}
+@media(hover:hover){.yol:hover{background:var(--yuz2)}.yol.ana:hover{background:#ffd764}}
+#join{margin:0 0 18px}#join input{flex:1.3;width:auto;padding:0 16px;min-height:54px;border-radius:18px;font-size:17px}#join button{flex:1;min-height:54px;border-radius:18px;font-weight:700}
+#home[data-gorunum=davet] #join{display:grid;margin-top:18px}#home[data-gorunum=davet] #join input{font:700 34px/1.2 Rubik,system-ui;letter-spacing:6px;text-align:center;min-height:68px}#home[data-gorunum=davet] #join button{background:var(--sari);color:#2a1c0c;font-size:19px;min-height:62px}
+.kapiIs details{border-top:2px solid #ffffff1f}.kapiIs summary{background:none;padding:14px 2px;min-height:52px;border-radius:8px;list-style:none;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.kapiIs summary::-webkit-details-marker{display:none}.kapiIs summary:after{content:'';width:9px;height:9px;border:solid var(--soluk);border-width:0 3px 3px 0;rotate:45deg;margin:-5px 6px 0 0;flex:none;transition:rotate .15s}.kapiIs details[open] summary:after{rotate:225deg;margin-top:5px}
+#kimlikOzet{font-size:17px;font-weight:600}#kimlik i{font-style:normal;color:var(--soluk);margin-left:auto}
+#kimlik label{display:block;color:var(--soluk)}#name{padding:0 16px;min-height:50px;font-size:17px}
+#icons button{font-size:25px;min-height:50px;background:var(--yuz)}button[aria-pressed=true]{outline:3px solid var(--sari);background:var(--yuz2)}
+.kapiIs details>:last-child:not(summary){margin-bottom:16px}
+#digerleri{display:flex;align-items:center;min-height:54px;border-top:2px solid #ffffff1f;color:inherit;text-decoration:none;font-weight:600;padding:0 2px}#digerleri:hover{text-decoration:underline;text-underline-offset:4px}
+.ince summary{color:var(--soluk);font-size:15px}.ince small{line-height:1.5}.ince a{color:inherit}
+main:has(>#home:not([hidden]))>#notice{position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:7;margin:0;width:max-content;max-width:calc(100vw - 32px);background:#fff6e2;color:#2a1c3d;border-radius:18px;padding:14px 20px;font-weight:600}
+/* oda bekleme */
+.ara{font-size:19px;font-weight:600}.ara:before{content:'';display:block;width:34px;height:34px;margin:4px auto 14px;border-radius:50%;border:5px solid #ffffff38;border-top-color:var(--sari);animation:don 1s linear infinite}@keyframes don{to{transform:rotate(360deg)}}
+.tekGec{display:grid;place-items:center;min-height:52px;border-radius:16px;margin:12px 0;background:var(--yuz2);color:inherit;text-decoration:none;font-weight:600;padding:6px 14px}
+@media(min-width:760px){
+ main:has(#home[data-gorunum=oyun]:not([hidden]),#home[data-gorunum=davet]:not([hidden])){max-width:1120px;min-height:100dvh;display:grid;align-items:center}
+ #home:is([data-gorunum=oyun],[data-gorunum=davet]){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:0 52px;align-content:center}
+ #kapi{margin:0;grid-row:1/span 3;align-self:center}#kapiResim{border-radius:34px;-webkit-mask:none;mask:none}#kapiGeri{left:18px;top:18px}
+ #kapiSoz{margin-top:0;align-self:end}.kapiIs{align-self:start}#kapiSoz h1{font-size:54px}
+ .games{gap:26px 20px}main:has(#home[data-gorunum=secim]:not([hidden])){max-width:1120px}
+ #home[data-gorunum=secim] .kapiIs{max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){.ara:before{animation-duration:6s}.yol,.games img,.kapiIs summary:after{transition:none}}
