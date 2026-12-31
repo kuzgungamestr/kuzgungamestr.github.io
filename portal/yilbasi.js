@@ -25,47 +25,44 @@ function kar(x,w,y,s=8,h=8){
 }
 /* Kar, dukkanin kendi cizimine eklenir; ustune gelince dukkanla birlikte buyur. */
 const DUKKAN={
- nobet:[[26,176,290,4],[192,14,420,4,6]],
- kurye:[[336,166,140,4]],
- kelime:[[330,176,350,4],[306,20,378],[510,22,378]],
- plaka:[[592,286,72,6]],
- mahalle:[[976,190,340,4],[1180,48,232,5]],
- sarnic:[[1220,182,300,4]],
- refleks:[[1716,50,250,6],[1692,100,388,3,7]],
- sekerci:[[1818,174,318,4]],
- kedi:[[2088,174,262,4]],
- salkim:[[2311,160,272,4]],
- kazi:[[2510,128,296,4],[2492,164,456,4,7]],
+ nobet:[[190,24,414,4,6]],
+ kelime:[[308,46,366,5,6],[540,44,366,5,6]],
+ plaka:[[888,152,62,5],[1050,152,62,5]],
+ mahalle:[[1376,48,218,5]],
+ refleks:[[2620,60,236,6]],
+ kazi:[[2492,164,456,4,7]],
  kozbekci:[[2674,180,206]],
- eslestir:[[2897,146,272,4],[2874,18,313,5],[3048,18,313,5]],
- isiklar:[[3076,144,192],[3104,22,168,5,7],[3067,162,372,3]],
- dolmus:[[199,194,503,2,7]]
+ eslestir:[[2874,18,313,5],[3048,18,313,5]],
+ isiklar:[[3076,144,192],[3104,22,168,5,7]]
 };
-for(const [id,liste] of Object.entries(DUKKAN))bul('yer-'+id)?.append(parca(liste.map(a=>kar(...a)).join('')));
-bul('yer-serit')?.querySelector('.yaris')?.append(parca(kar(1160,46,548,4,6)));
+/* Carsidaki dukkanlar kendi cizim grubunun icinde kaymis durur; kar da ayni grubun icine girer */
+for(const [id,liste] of Object.entries(DUKKAN)){const y=bul('yer-'+id),g=y?.querySelector(':scope>g');(['kazi','kozbekci','eslestir','isiklar'].includes(id)?g:y)?.append(parca(liste.map(a=>kar(...a)).join('')))}
+/* Tabelalarin ustu: yeri ve eni tabelanin kendisinden okunur, iki dilde de uyar */
+for(const t of sahne.querySelectorAll('.tabela')){const [x,y,w]=['x','y','width'].map(a=>+t.getAttribute(a));t.parentNode.append(parca(kar(x-1,w+2,y,4)))}
+bul('yer-serit')?.querySelector('.araba')?.append(parca(kar(72,46,-65,4,6)));
 /* Kaldirimda biriken kar, dukkanlarin arkasinda kalir */
 const ilk=sahne.querySelector('.spot');
-const zemin=(y,k)=>{let d=`M-10 ${y}`;for(let i=0;i<28;i++)d+=`q29 ${[9,5,13,7,10,4][(i*k)%6]*2} 118 0`;return d};
+const zemin=(y,k)=>{let d=`M-10 ${y}`;for(let i=0;i<36;i++)d+=`q29 ${[9,5,13,7,10,4][(i*k)%6]*2} 118 0`;return d};
 ilk?.before(parca(`<path class="yb-g" d="${zemin(507,1)}V494H-10z"/><path class="yb-k" d="${zemin(503,1)}V494H-10z"/><path class="yb-g" d="${zemin(536,5)}V527H-10z"/><path class="yb-k" d="${zemin(533,5)}q0 -8 -20 -8H10q-20 0 -20 8z"/>`));
 
 /* Afis */
 const AFIS=en?'Happy New Year':'Mutlu yıllar';
-sahne.append(parca(kar(292,44,164)+kar(502,42,164)+kar(316,52,234,4,6)+kar(448,52,290,4,6)
- +kar(554,86,308)+kar(830,88,308)+kar(640,190,280,4)
- +kar(1418,266,184)+kar(1814,242,238)+[1846,1918,1990].map(x=>kar(x,42,306,4,6)).join('')
- +`<path class="yb-ip" d="M-6 158L30 168M280 180L300 184"/>
+sahne.append(parca(kar(312,38,222)+kar(538,34,222)+kar(334,56,296,4,6)+kar(470,56,296,4,6)
+ +kar(866,60,324)+kar(1172,46,324)+kar(1318,42,324)
+ +kar(1920,10,272,4,5)+kar(2146,10,272,4,5)+kar(2716,242,238)+[2748,2820,2892].map(x=>kar(x,42,306,4,6)).join('')
+ +`<path class="yb-ip" d="M-6 158L30 168M280 180L322 232"/>
 <path d="M30 168Q156 196 280 180V264Q156 284 30 256z" fill="#b3231f"/><path d="M30 164Q156 192 280 176V258Q156 278 30 250z" fill="#d8392b"/>
 <path d="M38 173Q156 198 272 185M38 243Q156 269 272 251" fill="none" stroke="#ffd45e" stroke-width="3"/>
 <g transform="rotate(2 155 220)"><text x="155" y="214" font-size="${en?24:27}" class="st" text-anchor="middle">${AFIS}</text><text x="155" y="249" font-size="34" fill="#ffd45e" text-anchor="middle">${AYAR.yil}</text></g>
 <g fill="#ffd45e"><path d="M78 224l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M232 229l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g>`));
 /* Kardan adam ile sokagin agaci */
-sahne.append(parca(`<g transform="translate(558 530)"><ellipse cx="0" cy="0" rx="30" ry="5" fill="#0002"/>
+sahne.append(parca(`<g transform="translate(1366 530)"><ellipse cx="0" cy="0" rx="30" ry="5" fill="#0002"/>
 <path d="M-17 -40l-15 -14m3 3l-8 1m8 -1l1 -8M17 -40l14 -15m-3 3l8 0m-8 0l-1 -8" stroke="#6d3f23" stroke-width="3.5" stroke-linecap="round" fill="none"/>
 <circle cy="-21" r="22" class="yb-g"/><circle cx="-2" cy="-23" r="21" class="yb-k"/><circle cy="-55" r="16" class="yb-g"/><circle cx="-1" cy="-56" r="15.500" class="yb-k"/>
 <path d="M-15 -45q15 9 30 0l1 7q-16 9 -32 0z" fill="#1fa79a"/><path d="M6 -39l8 -1 3 18 -9 2z" fill="#1fa79a"/><path d="M8 -24l9 -2" stroke="#fff" stroke-width="2.500"/>
 <g fill="#231c3d"><circle cx="-6" cy="-60" r="2.200"/><circle cx="5" cy="-60" r="2.200"/><circle cx="-1" cy="-28" r="2.200"/><circle cx="-1" cy="-18" r="2.200"/><rect x="-17" y="-73" width="34" height="5" rx="2.500"/><rect x="-11" y="-92" width="22" height="21" rx="3"/></g><rect x="-11" y="-78" width="22" height="5" fill="#d8392b"/>
 <path d="M0 -57l18 4 -18 3z" fill="#ff8a1f"/></g>
-<g transform="translate(1212 530)"><ellipse rx="38" ry="5" fill="#0002"/><rect x="-7" y="-18" width="14" height="18" fill="#6d3f23"/>
+<g transform="translate(2352 532)"><ellipse rx="38" ry="5" fill="#0002"/><rect x="-7" y="-18" width="14" height="18" fill="#6d3f23"/>
 <g fill="#1c7a4d"><path d="M0 -72L42 -14Q0 -2 -42 -14z"/><path d="M0 -104L34 -48Q0 -38 -34 -48z"/><path d="M0 -132L25 -82Q0 -74 -25 -82z"/></g>
 <g class="yb-k"><path d="M0 -132l12 24q-6 7 -12 0q-6 7 -12 0z"/><path d="M-34 -48l9 -15q5 10 11 5q1 9 -6 13q-7 -1 -14 -3zM34 -48l-8 -13q-6 9 -12 5q0 8 7 11q7 -1 13 -3zM-42 -14l10 -14q5 11 13 6q0 9 -7 12q-9 -2 -16 -4zM42 -14l-9 -13q-6 10 -13 6q0 8 7 11q8 -2 15 -4z"/></g>
 <path d="M0 -146l4.500 8 9 2-6.500 6.500 1 9-8-4-8 4 1-9-6.500-6.500 9-2z" fill="#ffd45e"/>
@@ -83,7 +80,7 @@ function hat(x1,y1,x2,y2,sark){
  return `<path class="yb-tel" d="M${x1} ${y1}Q${n(mx)} ${my} ${x2} ${y2}"/>`+grup.map((g,i)=>`<g class="yb-p${i}">${g}</g>`).join('');
 }
 const kat=document.createElement('div');kat.className='yb-kat';kat.setAttribute('aria-hidden','true');
-kat.innerHTML=`<svg viewBox="0 60 3250 260" class="sahne-yb">${hat(186,296,300,262,8)}<g class="yb-kuzgo">${hat(878,150,1186,242,26)}</g>${hat(1226,246,1420,196,20)+hat(1684,192,1816,244,10)+hat(2054,234,2676,212,18)+hat(2852,222,3080,206,14)}</svg>`;
+kat.innerHTML=`<svg viewBox="0 60 4190 280">${hat(204,294,322,250,8)}${hat(572,232,890,92,30)}<g class="yb-kuzgo">${hat(1208,150,1392,226,22)+hat(1426,226,1936,236,34)}</g>${hat(2140,236,2218,190,4)+hat(2308,190,2618,250,20)+hat(2956,236,3594,214,20)+hat(3774,222,4020,206,16)}</svg>`;
 sahne.after(kat);
 
 /* Kuzgo'nun beresi ve atkisi: bere yuzle birlikte doner */
@@ -101,7 +98,7 @@ const stil=document.createElement('style');
 stil.textContent=`
 .yb,.yb *{pointer-events:none}.yb-k{fill:#fff}.yb-g{fill:#b5d5ea}[data-vakit=gece] .yb-k{fill:#eef0ff}[data-vakit=gece] .yb-g{fill:#a9aee0}
 .yb-ip,.yb-tel{fill:none;stroke:var(--ink2);stroke-width:3}.ipbayrak,.ipbayrak~path{display:none}
-.yb-kat{position:absolute;left:0;top:0;width:100%;aspect-ratio:3250/640;pointer-events:none}.yb-kat svg{position:absolute;left:0;top:9.375%;width:100%;height:40.625%;overflow:visible;will-change:transform}
+.yb-kat{position:absolute;left:0;top:0;width:100%;aspect-ratio:4190/660;pointer-events:none}.yb-kat svg{position:absolute;left:0;top:6.0606%;width:100%;height:42.4242%;overflow:visible;will-change:transform}
 .yb-h{opacity:0}[data-vakit=gece] .yb-h{opacity:.3}.avenue:has(.onerili) .yb-kuzgo{display:none}
 .layer06 .yb-tas{overflow:visible}
 .yb-yagis{position:absolute;inset:0 0 66px;overflow:hidden;pointer-events:none;z-index:1;display:none;-webkit-mask-image:linear-gradient(transparent,#000 70px);mask-image:linear-gradient(transparent,#000 70px)}.yb-yagis i{position:absolute;inset:-420px -30px 0;opacity:.95}

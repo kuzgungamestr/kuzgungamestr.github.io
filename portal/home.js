@@ -67,25 +67,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
  const dots=[...document.querySelectorAll('#spotlight .pager button')];
  if(!street||!stops.length)return;
  const less=matchMedia('(prefers-reduced-motion: reduce)');
- let current=0;
  const sol=document.getElementById('okSol'),sag=document.getElementById('okSag');
- if(sol)for(const [b,y] of [[sol,-1],[sag,1]])b.onclick=()=>street.scrollBy({left:y*street.clientWidth*.6,behavior:less.matches?'instant':'smooth'});
- function center(i){
-  const box=document.getElementById('yer-'+stops[i].dataset.stop).getBoundingClientRect();
-  const offset=i===1?-box.width*.45:0;
-  return box.left+box.width/2+offset-street.getBoundingClientRect().left+street.scrollLeft;
- }
+ if(sol)for(const [b,y] of [[sol,-1],[sag,1]])b.onclick=()=>{hedef=-1;street.scrollBy({left:y*street.clientWidth*.7,behavior:less.matches?'instant':'smooth'})};
+ // Her bolge kendi ilk dukkaninin sol kenarindan baslar; ekranin sol ucuna yakin duran bolge secili gorunur.
+ const bas=i=>i?document.getElementById('yer-'+stops[i].dataset.stop).getBoundingClientRect().left-street.getBoundingClientRect().left+street.scrollLeft-14:0;
+ let hedef=-1;
  function sync(){
   if(!street.clientWidth)return;
-  const x=street.scrollLeft+street.clientWidth/2;
-  current=stops.map((_,i)=>Math.abs(center(i)-x)).reduce((j,v,i,d)=>v<d[j]?i:j,0);
-  if(street.scrollLeft<=1)current=0;else if(street.scrollLeft+street.clientWidth>=street.scrollWidth-1)current=stops.length-1;
-  stops.forEach((el,i)=>el.setAttribute('aria-pressed',current===i));
-  if(sol){sol.disabled=street.scrollLeft<=2;sag.disabled=street.scrollLeft+street.clientWidth>=street.scrollWidth-2}
+  const x=street.scrollLeft,son=x+street.clientWidth>=street.scrollWidth-2;
+  let current=hedef;
+  if(hedef<0){const cizgi=x+Math.min(170,street.clientWidth*.42);current=0;stops.forEach((_,i)=>{if(bas(i)<=cizgi)current=i});if(son)current=stops.length-1}
+  stops.forEach((el,i)=>el.setAttribute('aria-pressed',String(current===i)));
+  if(sol){sol.disabled=x<=2;sag.disabled=son;sag.classList.toggle('bas',x<=24)}
  }
  function go(i,animated){
-  street.scrollTo({left:center(i)-street.clientWidth/2,behavior:animated&&!less.matches?'smooth':'instant'});
+  hedef=i;sync();
+  street.scrollTo({left:bas(i),behavior:animated&&!less.matches?'smooth':'instant'});
  }
+ // Parmak, tekerlek ya da ok ile yuruyunce secim yeniden yere gore olur.
+ for(const t of ['pointerdown','wheel','touchstart','keydown'])street.addEventListener(t,()=>{hedef=-1},{passive:true});
  stops.forEach((btn,i)=>btn.onclick=()=>go(i,true));
  street.addEventListener('scroll',sync,{passive:true});
  // Sokak hep bastan acilir; oyundan geri donen ayni sekmede kaldigi yeri bulur. Ekran donunce de ayni yerde kalir.

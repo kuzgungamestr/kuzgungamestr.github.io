@@ -316,10 +316,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Bütün sitenin tasarımı yenileniyor",
-      "durum": "yapimda",
-      "guncel": "2026-12-31T22:21:11Z",
-      "not": "Yılbaşı süsü eklendi (portal/yilbasi.js, 7 Ocak gecesi kendiliğinden kalkar). Sırada ana sayfadaki sokağın geliştirilmesi var.",
-      "sonraki": "index.html ve en/index.html içindeki sokak bölümü, home.js ve home.css sokak kuralları Claude'da. Başka bölümlere dokunulmuyor."
+      "durum": "bitti",
+      "guncel": "2026-12-31T22:41:04Z",
+      "not": "Sokak yeniden çizildi (portal/tools/sokak/uret.py), yılbaşı süsü 7 Ocak gecesi kendiliğinden kalkar (portal/yilbasi.js).",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Sokağa yeni oyun eklemek için uret.py kullanın, index.html içindeki çizimi elle değiştirmeyin."
     },
     {
       "id": "kg-iki-oyun-geri",
