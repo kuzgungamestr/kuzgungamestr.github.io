@@ -5,7 +5,39 @@
 (()=>{
 const AYAR={acik:true,ilk:'2026-12-20T00:00:00+03:00',son:'2027-01-08T00:00:00+03:00',yil:'2027'};
 const dene=new URLSearchParams(location.search).get('yilbasi'),simdi=Date.now();
-if(dene==='0'||dene!=='1'&&!(AYAR.acik&&simdi>=Date.parse(AYAR.ilk)&&simdi<Date.parse(AYAR.son)))return;
+const ozel=dene!=='0'&&(dene==='1'||(AYAR.acik&&simdi>=Date.parse(AYAR.ilk)&&simdi<Date.parse(AYAR.son)));
+function nostalji(){
+ const home=document.querySelector('#home');
+ const hedef=home?.querySelector(ozel?'.cadde':'.seo-info');
+ if(!hedef||document.getElementById('nostalji'))return;
+ const english=document.documentElement.lang==='en';
+ const bolumler=[['Geyik Yapma','geyik-yapma-v9h'],['Noel Dayı 2','2-3ym'],['Nez','nez-c8e'],['Vada','vada-rk8']];
+ const kutu=document.createElement('section');
+ kutu.id='nostalji';
+ kutu.setAttribute('aria-labelledby','noel-baslik');
+ kutu.innerHTML=`<div class="nd-ic"><div><strong>${ozel?(english?"New Year’s special · ":"Yılbaşına özel · "):''}${english?'Nostalgia Corner':'Nostalji Köşesi'}</strong>
+ <h2 id="noel-baslik">Noel Dayı</h2>
+ <small>${english?'Turkish cartoons for adults · Watch on Flash Museum':'Yetişkinlere yönelik animasyonlar · Flash Museum’da izle'}</small></div>
+ <div class="nd-list">${bolumler.map(([ad,slug])=>`<a href="https://flashmuseum.net/animation/noel-dayi-${slug}/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span>${ad}<span aria-hidden="true">↗</span></a>`).join('')}</div></div>`;
+ const css=document.createElement('style');
+ css.textContent=`
+ #nostalji{padding:10px 16px;background:${ozel?'var(--gok1)':'transparent'};scroll-margin-top:90px}
+ #nostalji .nd-ic{max-width:1264px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-radius:20px;background:radial-gradient(ellipse at top right,#883558,transparent 64%),#301e49;color:white;font:500 15px/1.35 Rubik,system-ui,sans-serif;text-align:left}
+ #nostalji strong{color:#ffda78;font-size:14px}
+ #nostalji h2{font:400 30px/1.2 "Paytone One",system-ui,sans-serif;margin:3px 0;color:white}
+ #nostalji small{font-size:13px;color:#f5e8fa}
+ #nostalji .nd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:44%}
+ #nostalji a{display:flex;gap:9px;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#fff6de;color:#332045;text-decoration:none;font-weight:700}
+ #nostalji a span:first-child{color:#b82748;font-size:12px}
+ #nostalji a span:last-child{margin-left:auto}
+ #nostalji a:is(:hover,:focus-visible){background:#ffda78;outline:2px solid white;outline-offset:2px}
+ @media(max-width:850px){#nostalji{padding:6px 10px}#nostalji .nd-ic{display:block;padding:13px}#nostalji .nd-list{width:100%;margin-top:10px}#nostalji a{padding:0 8px;gap:5px;font-size:14px}#nostalji h2{font-size:25px}}
+ `;
+ document.head.append(css);
+ hedef.before(kutu);
+}
+nostalji();
+if(!ozel)return;
 const cadde=document.querySelector('.avenue'),sahne=cadde?.querySelector('.sahne'),sokak=document.querySelector('.sokak');
 if(!sahne)return;
 const en=document.documentElement.lang==='en',bul=id=>document.getElementById(id);
