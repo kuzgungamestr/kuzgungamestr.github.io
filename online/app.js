@@ -113,7 +113,8 @@ function connect(){
     if(bosOdam(m,davetKodu)){room=m;action('leave');room=null;break}
     davetKodu='';katiliyor=false;
     if(room?.rev!==m.rev||room?.code!==m.code||room?.phase!==m.phase||m.players.length!==room?.players.length)say('');
-    room=m;directory.open=false;render();break;
+    const previous=room;
+    room=m;directory.open=false;render(previous);break;
    case 'frame':if(stage&&room){room.data=m.data;stage.contentWindow.postMessage({world:m.data},location.origin)}break
   }
  }
@@ -183,7 +184,7 @@ function modal(title,sub,buttons){
 const davetSozu=navigator.share?'Daveti gönder':'Daveti kopyala';
 const koltuk=(r,max)=>'<div class="koltuklar">'+Array.from({length:max},(_,j)=>{const x=r.players[j];return x?'<div class="dolu"><i>'+icons[x.icon]+'</i><span>'+x.name+(x.away?'<b>Birazdan dönüyor</b>':x.ready?'<b>Hazır</b>':'')+'</span></div>':'<div><i></i>Boş koltuk</div>'}).join('')+'</div>';
 const ara=r=>{const t=Giris.tek(r.game);return '<p class="ara">'+(r.game==='fener'?'Takım arkadaşı':'Rakip')+' aranıyor…</p><a class="tekGec" href="'+t.yol+'">Beklemeden '+t.ad.toLocaleLowerCase('tr-TR').replace('kuzgo','Kuzgo')+'</a>'};
-function render(){
+function render(previous=room){
  const r=room,m=r.players[r.seat],p=r.players[1-r.seat],el=$('game');
  $('home').hidden=true;$('room').hidden=false;$('overlay').hidden=true;document.body.dataset.oyun=r.game;$('room').dataset.hal=r.phase;
  $('vs').textContent=nameOf(m)+(p?' · '+nameOf(p):'');
@@ -193,10 +194,18 @@ function render(){
  const football=r.game==='mac',quiz=r.game==='plaka',inStage=(football||r.game==='fener')&&r.phase==='play';
  document.body.className=inStage?'stage':'';
  if(!inStage&&stage){stage.remove();stage=null}
+ const max=r.game==='okey'?4:2,full=r.players.length===max;
  if(Masa.titles[r.game]){
-  const max=r.game==='okey'?4:2,full=r.players.length===max;
-  $('vs').textContent=nameOf(m)
+  $('vs').textContent=nameOf(m);
   $('friend').hidden=max===4||!p||r.friends
+ }
+ // Diğer oyuncu hazır olduğunda basılmakta olan düğmeyi DOM'dan kaldırma.
+ if(r.phase==='wait'&&full&&!m.ready&&previous?.code===r.code&&previous.seat===r.seat&&
+    previous.game===r.game&&el.querySelector('[data-op="ready"]')){
+  el.querySelector('.koltuklar').outerHTML=koltuk(r,max);
+  return
+ }
+ if(Masa.titles[r.game]){
   if(r.phase==='wait'){
    const seats=koltuk(r,max)
    el.innerHTML='<div class="panel center"><h2>'+Masa.titles[r.game]+' · '+r.players.length+'/'+max+'</h2>'+seats+'<p>'+Masa.help[r.game]+'</p>'+
