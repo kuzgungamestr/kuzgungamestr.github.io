@@ -663,7 +663,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Ders: eski yardım sağ şeritte olmayan oyuncuya fren yaptırıyordu (9 saniye gazda 6 km/sa). Yeni `helper()` ilk iki durakta dümene, frene, öndeki araca ve ışığa yardım eder. Duran dolmuşta tek başına "Sağ" düğmesi de yürütür. Ders durağa 56 metre kala başlar.
 - `career` 0 olan yeni oyuncuya fren uyarısı tepki payıyla erken gelir. Yokuş aşağı fren payı herkes için hesaplanır. Uzaktaki kırmızı ışıkta oyuncu artık boşuna durdurulmaz.
 - Yeni oyuncunun menüsünde Garaj, Mamak ve Sürüş dersi düğmeleri ilk iki duraktan sonra görünür.
-- `yedek.js` açılıştan 20 saniye sonra gelir, o gelene dek `radyo/*.mp3` çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
+- `yedek.js` açılıştan 20 saniye sonra gelir ve yalnız `radyo/*.mp3` açılamazsa çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
 - `portal/tests/qa-play.cjs` Dolmuş senaryosu artık ilk yolcunun 30 saniyeden önce bindiğini ve ders yazısının başka kutuya binmediğini de sınar. Fiziksel iPhone'da denenmedi.
 
 

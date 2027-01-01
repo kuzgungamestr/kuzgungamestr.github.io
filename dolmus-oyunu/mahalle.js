@@ -363,10 +363,10 @@ function frame(now){
 home();requestAnimationFrame(frame);
 window.HrafelGameSession?.watch(()=>({phase:mode==='end'?'result':mode==='play'?'play':mode==='settings'?'pause':'menu',mode:target()?'challenge':'level',active:mode==='play',stage:id+1,turnBased:false}));
 addEventListener('hashchange',()=>{if(location.hash!==hash)location.reload()});
-// 3,7 MB'lık çevrimdışı radyo yedeği oyunu bekletmesin diye açılıştan sonra gelir. O gelene dek radyo/*.mp3 çalar.
+// 1,8 MB'lık çevrimdışı radyo yedeği oyunu bekletmesin diye açılıştan sonra gelir. O gelene dek radyo/*.mp3 çalar.
 function spare(){
  if(window.FMYedek||window.navigator?.connection?.saveData)return;
- const x=document.createElement('script');x.src='yedek.js?v=82';x.async=true;document.body?.append(x);
+ const x=document.createElement('script');x.src='yedek.js?v=83';x.async=true;document.body?.append(x);
 }
 if(file)spare();else addEventListener('load',()=>setTimeout(spare,20000));
 })();

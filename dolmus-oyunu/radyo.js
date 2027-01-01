@@ -2,13 +2,14 @@
 window.AnkaraFM=(()=>{
  const $=id=>document.getElementById(id),key='ankara-fm-81';
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
- const old=read(key),bank=[['Mamak Yokuşu','mamak'],['Akdere Düğünü','akdere'],['Kale Akşamı','kale']];
- const folk=[['Bozkır Esintisi','bozkir'],['Yayla Yolu','yayla']];
+ const old=read(key),bank=[['Misket','misket',222.62],['Ah Bir Ataş Ver','ah-bir-atas-ver',168.54],['Süt İçtim Dilim Yandı','sut-ictim',139.13]];
+ // Gerçek kayıtlar: Turku, Nomads of the Silk Road, CC BY 4.0. Üçüncü değer süredir (saniye).
+ const ankara=[['Fidayda','fidayda',208.35],['Misket','misket',222.62]],folk=[['Harmandalı','harmandali',115.28],['Aman Avcı Vurma Beni','aman-avci',153.47],['Maçka Yolları','macka-yollari',108.04]];
  const labels={fm:'06 FM',ankara:'Ankara',halk:'Türk Halk Müziği',local:'Müziğim'};
  const buttons={fm:'chFM',ankara:'chAnkara',halk:'chHalk',local:'chLocal'};
  // Müzik açık başlar. Sitede müziği kapatmış oyuncunun seçimi burada da geçerli.
  const choice=read('kuzgun-portal-music-v1'),musicOn=!(choice.v===2&&choice.enabled===false);
- let band='fm',tracks=bank,personal=[],note='',timer=null;
+ let band='fm',tracks=bank,personal=[],note='',timer=null,spare=false;
  const timed=()=>band==='ankara'||band==='halk';
  let index=Number.isInteger(old.index)&&tracks[old.index]?old.index:0,on=old.on??musicOn,rotation=old.rotation||0,
  preview=false,active=false,loaded=-1,error=false,token=0,local=false,voices=old.voices!==false,level=old.level??.45;
@@ -81,7 +82,7 @@ window.AnkaraFM=(()=>{
  }
  function select(k){
   remember();band=k;local=k==='local';loaded=-1;
-  tracks=local?personal:k==='halk'?folk:bank;
+  tracks=local?personal:k==='halk'?folk:k==='ankara'?ankara:bank;
   index=local?ownIndex:fmIndex;rotation=local?ownRotation:fmRotation;
   fav=local?ownFav:baseFav;
  }
@@ -94,7 +95,7 @@ window.AnkaraFM=(()=>{
   tune(keys[(keys.indexOf(band)+step+keys.length)%keys.length])
  }
  function position(){
-  const lengths=band==='halk'?[46,50]:[36,38,40];
+  const lengths=tracks.map(t=>t[2]);
   let t=(Date.now()/1000)%lengths.reduce((a,b)=>a+b);
   index=0;while(t>=lengths[index])t-=lengths[index++];
   if(lengths[index]-t<.25){index=(index+1)%lengths.length;return 0}
@@ -118,6 +119,8 @@ window.AnkaraFM=(()=>{
    if(id!==token)return;
    clearWatch();
    if(timed()&&e?.name!=='NotAllowedError')return fallback();
+   // Dosya açılamazsa aynı parçanın gömülü kısa yedeği çalar.
+   if(!spare&&!local&&e?.name!=='NotAllowedError'&&window.FMYedek?.[tracks[index][1]]){spare=true;loaded=-1;return sync()}
    error=true;paint()
   };
   player.onerror=fail;
@@ -129,9 +132,9 @@ window.AnkaraFM=(()=>{
    watch()
   }
   if(loaded!==index||player.error||timed()){
-   const [,name,data]=tracks[index];
+   const [,name]=tracks[index],data=local&&tracks[index][2],store=!timed()&&!local&&window.FMYedek?.[name];
    if(timed())player.onloadedmetadata=()=>{if(id===token&&offset<player.duration)player.currentTime=offset};
-   player.src=data||(!timed()&&window.FMYedek?.[name])||'radyo/'+name+'.mp3?v=82';loaded=index;
+   player.src=data||((spare||window.navigator?.onLine===false||window.location?.protocol==='file:')&&store)||'radyo/'+name+'.mp3?v=83';loaded=index;
   }
   player.play().catch(fail);
  }
@@ -142,7 +145,7 @@ window.AnkaraFM=(()=>{
  if(['ankara','halk'].includes(old.band)){select(old.band);position()}
  function change(n,ended=false){
   if(timed())return ended?sync():cycle(n);
-  note='';
+  note='';spare=false;
   const prev=index;
   if(ended&&rotation===2&&tracks.length>1)n=1+Math.floor(Math.random()*(tracks.length-1));
   if(ended&&rotation===1)n=0;
