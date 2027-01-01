@@ -6,6 +6,8 @@ const {GAMES,EN}=require('../game-session-metrics');
 const root=path.resolve(__dirname,'../..'),profile=process.argv[2]||'webkit';
 const [engine,width,height]={webkit:['webkit',390,844],small:['webkit',360,640],desktop:['chromium',1366,768]}[profile];
 const pages=[...GAMES,'refleks-testi'].flatMap(g=>[g,...(EN.has(g)||g==='refleks-testi'?['en/'+g]:[])]);
+// Közbekçi'nin 3D sahnesi ekran kartı olmayan makinede işlemciyi doldurur: ötekiler bitince tek başına denenir.
+const TEK=new Set(['kozbekci']);
 const LINE='#hrafelMeasurementAsk',ROW='#hrafelSessionSettings';
 // Oyun durumu yerine geçer: menüde kalırken "oynanıyor" ve "bitti" denir. Menü, satır için en dolu ekrandır.
 function drive(){
@@ -36,7 +38,7 @@ async function test(browser,page){
    return file.startsWith(root+path.sep)&&fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.fulfill({status:404,body:''});
   });
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
-  await p.goto('https://kuzgungames.com.tr/'+page+'/',{waitUntil:'domcontentloaded',timeout:30000});await p.waitForTimeout(2500);
+  await p.goto('https://kuzgungames.com.tr/'+page+'/',{waitUntil:'domcontentloaded',timeout:TEK.has(page)?90000:30000});await p.waitForTimeout(2500);
   assert.equal(await p.locator('dialog#hrafelSessionConsent').count(),0,'window');assert.equal(await p.locator(ROW).count(),0,'undecided row');
   assert(!(await p.locator(LINE).count()),'line at load');
   const over=()=>p.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth)),before=await over();
@@ -47,9 +49,9 @@ async function test(browser,page){
    await p.locator(LINE+' #yes').click({timeout:15000});assert(await p.locator(LINE).evaluate(e=>e.hidden),'closes');
   }else await p.evaluate(()=>{localStorage.setItem('hrafel.game.measurement.v2','yes');window.dispatchEvent(new StorageEvent('storage',{key:'hrafel.game.measurement.v2'}))});
   assert.equal(sent.length,0,'old round');
-  await p.evaluate(()=>window.__git('play'));await p.waitForTimeout(700);assert.equal(sent[0]?.event,'kuzgun_game_start');assert.equal(sent[0].properties.environment,'production');
+  await p.evaluate(()=>window.__git('play'));for(let i=0;i<20&&!sent.length;i++)await p.waitForTimeout(i?500:700);/* Közbekçi'nin 3D sahnesi ekran kartı olmayan makinede yavaş döner. */assert.equal(sent[0]?.event,'kuzgun_game_start');assert.equal(sent[0].properties.environment,'production');
   // İkinci ziyaret: soru yok, menüde küçük düğme var.
-  await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+  await p.reload({waitUntil:'domcontentloaded',timeout:TEK.has(page)?90000:30000});await p.waitForTimeout(2500);
   // Yükleme ekranı olan oyunda (Mahalle Maçı) yavaş makinede ekran 2,5 saniyede kalkmıyor ve düğmeyi örtüyor: önce kalksın.
   await p.waitForFunction(()=>!document.querySelector('[data-kg-loading]'),null,{timeout:15000});
   assert.equal(await p.locator(ROW).count(),1,'row');
@@ -60,8 +62,9 @@ async function test(browser,page){
  return row;
 }
 (async()=>{
- const browser=await require('playwright')[engine].launch(),rows=[],queue=[...pages];
+ const browser=await require('playwright')[engine].launch(),rows=[],queue=pages.filter(p=>!TEK.has(p));
  await Promise.all(Array.from({length:4},async()=>{for(let p;(p=queue.shift());)rows.push(await test(browser,p))}));
+ for(const p of TEK)rows.push(await test(browser,p));
  await browser.close();
  for(const r of rows)console.log(r.ok?'PASS':'FAIL',profile,JSON.stringify(r));
  if(process.env.GITHUB_ACTIONS)for(let i=0;i<rows.length;i+=9)console.log('::notice title=Ölçüm satırı '+profile+'::'+rows.slice(i,i+9).map(r=>[r.ok?'ok':'HATA',r.page,'satır '+r.line,'menü '+r.row,r.hit===false?'KAPALI':'',r.error||''].join(' ')).join('%0A'));

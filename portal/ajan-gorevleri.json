@@ -17,9 +17,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2027-01-01T00:00:00.000Z",
-      "not": "V2 açık odalar ve yeniden bağlantı güncel giriş ve sohbet ile uzlaştırıldı; aday QA bekliyor.",
-      "sonraki": "Sekiz oyun, özel oda gizliliği ve yeniden bağlantı QA; ardından yayın kararı."
+      "guncel": "2027-01-01T14:58:26.406Z",
+      "not": "PR #44, 47e18e8 tabanına taşındı. Oda listesi, yeni davet ve sohbetle birlikte test ediliyor.",
+      "sonraki": "Sekiz oyun, özel oda, ses izni, bağlantı ve tarayıcı testleri."
     },
     {
       "id": "kg-kapaklar-v3",
@@ -164,12 +164,12 @@
     {
       "id": "kg-talep-20261230-02",
       "oyun": "portal",
-      "ajan": "Codex · Plan",
+      "ajan": "Claude",
       "baslik": "P0 · 02 · İki kişilik oyunlar",
-      "durum": "sirada",
-      "guncel": "2026-12-30T16:07:46Z",
-      "not": "Fener ve Poyraz, Mahalle Maçı, Mangala, Tavla ve Satranç için aynı cihaz ve çevrim içi seçeneklerini ayır.",
-      "sonraki": "Tek kalıcı kategori belirle. Beş gerçek oyun bağlantısını mobil ve bilgisayarda dene. Çevrim içi modu iki cihazla doğrula."
+      "durum": "bitti",
+      "guncel": "2026-12-31T22:58:40Z",
+      "not": "/iki-kisilik-oyunlar/ yayında: 8 oyun aynı cihazda, 8 oyun online. Telefon ve bilgisayar boyutunda denendi.",
+      "sonraki": "Bir oyunun iki kişilik modu değişirse sayfadaki satırı güncelle; ikinci bir sayfa açma."
     },
     {
       "id": "kg-talep-20261230-03",
@@ -302,6 +302,16 @@
       "sonraki": "Oyunun sahibi Codex. Yeni değişiklikten önce main'i çek. Fiziksel iPhone denemesi yapılmadı."
     },
     {
+      "id": "kg-gercek-ses-20270101",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Kazı Var ve Mahalle Dolmuşu · yalnız ses dosyaları",
+      "durum": "bitti",
+      "guncel": "2027-01-01T03:06:53Z",
+      "not": "Batuhan onayladı. Kazı Var efektleri, müziği ve açılış hikâyesi, Dolmuş radyosu, Kedi Kuyruğu, Salkım Saçak ve Şekerci müzikleri gerçek kayıt. Oyun ve çizim aynı.",
+      "sonraki": "Yeni ses eklerken portal/SES-REHBERI.md. Oyunların sahipliği Astra ve Codex'te."
+    },
+    {
       "id": "kg-online-sohbet",
       "oyun": "portal",
       "ajan": "Claude",
@@ -317,9 +327,9 @@
       "ajan": "Claude",
       "baslik": "Bütün sitenin tasarımı yenileniyor",
       "durum": "bitti",
-      "guncel": "2026-12-31T17:41:43Z",
-      "not": "Site tasarımı ve üç eski sayfa yenilendi. 23 oyunun Önizle düğmesi artık oyunun içinden film oynatıyor (portal/film). Kurallar DEVIR.md en üstte.",
-      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Codex: #44 app.js ve online/index.html'i yeni main'e göre güncelleyin."
+      "guncel": "2026-12-31T22:41:04Z",
+      "not": "Sokak yeniden çizildi (portal/tools/sokak/uret.py), yılbaşı süsü 7 Ocak gecesi kendiliğinden kalkar (portal/yilbasi.js).",
+      "sonraki": "Gerçek iPhone denemesi Batuhan'da. Sokağa yeni oyun eklemek için uret.py kullanın, index.html içindeki çizimi elle değiştirmeyin."
     },
     {
       "id": "kg-iki-oyun-geri",
@@ -346,10 +356,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Site araması, arkadaş daveti ve küçük eksikler",
-      "durum": "yapimda",
-      "not": "Site araması günlük kelimelerle doğru oyunu buluyor, Közbekçi listenin sonunda, iki Instagram hesabı ana sayfada.",
-      "sonraki": "Arkadaş daveti, eksik sayaçlar ve İki kişilik oyunlar sayfası.",
-      "guncel": "2026-12-31T22:10:14Z"
+      "durum": "bitti",
+      "not": "Okey, Tavla, Satranç ve Plaka menüsünde Arkadaşınla online oyna düğmesi, odada WhatsApp daveti. Satranç, Közbekçi, Online ve Yayıncı sayılıyor (portal/olcum-ekran.js).",
+      "sonraki": "Codex: WhatsApp düğmesi online/davet.js, .code ve data-op=copy değişirse orası da değişmeli; #44 online/index.html satırlarını yeni main ile birleştirin.",
+      "guncel": "2026-12-31T22:58:40Z"
     },
     {
       "id": "kg-kozbekci-acilis",
@@ -385,11 +395,31 @@
       "id": "kg-satranc-giris-20270101",
       "oyun": "satranc-aksam-masasi",
       "ajan": "Codex",
-      "baslik": "Kuzgun Satranç · giriş ekranı",
+      "baslik": "Kuzgun Satranç · giriş, görüntü ve oynanış",
       "durum": "sirada",
-      "guncel": "2026-12-31T22:06:05Z",
-      "not": "Batuhan onayladı. Giriş bugün düz ve koyu bir menü. Yerine akşam kahvesi sahnesi gelsin, Kuzgo da masada olsun. Örnek: Kutu Kapışması ve ana sayfadaki mahalle.",
-      "sonraki": "Önce 390 genişlikte sahneyi çiz, rehberin yayın kapısından geçir. Kurallar, kayıtlar ve hız puanı (99) korunsun. kg-aksam-masasi-20261228 işinin devamı."
+      "guncel": "2026-12-31T23:31:39Z",
+      "not": "Batuhan 1 Ocak: görüntüsü de oynanışı da zayıf, ikisi de iyileşsin. Bugün menü düz bir liste, tahtanın çevresi boş, Kuzgo yalnız hamleyi söylüyor, müzik yok. Giriş onaylı: akşam kahvesi sahnesi, Kuzgo da masada. Örnek düzey: Kutu Kapışması.",
+      "sonraki": "Dosyaya tek ajan yazar: Codex. Astra alacaksa önce bu satırda adı değişsin. Başlarken kg-aksam-masasi-20261228 kapansın. Kurallar, kayıtlar ve hız (99) korunsun, yeni ses gerçek kayıt olsun. Batuhan telefonunda bakıp \"harika\" demeden iş bitmiş sayılmaz."
+    },
+    {
+      "id": "kg-tam-bacadan-20270101",
+      "oyun": "tam-bacadan",
+      "ajan": "Claude",
+      "baslik": "Tam Bacadan · yılbaşı oyunu",
+      "durum": "test",
+      "guncel": "2026-12-31T23:10:00Z",
+      "not": "Batuhan onayladı, ana sayfada en önde. Kuzgo mahallenin bacalarına hediye bırakıyor, tur 60 saniye. Sesler gerçek kayıt.",
+      "sonraki": "Batuhan iPhone'da sesiyle dener. Yılbaşı geçince kış oyunu olarak kalıp kalmayacağını o seçer."
+    },
+    {
+      "id": "kg-noel-dayi-2027",
+      "oyun": "portal",
+      "ajan": "Astra",
+      "baslik": "Noel Dayı · Nostalji Köşesi",
+      "durum": "test",
+      "guncel": "2027-01-01T01:00:25.397Z",
+      "not": "Kullanıcı kararıyla ziyaretçi vitrini kaldırılıyor; yılbaşı teması korunur.",
+      "sonraki": "TR/EN kaldırma ve canlı görünüm kontrolü"
     }
   ]
 }

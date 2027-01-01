@@ -14,6 +14,8 @@ const pages=[
   "bilgi-yarismasi/yayin.html",
   "cati-kuryesi/index.html",
   "en/cati-kuryesi/index.html",
+  "tam-bacadan/index.html",
+  "en/tam-bacadan/index.html",
   "dolmus-oyunu/index.html",
   "dolmus-oyunu/klasik/index.html",
   "dolmus-oyunu/yokus.html",

@@ -29,6 +29,26 @@
 
 ---
 
+# 1 Ocak 2027: Tam Bacadan (Claude, Batuhan'ın onayıyla)
+- `/tam-bacadan/` ve `/en/tam-bacadan/` (Chimney Crow) aynı `motor.js`, `cizim.js`, `oyun.js`, `stil.css` dosyalarını kullanır. Kurallar `motor.js` içinde, ekran bilmez, aynı tohum aynı sokağı kurar.
+- Yılbaşı yazıları 15 Aralık ile 7 Ocak arasında çıkar, sonra oyun kış oyunu olur ("Günaydın!"). Ayar `oyun.js` içindeki `YILBASI`.
+- Aranan söz: yılbaşı oyunu. Başlık "Yılbaşı Oyunu – Tam Bacadan, Hediyeyi Yetiştir". Yerel telefon ölçümü 90 (LCP 2,9 sn, CLS 0,007).
+- Ana sayfada `.yeni-serit` başlığın altındaki ince şerittir. Sıradaki yeni oyunda yalnız adresi, resmi ve iki satırı değişir; kaldırmak için o tek `<a>` silinir.
+- Sokakta `yer-bacadan`: `uret.py` içindeki `bacadan`, resim `portal/brand/sokak-bacadan.webp`.
+- Gerçek iPhone'da denenmedi, sesler kulakla dinlenmedi.
+
+# 1 Ocak 2027: Sokak yeniden çizildi (Claude, Batuhan'ın isteği)
+- Sokağın çizimi artık elle değiştirilmez. `portal/tools/sokak/uret.py` iki ana sayfadaki sokağı birden yazar (`python3 portal/tools/sokak/uret.py`). Eski çizimi aynen kalan yedi dükkân `parca.json` içinde.
+- Ölçü 4190x660 (y 20'den başlar). Dükkân tabanı 498, üst şerit otobüsün, alt şerit Şerit Kaçışı'nın. Genişlik değişirse `home.css` içindeki `.avenue`, `.layer06` ve `#shuttle` oranları da değişir.
+- Her dükkânda görünmez bir `.alan` var, bütün dükkân dokunulur. Dükkân kimlikleri (`yer-…`), adresler ve okunan adlar aynı.
+- Yeni oyun eklenince: `uret.py` içine çizimi, `portal/yilbasi.js` içine çatı karı eklenir. Tabelaların karı kendiliğinden yerleşir.
+
+# 1 Ocak 2027: Yılbaşı süsü (Claude, Batuhan'ın isteği)
+- Tek dosya: `portal/yilbasi.js`, iki ana sayfada `home.js`ten önce. Tarih, yıl ve aç/kapa ayarı dosyanın başındaki `AYAR` satırında. Şimdi 7 Ocak gecesine kadar açık; seneye yalnız o satır değişir.
+- Deneme: `?yilbasi=1` tarihe bakmadan açar, `?yilbasi=0` kapatır.
+- Kar örtüleri dükkânların `yer-…` kimliklerine ve sahnenin 4190x660 ölçüsüne göre yerleşir. Sokakta bir tabela veya çatı yer değiştirirse `DUKKAN` listesindeki sayılar da değişmeli.
+- Sokak baştan açılır, yer aynı sekmede `sessionStorage` içindeki `kg.street.at` ile hatırlanır.
+
 # 31 Aralık 2026, gece: Site tasarımı yenilendi (Claude, Batuhan'ın isteği)
 
 - Ana sayfa artık bir sokak: sokak tam genişlikte ve 21 oyunun hepsi üstünde, altında sırayla **Mahalle kahvesi** (online), **Bugünün oyunları**, **raf** (yeni gelenler ve bütün oyunlar), atölye. Her bölümün tentesi var (`.tente`, renkleri `--t1` ve `--t2`).
@@ -39,6 +59,8 @@
 - **Önizle filmi (her oyunda şart):** `portal/film/<oyun-klasörü>.mp4` ve `.webm`, 644×460, 4-8 saniye, sessiz, sonu başına bağlanan döngü. Oyunun kendi ekranından, yakın çekim: oynanan şey kartın çoğunu doldurur, okunmayan küçük yazı kareye girmez. Klasör adını `portal/arcade.js` içindeki `filmler` listesine ekle, filmi yenileyince aynı dosyadaki `?v=` sayısını artır. Denetim: `node portal/tests/onizleme.cjs`. Çizilmiş temsili sahne koyma.
 - Online girişi: `/online/?oyun=okey` doğrudan o oyunun kapısını açar (`online/giris.js`, `giris.css`). Oda ve bağlantı `online/app.js`'te. Kapı metinleri `giris.js` içindeki `OYUN` listesinde.
 - **Arama sözleri:** her oyunun günlük arama kelimeleri `portal/arcade.js` içindeki `aranan` listesinde (Türkçe, İngilizce). Yeni oyun gelince bir satır ekle, en uygun kelimeyi başa yaz, başkasının oyun ya da marka adını yazma. Denetim: `node portal/tests/arama.cjs`.
+- **Arkadaş daveti (1 Ocak):** Okey, Tavla, Satranç ve Plaka menüsündeki yeşil düğme `portal/davet.css` ile çizilir, `/online/?oyun=...` kapısına gider. Odadaki "WhatsApp’tan gönder" `online/davet.js` dosyasında; `online/app.js` içindeki `.code` ve `data-op="copy"` değişirse o dosya da değişmeli.
+- **İki kişilik oyunlar sayfası (1 Ocak):** `/iki-kisilik-oyunlar/`, tek elden Claude (eski `kg-talep-20261230-02`). Bir oyuna aynı cihazda ya da online iki kişilik mod eklenir, değişir veya kalkarsa bu sayfadaki satırı da güncelle; ikinci bir kategori sayfası açma.
 - Filtreye basınca sayfa yerinde kalır. Arama yapılırken üst bölümler gizlenir.
 - Çiftini Bul ve Işıkları Söndür artık kendi `oyun.js` ve `stil.css` dosyalarıyla çalışır, ortak kısım `portal/oyun/kucuk.js` ve `kucuk.css`. `portal/arcade.js` içindeki eski sürümleri kullanılmıyor. Kurallar ve kayıt anahtarları aynı.
 - 31 Aralık akşamı ikisi ana sayfaya döndü (katalog 23 oyun, sokak `viewBox` 3250 genişlik, kapaklar `kapaklar/v3`). Kuzgo'nun işi: Çiftini Bul'da 2. ve 5. çiftten sonra iki kapalı kartı gösterip yerlerini değiştirir. Işıkları Söndür'de 3. hamlede ve sonra her 8 hamlede yanan bir pencereye konar; o ışık iki hamlede sönmezse düğmesine basar, hamle sayılmaz. Uçuş: `Kucuk.uc(hedef, ms)`. Sokağa bina eklerken `portal/home.css` içindeki yüzdeler (`#shuttle`, `.layer06`, `.avenue`) genişlikle birlikte değişir.
@@ -641,7 +663,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Ders: eski yardım sağ şeritte olmayan oyuncuya fren yaptırıyordu (9 saniye gazda 6 km/sa). Yeni `helper()` ilk iki durakta dümene, frene, öndeki araca ve ışığa yardım eder. Duran dolmuşta tek başına "Sağ" düğmesi de yürütür. Ders durağa 56 metre kala başlar.
 - `career` 0 olan yeni oyuncuya fren uyarısı tepki payıyla erken gelir. Yokuş aşağı fren payı herkes için hesaplanır. Uzaktaki kırmızı ışıkta oyuncu artık boşuna durdurulmaz.
 - Yeni oyuncunun menüsünde Garaj, Mamak ve Sürüş dersi düğmeleri ilk iki duraktan sonra görünür.
-- `yedek.js` açılıştan 20 saniye sonra gelir, o gelene dek `radyo/*.mp3` çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
+- `yedek.js` açılıştan 20 saniye sonra gelir ve yalnız `radyo/*.mp3` açılamazsa çalar. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
 - `portal/tests/qa-play.cjs` Dolmuş senaryosu artık ilk yolcunun 30 saniyeden önce bindiğini ve ders yazısının başka kutuya binmediğini de sınar. Fiziksel iPhone'da denenmedi.
 
 
@@ -652,6 +674,7 @@ New feel.js pure decisions/UI/cue guard, paired document row subgrid, selected/c
 - Sesler sitedeki gerçek kayıtlardan kesildi: çay bardağı Plaka paketinden, telsiz sesleri Nöbet paketinden. `portal/oyun/ses/sohbet-v1.mp3`.
 - Düzeltme: Fener online odası "Oda yüklenemedi" diyordu, çünkü `online/stage.html` Fener sayfasının parmak izini bekliyor ve sayfa ölçüm satırıyla değişmişti. Yeni iz eklendi.
 - Denendi: gerçek sunucuyla iki ayrı Chromium ve WebKit penceresi, telefon dikey ve yatay ekran. Fiziksel iPhone'da denenmedi.
+- 1 Ocak 2027: Mahalle Maçı ve Mangala'nın kendi menüsündeki online düğmesi artık mikrofonlu odaya (`/online/?oyun=`) gider. Tayfa, Teke tek ve eski Mangala masası durur, onlarda mikrofon yoktur (sunucu tarafında `ko_live` odası değiller). Mikrofon oda kurulunca görünür, arkadaş girince iki tarafa tek soru çıkar. Doğrudan hat 10 saniyede kurulmazsa bas konuşa geçer. `ko_live_v2`: arkadaş odası artık 30 dakika açık kalır, kuran kişi WhatsApp'a geçse de kodla girilir (eskiden 10 saniyede kapanıyordu); rastgele eşleşme ve süren maç aynı. #44 kendi sunucu sürümünü getirirse bu kural orada da olmalı. 1 Ocak'ta iki gerçek iPhone'da, ayrı şehirlerde ses duyuldu.
 
 
 ## 31 Aralık 2026 · Kapaklar V3 (Claude)

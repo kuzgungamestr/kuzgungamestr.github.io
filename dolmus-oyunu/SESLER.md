@@ -34,10 +34,13 @@ Doğrudan kaynak sayfaları 29 Aralık 2026'da CC0 olduğuna dair yeniden okundu
 
 ## V8 · Radyo
 
-Ayarlar’da bir kanal seçerek hem önizlemeyi hem sefer radyosunu aç. Sürüşte FM kanalları dolaşır. Parça adına dokunarak sesi açıp kapatabilirsin. İlk açılışta radyo kapalıdır.
+Ayarlar’da bir kanal seçerek hem önizlemeyi hem sefer radyosunu aç. Sürüşte FM kanalları dolaşır. Parça adına dokunarak sesi açıp kapatabilirsin. Radyo açık başlar; oyuncunun kapalı kaydı korunur.
 
-- 06 FM çevrimdışı çalar. Üç kayıt Mamak Yokuşu (36 sn), Akdere Düğünü (38 sn) ve Kale Akşamı (40 sn).
-- Ankara Oyun Havası aynı üç kaydı cihaz saatine göre sırayla çalar. Türk Halk Müziği kanalında Bozkır Esintisi (46 sn) ve Yayla Yolu (50 sn) döner. Beş kayıt da yapay zekâyla üretilmiş özgün enstrümantal demodur.
+- 1 Ocak 2027: yapay zekâyla üretilmiş beş demo kaldırıldı. Yedi parça da gerçek topluluk kaydıdır: Turku, Nomads of the Silk Road, CC BY 4.0. Adı oyunda (Radyo yardımı) ve ana sayfadaki Müzikler listesinde yazar. Kaynak sayfaları tek tek görüldü:
+  - 06 FM: Misket, Ah Bir Ataş Ver (https://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/Alleys_of_Istanbul), Süt İçtim Dilim Yandı (https://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/Nomads_of_the_Silk_Road).
+  - Ankara Oyun Havası: Fidayda, Misket. Türk Halk Müziği: Harmandalı, Aman Avcı Vurma Beni, Maçka Yolları.
+  - Değişiklik: düzey −18 LUFS, 96 kbps; Fidayda ritmin başladığı yerden, Maçka Yolları ilk 108 saniye. Parça süreleri radyo.js'te üçüncü değerdir; dosya değişirse süre de değişmeli.
+- `yedek.js` 06 FM parçalarının ilk 45 saniyesini taşır. Yalnız bağlantı yokken, dosya açılmazsa ya da tek HTML'de çalar.
 - Site kaynaklarında saatli kanallar MP3 dosyalarını oyunun sunucusundan alır. Tek HTML’de hepsi gömülüdür. Tarayıcı çevrimdışı bildirimi verir, kayıt açılamaz veya yükleme 7 saniye takılırsa 06 FM devreye girer. Bağlantı döndüğünde istediğin kanalı yeniden seç.
 - Radyo Seymen ve TRT Türkü bağlantıları ayrı sekme açar. Bu harici yayınlar oyuna aktarılmaz. Oyun bu sekmelerdeki sesi veya kesintiyi yönetemez.
 - Müziğim için cihazdan bir veya daha fazla ses dosyası seç. Tekrar seçim listeyi değiştirir. Parça adları ve dosyalar sunucuya gönderilmez. Sekme yenilenince kişisel liste silinir.

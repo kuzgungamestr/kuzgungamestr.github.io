@@ -6,7 +6,7 @@
  const dialog=document.createElement('div');dialog.id='kazi-cinematic';dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Kazı Var: Mahallenin kayıp hatıraları');
  dialog.innerHTML='<div class="kc-shell"><canvas aria-label="Dede ve Kuzgo arasındaki 3D hikâye"></canvas><div class="kc-loading">Mahalleye gidiyoruz…</div><div class="kc-shade"></div><div class="kc-caption" id="kc-caption" role="status" aria-live="polite" hidden><span class="kc-caption-text"></span></div><div class="kc-controls"><button id="kc-sound" type="button">Sesi aç</button><button id="kc-skip" type="button">Atla</button><button id="kc-play" type="button" hidden>Kazıya başla</button></div></div>';
  document.body.append(dialog);
- const canvas=dialog.querySelector('canvas'),loading=dialog.querySelector('.kc-loading'),mute=$('kc-sound'),skip=$('kc-skip'),music=new Audio('sanat/v7/orman-hikaye-miks-v1.mp3');
+ const canvas=dialog.querySelector('canvas'),loading=dialog.querySelector('.kc-loading'),mute=$('kc-sound'),skip=$('kc-skip'),music=new Audio('sanat/v7/orman-hikaye-miks-v2.mp3');
  const caption=$('kc-caption'),play=$('kc-play'),line=caption.querySelector('.kc-caption-text');
  const beats=[
   [0,'Bir sabah Dede mahallede yürüyordu.'],

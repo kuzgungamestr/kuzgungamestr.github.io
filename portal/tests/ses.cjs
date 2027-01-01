@@ -9,6 +9,8 @@ for(const o of olay(path.join(kok,'kutu-yarismasi/SESLER.md')))assert(paket.kutu
 for(const [ad,p] of Object.entries(paket))for(const [b,d] of Object.values(p.dongu||{}))assert(b>.05&&d>1&&b+d+.04<=+cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',path.join(kok,p.dosya)]).toString(),ad+' dongu');
 for(const o of olay(path.join(kok,'cati-kuryesi/SESLER.md')))assert(paket.cati.olay[o]||paket.kuzgo.olay[o],'cati '+o);
 for(const m of fs.readFileSync(path.join(kok,'cati-kuryesi/oyun.js'),'utf8').matchAll(/\bses\((?:[^'()]*\?)?'(\w+)'/g))assert(paket.cati.olay[m[1]]||paket.kuzgo.olay[m[1]],'cati cagrilan '+m[1]);
+for(const o of olay(path.join(kok,'tam-bacadan/SESLER.md')))assert(paket.baca.olay[o]||paket.kuzgo.olay[o],'baca '+o);
+for(const m of fs.readFileSync(path.join(kok,'tam-bacadan/oyun.js'),'utf8').matchAll(/\bses\((?:[^'()]*\?)?'(\w+)'/g))assert(paket.baca.olay[m[1]]||paket.kuzgo.olay[m[1]],'baca cagrilan '+m[1]);
 for(const m of fs.readFileSync(path.join(kok,'kutu-yarismasi/oyun.js'),'utf8').matchAll(/\bses\('(\w+)'\)/g))assert(paket.kutu.olay[m[1]]||paket.kuzgo.olay[m[1]],'cagrilan '+m[1]);
 for(const [,o] of fs.readFileSync(path.join(kok,'kelime-bulmaca/SESLER.md'),'utf8').matchAll(/^\| (\w+) \|/gm))if(o!=='Olay')assert(paket.kelime.olay[o]||paket.kuzgo.olay[o],'kelime '+o);
 for(const [,o] of fs.readFileSync(path.join(kok,'iki-kisilik-futbol/SESLER.md'),'utf8').matchAll(/^\| (\w+) \|/gm))if(o!=='Olay')assert(paket.football.olay[o],'football '+o);
