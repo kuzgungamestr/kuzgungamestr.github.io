@@ -18,3 +18,4 @@ header #back{border-radius:50%;font-size:34px;line-height:1;padding:0 0 5px;disp
  #stage[data-view] header #topLabel{position:static;background:none;padding-left:12px}
  #stage[data-view] header button[data-sound-toggle],#stage[data-view] header button[data-music-toggle]{width:auto;max-width:90px}
 }
+@media(orientation:landscape) and (max-height:460px){#stage[data-view] header #topLabel{font-size:10px;letter-spacing:0;max-width:150px}}

@@ -1,8 +1,8 @@
 'use strict';
 const Masa=(()=>{
 const titles={satranc:'Satranç',tavla:'Tavla',mangala:'Mangala',okey:'Okey'};
-const help={satranc:'Taşını seç, işaretli kareye dokun. Beyaz başlar.',tavla:'Açılış zarı otomatik. Pulunu seç, sonra hedefe dokun.',mangala:'Alt sıradaki kuyularından birini seç. 25 taşı toplayan kazanır.',okey:'Dört kişi. Taş çek, elinden birini seç ve at. Son taşta Bitir’e bas.'};
-let selected=null,promotion=null,mode=0,key='',root,room,send;
+const help={satranc:'Taşını seç, işaretli kareye dokun. Beyaz başlar.',tavla:'Açılış zarı otomatik. Pulunu seç, sonra hedefe dokun.',mangala:'Alt sıradaki kuyularından birini seç. 25 taşı toplayan kazanır.'};
+let selected=null,promotion=null,key='',root,room,send;
 const range=n=>Array.from({length:n},(_,i)=>i);
 const button=(text,cmd,cls='',disabled=false,label='')=>'<button type="button" class="'+cls+'" data-play="'+cmd+'" '+(disabled?'disabled ':'')+(label?'aria-label="'+label+'"':'')+'>'+text+'</button>';
 const pieces={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
@@ -32,20 +32,32 @@ function tavla(d,i){
  (d.turn===i&&d.winner==null&&!d.legal.length?button(d.remain.length?'Kapalı · Pas':'Zar at',d.remain.length?'pass':'roll','gold'):'')+
  '<small>'+(d.last||'Açılış zarları')+' · Rakibin kırığı '+d.bar[1-i]+'</small>'
 }
-function okey(d,i){
- const k=id=>id>>1,joker=13*Math.floor(k(d.indicator)/13)+(k(d.indicator)+1)%13;
- const tile=id=>id==null?'—':'<b class="stone c'+Math.floor((id>=104?joker:k(id))/13)+'">'+(id>=104?'★':k(id)%13+1)+(k(id)===joker?'✦':'')+'</b>';
- const own=d.turn===i&&d.winner==null,draw=d.phase==='draw',prev=d.piles[(i+3)%4];
- const hand=d.hand.slice().sort((a,b)=>mode?(k(a)%13-k(b)%13||a-b):a-b)
- return '<div class="felt">Gösterge '+tile(d.indicator)+' Okey '+tile(joker*2)+'<div class="piles">'+d.counts.map((n,j)=>'<div><small>'+(i===j?'Sen':(j+1)+'. oyuncu')+'</small>'+tile(d.piles[j])+'</div>').join('')+'</div>'+
- (own&&draw?button('Çek · '+d.stock,'stock','gold',!d.stock)+button('Yerden '+tile(prev),'discard','',prev==null):'<small>Kapalı taş · '+d.stock+'</small>')+
- '<div class="rack">'+hand.map(id=>button(tile(id),id,id===selected?'chosen':'',!own||draw||d.blocked===id,id>=104?'Sahte okey':['Kırmızı','Siyah','Mavi','Sarı'][Math.floor(k(id)/13)]+' '+(k(id)%13+1))).join('')+'</div></div>'+
- button(mode?'Renge diz':'Sayıya diz','sort')+(own&&!draw?button('Taşı at','out','gold',selected==null)+button('Bitir','finish','',selected==null):'')+'<small>★ Sahte okey · ✦ Okey</small>'
+/* Okey: tek kisilik Kiyi Cay Bahcesi masasi, kendi cercevesinde (okey.html). Burasi yalniz tasir. */
+let kare=null
+const yolla=()=>kare?.contentWindow?.postMessage({oda:room},location.origin)
+function okeyMasa(el){
+ if(!kare||!el.contains(kare)){kare=document.createElement('iframe');kare.title='Okey masası';kare.allow='autoplay';kare.src='./okey.html?v=1';el.replaceChildren(kare);return}
+ yolla()
 }
+window.addEventListener('message',e=>{
+ const m=e.data;if(e.origin!==location.origin||!kare||e.source!==kare.contentWindow||!m?.okey||!send)return
+ if(m.hazir)yolla();else if(m.hamle)send('table',m.hamle);else if(['again','leave'].includes(m.op))send(m.op)
+})
+// Bekleme: kim varsa onunla baslanir, bos koltuklara bot oturur
+function okeyBekle(r,koltuklar,btn,davet){
+ const n=r.players.length,ben=r.players[r.seat],bos=4-n,bot=['Kuzgo','Halil Usta','Rıza Dayı'].slice(0,bos),botlar=bot.join(n===2?' ile ':', ')
+ let sira=0;const kart=koltuklar.replace(/Boş koltuk/g,()=>'<span class="botYer">'+bot[sira++]+'<small>bot</small></span>')
+ const es=n<2?'':'<div class="esSec" role="group" aria-label="Nasıl oynayalım?">'+[['1',n===2?'İkimiz takım':'Eşli, karşılıklı'],['0','Herkes tek']].map(([v,y])=>'<button data-op="es" data-deger="'+v+'" aria-pressed="'+(r.es===(v==='1'))+'">'+y+'</button>').join('')+'</div>'
+ const soz=n===1?'Arkadaşın gelirse takım olursunuz, gelmezse botlarla oynarsın.':r.es?(n===2?'Karşılıklı oturursunuz. Biriniz bitirince ikiniz de kazanırsınız. Rakip: '+botlar+'.':'Karşılıklı oturanlar takım: '+esler(r)+'.'):bos?'Herkes kendine oynar. Boş yere '+botlar+' oturur.':'Herkes kendine oynar.'
+ const basla=ben.ready?'<p class="bekliyor">'+(r.players.filter(x=>!x.ready).map(x=>x.name).join(' ve ')||'Diğerleri')+' bekleniyor…</p>':btn('ready',n===1?'Beklemeden botlarla başla':bos?'Hazırım, botlarla başla':'Hazırım',n===1&&!r.random?'sade':'gold')
+ const davetKismi=r.random?(bos?'<p class="ara">Oyuncu aranıyor…</p>':''):bos?(n>1?'<p class="ayrac">Bot yerine başka arkadaş da çağırabilirsiniz</p>':'')+'<p class="code">'+r.code+'</p>'+btn('copy',davet,n===1?'gold':''):''
+ return kart+es+'<p>'+soz+'</p>'+(n===1?davetKismi+basla:basla+davetKismi)
+}
+const esler=r=>{const a=j=>r.players[j]?.name||'Kuzgo';return a(0)+' ile '+a(2)+', '+a(1)+' ile '+a(3)}
 function paint(){
  const r=room,d=r.data,i=r.seat,turn=d.turn,win=d.winner;
  const status=win!=null?(win===-1?'Berabere':win===i?'Kazandın!':r.players[win].name+' kazandı')+(d.mars?' · Mars':''):turn===i?'Sıra sende':(turn+1)+'. oyuncu · '+r.players[turn].name;
- root.innerHTML='<div class="mesa"><div class="strip"><b>'+titles[r.game]+'</b><strong role="status">'+status+'</strong></div>'+({satranc:chess,tavla,mangala,okey})[r.game](d,i)+(win!=null?button('Rövanş · '+r.players.filter(x=>x.vote).length+'/'+r.players.length,'again','gold',!!r.players[i].vote):'')+'<small>'+help[r.game]+'</small></div>'
+ root.innerHTML='<div class="mesa"><div class="strip"><b>'+titles[r.game]+'</b><strong role="status">'+status+'</strong></div>'+({satranc:chess,tavla,mangala})[r.game](d,i)+(win!=null?button('Rövanş · '+r.players.filter(x=>x.vote).length+'/'+r.players.length,'again','gold',!!r.players[i].vote):'')+'<small>'+help[r.game]+'</small></div>'
 }
 function click(e){
  const b=e.target.closest('[data-play]');if(!b||b.disabled||!root.contains(b))return
@@ -64,20 +76,16 @@ function click(e){
   const x=d.legal.find(m=>m.from===selected&&(m.to===+a||m.to==='off'&&a==='off'+m.die))
   if(x)return go(x)
   selected=a==='bar'?a:+a
- }else{
-  if(a==='sort')mode=1-mode
-  else if(a==='out'||a==='finish')return go({move:'discard',n:selected,finish:a==='finish'})
-  else if(a==='stock'||a==='discard')return go({move:'draw',from:a})
-  else selected=+a
  }
  paint()
 }
 function show(r,el,act){
  if(root!==el){root=el;root.addEventListener('click',click)}
  room=r;send=act
+ if(r.game==='okey'){if(r.phase!=='wait'&&r.data)okeyMasa(el);return}
  const next=[r.code,r.round,r.rev].join('/')
  if(next!==key){selected=promotion=null;key=next}
  paint()
 }
-return {show,titles,help}
+return {show,titles,help,okeyBekle}
 })()

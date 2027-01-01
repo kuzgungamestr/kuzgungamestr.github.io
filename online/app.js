@@ -33,6 +33,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){presence(
 let yolBitti=false,yolKart=false,ciktim=false;
 const yolda=r=>r?.game==='plaka'&&r.phase!=='wait'&&!!r.data?.tohum;
 const yolSinif=()=>yolBitti?'sahne':yolKart?'stage kartli':'stage';
+// Okey: tek kisilik Cay Bahcesi masasinin aynisi, masa.js icindeki cercevede. Sunucu botu yurutur, kopan masayi durdurmaz.
+const okeyde=r=>r?.game==='okey'&&r.phase!=='wait';
+let okeyKopma;
 const yolYolla=()=>{const {seat,round,phase,players,friends,data}=room;stage.contentWindow?.postMessage({oda:{seat,round,phase,players,friends,data}},location.origin)};
 const nameOf=p=>icons[p.icon]+' '+p.name;
 const number=v=>v.toLocaleString('tr-TR');
@@ -62,11 +65,13 @@ function home(msg){
  document.body.className='';$('home').hidden=false;$('room').hidden=true;Giris.odaBitti();say(msg)
 }
 readInvite();window.addEventListener("hashchange",readInvite);
+// kisa yenilenmede masa kapanmaz, uzarsa haber verilir
+function okeyKoptu(){okeyKopma??=setTimeout(()=>{okeyKopma=null;if(okeyde(room)&&!online)modal('Yeniden bağlanılıyor…','Yerin duruyor, sıran gelirse bir bot senin yerine oynar.','')},3000)}
 function recover(ws){
  if(!ws||ws!==socket)return;
  socket=null;ws.close();online=false;
  stage?.contentWindow.postMessage({stop:true},location.origin);
- if(yolda(room));else if(room)modal('Yeniden bağlanılıyor…','Odanı geri getiriyoruz.','');
+ if(yolda(room));else if(okeyde(room))okeyKoptu();else if(room)modal('Yeniden bağlanılıyor…','Odanı geri getiriyoruz.','');
  else say('Bağlanılıyor…');
  connect()
 }
@@ -76,7 +81,7 @@ function connect(yedek){
  if(yedek)gecis=ws;else{gecis=null;clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';socket=ws}
  const deadline=setTimeout(()=>yedek?ws.close():recover(ws),12000);
  const sendTo=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
- ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:1,yol:1,token:get('token'),name:$('name').value.trim(),icon})};
+ ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:2,yol:1,token:get('token'),name:$('name').value.trim(),icon})};
  ws.onclose=e=>{
   clearTimeout(deadline);
   if(gecis===ws){gecis=null;if(socket?.readyState>1)connect();return}
@@ -84,7 +89,7 @@ function connect(yedek){
   stage?.contentWindow.postMessage({stop:true},location.origin);
   online=false;$('status').textContent='Bağlantı kesildi';
   if(e.code===4001||e.code===1008||e.code===4002){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
-  if(!room)say('Bağlanılıyor…');if(room&&!yolda(room))modal('Yeniden bağlanılıyor…',room.phase==='wait'?'Odan açık duruyor.':'60 saniye boyunca yerin korunur.','');
+  if(!room)say('Bağlanılıyor…');if(okeyde(room))okeyKoptu();else if(room&&!yolda(room))modal('Yeniden bağlanılıyor…',room.phase==='wait'?'Odan açık duruyor.':'60 saniye boyunca yerin korunur.','');
   retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
  };
  ws.onmessage=e=>{
@@ -141,7 +146,7 @@ function render(){
  $('friend').hidden=!p||r.friends;
  $('friend').textContent=m.request?'İstek gitti':p?.request?'Kabul et':'Arkadaş ekle';
  $('friend').disabled=m.request;
- const football=r.game==='mac',quiz=r.game==='plaka',yol=yolda(r),inStage=yol||(football||r.game==='fener')&&r.phase==='play';
+ const football=r.game==='mac',quiz=r.game==='plaka',yol=yolda(r),inStage=yol||okeyde(r)||(football||r.game==='fener')&&r.phase==='play';
  if(!yol)yolBitti=false;
  document.body.className=yol?yolSinif():inStage?'stage':'';
  if(!inStage&&stage){stage.remove();stage=null}
@@ -153,15 +158,16 @@ function render(){
  if(Masa.titles[r.game]){
   const max=r.game==='okey'?4:2,full=r.players.length===max;
   $('vs').textContent=nameOf(m)
-  $('friend').hidden=max===4||!p||r.friends
-  if(r.phase==='wait'){
+  $('friend').hidden=r.players.length!==2||r.friends
+  if(r.game==='okey'&&r.phase==='wait')el.innerHTML='<div class="panel center"><h2>Okey · '+r.players.length+'/4</h2>'+Masa.okeyBekle(r,koltuk(r,4),btn,davetSozu)+(r.random?'':profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
+  else if(r.phase==='wait'){
    const seats=koltuk(r,max)
    el.innerHTML='<div class="panel center"><h2>'+Masa.titles[r.game]+' · '+r.players.length+'/'+max+'</h2>'+seats+'<p>'+Masa.help[r.game]+'</p>'+
     (full?(m.ready?'Diğer oyuncular bekleniyor…':btn('ready','Hazırım','gold')):r.random?ara(r):'<p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+
     profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
   }else Masa.show(r,el,action)
   const away=r.players.find(x=>x.away)
-  if(away&&r.phase==='play')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
+  if(away&&r.phase==='play'&&r.game!=='okey')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
   return
  }
  if(r.phase==='wait'){
@@ -234,7 +240,8 @@ document.addEventListener('click',async e=>{
   const url=location.origin+'/online/?oyun='+room.game+'#'+room.code;
   if(navigator.share)try{await navigator.share({title:'Kuzgun Oyun',text:'Oda kodu '+room.code,url});return}catch(x){if(x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('Davet kopyalandı.')}catch{say(url)}
- }else if(op==='resume'){action('pause',{value:false});stage?.focus()}
+ }else if(op==='es')action('es',{value:b.dataset.deger==='1'})
+ else if(op==='resume'){action('pause',{value:false});stage?.focus()}
  else action(op)
 });
 window.onmessage=e=>{

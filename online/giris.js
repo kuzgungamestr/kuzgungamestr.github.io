@@ -11,7 +11,7 @@ const OYUN={
  satranc:{ad:'Satranç',yol:'satranc-aksam-masasi',alt:'2 kişilik masa.',tek:'Kuzgo’ya karşı oyna',tekAlt:'Hemen başlar'},
  tavla:{ad:'Tavla',yol:'tavla-oyna',alt:'2 kişilik masa.',tek:'Kuzgo’ya karşı oyna',tekAlt:'Hemen başlar'},
  mangala:{ad:'Mangala',yol:'mangala-oyna',alt:'2 kişilik masa.',tek:'Kuzgo’ya karşı oyna',tekAlt:'Hemen başlar'},
- okey:{ad:'Okey',yol:'okey-oyna',alt:'4 kişilik masa. Dört oyuncu gelince başlar.',tek:'Bilgisayara karşı oyna',tekAlt:'Üç rakip hazır, hemen başlar'}
+ okey:{ad:'Okey',yol:'okey-oyna',alt:'Arkadaşınla takım ol. Boş yerlere botlar oturur.',tek:'Bilgisayara karşı oyna',tekAlt:'Üç rakip hazır, hemen başlar'}
 };
 const adres=()=>{const g=new URLSearchParams(location.search).get('oyun');return OYUN[g]?g:null};
 let simdi=null,davetli=false,kisi=null;

@@ -440,6 +440,16 @@
       "guncel": "2027-01-01T03:57:07Z",
       "not": "Karakter dokununca hemen yürüyor, arkadaş akarak görünüyor, yan tutulan telefonda ekran kendi karakterini izliyor. Oyun sayfası değişmedi.",
       "sonraki": "Oda sunucusu güncellemesi onay bekliyor, sonra gerçek iPhone denemesi."
+    },
+    {
+      "id": "kg-online-okey-botlu",
+      "oyun": "okey-oyna",
+      "ajan": "Claude",
+      "baslik": "Online Okey: iki arkadaş takım, boş yerlere bot",
+      "durum": "test",
+      "guncel": "2027-01-01T04:09:41Z",
+      "not": "Online masa Çay Bahçesi'nin aynısı (online/okey.html, okey-oyna dosyalarını kullanır). 1-4 kişiyle başlar, kalkanın ya da kopanın yerine bot oynar. Botlar ve eller yalnız sunucuda.",
+      "sonraki": "Oda sunucusu güncellemesi onay bekliyor, sonra gerçek iPhone denemesi."
     }
   ]
 }
