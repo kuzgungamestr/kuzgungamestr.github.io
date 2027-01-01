@@ -23,8 +23,9 @@ function camera(){profile.cabin=s.cabin=!s.cabin;save()}
 $('camera').onclick=camera;
 const records=M.lines.map((_,i)=>Number(profile.best?.[i])||0);
 const old=M.lines.map((_,i)=>Math.max(...['kuzgun-dolmus-yokus-v2','kuzgun-dolmus-v1'].map(k=>Number(read(k).best?.[i]?.points)||0)));
-const challenge=/^#sefer=[4578]-([1-8])-(\d{1,4})$/.exec(hash);
+const challenge=/^#sefer=[45789]-([1-8])-(\d{1,4})$/.exec(hash);
 let id=challenge&&available(+challenge[1]-1)?+challenge[1]-1:0,mode,s,lesson=false,taught=!!(profile.taught||v3.taught),notify='',until=0,shake=0;
+let via=!!profile.via;
 let visualOnly=!!profile.visualOnly;
 function guideLabel(){$('guide').textContent='İlk 10 saniye · '+(visualOnly?'Sadece simgeler':'Yazılı ipucu')}
 $('guide').onclick=()=>{visualOnly=!visualOnly;guideLabel();save()};
@@ -43,7 +44,11 @@ buttons.forEach(b=>{
 addEventListener('keydown',e=>{
  if(mode==='play'&&e.code==='KeyR'&&!e.repeat)requestSong();
  if(mode==='play'&&e.code==='KeyC'&&!e.repeat)camera();
- if(mode==='play'&&/^Digit[123]$/.test(e.code)&&!e.repeat)M.pay(s,changeOption(Number(e.code.at(-1))-1));
+ if(mode==='play'&&s.phase==='boarding'&&s.fare&&/^(Digit[1-7]|Backspace|Enter)$/.test(e.code)){
+  e.preventDefault();if(e.repeat)return;
+  if(e.code==='Enter')give();else addNote(e.code==='Backspace'?-1:Number(e.code.at(-1))-1);
+  return
+ }
  if(e.code==='Escape'&&!e.repeat){if(mode==='play')pause();else if(mode==='settings')$('resume').click();return}
  if(mode==='play'&&actions[e.code]){e.preventDefault();if(e.repeat)return;press(e.code,actions[e.code])}
 });
@@ -60,7 +65,7 @@ function settings(driving){
  $('reset').hidden=$('exit').hidden=!driving;$('resume').textContent=driving?'Devam et':'Geri';
  show('settings');
 }
-function save(){try{localStorage.setItem(key,JSON.stringify({best:records,taught,career,book,visualOnly,cabin:profile.cabin}));return true}catch{return false}}
+function save(){try{localStorage.setItem(key,JSON.stringify({best:records,taught,career,book,visualOnly,via,cabin:profile.cabin}));return true}catch{return false}}
 const label=i=>'0'+(i+1)+' · '+M.lines[i].name;
 function target(){return challenge&&id===+challenge[1]-1?+challenge[2]:0}
 function garage(){
@@ -132,12 +137,15 @@ function requestSong(){
 $('want').onclick=requestSong;
 function start(tutorial=false){
  window.HrafelGameSession?.restart();
- $('fare').hidden=true;s=M.prepare(vehicle());if(tutorial){s.manual=false;s.eventsOn=false;s.event=0;if(!s.id)s.position=24};lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
+ $('fare').hidden=true;s=M.dispatch(M.prepare(vehicle()),tutorial?0:career,via);lastMap='';if(tutorial){s.manual=false;s.eventsOn=false;s.event=0;if(!s.id)s.position=24};lesson=tutorial;until=shake=0;show('play');hud({});sound('green')
 }
+function roadLabel(){set('via',via?'Güzergâh · Geniş virajlar ⇄':'Güzergâh · İç sokaklar ⇄')}
+$('via').onclick=()=>{via=!via;roadLabel();save()};
 function pick(){
+ roadLabel();
  $('list').replaceChildren(...M.lines.map((a,i)=>{
   let b=document.createElement('button'),sub=document.createElement('span');
-  b.textContent=label(i)+'  •  '+a.time+' · '+a.weather;
+  b.textContent=label(i)+'  •  '+a.time+' · '+M.character[i]+' · '+a.weather;
   sub.textContent=a.stops.map(x=>x.name).join(' → ')+' · '+a.stops.length+' durak'+(records[i]?' · '+records[i]+' p':'')+(v3.best?.[i]?' · V3 '+v3.best[i]:'')+(old[i]?' · Eski '+old[i]:'');
   if(i===5&&!book.open){b.disabled=true;sub.textContent='Kilitli · Bir hattı yolcuyla ve durak kaçırmadan tamamla'}
   if(i===6&&!available(i)){b.disabled=true;sub.textContent='Garajdan Terminal ruhsatı al · 340 ₺'}
@@ -149,7 +157,7 @@ $('learn').onclick=()=>{id=0;start(true)};$('go').onclick=()=>start(!taught&&!id
 $('back').onclick=$('exit').onclick=$('menu').onclick=home;$('options').onclick=()=>settings(false);
 $('pause').onclick=pause;$('resume').onclick=()=>show($('reset').hidden?'home':'play');
 $('reset').onclick=()=>start(lesson);$('again').onclick=()=>start();$('next').onclick=()=>{do{id=(id+1)%M.lines.length}while(!available(id));start()};
-$('skip').onclick=()=>{lesson=false;taught=true;save()};
+$('skip').onclick=()=>{lesson=false;s.manual=true;taught=true;save()};
 function result(){
  const score=M.finishedScore(s),before=records[id],stars=M.stars(s),f=s.faults;
  const earned=stars&&!s.missed?s.safe:0;
@@ -163,13 +171,14 @@ function result(){
  $('best').textContent=!saved?'Cihaza kaydedilemedi':!stars?'Yolcuları varışa ulaştır':(before<score?'Yeni rekor!  ':'En iyi '+before+'  ')+(target()?'Hedefe fark '+(score-target()):before?'Fark '+(score-before):'');
  $('report').innerText=rank()+(career<15?' '+career%5+'/5':'')+' · +'+earned+' ilerleme · '+s.change+' doğru üst\n'+s.delivered+' yolcu · %'+s.comfort+' konfor · '+Math.floor(s.time-s.skipped)+' sn\n'+s.exact+' tam duruş · '+s.bonus+' atkılı · '+s.missed+' kaçan durak\n'+f.brake+' sert fren · '+f.following+' takip · '+f.signal+' ışık · '+f.bump+' kasis'+(s.waiting?' · '+s.waiting+' bekleyen':'');
  $('report').innerText+='\nMemnuniyet %'+bill.satisfaction+' · İtibar '+book.rep+'\nBilet '+s.revenue+' − mazot '+bill.cost+' + görev '+bill.bonus+' + filo '+bill.fleet+' + bahşiş '+bill.tips+' = '+bill.net+' ₺'+(s.discount?'\nÖğrenci indirimi '+s.discount+' ₺ dahil':'')+(bill.prepaid?' · Karttan '+bill.prepaid+' ₺':'')+(bill.unlock?'\n06 Bahçelievler açıldı!':'');
+ $('report').innerText+='\nKasa farkı '+s.adjust+' ₺ · Fazla '+s.over+' ₺ · Düzeltilen '+s.short+' ₺ · Süre aşımı '+s.expired;
  if(s.manual)$('report').innerText+='\n'+s.won+' rekabet · '+s.turns+' temiz dönüş · '+s.wrong+' destek · '+s.requests+' radyo isteği';
  if(saved&&stars&&!advice)$('best').textContent+=' · Hedef '+(records[id]+1)+' p';
  if(saved&&stars&&advice)$('best').textContent+=' · '+advice;
  $('next').textContent=id===7?'İlk hat':'Sonraki hat';$('share').hidden=!stars;sound(stars?'perfect':'brake');
 }
 $('share').onclick=async()=>{
- const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=8-'+(id+1)+'-'+M.finishedScore(s));
+ const text='Mahalle Dolmuşu • '+label(id)+' • '+M.finishedScore(s)+' puan. Geçebilir misin?'+(file?'':' '+location.origin+location.pathname+'#sefer=9-'+(id+1)+'-'+M.finishedScore(s));
  try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('best').textContent='Kopyalandı'}catch(e){if(e.name!=='AbortError'){$('copy').hidden=false;$('copy').value=text;$('copy').select()}}
 };
 function message(t){notify=t;until=s.time+1.55}
@@ -220,13 +229,43 @@ function update(cmd){
    case 'finished':result();break;
   }
  }
- if(lesson&&s.index>1){taught=true;lesson=false;save()}
+ if(lesson&&s.index>1){taught=true;lesson=false;s.manual=true;save()}
 }
 
 const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
-const coins=[...document.querySelectorAll('#fare button')];
-function changeOption(i){return (s.fare?.price===10?30:25)+5*i}
-coins.forEach((b,i)=>b.onclick=()=>{if(mode==='play')M.pay(s,changeOption(i))});
+const coins=[...document.querySelectorAll('[data-note]')];
+function addNote(i){
+ if(mode!=='play'||s.phase!=='boarding'||s.fare?.answer!==null)return;
+ const before=s.fare.sum;M.pickNote(s,i);
+ if(before!==s.fare.sum){MaviSes.coin?.();s.fare.hint=''}
+}
+function give(){
+ if(mode==='play'&&s.fare&&(s.fare.sum||!s.fare.due)&&M.settleFare(s)){
+  if(s.fare.result.startsWith('Tam'))sound('perfect');else sound('gakMerak')
+ }
+}
+coins.forEach((b,i)=>b.onclick=()=>addNote(i));
+$('undo').onclick=()=>addNote(-1);$('give').onclick=give;
+$('helper').onclick=()=>{
+ const f=s.fare;if(mode!=='play'||!f||f.answer!==null)return;
+ const ans=M.breakdown(f.due-f.sum,s.stock);
+ f.hint=!ans?'Son parayı geri al':ans.length?'Kuzgo · '+ans.map(i=>M.notes[i]).join(' + ')+' ₺':'Hazır, uzat!'
+};
+function till(f){
+ const done=f.answer!==null,left=M.fareSeconds(s);
+ set('clock',done?'✓':Math.ceil(left)+' sn');
+ $('clock').style.color=left<3&&!done?'#ffac89':'#94f4d5';
+ set('fareType',f.text+' · '+f.price+' ₺');
+ set('ask',f.paid+' ₺ uzattı'+(f.tip?' · 5 ₺ bahşiş':'')+(f.help?'  →  '+f.due+' ₺ geri':''));
+ set('counted',done?f.result:f.hint||('Hazır '+f.sum+' ₺'+(f.stack.length?'  ·  '+f.stack.slice(-5).map(i=>M.notes[i]).join(' + '):'  ·  Paraya dokun')));
+ coins.forEach((b,i)=>{
+  set('qty'+i,'×'+s.stock[i]);
+  b.disabled=done||!s.stock[i]||f.sum+M.notes[i]>f.paid;
+  if(b.dataset.qty!==String(s.stock[i])){b.dataset.qty=String(s.stock[i]);b.setAttribute('aria-label',M.notes[i]+' lira, '+s.stock[i]+' adet')}
+ });
+ $('undo').disabled=done||!f.sum;$('helper').disabled=done;
+ $('give').disabled=done||!f.sum&&f.due>0;
+}
 function distanceText(delta){
  // Avoid rounding a locked door into the parking band.
  if(delta>10)return Math.round(delta)+' m';
@@ -238,9 +277,9 @@ function map(s){
  const tag=s.id+'-'+Math.floor(s.position)+'-'+s.index;
  if(tag===lastMap)return;lastMap=tag;
  const c=$('mini').getContext?.('2d');if(!c)return;
- const line=M.lines[s.id],a=M.pos(s.id,s.position);
+ const line=M.lines[s.id],a=M.locate(s,s.position);
  c.clearRect(0,0,216,144);c.save();c.translate(108,112);c.rotate(-a.h);
- const pair=d=>{const p=M.pos(s.id,d);return [(p.x-a.x)*.84,(p.y-a.y)*.84]};
+ const pair=d=>{const p=M.locate(s,d);return [(p.x-a.x)*.84,(p.y-a.y)*.84]};
  c.lineCap='round';c.lineJoin='round';
  for(const [from,to,col,w] of [[-40,176,'#384d62',21],[0,176,'#58e3c1',10]]){
   c.beginPath();for(let i=from;i<=to;i+=3)c.lineTo(...pair(s.position+i));c.strokeStyle=col;c.lineWidth=w;c.stroke()
@@ -255,18 +294,12 @@ function hud(cmd){
  const atLine=dist-3<=r.warn+early+4,pass=dist<14||dist-3<s.speed*(7-r.t); // ışığa fren vakti geldi mi, sarıda geçer mi
  const f=s.fare;
  $('fare').hidden=!f||s.phase!=='boarding';
- if(!$('fare').hidden){
-  const left=M.fareSeconds(s);
-  set('clock',f.answer===null?'Kalan '+left.toFixed(1).replace('.',',')+' sn':'');
-  $('clock').style.color=left<2?'#ffac89':'#94f4d5';
-  set('ask',f.answer===null?'50 ₺ − '+f.price+' ₺ · Para üstü?':f.answer===50-f.price?'Tam para üstü! +15':'Yanlış · Doğrusu '+(50-f.price)+' ₺');
-  coins.forEach((b,i)=>{const label=changeOption(i)+' ₺';if(b.textContent!==label)b.textContent=label;b.disabled=f.answer!==null})
- }
+ if(!$('fare').hidden)till(f);
  let talk='';
  if(parked){
   const p=s.queue.find(p=>!p.done);
   if(p)talk=p.out?(s.comfort<80?'Biraz yavaş kaptan…':'Sağ ol kaptan!'):p.guest?'Yer ayırdığın için sağ ol!':['Şuradan bir öğrenci uzatır mısın?','Evladım, yavaş gidelim.','Pazar çantama dikkat!','Mesaiye yetişir miyim?','Abi radyonun sesini açsana.','Müsait bir yerde kaptan!','Maça yetişelim!','Doğru hatta mı bindim?'][p.role];
-  if(f&&f.answer!==null&&f.answer!==50-f.price)talk='Para üstü gelmedi!';
+  if(f)talk=f.answer!==null?(f.result.startsWith('Tam')?'Eyvallah kaptan!':'Hesaba dikkat kaptan!'):f.tip?'Beş lira da senin olsun kaptan!':f.count>1?'Arkadan '+f.count+' kişi uzattık!':f.students?'Öğrenciyim kaptan.':f.paid===200?'İki yüzlük bozabilir misin?':'Bir tam alır mısın?';
   hint=p?p.out?'İnenlere yol ver':'Biniş · '+M.lines[id].stops[p.to].name:'Kapı kapanıyor';
  }else if(r.can){hint='Kapıyı aç · E';focus='door'}
  else if((r.delta<=r.warn+1+early||near)&&s.speed>.4){hint='Frenle · S';focus='brake'}
@@ -296,7 +329,7 @@ function hud(cmd){
  if(!parked&&!talk&&r.delta<44&&r.delta>28&&s.people.some(p=>p.to===s.index))talk='Müsait bir yerde kaptan!';
  const j=a.junction-s.position,arrow=a.angle<0?'↰':'↱',next=s.manual&&a.angle&&j>=0;
  if(next&&j<=30&&j>0&&focus!=='brake'&&!(r.signal&&dist>0&&(r.red||r.amber))&&(!r.bump||dist<0)&&!r.can){
-  hint=s.speed>8.35?'Dönüş · 30 km/sa altına in':s.aligned?'Sinyal tamam · Dönüşe gir':(a.angle<0?(touch.matches?'← Sola':'← Sola · A'):(touch.matches?'Sağa →':'Sağa · D →'));
+  hint=s.speed>8.35?'Dönüş · 30 km/sa altına in':s.aligned?'Dönüş hazır · Oku bırak':(a.angle<0?(touch.matches?'← Basılı tut':'← A basılı tut'):(touch.matches?'Basılı tut →':'D basılı tut →'));
   focus=s.speed>8.35?'brake':s.aligned?'':a.angle<0?'left':'right'
  }
  if(parked&&s.time<until&&notify.includes('₺')&&f?.answer==null)hint=notify;
@@ -317,7 +350,8 @@ function hud(cmd){
  $('navigator').hidden=icons||parked||calm;$('camera').hidden=parked||calm;
  $('want').hidden=icons||parked||s.radioDone||r.delta<20||!s.people.some(p=>p.role===4);
  if(!parked&&!icons){
-  set('street',a.street);
+  set('street',a.street+(next&&j<=30?' · '+Math.abs(M.profiles[s.id][s.index])+'°':''));
+  $('maneuver').style.backgroundSize=(next&&j<=30?Math.min(100,s.turnHold/.28*100):0)+'% 3px';
   const event=r.rival?(r.rivalLeft>0?'Rakip · '+Math.ceil(r.rivalLeft)+' sn':'Rakip geçti'):s.event===2?'Pazar · +8 ₺':s.event===3?'Okul · +10 ₺':'';
   set('maneuver',next?arrow+' '+Math.ceil(j)+' m'+(j<31?' · 30 km/sa':event?' · '+event:''):event||'↑ '+a.name);
   map(s)
@@ -363,10 +397,13 @@ function frame(now){
 home();requestAnimationFrame(frame);
 window.HrafelGameSession?.watch(()=>({phase:mode==='end'?'result':mode==='play'?'play':mode==='settings'?'pause':'menu',mode:target()?'challenge':'level',active:mode==='play',stage:id+1,turnBased:false}));
 addEventListener('hashchange',()=>{if(location.hash!==hash)location.reload()});
-// 1,8 MB'lık çevrimdışı radyo yedeği oyunu bekletmesin diye açılıştan sonra gelir. O gelene dek radyo/*.mp3 çalar.
+// Start loading the existing short fallback as soon as the game loads.
 function spare(){
- if(window.FMYedek||window.navigator?.connection?.saveData)return;
- const x=document.createElement('script');x.src='yedek.js?v=83';x.async=true;document.body?.append(x);
+ if(window.FMYedek||!document.createElement)return;
+ const x=document.createElement('script');x.src='yedek.js?v=83';x.async=true;
+ x.onload=()=>window.dispatchEvent(new Event('fmready'));
+ x.onerror=()=>window.addEventListener?.('online',spare,{once:true});
+ document.body?.append(x);
 }
-if(file)spare();else addEventListener('load',()=>setTimeout(spare,20000));
+spare();
 })();

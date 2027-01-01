@@ -20,11 +20,18 @@ state.position=74.8;advance(2);assert(el('stop').textContent.endsWith('5,2 m'));
 state.position=75;advance(2);assert(el('stop').textContent.endsWith('5,0 m'));assert(M.road(state).can);
 state.position=81;advance(2);assert(el('stop').textContent.endsWith('+1,0 m'));
 key('E',true);key('E',false);advance(3);assert.equal(state.phase,'boarding');
-advance(340);assert.equal(state.people.length,2);assert.equal(state.index,1);
+// V9 cash drawer: settle during the original boarding window.
+function payGroup(ticks){
+ let left=ticks;while(left>0&&!state.fare){advance(1);left--}
+ assert(state.fare);const f=state.fare;
+ for(const i of M.breakdown(f.due,state.stock))events.keydown({code:'Digit'+(i+1),preventDefault(){}});
+ events.keydown({code:'Enter',preventDefault(){}});assert.equal(f.answer,f.due);advance(left)
+}
+payGroup(340);assert.equal(state.people.length,2);assert.equal(state.index,1);
 state.position=140;key('Q',true);key('Q',false);advance(3);assert(state.optional);
 state.position=190;const b=el('door'),p={pointerId:6,button:0,preventDefault(){}};
 b.onpointerdown(p);b.onpointerup(p);advance(3);assert.equal(state.phase,'boarding');
-advance(620);assert.equal(state.people.length,4);assert.equal(state.delivered,1);
+payGroup(620);assert.equal(state.people.length,4);assert.equal(state.delivered,1);
 state.position=280;key('E',true);key('E',false);events.blur();el('resume').onclick();advance(3);assert.equal(state.phase,'drive');
 console.log('Giriş, ders, mesafe, kısa E/Q, işaretçi ve odak kontrolleri geçti.');
 const reference=[[851,74,7,0],[930,74,8,0],[1359,65,16,0],[1517,65,18,0],[1860,66,28,0],[2044,66,30,1]];

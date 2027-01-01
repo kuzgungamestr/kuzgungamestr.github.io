@@ -76,10 +76,10 @@
       "oyun": "dolmus-oyunu",
       "ajan": "Codex",
       "baslik": "Mahalle Dolmuşu · V9",
-      "durum": "yapimda",
-      "guncel": "2027-01-01T19:45:44.784Z",
-      "not": "V9 · para üstü, virajlar ve hareketli radyo. Mavi araç ve kayıtlar korunuyor.",
-      "sonraki": "Sekiz hat ve mobil test."
+      "durum": "test",
+      "guncel": "2027-01-01T19:52:57.524Z",
+      "not": "V9 · 64 simülasyon, 304 ödeme, 296 dönüş. Kasa ve radyo testleri geçti.",
+      "sonraki": "Tarayıcı ve fiziksel telefon kontrolleri."
     },
     {
       "id": "kg-oyun-ogreticileri",

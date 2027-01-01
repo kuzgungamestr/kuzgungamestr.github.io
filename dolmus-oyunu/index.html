@@ -1,7 +1,7 @@
-<!doctype html><html lang="tr" data-sound-profile="dolmus"><head>
+<!doctype html><html lang="tr" data-sound-profile="dolmus" data-start-band="dance"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#192341">
 <title>Mahalle Dolmuşu – Dolmuş Sürme Oyunu | Kuzgun Games</title><meta name="description" content="Ankara’da Mamak dahil sekiz hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.">
-<link rel="canonical" href="https://kuzgungames.com.tr/dolmus-oyunu/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="mahalle.css?v=ankara84">
+<link rel="canonical" href="https://kuzgungames.com.tr/dolmus-oyunu/"><link rel="icon" href="/favicon.ico?v=kuzgo"><link rel="stylesheet" href="/portal/home-fonts.css"><link rel="stylesheet" href="mahalle.css?v=ankara90">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Mahalle Dolmuşu | Tam durağında!"><meta property="og:description" content="Ankara’da Mamak dahil sekiz hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır."><meta property="og:url" content="https://kuzgungames.com.tr/dolmus-oyunu/"><meta property="og:image" content="https://kuzgungames.com.tr/dolmus-oyunu/paylasim-v3.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mahalle Dolmuşu","url":"https://kuzgungames.com.tr/dolmus-oyunu/","description":"Ankara’da Mamak dahil sekiz hatta dolmuş sür. Trafiği takip et, duraklara yanaş ve yolcuları konforla ulaştır.","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"genre":["Simülasyon","Beceri"]}</script>
 
@@ -10,10 +10,10 @@
 <canvas aria-label="Ankara yokuşunda dolmuş sürüşü"></canvas>
 <main>
 <section id="home">
- <header><small>ANKARA &nbsp; • &nbsp; 06</small><h1>Mahalle<br><em>Dolmuşu</em></h1></header>
+ <header><small>ANKARA &nbsp; • &nbsp; V9</small><h1>Mahalle<br><em>Dolmuşu</em></h1></header>
  <footer><div id="line"></div>
  <div class="row" id="extras" hidden><button id="garageBtn">Garaj ve kasa</button><button id="mamak">08 · Mamak ↗</button></div><button id="go" class="gold">Sefere çık</button>
- <div class="row"><button id="routes">Hatlar · 8</button><button id="learn" hidden>Sürüş dersi</button><button id="options">Ayarlar</button></div></footer>
+ <div class="row"><button id="routes">Hatlar · 8</button><button id="learn" hidden>Sürüş dersi</button><button id="options">Radyo / Ayar</button></div></footer>
 </section>
 <section class="sheet" id="garage" hidden><article>
 <small>06 · ŞOFÖR DEFTERİ</small><h2>Garaj</h2><div id="balance"></div>
@@ -34,13 +34,17 @@
  <button id="want" hidden>♫ Sesi aç<span class="tus"> · R</span></button><div id="hint"  role="status"></div>
  <div id="talk"></div><button id="skip">Dersi geç</button>
  <button id="guest" data-key="accept">Atkılıyı al · +50</button>
- <aside hidden id="fare"><div id="clock"></div><div id="ask"></div><div class="row"><button>25 ₺</button><button>30 ₺</button><button>35 ₺</button></div></aside><nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button aria-label="Kapı" data-key="door">Kapı</button><button aria-label="Fren" data-key="brake">Fren</button><button aria-label="Gaz" data-key="gas" class="gold">Gaz</button></nav>
+ <aside hidden id="fare" aria-label="Para üstü çekmecesi">
+ <div id="receiptLine"><b id="fareType"></b><span id="clock"></span></div>
+ <div id="ask"></div><div id="counted" role="status"></div>
+ <div id="notes"><button data-note="0">1<small id="qty0"></small></button><button data-note="1">5<small id="qty1"></small></button><button data-note="2">10<small id="qty2"></small></button><button data-note="3">20<small id="qty3"></small></button><button data-note="4">50<small id="qty4"></small></button><button data-note="5">100<small id="qty5"></small></button><button data-note="6">200<small id="qty6"></small></button></div>
+ <div class="row"><button id="undo">Geri al</button><button id="helper">İpucu</button><button class="gold" id="give">Uzat</button></div></aside><nav><button data-key="left" aria-label="Sol">‹</button><button data-key="right" aria-label="Sağ">›</button><button aria-label="Kapı" data-key="door">Kapı</button><button aria-label="Fren" data-key="brake">Fren</button><button aria-label="Gaz" data-key="gas" class="gold">Gaz</button></nav>
 </section>
-<section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
+<section class="sheet" id="pick" hidden><article><h2>Hat seç</h2><button id="via"></button><div id="list"></div><button class="gold" id="back">Geri</button></article></section>
 <section class="sheet" id="settings" hidden><article>
  <h2 id="settingsTitle"></h2><div class="row"><button data-sound-toggle>Efekt</button><button id="fmToggle">06 FM</button></div>
-<div class="bands"><button id="chFM">06 FM</button><button id="chAnkara">Ankara Oyun Havası</button><button id="chHalk">Türk Halk Müziği</button><button id="chLocal">Müziğim</button></div>
-<div id="tuneInfo" role="status"></div><div class="row"><button id="rotation"></button><span id="fmName"></span></div>
+<div class="bands"><button id="chFM">06 FM</button><button id="chAnkara">Ankara Oyun Havası</button><button id="chHalk">Türk Halk Müziği</button><button id="chDance">Oyun Havaları</button><button id="chNight">Gece FM</button><button id="chLocal">Müziğim</button></div>
+<div id="tuneInfo" role="status"></div><div id="playlist" aria-label="Parça listesi"></div><div class="row"><button id="rotation"></button><span id="fmName"></span></div>
  <div class="row"><button id="listenPrev" aria-label="Önceki kaydı dinle">‹</button><button id="listen">▶ Dinle</button><button id="listenNext" aria-label="Sonraki kaydı dinle">›</button></div>
  <div class="row"><button id="favorite"></button><button id="voices"></button></div>
 <label>Radyo seviyesi<input type="range" min="0" max="100" id="level"></label>
@@ -48,10 +52,10 @@
 <div class="external">Canlı yayınlar · Ayrı sekmede açılır<div><a href="https://radyoseymen.com/" target="_blank" rel="noopener noreferrer">Radyo Seymen ↗</a>　<a href="https://radyo.trt.net.tr/kanallar/trt-turku" target="_blank" rel="noopener noreferrer">TRT Türkü ↗</a></div></div>
 <details><summary id="musicInfo"></summary>
 <label>Radyo anonsu seç<input type="file" accept="audio/*" id="voiceFile"></label>
-<p>Ankara ve Halk kanalları cihaz saatine göre ilerler. Türküleri <a href="https://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/" target="_blank" rel="noopener noreferrer">Turku, Nomads of the Silk Road</a> çalıyor (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>). Bağlantı kesilirse oyun kanalları 06 FM’e geçer. Ayrı sekmedeki yayınları oyun yönetemez. Kişisel dosyalar yüklenmez ve sayfa yenilenince listeden silinir.</p></details>
-<button id="guide"></button><h2 style="font-size:19px">Nasıl oynanır?</h2><p>08 Mamak, Ankara semtlerinden esinlenen kurgusal bir hattır. Kroki sürüşü gösterir, gerçek ulaşım tarifesi değildir.</p><p>Dönüşe son 30 metrede ok yönüne bas ve kavşağa en fazla 30 km/sa ile gir. +20 puan kazanırsın. Kaçırırsan destek aracı yavaşlatıp yola döndürür.</p>
+<p>Oyun Havaları ve Gece FM’de oklarla parça seçebilirsin. Ankara ve Halk kanalları cihaz saatine göre ilerler. Türküleri <a href="https://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/" target="_blank" rel="noopener noreferrer">Turku, Nomads of the Silk Road</a> çalıyor (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>). Kayıtların ses seviyeleri ayarlandı, bazı parçalar kısaltıldı. Saz · Chen / Hybridkin ve Jazz at the Park · Manwithmetalpig (CC0). <a href="/#muzikler" target="_blank" rel="noopener">Müzik kaynakları</a>. Bağlantı kesilirse oyun kanalları 06 FM’e geçer. Ayrı sekmedeki yayınları oyun yönetemez. Kişisel dosyalar yüklenmez ve sayfa yenilenince listeden silinir.</p></details>
+<button id="guide"></button><h2 style="font-size:19px">Nasıl oynanır?</h2><p>08 Mamak, Ankara semtlerinden esinlenen kurgusal bir hattır. Kroki sürüşü gösterir, gerçek ulaşım tarifesi değildir.</p><p>Dönüşe son 30 metrede oku çizgi dolana kadar basılı tut ve kavşağa en fazla 30 km/sa ile gir. +20 puan kazanırsın. Kaçırırsan destek aracı yavaşlatıp yola döndürür.</p>
 <p>Rakipten önce güvenli ve tam duruş +12 ₺ ve yer varsa bir ek yolcu. Pazarda tam duruş +8 ₺. Okulda yolcuyla konforu koru +10 ₺. Yolcu isterse “Sesi aç” düğmesine bas<span class="tus"> (R)</span>, +5 ₺. Durağa son 20 metrede istek kapanır.</p><p>Gazı basılı tut. Durak yaklaşınca yavaşla ve sağdaki işarete yanaş. Kasisleri geçerken hızını 18 km/sa altında tut.</p><p>FM ile kanal değiştir. Oklar saatli kanallarda istasyon, diğer listelerde parça değiştirir. Parça adına dokunarak radyoyu kapat veya aç. Ayarlardan sıralı çalma, tekrar, karışık ve favori modlarını seç. Üstteki kamera düğmesiyle<span class="tus"> (C)</span> bakışı değiştir.</p><p class="tus">Klavye: A / D yön · W gaz · S fren<br>E kapı · Q Kuzgo · Esc duraklat</p>
- <p>Ücretler ve hatlar oyun için kurgulandı. Para üstünü seç (1–3) +15, kusursuz yanaş +30. Öğrenci indirimleri kasa hesabına yansır. Bir hattı durak kaçırmadan yolcu taşıyarak bitir, Bahçelievler açılsın. Her 5 güvenli duruşta bir rütbe, 15’te usta.</p><p>Günlük görevler cihaz saatine göre gece yarısı yenilenir. Kasa ve boyalar yalnızca oyun içindir. Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
+ <p>Ücretler ve hatlar oyun için kurgulandı. Paraya dokun, gerekirse geri al, sonra Uzat. Klavyede 1–7, silme tuşu ve Enter. Doğru üst +15 puan, üç doğruya +5 ₺. Eksik üstü Kuzgo düzeltir (−2 ₺), zaman aşımı −5 ₺, fazlası kasadan düşer. Kusursuz yanaş +30. Öğrenci indirimleri kasa hesabına yansır. Bir hattı durak kaçırmadan yolcu taşıyarak bitir, Bahçelievler açılsın. Her 5 güvenli duruşta bir rütbe, 15’te usta.</p><p>Günlük görevler cihaz saatine göre gece yarısı yenilenir. Kasa ve boyalar yalnızca oyun içindir. Sağdaki sarı alanda dur. Kapıyı açınca önce inenlere yol ver. Tüm duraklar, en az %85 konfor ve durakların yarısında 2 metre içinde park, üç yıldız getirir.</p>
  <p><a style="color:#ffdc66" href="/">Oyun salonu</a></p><button id="resume" class="gold">Devam</button><div class="row"><button id="reset">Baştan</button><button id="exit">Ana menü</button></div>
 </article></section>
 <section id="end" hidden><header><small id="routeEnd"></small><h2 id="title"></h2><div id="stars"></div><strong id="points"></strong><p id="best"></p></header>
@@ -59,4 +63,4 @@
 </main>
 <script src="/portal/audio-profiles.js?v=182"></script><script src="/portal/game-audio.js?v=182"></script><script src="/portal/oyun/ses.js?v=9"></script><script src="/portal/oyun/kuzgo.js?v=1"></script>
 <script src="/portal/posthog-config.js?v=1"></script><script src="/portal/olcum-izni.js?v=2"></script><script src="/portal/game-session-metrics.js?v=3"></script>
-<script src="surus-motoru.js?v=ankara82"></script><script src="sahne.js?v=ankara82"></script><script src="motor-ses.js?v=ankara82"></script><script src="radyo.js?v=ankara84"></script><script src="mahalle.js?v=ankara85"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
+<script src="surus-motoru.js?v=ankara90"></script><script src="sahne.js?v=ankara90"></script><script src="motor-ses.js?v=ankara90"></script><script src="radyo.js?v=ankara90"></script><script src="mahalle.js?v=ankara90"></script><script src="/portal/sayac.js?v=4" defer></script></body></html>
