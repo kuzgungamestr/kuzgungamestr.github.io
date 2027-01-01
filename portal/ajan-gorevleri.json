@@ -450,6 +450,16 @@
       "guncel": "2027-01-01T04:09:41Z",
       "not": "Online masa Çay Bahçesi'nin aynısı (online/okey.html, okey-oyna dosyalarını kullanır). 1-4 kişiyle başlar, kalkanın ya da kopanın yerine bot oynar. Botlar ve eller yalnız sunucuda.",
       "sonraki": "Oda sunucusu güncellemesi onay bekliyor, sonra gerçek iPhone denemesi."
+    },
+    {
+      "id": "kg-online-kutu-asil",
+      "oyun": "kutu-yarismasi",
+      "ajan": "Claude",
+      "baslik": "Online Kutu artık asıl Kutu Kapışması",
+      "durum": "test",
+      "guncel": "2027-01-01T04:49:18Z",
+      "not": "Online odada kutu-yarismasi/?ko=1 açılır; iki oyuncu aynı kutuları ayrı ayrı oynar. Kurallar sunucuda yürür, telefona yalnız oyuncunun açtığı kutular gelir. Eski sunucuda eski ızgara açılır.",
+      "sonraki": "Plaka, Fener ve Okey girdikten sonra sunucu yüklenir ve birleşir. Fiziksel iPhone denemesi. motor.js kuralı değişirse sunucudaki kopyası da değişmeli."
     }
   ]
 }

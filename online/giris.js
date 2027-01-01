@@ -4,7 +4,7 @@
 const Giris=(()=>{
 const $=id=>document.getElementById(id);
 const OYUN={
- kutu:{ad:'Kutu Kapışması',yol:'kutu-yarismasi',alt:'1’e 1. İkiniz de aynı kutuları açarsınız.',tek:'Kuzgo’ya karşı oyna',tekAlt:'Hemen başlar'},
+ kutu:{ad:'Kutu Kapışması',yol:'kutu-yarismasi',alt:'1’e 1. Aynı kutular, aynı Kuzgo.',tek:'Kuzgo’ya karşı oyna',tekAlt:'Hemen başlar'},
  mac:{ad:'Mahalle Maçı',yol:'iki-kisilik-futbol',alt:'1’e 1. 60 saniye ya da 5 gol.',tek:'Bilgisayara karşı oyna',tekAlt:'Hemen başlar'},
  fener:{ad:'Fener ve Poyraz',yol:'fener-ve-poyraz',alt:'İki kişi birlikte. 20 oda.',tek:'Aynı ekranda oyna',tekAlt:'Yanındaki arkadaşınla',bul:'Takım arkadaşı bul'},
  plaka:{ad:'Plaka Kapışması',yol:'plaka-oyunu',alt:'1’e 1. Aynı yolda yarışırsınız.',tek:'Tek başına oyna',tekAlt:'Hemen başlar'},

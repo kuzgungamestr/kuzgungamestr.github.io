@@ -118,3 +118,14 @@ body #ks-cubuk,body.stage #ks-cubuk{top:24%}body #ks-cay{height:44px}body:not(.s
 
 /* Plaka: dugmeler tabela ile arabalar arasindaki bos yerde durur (olculer plaka-oyunu/cizim.js duzen) */
 @media(orientation:portrait) and (max-width:700px){.stage[data-oyun=plaka] #ks-cubuk{top:calc(42.5dvh - 25vw + 4px)}.stage.kartli[data-oyun=plaka] #ks-cubuk{top:calc(56px + env(safe-area-inset-top));flex-direction:row}}
+
+/* Kutu: dugmeler ust satirin sagindaki bos yerde, cay ve ses satiri Kuzgo'nun sokaginda durur (olculer kutu-yarismasi/stil.css .ag) */
+body.stage[data-oyun=kutu] #ks-cubuk{top:calc(5px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));flex-direction:row;padding:3px;gap:4px}
+body.stage[data-oyun=kutu] #ks-cubuk button{width:50px}
+body.stage[data-oyun=kutu] #ks #ks-mik.ks-yuvar{width:54px;height:44px;font-size:10px;padding:1px 0 0;gap:0}
+body.stage[data-oyun=kutu] #ks-mik svg{width:23px;height:23px}
+body.stage[data-oyun=kutu] #ks #ks-ses{top:calc(62px + 13dvh + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right))}
+body.stage[data-oyun=kutu] #ks-bardak{left:auto;right:calc(2px + env(safe-area-inset-right));bottom:auto;top:calc(86px + 2dvh + env(safe-area-inset-top));scale:.72;transform-origin:100% 0}
+@media(min-width:900px) and (min-height:640px){body.stage[data-oyun=kutu] #ks-cubuk{right:calc(50% - 510px)}}
+/* karsidan gelen soz Kuzgo'nun ipucunu kapatmasin: puan listesinin ustune iner */
+.stage[data-oyun=kutu] .ks-soz{top:calc(92px + clamp(88px,15.5dvh,142px) + env(safe-area-inset-top))}

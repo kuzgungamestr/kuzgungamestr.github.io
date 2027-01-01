@@ -2,6 +2,9 @@
 (()=>{
 const K=window.KutuMotor,$=id=>document.getElementById(id),say=n=>n.toLocaleString('tr-TR'),bekle=ms=>new Promise(r=>setTimeout(r,ms)),ses=ad=>window.Ses?.cal(ad);
 const KAYIT='kuzgun-kutu-v2',SURER='kuzgun-kutu-surer',PORTAL='kuzgun-portal-preferences-v1',azHareket=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Arkadasla online: bu sayfa /online/ icinde ?ko=1 ile acilinca ayni kutulari iki kisi acar. Kutularin ici sunucuda durur, ekler arkadas.js'te.
+const ARKADAS=parent!==window&&new URLSearchParams(location.search).get('ko')==='1';let AG=null;
+const yap=(ad,...a)=>AG?AG.hamle(ad,...a):K[ad](s,...a),kalanlar=()=>AG?AG.kalan(s):K.kalan(s);
 let s=null,mod='serbest',isaret={},mesgul=false,gec=null,oyunNo=0,seciliSeviye=0;
 const oku=(a,y)=>{try{return JSON.parse(localStorage.getItem(a))??y}catch{return y}},yaz=(a,v)=>{try{v===null?localStorage.removeItem(a):localStorage.setItem(a,JSON.stringify(v))}catch{}};
 const kayit={rekor:0,sen:0,kuzgo:0,seri:0,galibiyet:[0,0,0],gun:null,gunSeri:0,tanidi:false,...oku(KAYIT,{})};
@@ -29,7 +32,7 @@ function ek(n){const h={1:'den',5:'ten',10:'dan',25:'ten',50:'den',100:'den',250
 
 function konus(yazi,hal=''){const b=$('balon');b.textContent=yazi;b.classList.remove('yeni');void b.offsetWidth;b.classList.add('yeni');const k=$('kuzgo');k.className='kuzgo '+hal;if(hal&&hal!=='dusunur')setTimeout(()=>{if(k.classList.contains(hal))k.className='kuzgo'},1500);if(hal&&Math.random()<.6)setTimeout(()=>k.classList.contains(hal)&&ses({guler:'gakSevin',uzgun:'gakKiz',dusunur:'gakMerak'}[hal]),hal==='dusunur'?150:750)}
 function gorun(ad){window.KuzgunMusic?.setActive(ad==='saha',ad!=='saha');for(const x of ['menu','saha','bitis'])$(x).hidden=x!==ad;$('durum').hidden=ad!=='saha';document.body.dataset.gorunum=ad;$('geri').setAttribute('aria-label',ad==='menu'?'Oyunlara dön':'Menüye dön')}
-function sakla(){yaz(SURER,s&&s.evre!=='bitti'?{s,mod,isaret}:null)}
+function sakla(){if(ARKADAS){AG?.sakla(isaret);return}yaz(SURER,s&&s.evre!=='bitti'?{s,mod,isaret}:null)}
 
 /* ---- menu ---- */
 function menu(){
@@ -58,36 +61,39 @@ function sahaKur(){
  ciz();
 }
 function ciz(){
- const kal=new Set(K.kalan(s)),v=K.SEVIYELER[s.seviye];
+ const kal=new Set(kalanlar()),v=K.SEVIYELER[s.seviye];
  $('hedefYazi').textContent='Hedef '+say(v.hedef);
  $('noktalar').innerHTML=K.TURLAR.map((_,i)=>'<i class="'+(i<s.tur?'gecti':i===s.tur&&s.evre!=='sec'?'simdi':'')+'"></i>').join('');
  for(const li of $('degerler').children){const d=+li.dataset.v;li.classList.toggle('gitti',!kal.has(d));li.classList.toggle('cikmaz',kal.has(d)&&!uyar(d))}
  $('kutular').classList.toggle('secim',s.evre==='sec');
  [...$('kutular').children].forEach((b,i)=>{const git=s.acilan.includes(i),sende=i===s.benim;b.className='kutu'+(git?' gitti':'')+(sende?' sende':'');b.disabled=git||sende;b.firstChild.textContent=git?say(s.kutular[i]):no(i);b.setAttribute('aria-label',git?no(i)+' numaralı kutu açıldı, '+say(s.kutular[i]):sende?no(i)+' numaralı kutu senin':no(i)+' numaralı kutu')});
  $('benim').innerHTML=s.benim===null?'<span>Kutunu seç</span>':'<i class="koli"><b>'+no(s.benim)+'</b></i><span>'+(s.evre==='ac'?'<b>'+(K.TURLAR[s.tur]-s.turda)+' kutu aç</b><br>sonra teklif gelir':'<b>Senin kutun</b>')+'</span>';
- $('sozSayi').textContent=s.sozler.length;$('sozlerAc').disabled=!s.sozler.length;
+ $('sozSayi').textContent=s.sozler.length;$('sozlerAc').disabled=!s.sozler.length;AG?.gosterge();
 }
 // Oyuncunun isaretlerine uymayan degerler soluk gorunur.
 const uyar=d=>s.sozler.every((z,i)=>!isaret[i]||K.dogruMu(z,d)===(isaret[i]==='d'));
 
 async function kutuBas(i){
  if(mesgul||!s)return;
- if(s.evre==='sec'){s=K.sec(s,i);ses('sec');ciz();sakla();const y=K.SEVIYELER[s.seviye].yalan;konus(no(i)+' numara senin. Bu oyunda '+(y===1?'bir':y===2?'iki':'üç')+' kere yalan söyleyeceğim. Şimdi '+K.TURLAR[0]+' kutu aç.');return}
+ if(s.evre==='sec'){if(AG){const bu=oyunNo;mesgul=true;ses('sec');$('kutular').children[i].classList.add('bekler');const y=await yap('sec',i);if(!y||bu!==oyunNo)return;s=y;mesgul=false}else{s=K.sec(s,i);ses('sec')}ciz();sakla();const y=K.SEVIYELER[s.seviye].yalan;konus(no(i)+' numara senin. Bu oyunda '+(y===1?'bir':y===2?'iki':'üç')+' kere yalan söyleyeceğim. Şimdi '+K.TURLAR[0]+' kutu aç.');return}
  if(s.evre!=='ac'||i===s.benim||s.acilan.includes(i))return;
- mesgul=true;const bu=oyunNo,once=K.kalan(s),d=s.kutular[i];s=K.ac(s,i);sakla();
- const buyukKalan=once.filter(x=>x>=25000).length,gerilim=(s.acilan.length>5?1:0)+(s.acilan.length>11?1:0)+(once.length<=8&&buyukKalan?1:0)+(once.length<=4?1:0);
- await acilis(i,d,gerilim,d>=25000||d===once.at(-1)&&d>=5000?'kotu':d<1000?'iyi':'orta',bu);if(bu!==oyunNo)return;
+ mesgul=true;const bu=oyunNo,once=kalanlar(),turu=d=>d>=25000||d===once.at(-1)&&d>=5000?'kotu':d<1000?'iyi':'orta';let d=s.kutular[i],gelen=null;
+ if(AG)gelen=yap('ac',i).then(y=>{if(!y||bu!==oyunNo)return null;s=y;d=s.kutular[i];return[d,turu(d)]});else{s=K.ac(s,i);sakla()}
+ const acik=s.acilan.length+(AG?1:0),buyukKalan=once.filter(x=>x>=25000).length,gerilim=(acik>5?1:0)+(acik>11?1:0)+(once.length<=8&&buyukKalan?1:0)+(once.length<=4?1:0);
+ await acilis(i,d,gerilim,AG?'':turu(d),bu,gelen);if(bu!==oyunNo)return;
  ciz();const li=[...$('degerler').children].find(x=>+x.dataset.v===d);li.classList.add('vur');
  if(s.evre==='teklif'){await bekle(350);if(bu===oyunNo)await telefon(bu);return}
  mesgul=false;
 }
-async function acilis(i,d,gerilim,tur,bu){
- const a=$('acilis'),k=$('buyukKutu');a.className='acilis '+tur;a.hidden=false;$('acilan').textContent=say(d);$('buyukNo').textContent=no(i);
+// gelen: kutunun ici sunucudan gelecekse [deger, tur] sozu. Kutu o gelene dek sallanir.
+async function acilis(i,d,gerilim,tur,bu,gelen=null){
+ const a=$('acilis'),k=$('buyukKutu');a.className='acilis '+tur;a.hidden=false;$('acilan').textContent=gelen?'':say(d);$('buyukNo').textContent=no(i);
  let gecildi=false;const atla=new Promise(r=>{gec=()=>{gecildi=true;r()}});const dur=ms=>gecildi?null:Promise.race([bekle(azHareket?ms/3:ms),atla]);
  k.className='buyuk-kutu titrer';ses('salla');
  await dur([330,480,620,700,760][gerilim]);
  for(let x=1;x<gerilim;x++){if(gecildi||bu!==oyunNo)break;ses('kalp');if(x===gerilim-1)k.className='buyuk-kutu cok-titrer';await dur(620)}
  if(bu!==oyunNo)return;
+ if(gelen){const x=await gelen;if(!x||bu!==oyunNo)return;[d,tur]=x;a.classList.add(tur);$('acilan').textContent=say(d)}
  k.className='buyuk-kutu';a.classList.add('acik');k.classList.add('acik');ses('kapak');ses(tur);
  if(tur==='kotu')konus(sec(SOZ.kotu),'guler');else if(tur==='iyi'){if(Math.random()<.6||gerilim>1)konus(sec(SOZ.iyi),'uzgun')}else if(Math.random()<.35)konus(sec(SOZ.orta));
  gecildi=false;const atla2=new Promise(r=>{gec=r});await Promise.race([bekle(tur==='orta'?620:760+gerilim*140),atla2]);gec=null;
@@ -111,32 +117,33 @@ async function teklifGoster(hemen,bu=oyunNo){
  $('al').onclick=()=>kararVer(true);$('devam').onclick=()=>kararVer(false);$('pazar').onclick=umutsuz()?()=>{ses('dokun');birak()}:pazarlik;
 }
 // Kalan en buyuk puan da hedefe yetmiyorsa oyunu uzatmadan yenisine gecilebilir.
-const umutsuz=()=>K.kalan(s).at(-1)<K.SEVIYELER[s.seviye].hedef;
+const umutsuz=()=>!AG&&kalanlar().at(-1)<K.SEVIYELER[s.seviye].hedef;
 function birak(){if(mod!=='gun'){kayit.kuzgo++;kayit.seri=0;kaydet();yaz(SURER,null);seciliSeviye=s.seviye;basla('serbest')}else kararVer(true)}
 function tutarYaz(t){const h=K.SEVIYELER[s.seviye].hedef,g=t>=h;$('tutar').textContent=say(t);$('fark').textContent=g?(t===h?'Tam hedefte':'Hedefi '+say(t-h)+' geçiyor'):umutsuz()?'Hedefe yetecek kutu kalmadı':'Hedefe '+say(h-t)+' eksik';$('fark').className='fark'+(g?' gecti':'');$('cubuk').className='cubuk'+(g?' gecti':'');$('cubuk').firstChild.style.width=Math.min(100,t/h*100)+'%'}
 function pazarHal(){const p=s.pazarlik,b=$('pazar');if(umutsuz()){b.disabled=false;b.textContent=mod==='gun'?'Bu teklifle bitir':'Yeni oyuna geç';return}if(!p)return;b.disabled=true;b.textContent=p.tur===s.tur?(p.tuttu?'Pazarlık tuttu':'Pazarlık tutmadı'):'Pazarlık hakkın bitti'}
 async function pazarlik(){
  if(mesgul||s.pazarlik)return;const bu=oyunNo;mesgul=true;for(const b of $('teklif').querySelectorAll('button'))b.disabled=true;
- const eski=s.teklifler.at(-1);s=K.pazarlik(s);sakla();const p=s.pazarlik;konus('Hmm… Dur bir düşüneyim.','dusunur');ses('kalp');await bekle(azHareket?200:900);if(bu!==oyunNo)return;ses('kalp');await bekle(azHareket?100:700);if(bu!==oyunNo)return;
+ const eski=s.teklifler.at(-1),y=yap('pazarlik');if(!AG){s=y;sakla()}konus('Hmm… Dur bir düşüneyim.','dusunur');ses('kalp');await bekle(azHareket?200:900);if(bu!==oyunNo)return;if(AG){const z=await y;if(!z||bu!==oyunNo)return;s=z}const p=s.pazarlik;ses('kalp');await bekle(azHareket?100:700);if(bu!==oyunNo)return;
  $('tutar').className='tutar '+(p.tuttu?'cikti':'dustu');await say2($('tutar'),eski,p.yeni,500,bu);if(bu!==oyunNo)return;
  tutarYaz(p.yeni);konus(p.tuttu?'Peki, biraz artırdım. Kimseye söyleme.':'Açgözlü! Teklifi düşürdüm.',p.tuttu?'uzgun':'guler');ses(p.tuttu?'iyi':'kotu');
  mesgul=false;for(const b of $('teklif').querySelectorAll('button'))b.disabled=false;pazarHal();
 }
 async function kararVer(al){
- if(mesgul||s.evre!=='teklif')return;const bu=oyunNo;s=K.karar(s,al);sakla();$('teklif').hidden=true;
+ if(mesgul||s.evre!=='teklif')return;const bu=oyunNo;if(AG){mesgul=true;for(const b of $('teklif').querySelectorAll('button'))b.disabled=true;const y=await yap('karar',al);if(!y||bu!==oyunNo)return;s=y;mesgul=false}else s=K.karar(s,al);sakla();$('teklif').hidden=true;
  if(!al){ses('sec');ciz();if(s.evre==='son'){sonGoster();return}konus(sec(SOZ.devam)+' '+K.TURLAR[s.tur]+' kutu daha aç.');return}
  ses('para');mesgul=true;konus('Anlaştık! Bakalım kutunda ne varmış…');ciz();await bekle(azHareket?300:1100);if(bu!==oyunNo)return;
  const x=s.sonuc;await acilis(s.benim,x.kutu,4,x.kutu>x.puan?'kotu':'iyi',bu);if(bu!==oyunNo)return;bitir();
 }
 function sonGoster(){
- const o=K.oteki(s),h=K.kalan(s),k=$('teklif');ciz();konus('İki kutu kaldı. Birinde '+say(h[1])+', ötekinde '+say(h[0])+' var. Kutunu değiştirir misin?');
+ const o=K.oteki(s),h=kalanlar(),k=$('teklif');ciz();konus('İki kutu kaldı. Birinde '+say(h[1])+', ötekinde '+say(h[0])+' var. Kutunu değiştirir misin?');
  k.innerHTML='<h2>Son karar</h2><div class="son-kutular"><div><i class="koli"><b>'+no(s.benim)+'</b></i>Senin kutun</div><div><i class="koli"><b>'+no(o)+'</b></i>Öteki kutu</div></div><button class="pazar" id="bakSoz" type="button">Kuzgo\'nun sözlerine bak</button><div class="ikili"><button class="dugme mavi" id="tut" type="button">Bende kalsın</button><button class="dugme sari" id="degis" type="button">Değiştir</button></div>';
  k.hidden=false;$('bakSoz').onclick=sozPencere;$('tut').onclick=()=>sonKarar(false);$('degis').onclick=()=>sonKarar(true);
 }
-async function sonKarar(d){if(mesgul||s.evre!=='son')return;const bu=oyunNo,o=K.oteki(s),i=d?o:s.benim;mesgul=true;s=K.son(s,d);sakla();ses('sec');$('teklif').hidden=true;konus('Emin misin? Açıyorum…','dusunur');await bekle(azHareket?200:800);if(bu!==oyunNo)return;const x=s.sonuc;await acilis(i,x.puan,4,x.puan===Math.max(x.kutu,x.diger)?'iyi':'kotu',bu);if(bu===oyunNo)bitir()}
+async function sonKarar(d){if(mesgul||s.evre!=='son')return;const bu=oyunNo,o=K.oteki(s),i=d?o:s.benim;mesgul=true;const y=yap('son',d);if(!AG)s=y;sakla();ses('sec');$('teklif').hidden=true;konus('Emin misin? Açıyorum…','dusunur');await bekle(azHareket?200:800);if(bu!==oyunNo)return;if(AG){const z=await y;if(!z||bu!==oyunNo)return;s=z}const x=s.sonuc;await acilis(i,x.puan,4,x.puan===Math.max(x.kutu,x.diger)?'iyi':'kotu',bu);if(bu===oyunNo)bitir()}
 
 /* ---- bitis ---- */
 function bitir(){
+ if(AG)return AG.bitir();
  const x=s.sonuc,v=K.SEVIYELER[s.seviye],bu=oyunNo;let gunSayildi=false;yaz(SURER,null);
  const tekrarGun=mod==='gun'&&kayit.gun?.tarih===bugun();let rekor=false,yeniSeviye=-1;
  if(!tekrarGun){
@@ -166,10 +173,10 @@ let donus=null;
 function pencere(html){donus=document.activeElement;$('pencere').innerHTML=html;$('perde').hidden=false;$('pencere').focus()}
 function kapat(){$('perde').hidden=true;donus?.focus?.({preventScroll:true})}
 $('perde').addEventListener('click',e=>{if(e.target===$('perde'))kapat()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('perde').hidden)kapat()});
-function nasil(){pencere('<h2>Kuzgo\'yu yen</h2><ol class="adimlar"><li>Bir kutu tut. Ötekileri aç, büyük puanlar içeride kalsın.</li><li>Her turun sonunda Kuzgo arar: puan teklif eder, kutun hakkında bir şey söyler.</li><li>Sözlerinden kaçının yalan olduğu bellidir. Hangisi olduğunu sen bul.</li><li>Hedef puana ulaşırsan Kuzgo\'yu yenersin.</li></ol><p>Puanların para karşılığı yoktur.</p><button class="dugme sari" id="tamam" type="button">Anladım</button>');$('tamam').onclick=()=>{kayit.tanidi=true;kaydet();ses('dokun');kapat()}}
+function nasil(){pencere('<h2>Kuzgo\'yu yen</h2><ol class="adimlar"><li>Bir kutu tut. Ötekileri aç, büyük puanlar içeride kalsın.</li><li>Her turun sonunda Kuzgo arar: puan teklif eder, kutun hakkında bir şey söyler.</li><li>Sözlerinden kaçının yalan olduğu bellidir. Hangisi olduğunu sen bul.</li><li>'+(ARKADAS?'Arkadaşının önünde de aynı kutular var. Puanı yüksek olan kazanır.':'Hedef puana ulaşırsan Kuzgo\'yu yenersin.')+'</li></ol><p>Puanların para karşılığı yoktur.</p><button class="dugme sari" id="tamam" type="button">Anladım</button>');$('tamam').onclick=()=>{kayit.tanidi=true;kaydet();ses('dokun');kapat()}}
 function sozPencere(){
  if(!s?.sozler.length)return;const L=K.SEVIYELER[s.seviye].yalan;
- const y=Object.values(isaret).filter(x=>x==='y').length,uyan=K.kalan(s).filter(uyar);
+ const y=Object.values(isaret).filter(x=>x==='y').length,uyan=kalanlar().filter(uyar);
  const alt=y>L?'Fazla yalan işaretledin. Kuzgo '+L+' kere yalan söyler.':uyan.length?(Object.keys(isaret).length?'Kutunda şunlar olabilir: '+uyan.map(say).join(', '):'Emin olduklarını işaretle, uymayan puanlar solar.'):'Bu işaretlere uyan puan kalmadı. Birini değiştir.';
  pencere('<h2>Kuzgo\'nun sözleri</h2><p>Bu oyunda '+L+' yalan var.</p><div>'+s.sozler.map((z,i)=>'<div class="soz"><span><small>'+(i+1)+'. tur</small><br>'+sozYazi(z)+'</span><span class="isaretler"><button type="button" class="d" data-i="'+i+'" data-k="d" aria-pressed="'+(isaret[i]==='d')+'">Doğru</button><button type="button" class="y" data-i="'+i+'" data-k="y" aria-pressed="'+(isaret[i]==='y')+'">Yalan</button></span></div>').join('')+'</div><p>'+alt+'</p><button class="dugme sari" id="tamam" type="button">Tamam</button>');
  $('tamam').onclick=kapat;for(const b of $('pencere').querySelectorAll('[data-i]'))b.onclick=()=>{const i=b.dataset.i;isaret[i]===b.dataset.k?delete isaret[i]:isaret[i]=b.dataset.k;ses('dokun');ciz();sakla();const e=donus;sozPencere();donus=e;$('pencere').querySelector('[data-i="'+i+'"][data-k="'+b.dataset.k+'"]')?.focus()};
@@ -178,12 +185,16 @@ function kalp(){const v=oku(PORTAL,{}).favorites?.includes?.('kutu')===true;$('f
 $('fav').onclick=()=>{const p=oku(PORTAL,{}),f=Array.isArray(p.favorites)?p.favorites:[];p.favorites=f.includes('kutu')?f.filter(x=>x!=='kutu'):[...f,'kutu'];if(!Array.isArray(p.recent))p.recent=[];yaz(PORTAL,p);ses('dokun');kalp()};kalp();
 $('sozlerAc').onclick=()=>{if(!mesgul)sozPencere()};$('nasil').onclick=nasil;
 $('basla').onclick=()=>{ses('dokun');basla('serbest')};$('gunluk').onclick=()=>{ses('dokun');basla('gun')};$('surdur').onclick=()=>{const d=oku(SURER,null);if(d)surdur(d)};
-$('geri').addEventListener('click',e=>{if(document.body.dataset.gorunum!=='menu'){e.preventDefault();ses('dokun');sakla();menu()}});
-const sicak=window.claude?.hot;sicak?.snapshot?.(()=>s&&s.evre!=='bitti'&&!$('saha').hidden?{s,mod,isaret}:{});
+$('geri').addEventListener('click',e=>{if(ARKADAS){e.preventDefault();ses('dokun');AG?.cikis();return}if(document.body.dataset.gorunum!=='menu'){e.preventDefault();ses('dokun');sakla();menu()}});
+const sicak=window.claude?.hot;sicak?.snapshot?.(()=>!ARKADAS&&s&&s.evre!=='bitti'&&!$('saha').hidden?{s,mod,isaret}:{});
 function ilk(d){if(d?.s)surdur(d);else menu()}
-sicak?.ready?sicak.ready(ilk):ilk(sicak?.data);
+if(ARKADAS){
+ document.body.classList.add('ag');const e=document.createElement('script');e.src='/kutu-yarismasi/arkadas.js?v=1';
+ e.onload=()=>{AG=window.KutuArkadas({K,$,ses,say,say2,sec,konus,ciz,gorun,sahaKur,teklifGoster,sonGoster,sozYazi,konfeti,pencere,kapat,nasil,azHareket,no,
+  durum:()=>s,durumYap:x=>{s=x},isaretYap:x=>{isaret=x},isaretler:()=>isaret,mesgul:()=>mesgul,serbest:()=>{mesgul=false},kosu:()=>oyunNo,kosuArt:()=>++oyunNo,tanidi:()=>kayit.tanidi})};document.head.append(e)
+}else sicak?.ready?sicak.ready(ilk):ilk(sicak?.data);
 window.__kutu={durum:()=>s};
 
 // Optional analytics uses the actual game state; no game rules or stored records changed.
-window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(!!document.querySelector('dialog[open]')||!$('perde')?.hidden&&!!$('perde')?'pause':'play'):'menu'),mode:mod==='gun'?'daily':'standard',active:!!s&&!mesgul,stage:Number.isInteger(s?.tur)?s.tur+1:1,turnBased:true}));
+if(!ARKADAS)window.HrafelGameSession?.watch(()=>({phase:(document.body.dataset.gorunum==='bitis'?'result':document.body.dataset.gorunum==='saha'?(!!document.querySelector('dialog[open]')||!$('perde')?.hidden&&!!$('perde')?'pause':'play'):'menu'),mode:mod==='gun'?'daily':'standard',active:!!s&&!mesgul,stage:Number.isInteger(s?.tur)?s.tur+1:1,turnBased:true}));
 })();
