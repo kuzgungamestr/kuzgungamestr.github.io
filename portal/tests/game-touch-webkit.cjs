@@ -22,7 +22,7 @@ function inventory(source) {
   const pages = JSON.parse(source.match(/const\s+pages\s*=\s*(\[[\s\S]*?\]);/)[1]);
   assert.equal(new Set(pages).size, pages.length, 'duplicate route');
   assert(pages.includes('dolmus-oyunu/yokus.html'), 'Yokus missing');
-  assert(pages.length >= 53, 'route count fell');
+  assert(pages.length >= 54, 'route count fell');
   for (const p of pages) assert(/^[\w/-]+\.html$/.test(p), p);
   for (const required of ['satranc-aksam-masasi/index.html', 'dolmus-oyunu/klasik/index.html'])
     assert(pages.includes(required), required+' missing');
