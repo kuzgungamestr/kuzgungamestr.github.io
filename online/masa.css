@@ -48,3 +48,5 @@ body.stage[data-oyun=okey] #ks-cubuk{top:calc(3px + env(safe-area-inset-top));ri
 body.stage[data-oyun=okey] #ks-cubuk button{width:50px}
 body.stage[data-oyun=okey] #ks #ks-mik.ks-yuvar{width:54px;height:44px;font-size:10px;padding:1px 0 0;gap:0}
 body.stage[data-oyun=okey] #ks-mik svg{width:23px;height:23px}
+.okeyDolu,.okeyDolu i{pointer-events:none;background:none}
+.okeyDolu i{position:fixed;display:block}

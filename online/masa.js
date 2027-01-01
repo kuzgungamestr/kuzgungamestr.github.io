@@ -43,6 +43,15 @@ window.addEventListener('message',e=>{
  const m=e.data;if(e.origin!==location.origin||!kare||e.source!==kare.contentWindow||!m?.okey||!send)return
  if(m.hazir)yolla();else if(m.hamle)send('table',m.hamle);else if(['again','leave'].includes(m.op))send(m.op)
 })
+// Olcum satiri yalniz bu belgedeki dugmeleri gorur. Cercevedeki sonuc ekraninin yerini ona gorunmez kutularla bildirir, boylece "Bir el daha"nin ustune binmez.
+let dolu=null
+setInterval(()=>{
+ const ic=kare?.isConnected&&kare.contentDocument,sayfa=ic&&ic.querySelector('#result:not([hidden]) .result-sheet')
+ if(!sayfa){dolu?.remove();dolu=null;return}
+ if(!dolu){dolu=document.createElement('div');dolu.className='okeyDolu';dolu.setAttribute('aria-hidden','true');document.body.append(dolu)}
+ const k=kare.getBoundingClientRect(),yer=[...sayfa.children].map(x=>x.getBoundingClientRect()).filter(r=>r.width>1&&r.height>1).map(r=>'left:'+Math.round(r.left+k.left)+'px;top:'+Math.round(r.top+k.top)+'px;width:'+Math.round(r.width)+'px;height:'+Math.round(r.height)+'px')
+ if(dolu.dataset.yer!==yer.join()){dolu.dataset.yer=yer.join();dolu.innerHTML=yer.map(s=>'<i role="button" style="'+s+'"></i>').join('')}
+},250)
 // Bekleme: kim varsa onunla baslanir, bos koltuklara bot oturur
 function okeyBekle(r,koltuklar,btn,davet){
  const n=r.players.length,ben=r.players[r.seat],bos=4-n,bot=['Kuzgo','Halil Usta','Rıza Dayı'].slice(0,bos),botlar=bot.join(n===2?' ile ':', ')
