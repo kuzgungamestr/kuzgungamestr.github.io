@@ -416,10 +416,10 @@
       "oyun": "portal",
       "ajan": "Astra",
       "baslik": "Noel Dayı · Nostalji Köşesi",
-      "durum": "yapimda",
-      "guncel": "2026-12-31T23:59:36.832Z",
-      "not": "Yılbaşı vitrini ve dört arşiv bağlantısı",
-      "sonraki": "Mobil ve masaüstü testi"
+      "durum": "test",
+      "guncel": "2027-01-01T00:01:05.292Z",
+      "not": "TR/EN, 4 arşiv bağlantısı ve sezon geçişi doğrulandı.",
+      "sonraki": "Canlı görünüm kontrolü"
     }
   ]
 }
