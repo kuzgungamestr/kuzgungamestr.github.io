@@ -1,167 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kulübe test / Hrafel Studio</title>
-<meta name="description" content="Kulübe: Güvenlik Simülatörü'nün Android kapalı testine üç adımda katıl. Ücretsiz, iki dakika sürer.">
+<title>Kulübe Android kapalı testine katıl | Hrafel Studio</title>
 <link rel="canonical" href="https://hrafel.com/test/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Hrafel Studio">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Kulübe kapalı testine katıl | Hrafel Studio">
-<meta property="og:description" content="Üç adım, iki dakika. Kulübe: Güvenlik Simülatörü'nün Android kapalı testine katıl.">
-<meta property="og:url" content="https://kuzgungames.com.tr/test/">
-<meta property="og:image" content="https://kuzgungames.com.tr/img/og-hrafel.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hrafel Studio logosu: koyu zeminde geometrik beyaz kuzgun">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kulübe kapalı testine katıl | Hrafel Studio">
-<meta name="twitter:description" content="Üç adım, iki dakika. Kulübe: Güvenlik Simülatörü'nün Android kapalı testine katıl.">
-<meta name="twitter:image" content="https://kuzgungames.com.tr/img/og-hrafel.jpg">
-<link rel="icon" href="../img/hrafel-simge.ico" sizes="any">
-<link rel="icon" type="image/png" href="../img/hrafel-simge-32.png">
-<link rel="apple-touch-icon" href="../img/hrafel-simge-180.png">
-<style>
-:root{color-scheme:dark;--bg:#0b0b0d;--ink:#ece6d8;--mute:#a8a294;--red:#c8161d;--win:#f4b81c;--line:#26262b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.top img{width:48px;height:48px;border-radius:50%}
-.home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-.home:focus-visible{outline:3px solid var(--win);outline-offset:3px;border-radius:8px}
-.top b{font:800 20px system-ui,sans-serif}
-.lang{margin-left:auto;background:none;border:1px solid var(--mute);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-h1{font:800 30px/1.1 system-ui,sans-serif;margin:0 0 8px}
-.lead{color:var(--mute);margin:0 0 22px}
-.note{border:1px solid var(--win);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:15px}
-.note[hidden]{display:none}
-ol{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-li{border:1px solid var(--line);border-radius:14px;padding:16px}
-li h2{font-size:18px;margin:0 0 6px}
-li p{margin:0 0 12px;color:var(--mute);font-size:15px}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;background:var(--red);color:#fff}
-.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--win);outline-offset:3px}
-.small{font-size:14px;color:var(--mute);margin-top:18px}
-</style>
+<meta property="og:url" content="https://hrafel.com/test/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="refresh" content="0;url=https://hrafel.com/test/">
 </head>
 <body>
 <main>
-  <div class="top">
-    <a class="home" href="../" aria-label="Hrafel Studio ana sayfa"><img src="../img/hrafel-logo-128.webp" alt=""><b>Hrafel Studio</b></a>
-    <button class="lang" id="lang" type="button">EN</button>
-  </div>
-
-  <h1 data-t="title">Kulübe kapalı testine katıl</h1>
-  <p class="lead" data-t="lead">Üç adım, iki dakika. Telefonundaki Play Store hesabıyla aynı Google hesabını kullan.</p>
-
-  <p class="note" id="inapp" hidden data-t="inapp">Instagram içindesin. Google burada oturum açmanı istemeyebilir. Butonlar sayfayı Chrome'da açar. Açmazsa sağ üstteki ⋯ menüsünden "Harici tarayıcıda aç"ı seç.</p>
-  <p class="note" id="ios" hidden data-t="ios">Kulübe şimdilik yalnızca Android'de. Test için Android telefon gerekiyor.</p>
-
-  <ol>
-    <li>
-      <h2 data-t="s1h">1. Test grubuna katıl</h2>
-      <p data-t="s1p">Açılan sayfada "Gruba katıl" butonunu görmüyorsan önce sağ üstteki "Oturum açın"a bas ve Google hesabınla gir. Sonra "Gruba katıl" butonu çıkar.</p>
-      <a class="btn" id="b1" href="#" data-t="s1b">Gruba katıl</a>
-    </li>
-    <li>
-      <h2 data-t="s2h">2. Testçi ol</h2>
-      <p data-t="s2p">Gruba katıldıktan sonra bu sayfada "Testçi ol"a bas.</p>
-      <a class="btn" id="b2" href="#" data-t="s2b">Testçi ol</a>
-    </li>
-    <li>
-      <h2 data-t="s3h">3. Oyunu indir ve 14 gün tut</h2>
-      <p data-t="s3p">Play Store'dan yükle, birkaç kez aç. Google 14 gün yüklü kalmasını istiyor.</p>
-      <a class="btn alt" id="b3" href="#" data-t="s3b">Play Store'da aç</a>
-    </li>
-  </ol>
-
-  <p class="small" data-t="foot">Sorun mu var? Instagram'da @hrafelstudio hesabına yaz.</p>
+<h1>Kulübe Android kapalı testi</h1>
+<p><a href="https://hrafel.com/test/">Hrafel Studio’da teste katıl</a></p>
+<p lang="en"><a href="https://hrafel.com/test/">Join the Android closed test</a></p>
 </main>
-
-<script>
-// Linkler
-var PKG = "com.kuzgungames.kulube";
-var GROUP = "https://groups.google.com/g/kulube-test/about";
-var OPTIN = "https://play.google.com/apps/testing/" + PKG;
-var STORE = "https://play.google.com/store/apps/details?id=" + PKG;
-
-var ua = navigator.userAgent || "";
-var isAndroid = /Android/i.test(ua);
-var isIOS = /iPhone|iPad|iPod/i.test(ua);
-var inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Twitter|LinkedInApp/i.test(ua);
-
-// Android uygulama ici tarayicida linki Chrome'da ac
-function chromeLink(url) {
-  if (!(isAndroid && inApp)) return url;
-  return "intent://" + url.replace(/^https:\/\//, "") +
-    "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
-    encodeURIComponent(url) + ";end";
-}
-
-var T = {
-  tr: {
-    title: "Kulübe kapalı testine katıl",
-    lead: "Üç adım, iki dakika. Telefonundaki Play Store hesabıyla aynı Google hesabını kullan.",
-    inapp: "Instagram içindesin. Google burada oturum açmanı istemeyebilir. Butonlar sayfayı Chrome'da açar. Açmazsa sağ üstteki ⋯ menüsünden \"Harici tarayıcıda aç\"ı seç.",
-    ios: "Kulübe şimdilik yalnızca Android'de. Test için Android telefon gerekiyor.",
-    s1h: "1. Test grubuna katıl",
-    s1p: "Açılan sayfada \"Gruba katıl\" butonunu görmüyorsan önce sağ üstteki \"Oturum açın\"a bas ve Google hesabınla gir. Sonra \"Gruba katıl\" butonu çıkar.",
-    s1b: "Gruba katıl",
-    s2h: "2. Testçi ol",
-    s2p: "Gruba katıldıktan sonra bu sayfada \"Testçi ol\"a bas.",
-    s2b: "Testçi ol",
-    s3h: "3. Oyunu indir ve 14 gün tut",
-    s3p: "Play Store'dan yükle, birkaç kez aç. Google 14 gün yüklü kalmasını istiyor.",
-    s3b: "Play Store'da aç",
-    foot: "Sorun mu var? Instagram'da @hrafelstudio hesabına yaz."
-  },
-  en: {
-    title: "Join the Kulübe closed test",
-    lead: "Three steps, two minutes. Use the same Google account as the Play Store on your phone.",
-    inapp: "You're inside Instagram. Google may not let you sign in here. The buttons open the page in Chrome. If they don't, tap ⋯ at the top right and choose \"Open in external browser\".",
-    ios: "Kulübe is Android only for now. You need an Android phone to test.",
-    s1h: "1. Join the test group",
-    s1p: "If you don't see a \"Join group\" button, first tap \"Sign in\" at the top right and sign in with your Google account. Then the \"Join group\" button appears.",
-    s1b: "Join the group",
-    s2h: "2. Become a tester",
-    s2p: "After joining the group, tap \"Become a tester\" on this page.",
-    s2b: "Become a tester",
-    s3h: "3. Install and keep it for 14 days",
-    s3p: "Install from the Play Store and open it a few times. Google needs it installed for 14 days.",
-    s3b: "Open in Play Store",
-    foot: "Any problem? Message @hrafelstudio on Instagram."
-  }
-};
-
-var saved = null;
-try { saved = localStorage.getItem("kulube_lang"); } catch (e) {}
-var lang = saved === "tr" || saved === "en" ? saved : (/^tr/i.test(navigator.language || "") ? "tr" : "en");
-
-function render() {
-  var t = T[lang];
-  document.documentElement.lang = lang;
-  var els = document.querySelectorAll("[data-t]");
-  for (var i = 0; i < els.length; i++) els[i].textContent = t[els[i].getAttribute("data-t")];
-  var b = document.getElementById("lang");
-  b.textContent = lang === "tr" ? "EN" : "TR";
-  b.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
-}
-
-document.getElementById("b1").href = chromeLink(GROUP);
-document.getElementById("b2").href = chromeLink(OPTIN);
-document.getElementById("b3").href = chromeLink(STORE);
-document.getElementById("inapp").hidden = !inApp;
-document.getElementById("ios").hidden = !isIOS;
-document.getElementById("lang").onclick = function () {
-  lang = lang === "tr" ? "en" : "tr";
-  try { localStorage.setItem("kulube_lang", lang); } catch (e) {}
-  render();
-};
-render();
-</script>
 </body>
 </html>
