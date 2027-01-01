@@ -75,11 +75,11 @@
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
       "ajan": "Codex",
-      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
-      "durum": "test",
-      "guncel": "2026-12-29T10:57:02.196Z",
-      "not": "Mavi Ankara V4 herkese açık testte. V3 Klasik bağlantısında korunuyor.",
-      "sonraki": "Fiziksel Safari koyu mod, oyuncu gözlemleri, görsel ve ses onayı."
+      "baslik": "Mahalle Dolmuşu · V9",
+      "durum": "yapimda",
+      "guncel": "2027-01-01T19:45:44.784Z",
+      "not": "V9 · para üstü, virajlar ve hareketli radyo. Mavi araç ve kayıtlar korunuyor.",
+      "sonraki": "Sekiz hat ve mobil test."
     },
     {
       "id": "kg-oyun-ogreticileri",
