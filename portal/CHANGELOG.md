@@ -4,7 +4,7 @@
 - Yılbaşı gecesi Kuzgo mahallenin üstünde uçar, dokununca hediyeyi bacadan bırakır. Gece yarısına 60 saniye var; ıskalanan hediye kediye, antene ya da bekçinin kafasına gidebilir.
 - Kuzgo parlak hediyeye takılır, onu bıraktırmak için iki kere dokunmak gerekir. Son on saniyede hediyeler ikişer iner.
 - Sonunda ışığı yanan evler yamaçta görünür. "Meydan oku" arkadaşına aynı sokağı ve sonucunu gösteren resmi gönderir.
-- 21 gerçek ses ve bir bando kaydı var, ikisi de açık gelir. İngilizcesi Chimney Crow.
+- 21 gerçek ses ve bir bando kaydı var, ikisi de açık gelir. İngilizcesi Chimney Crow. Başlığın altındaki yazı gündüz koyu, gece beyaz.
 - Ana sayfada başlığın altında, sokağın girişinde, yeni yayınlananlarda ve listede ilk sırada. Katalog 24 oyun oldu.
 
 ## "Mahallede oyun var" sokağı yeniden çizildi (1 Ocak 2027)
