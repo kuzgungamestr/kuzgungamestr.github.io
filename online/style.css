@@ -36,4 +36,5 @@
   position:static;translate:none;width:fit-content;max-width:100%;margin:0 auto calc(12px + env(safe-area-inset-bottom))
  }
  #room[data-hal="wait"] #game>.panel:has([data-op="ready"])::before{aspect-ratio:auto;height:clamp(112px,21dvh,260px)}
+ [data-oyun=okey] #room[data-hal="wait"] #game>.panel:has([data-op="ready"])::before{background-position:center 18%}
 }
