@@ -420,6 +420,16 @@
       "guncel": "2027-01-01T01:00:25.397Z",
       "not": "Kullanıcı kararıyla ziyaretçi vitrini kaldırılıyor; yılbaşı teması korunur.",
       "sonraki": "TR/EN kaldırma ve canlı görünüm kontrolü"
+    },
+    {
+      "id": "kg-online-plaka-yol",
+      "oyun": "plaka-oyunu",
+      "ajan": "Claude",
+      "baslik": "Online Plaka artık asıl Plaka Kapışması",
+      "durum": "test",
+      "guncel": "2027-01-01T03:20:10Z",
+      "not": "Online odada plaka-oyunu/?ko=1 açılır; iki oyuncu aynı tohumla aynı yolda yarışır. Kurallar yalnız plaka-oyunu/motor.js'te, sunucu tohum ve hamle listesi tutar. Eski istemciye eski test açılır.",
+      "sonraki": "Fiziksel iPhone denemesi. motor.js kuralları değişirse iki oyuncunun da yeni sürümü aldığını kontrol et."
     }
   ]
 }
