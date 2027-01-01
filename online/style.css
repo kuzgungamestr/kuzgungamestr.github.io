@@ -28,3 +28,12 @@
 #rooms{display:grid;gap:8px;color:#f2f5ff;font-size:15px;line-height:1.45}
 #rooms button{background:#116852;border:1px solid #47bb93;color:white;font-size:15px}
 #refreshRooms{font-size:14px;margin:10px 0 0}
+
+/* Beklerken sohbet çubuğu Hazırım ve davet düğmelerini örtmesin. */
+@media (min-height:481px){
+ body:has(#room[data-hal="wait"]:not([hidden])):has(#ks-cubuk:not([hidden])) main{padding-bottom:12px}
+ body:has(#room[data-hal="wait"]:not([hidden])) #ks-cubuk{
+  position:static;translate:none;width:fit-content;max-width:100%;margin:0 auto calc(12px + env(safe-area-inset-bottom))
+ }
+ #room[data-hal="wait"] #game>.panel:has([data-op="ready"])::before{max-height:22dvh}
+}
