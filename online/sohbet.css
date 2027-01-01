@@ -115,3 +115,6 @@ body #ks-cubuk,body.stage #ks-cubuk{top:24%}body #ks-cay{height:44px}body:not(.s
 @media(prefers-reduced-motion:reduce){#ks *{animation-duration:.01s!important}.ks-buhar path{opacity:.5}}
 .stage #ks #ks-panel{max-height:min(56dvh,430px)}
 @media(max-height:480px){.stage #ks #ks-panel{max-height:88dvh}}
+
+/* Plaka: dugmeler tabela ile arabalar arasindaki bos yerde durur (olculer plaka-oyunu/cizim.js duzen) */
+@media(orientation:portrait) and (max-width:700px){.stage[data-oyun=plaka] #ks-cubuk{top:calc(42.5dvh - 25vw + 4px)}.stage.kartli[data-oyun=plaka] #ks-cubuk{top:calc(56px + env(safe-area-inset-top));flex-direction:row}}

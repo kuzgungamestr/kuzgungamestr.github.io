@@ -17,12 +17,13 @@ function draw(canvas,st={}){
  function tea(x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);ellipse(0,7,25,13,'#302d2b55');ellipse(0,4,25,12,'#f4e5c4','#c5ac85');ellipse(0,3,19,8,'#d4ba8d');poly([[-9,-24],[9,-24],[6,-15],[4,-7],[7,2],[-7,2],[-4,-7],[-6,-15]],'#c8864e');poly([[-7,-21],[7,-21],[4,-16],[3,-7],[5,0],[-5,0],[-3,-7],[-4,-16]],'#8f4125');ellipse(0,-24,9,3,'#ad6539','#ffefd3');line([[-4,-15],[-3,-7]],'#f6d5a5',1.6);round(9,1,6,6,1,'#fff2d5');round(15,1,6,6,1,'#fff2d5');c.restore()}
  function seat(x,y,p,scale=1){c.save();c.translate(x,y);c.scale(scale,scale);
  // Shoulder-up actors stand behind the wood. The old ring crossed Kuzgo's eyes.
- const img=p===2?raven:p===3?halil:riza;
+ const k=st.kisi?.[p],img=k?({Kuzgo:raven,'Halil Usta':halil,'Rıza Dayı':riza})[k.bot]:p===2?raven:p===3?halil:riza,kuzgo=img===raven;
  if(land){round(-46,-38,92,84,31,'#6f4b37','#b98e60',2);round(-40,-32,80,72,27,'#203c46')}
  else {round(-43,-17,86,61,15,'#60412f','#b98e60',2);round(-37,-12,74,53,12,'#263c49')}
- if(img.complete&&img.naturalWidth){
+ if(k?.icon){c.save();if(k.uzak)c.globalAlpha=.4;ellipse(0,-10,land?36:38,land?36:38,'#fff0d2','#c9975c',3);c.font=(land?50:52)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#241c3d';c.fillText(k.icon,0,-7);c.restore()}
+ else if(img.complete&&img.naturalWidth){
   c.save();c.beginPath();c.rect(-70,-70,140,112);c.clip();
-  if(p===2){const sh=Math.round(img.naturalHeight*.68),h=land?110:114,w=h*img.naturalWidth/sh;c.drawImage(img,0,0,img.naturalWidth,sh,-w/2,42-h,w,h)}
+  if(kuzgo){const sh=Math.round(img.naturalHeight*.68),h=land?110:114,w=h*img.naturalWidth/sh;c.drawImage(img,0,0,img.naturalWidth,sh,-w/2,42-h,w,h)}
   else{const h=land?86:91,w=h*img.naturalWidth/img.naturalHeight;c.drawImage(img,-w/2,41-h,w,h)}c.restore();
  }else{ellipse(0,0,21,25,'#cba275');round(-27,21,54,23,8,p===3?'#325b62':'#906b48')}
  // No outline above the sprite: it belongs to the chair, not the face.

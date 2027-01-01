@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id),icons=['🦊','🐺','🐼','🦉','🐯','🐸'];
 const get=k=>{try{return localStorage.getItem('ko1.'+k)}catch{}},set=(k,v)=>{try{localStorage.setItem('ko1.'+k,v)}catch{}};
-let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false;
+let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false,govde=false,yenile,gecis=null;
 const health=$('quality');
 let lastPing=0,average=0,refreshPopulation;
 function pong(sent){
@@ -29,6 +29,14 @@ async function presence(){
 }
 setInterval(ping,3500);setInterval(presence,15000);presence();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){presence();ping()}});
+// Plaka: asil oyun /plaka-oyunu/?ko=1 olarak odanin icinde acilir. Kurallar orada, burasi yalniz tasir.
+let yolBitti=false,yolKart=false,ciktim=false;
+const yolda=r=>r?.game==='plaka'&&r.phase!=='wait'&&!!r.data?.tohum;
+const yolSinif=()=>yolBitti?'sahne':yolKart?'stage kartli':'stage';
+// Okey: tek kisilik Cay Bahcesi masasinin aynisi, masa.js icindeki cercevede. Sunucu botu yurutur, kopan masayi durdurmaz.
+const okeyde=r=>r?.game==='okey'&&r.phase!=='wait';
+let okeyKopma;
+const yolYolla=()=>{const {seat,round,phase,players,friends,data}=room;stage.contentWindow?.postMessage({oda:{seat,round,phase,players,friends,data}},location.origin)};
 const nameOf=p=>icons[p.icon]+' '+p.name;
 const number=v=>v.toLocaleString('tr-TR');
 const say=msg=>{$('notice').hidden=!msg;$('notice').textContent=msg};
@@ -52,38 +60,49 @@ if(/^\d{6}$/.test(invite)){if(room&&!bosOdam(room,invite))return;davetKodu=invit
 }
 const bosOdam=(r,kod)=>!!kod&&r.code!==kod&&r.phase==='wait'&&r.players.length<2;
 function home(msg){
- room=null;stage=null;pending=null;$('game').replaceChildren();$('overlay').hidden=true;
+ if(yolda(room)&&!ciktim&&msg==='Oda kapandı.')msg=(room.players[1-room.seat]?.name||'Arkadaşın')+' yarıştan ayrıldı.';
+ ciktim=yolBitti=yolKart=false;room=null;stage=null;pending=null;$('game').replaceChildren();$('overlay').hidden=true;
  document.body.className='';$('home').hidden=false;$('room').hidden=true;Giris.odaBitti();say(msg)
 }
 readInvite();window.addEventListener("hashchange",readInvite);
+// kisa yenilenmede masa kapanmaz, uzarsa haber verilir
+function okeyKoptu(){okeyKopma??=setTimeout(()=>{okeyKopma=null;if(okeyde(room)&&!online)modal('Yeniden bağlanılıyor…','Yerin duruyor, sıran gelirse bir bot senin yerine oynar.','')},3000)}
 function recover(ws){
  if(!ws||ws!==socket)return;
  socket=null;ws.close();online=false;
  stage?.contentWindow.postMessage({stop:true},location.origin);
- if(room)modal('Yeniden bağlanılıyor…','Odanı geri getiriyoruz.','');
+ if(yolda(room));else if(okeyde(room))okeyKoptu();else if(room)modal('Yeniden bağlanılıyor…','Odanı geri getiriyoruz.','');
  else say('Bağlanılıyor…');
  connect()
 }
-function connect(){
- clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';
- const ws=socket=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
- const deadline=setTimeout(()=>recover(ws),12000);
- ws.onopen=()=>{if(socket===ws)send({op:'hello',frames:2,tables:1,token:get('token'),name:$('name').value.trim(),icon})};
+// yedek: sunucu soketi kapatmadan once ikincisi acilir, hazir olunca yerine gecer. Oyun kesilmez
+function connect(yedek){
+ const ws=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
+ if(yedek)gecis=ws;else{gecis=null;clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';socket=ws}
+ const deadline=setTimeout(()=>yedek?ws.close():recover(ws),12000);
+ const sendTo=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
+ ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:1,okey:2,yol:1,token:get('token'),name:$('name').value.trim(),icon})};
  ws.onclose=e=>{
-  clearTimeout(deadline);if(socket!==ws)return;
+  clearTimeout(deadline);
+  if(gecis===ws){gecis=null;if(socket?.readyState>1)connect();return}
+  if(socket!==ws||gecis)return;
   stage?.contentWindow.postMessage({stop:true},location.origin);
   online=false;$('status').textContent='Bağlantı kesildi';
   if(e.code===4001||e.code===1008||e.code===4002){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
-  if(!room)say('Bağlanılıyor…');if(room)modal('Yeniden bağlanılıyor…',room.phase==='wait'?'Odan açık duruyor.':'60 saniye boyunca yerin korunur.','');
+  if(!room)say('Bağlanılıyor…');if(okeyde(room))okeyKoptu();else if(room&&!yolda(room))modal('Yeniden bağlanılıyor…',room.phase==='wait'?'Odan açık duruyor.':'60 saniye boyunca yerin korunur.','');
   retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
  };
  ws.onmessage=e=>{
-  if(ws!==socket)return;
   const m=JSON.parse(e.data);
+  if(yedek&&gecis!==ws){ws.close();return}
+  if(yedek&&m.t==='hello'){yedek=false;gecis=null;const eski=socket;socket=ws;eski?.close()}
+  if(ws!==socket)return;
   switch(m.t){
    case 'rtt':pong(m.at);break;
    case 'hello':
-    clearTimeout(deadline);online=true;delay=500;lastPing=0;ping();presence();clearTimeout(refreshPopulation);refreshPopulation=setTimeout(presence,4800);if($('notice').textContent==='Bağlanılıyor…')say('');set('token',m.token);$('status').textContent='Bağlı';
+    clearTimeout(deadline);online=true;govde=m.govde===1;clearTimeout(yenile);
+    if(m.renew)yenile=setTimeout(()=>{if(ws!==socket||ws.readyState!==1||document.hidden)return;action('flush');connect(true)},m.renew);
+    delay=500;lastPing=0;ping();presence();clearTimeout(refreshPopulation);refreshPopulation=setTimeout(presence,4800);if($('notice').textContent==='Bağlanılıyor…')say('');set('token',m.token);$('status').textContent='Bağlı';
     if(!m.resume&&room)home('Oda artık açık değil.');
     if(!m.resume&&pending)send(pending);
     pending=null;break;
@@ -111,7 +130,7 @@ function enter(op){
 }
 $('create').onclick=()=>enter('create');$('matchKutu').onclick=()=>enter('match');
 $('join').onsubmit=e=>{e.preventDefault();enter('join')};
-$('leave').onclick=()=>action('leave');$('friend').onclick=()=>action('friend');
+$('leave').onclick=()=>{ciktim=true;action('leave')};$('friend').onclick=()=>action('friend');
 const btn=(op,label,style='')=>'<button class="'+style+'" data-op="'+op+'">'+label+'</button>';
 function modal(title,sub,buttons){
  $('overlay').innerHTML='<h2>'+title+'</h2><p>'+sub+'</p>'+buttons+btn('leave','Odadan çık');
@@ -127,27 +146,34 @@ function render(){
  $('friend').hidden=!p||r.friends;
  $('friend').textContent=m.request?'İstek gitti':p?.request?'Kabul et':'Arkadaş ekle';
  $('friend').disabled=m.request;
- const football=r.game==='mac',quiz=r.game==='plaka',inStage=(football||r.game==='fener')&&r.phase==='play';
- document.body.className=inStage?'stage':'';
+ const football=r.game==='mac',quiz=r.game==='plaka',yol=yolda(r),inStage=yol||okeyde(r)||(football||r.game==='fener')&&r.phase==='play';
+ if(!yol)yolBitti=false;
+ document.body.className=yol?yolSinif():inStage?'stage':'';
  if(!inStage&&stage){stage.remove();stage=null}
+ if(yol){
+  if(!stage){stage=document.createElement('iframe');stage.title='Plaka Kapışması';stage.allow='autoplay';stage.src='/plaka-oyunu/?ko=1';el.replaceChildren(stage)}
+  else yolYolla();
+  return
+ }
  if(Masa.titles[r.game]){
   const max=r.game==='okey'?4:2,full=r.players.length===max;
   $('vs').textContent=nameOf(m)
-  $('friend').hidden=max===4||!p||r.friends
-  if(r.phase==='wait'){
+  $('friend').hidden=r.players.length!==2||r.friends
+  if(r.game==='okey'&&r.phase==='wait')el.innerHTML='<div class="panel center"><h2>Okey · '+r.players.length+'/4</h2>'+Masa.okeyBekle(r,koltuk(r,4),btn,davetSozu)+(r.random?'':profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
+  else if(r.phase==='wait'){
    const seats=koltuk(r,max)
    el.innerHTML='<div class="panel center"><h2>'+Masa.titles[r.game]+' · '+r.players.length+'/'+max+'</h2>'+seats+'<p>'+Masa.help[r.game]+'</p>'+
     (full?(m.ready?'Diğer oyuncular bekleniyor…':btn('ready','Hazırım','gold')):r.random?ara(r):'<p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+
     profile.friends.filter(x=>x.online).map(x=>'<button data-invite="'+x.id+'">'+nameOf(x)+' · Davet et</button>').join(''))+'</div>'
   }else Masa.show(r,el,action)
   const away=r.players.find(x=>x.away)
-  if(away&&r.phase==='play')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
+  if(away&&r.phase==='play'&&r.game!=='okey')modal('Bağlantı koptu',away.name+' geri dönüyor…','')
   return
  }
  if(r.phase==='wait'){
   const title=quiz?'Plaka Kapışması':football?'Mahalle Maçı':r.game==='kutu'?'Kutu Kapışması':'Fener ve Poyraz · '+(r.level+1)+'. oda';
   el.innerHTML='<div class="panel center"><h2>'+title+'</h2>'+
-   koltuk(r,2)+(p?'<p>'+(quiz?'Aynı 10 soru. Her doğru 1 puan. Hız puanı yok.':football?(r.seat?'Kırmızı':'Mavi')+' takım sensin. İlk 5 gol veya 60 saniye.':r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
+   koltuk(r,2)+(p?'<p>'+(quiz?'İkiniz de aynı yoldasınız. Hızlı bildikçe vites artar, puanı yüksek olan kazanır.':football?(r.seat?'Kırmızı':'Mavi')+' takım sensin. İlk 5 gol veya 60 saniye.':r.game==='kutu'?'Aynı dizilimde ayrı kararlar. En yüksek puan kazanır. İlk teklifte bitirebilirsin.':r.seat?'Poyraz sensin. Çarklara üfle.':'Fener sensin. Işık halkalarını bul.')+'</p>'+(m.ready?'Diğer oyuncu bekleniyor…':btn('ready','Hazırım','gold')):
    r.random?ara(r):'<small>Oda kodu</small><p class="code">'+r.code+'</p>'+btn('copy',davetSozu,'gold')+'<p>Bağlantıyı yalnız arkadaşına gönder.</p>')+
    (r.random?'<small>İki dakika içinde başlayın.</small>':'<small>Oda 30 dakika açık kalır.</small>')+'</div>';
   if(!p&&!r.random)el.innerHTML+=profile.friends.map(x=>'<button '+(x.online?'':'disabled ')+'data-invite="'+x.id+'">'+nameOf(x)+(x.online?' · Davet et':' · Çevrim dışı')+'</button>').join('')
@@ -163,7 +189,7 @@ function render(){
  else if(inStage){
   if(!stage){
    stage=document.createElement('iframe');stage.title=football?'Mahalle Maçı':'Fener ve Poyraz';
-   stage.src=(football?'/iki-kisilik-futbol/?ko=2&seat=':'./stage.html?v=2&seat=')+r.seat+'&oda='+(r.level+1);el.replaceChildren(stage);
+   stage.src=(football?'/iki-kisilik-futbol/?ko=2&seat=':'./stage.html?v=2&seat=')+r.seat+'&oda='+(r.level+1)+(govde&&!football?'&govde=1':'');el.replaceChildren(stage);
    stage.onload=()=>{if(stage){stage.focus();stage.contentWindow.postMessage({world:room.data},location.origin)}}
   }
  }else boxes(r.data);
@@ -214,14 +240,24 @@ document.addEventListener('click',async e=>{
   const url=location.origin+'/online/?oyun='+room.game+'#'+room.code;
   if(navigator.share)try{await navigator.share({title:'Kuzgun Oyun',text:'Oda kodu '+room.code,url});return}catch(x){if(x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say('Davet kopyalandı.')}catch{say(url)}
- }else if(op==='resume'){action('pause',{value:false});stage?.focus()}
+ }else if(op==='es')action('es',{value:b.dataset.deger==='1'})
+ else if(op==='resume'){action('pause',{value:false});stage?.focus()}
  else action(op)
 });
 window.onmessage=e=>{
  if(e.origin!==location.origin||e.source!==stage?.contentWindow||!room)return;
  const m=e.data;
+ if(yolda(room)){
+  if(m.op==='screen')yolYolla();
+  else if(m.op==='gorunum'){yolBitti=!!m.bitis;document.body.className=yolSinif()}
+  else if(m.op==='kart'){yolKart=!!m.acik;document.body.className=yolSinif()}
+  else if(m.op==='hamle')action('hamle',{rev:m.rev,h:m.h});
+  else if(m.op==='leave'){ciktim=true;action('leave')}
+  else if(['sure','again','friend'].includes(m.op))action(m.op);
+  return
+ }
  if(m.op==='screen')stage.contentWindow.postMessage({world:room.data},location.origin);
- if(m.op==='input')action('input',{n:m.n});
+ if(m.op==='input')action('input',{n:m.n,b:m.b});
  if(m.op==='pause')action('pause',{value:true})
 };
 document.addEventListener('visibilitychange',()=>{

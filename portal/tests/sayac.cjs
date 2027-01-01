@@ -9,7 +9,7 @@ for(const d of fs.readdirSync(path.join(K,"en"),{withFileTypes:true}))if(d.isDir
 function calistir(host,yol,asil,search=''){const ek=[],w={};vm.runInNewContext(kod,{window:w,URL,location:{hostname:host,pathname:yol,search},document:{title:'baslik',querySelector:()=>asil?{href:asil}:null,createElement:()=>({dataset:{}}),head:{append:x=>{if(String(x.src).startsWith("/portal/imza.js"))imza++;else ek.push(x)}}}});return{ek,g:w.goatcounter}}
 let imza=0;const adlar=new Set();
 // Oda ekranları ayrı denetlenir. Satranç sayfası dış ağa yalnız sayaç ve izinli ölçüm için açıktır.
-const rooms=['mangala-oyna/online.html','online/index.html','online/stage.html'];
+const rooms=['mangala-oyna/online.html','online/index.html','online/stage.html','online/okey.html'];
 const chess='satranc-aksam-masasi/index.html';
 const guvenlik=fs.readFileSync(path.join(K,chess),'utf8').match(/Content-Security-Policy" content="([^"]+)"/)[1];
 assert(guvenlik.includes("default-src 'none'"));
