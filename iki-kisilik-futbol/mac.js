@@ -175,8 +175,8 @@ function onlineMenu(invite=''){
    dialog('online','Online maç','<p>Bağlantı kurulamadı. Sayfayı yenile veya yerel maça dön.</p>'+btn('Menü','home'));return
  }
  dialog('online','Online maç',
- (invite?'':btn('Kuzgun Online <small>Ortak lobiye git</small>','ko-lobby','route')+btn('Tayfa <small>Özel oda · 2–8 kişi · Lig ve 2’ye 2</small>','tayfa','cta route')+btn('Teke tek <small>Özel oda · 2 kişi · 60 sn</small>','net-create','route'))+
- '<label for="ticket">Davet bağlantısı veya teke tek kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+ (invite?'':btn('Arkadaşınla oyna <small>Mikrofonla konuşarak · 2 kişi · 60 sn</small>','ko-lobby','cta route')+btn('Tayfa <small>Özel oda · 2–8 kişi · Lig ve 2’ye 2 · Mikrofonsuz</small>','tayfa','route'))+
+ '<label for="ticket">Davet bağlantısı veya oda kodu</label><input class="ticket" id="ticket" maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false">'+
  btn('Maça katıl','net-join',invite?'cta':'')+'<p class="notice" id="notice" role="status"></p><p>Odayı kuran cihaz maçı yönetir. Veriler Supabase üzerinden iletilir. Sıralama yok.</p>');
  $('ticket').value=invite;
  $('ticket').onkeydown=e=>{if(e.key==='Enter')onlineAction('join')};
@@ -204,6 +204,7 @@ function onlineAction(action){
      }catch{}
    }
  }
+ if(action==='join'&&/^\d{6}$/.test($('ticket').value.trim())){location.assign('/online/?oyun=mac#'+$('ticket').value.trim());return}
  const host=action==='create', code=host?MacOda.invite():MacOda.parse($('ticket').value,location.origin);
  if(!code){$('notice').textContent='Geçerli bir maç daveti gir.';return}
  const n=net={host,round:0,remote:{},events:[],sent:0};

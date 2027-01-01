@@ -87,13 +87,15 @@ window.WebSocket=class extends Asil{
 function odaGeldi(m){
  const yeni=m.code+'/'+m.seat,kisi=m.players.length,onceki=oda?.players?.length||0;
  if(yeni!==anahtar){odaBitti();anahtar=yeni}
+ const basladi=m.phase==='play'&&oda&&oda.phase!=='play';
  oda=m;if(!kok)kur();
+ if(basladi&&panel&&sekme==='ses')kapat();
  if(kisi<2){goster();return}
  if(onceki!==kisi||!hat)katil();
  goster()
 }
 function odaBitti(){
- nesil++;birak();sesKapat(true);oda=bilgi=null;anahtar='';satirlar=[];okunmadi=0;sustur.clear();dusen.clear();
+ nesil++;birak();istiyor='';micIste=false;sesKapat(true);oda=bilgi=null;anahtar='';satirlar=[];okunmadi=0;sustur.clear();dusen.clear();
  kapat();istekSil();document.getElementById('ks-bardak')?.remove();goster()
 }
 
@@ -114,30 +116,73 @@ function kur(){
  new MutationObserver(goster).observe(document.getElementById('room'),{attributes:true,attributeFilter:['hidden']});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)kapat()});
  window.addEventListener('pagehide',()=>sesKapat(true));
- document.addEventListener('visibilitychange',()=>{if(document.hidden)mikrofonKis();else if(oda&&oda.players.length>1&&!hat)katil()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)mikrofonKis();else{if(oda&&oda.players.length>1&&!hat)katil();if(micIste&&(sesHal==='hazir'||sesHal==='telsiz'))mikrofonAl(true)}})
+}
+/* Bekleme ve bitis ekraninda acik yazili mikrofon satiri: kimse kucuk ikonu aramasin.
+   istiyor: bu odada "Ac" dedim. micIste: mikrofonum acik kalsin. Ikisi de yalniz oyuncunun dokunusuyla acilir. */
+let kart=null,ipucu='',istiyor='',micIste=false,aciliyor=false;
+const yalniz=()=>!!oda&&oda.players.length<2,actim=()=>!!anahtar&&istiyor===anahtar||ben('voice');
+function kartYaz(){
+ if(!ACIK.ses)return;
+ const goruyor=!!oda&&(oda.phase==='wait'||oda.phase==='done')&&!document.getElementById('room').hidden;
+ if(!goruyor){if(kart&&!kart.hidden){kart.hidden=true;sesKutuYaz()}return}
+ if(!kart){kart=el('div');kart.id='ks-kart';document.getElementById('game').after(kart)}
+ kart.hidden=false;
+ let yazi='',d='',is=()=>ac('ses');
+ if(oda.random||bilgi?.random)yazi='Tanımadığın oyuncularla mikrofon yok. Arkadaşınla oda kurarsan konuşabilirsiniz.';
+ else if(oku('ks.yas')==='0')yazi='Mikrofon ve yazışma 15 yaş ve üstü için.';
+ else if(bilgi?.banned)yazi='Mikrofon ve yazışma sana bir süre kapalı.';
+ else if(yalniz()){
+  if(actim()){d='Mikrofonu kapat';is=sesVazgec;yazi='Arkadaşın girince ses kendiliğinden bağlanır.'}
+  else{d='Mikrofonla konuş';yazi='Arkadaşın girince açılır. İstersen şimdiden aç.'}
+ }
+ else if(!bilgi)yazi='Mikrofon hazırlanıyor…';
+ else if(!actim()){d='Mikrofonla konuş';yazi=karsi('voice').length?ad(karsi('voice')[0])+' açtı, seni bekliyor.':ikiKisi()?'İkiniz de açınca başlar.':'En az iki kişi açınca başlar.'}
+ else if(!ikili('voice')){d='Mikrofonu kapat';is=sesVazgec;yazi='Hazırsın. '+(ikiKisi()?ad(digeri())+' da':'Biri daha')+' açınca konuşursunuz.'}
+ else if(sesHal==='telsiz'){d=akis?'':'Telsizi aç';is=micDegis;yazi=akis?'Alttaki mikrofonu basılı tutup konuş, bırakınca gider.':'Sonra basılı tutup konuşursun.'}
+ else if(sesHal==='hazir'){d=micIste&&akis?'Mikrofonu kapat':'Mikrofonu aç';is=micDegis;yazi=sesYazi()||'Ses hattı hazır, mikrofonun kapalı.'}
+ else yazi='Ses bağlanıyor…';
+ const iz=d+'|'+yazi;if(kart.dataset.iz===iz)return;kart.dataset.iz=iz;kart.classList.toggle('acik',d==='Mikrofonu kapat');
+ const eski=kart.querySelector('button');
+ if(d&&eski){eski.onclick=is;eski.lastChild.textContent=d;kart.querySelector('p').textContent=yazi;return}
+ kart.replaceChildren();
+ if(d){const b=dugme('',is);b.innerHTML=IKON.mik;b.append(el('span','',d));kart.append(b)}
+ kart.append(el('p','',yazi))
 }
 function goster(){
+ kartYaz();
  if(!kok)return;
- const var_=!!oda&&oda.players.length>1&&!!bilgi&&!document.getElementById('room').hidden;
- kok.hidden=!var_;document.body.classList.toggle('ks-var',var_);
+ const odada=!!oda&&!document.getElementById('room').hidden,var_=odada&&oda.players.length>1&&!!bilgi;
+ kok.hidden=!odada;cubuk.hidden=!var_;document.body.classList.toggle('ks-var',var_);
  if(!var_)return;
  mik.hidden=!ACIK.ses||!ozel();mikYaz();
+ const sahnede=oda.phase==='play'&&(oda.game==='mac'||oda.game==='fener');
+ if(sahnede&&ACIK.ses&&ozel()&&!actim()&&ipucu!==anahtar){ipucu=anahtar;setTimeout(()=>{if(ipucu===anahtar&&!actim())balon('Mikrofon sağdaki düğmede.','Kuzgo')},1800)}
  nokta.hidden=!okunmadi;nokta.textContent=okunmadi>9?'9+':okunmadi
 }
 function durumDegisti(){
  goster();
  if(!ozel()){sesKapat(true);if(panel&&sekme!=='kisi')ac('soz');return}
- if(ACIK.ses&&ben('voice')&&ikili('voice'))sesKur();else sesKapat(false);
+ // odada tek basinayken acmistim: arkadasim girdi, izin burada gecerli olur
+ if(ACIK.ses&&istiyor===anahtar&&!ben('voice')&&!aciliyor){aciliyor=true;kipAc('voice',true).then(o=>{aciliyor=false;if(!o){istiyor='';goster()}});return}
+ if(ACIK.ses&&ben('voice')&&ikili('voice')){yokla=0;sesKur()}
+ else{
+  sesKapat(false);clearTimeout(yoklaZ);
+  // ikisi ayni anda basarsa haber cevaptan once gelip ezilebilir: beklerken durumu yeniden sor
+  if(ben('voice')&&oda.players.length>1&&yokla<12){const n=nesil;yoklaZ=setTimeout(()=>{if(n===nesil&&oda&&!ikili('voice')&&!document.hidden)katil()},Math.min(15000,1500*2**yokla++))}
+ }
+ // arkadas girdi: iki tarafa da bekleme ekraninda bir kez ayni soru
+ if(ACIK.ses&&oda.phase==='wait'&&!actim()&&!sorulan.has(anahtar+'voice')&&!panel){sorulan.add(anahtar+'voice');ac('ses');return}
  // karsi taraf acti, ben acmadim: bir kez sor
- for(const k of ['text','voice'])if(ACIK[k==='text'?'yazi':'ses']&&!ben(k)&&karsi(k).length&&!sorulan.has(anahtar+k)){sorulan.add(anahtar+k);istekGoster(k,karsi(k)[0]);break}
+ for(const k of ['text','voice'])if(ACIK[k==='text'?'yazi':'ses']&&!ben(k)&&karsi(k).length&&!sorulan.has(anahtar+k+'+')){sorulan.add(anahtar+k+'+');istekGoster(k,karsi(k)[0]);break}
  if(panel&&sekme==='yaz')ac('yaz');
- if(panel&&sekme==='ses')ac('ses')
+ if(panel&&sekme==='ses'&&!panel.dataset.adim){if(ikili('voice'))kapat();else ac('ses')}
 }
-const sorulan=new Set();
+const sorulan=new Set();let yokla=0,yoklaZ=0;
 function istekSil(){istek?.remove();istek=null}
 function istekGoster(k,j){
  istekSil();istek=el('div');istek.id='ks-istek';istek.setAttribute('role','alert');
- istek.append(el('span','',ad(j)+(k==='text'?' yazışmak istiyor':' mikrofonla konuşmak istiyor')),dugme('Bak',()=>{istekSil();ac(k==='text'?'yaz':'ses')}),dugme('✕',istekSil));
+ istek.append(el('span','',ad(j)+(k==='text'?' yazışmak istiyor':' mikrofonla konuşmak istiyor')),dugme(k==='text'?'Bak':'Aç',()=>{istekSil();k==='voice'&&oku('ks.yas')==='15'&&sorulan.has(anahtar+'voice')?sesAc():ac(k==='text'?'yaz':'ses')}),dugme('✕',istekSil));
  istek.lastChild.setAttribute('aria-label','Kapat');kok.append(istek);const bu=istek;setTimeout(()=>{if(istek===bu)istekSil()},14000)
 }
 function kapat(){panel?.remove();panel=null;const o=document.querySelector('.stage #game iframe');o?.focus()}
@@ -150,6 +195,7 @@ function ac(hangi){
  const kisi=dugme('⋯',()=>ac('kisi'),'ks-son');kisi.setAttribute('aria-label','Oyuncular: sustur, engelle, şikayet et');
  const son=dugme('✕',kapat);son.setAttribute('aria-label','Kapat');bas.append(kisi,son);
  panel.append(bas,govde);kok.append(panel);
+ if(hangi==='ses')bas.hidden=true;
  ({soz:sozler,yaz:yazis,ses:sesSor,kisi:kisiler})[hangi](govde)
 }
 function sozler(g){
@@ -232,7 +278,7 @@ function cayGeldi(s,yudum){
 function yasSor(g,sonra){
  const d=el('div','ks-sor');d.append(el('h2','','Hangi yaş grubundasın?'),el('p','','Bir kez soruyoruz. Cevabın yalnız bu tarayıcıda kalır.'));
  const i=el('div','ks-ikili');
- i.append(dugme('14 ve altı',()=>{yaz('ks.yas','0');sesKapat(true);if(ben('text'))iste('ac',{kind:'text',on:false});if(ben('voice'))iste('ac',{kind:'voice',on:false});goster();kapat();balon('Tamam! Hazır sözlerle devam.','Kuzgo')}),dugme('15 ve üstü',()=>{yaz('ks.yas','15');sonra()}));
+ i.append(dugme('14 ve altı',()=>{yaz('ks.yas','0');istiyor='';micIste=false;sesKapat(true);if(ben('text'))iste('ac',{kind:'text',on:false});if(ben('voice'))iste('ac',{kind:'voice',on:false});goster();kapat();balon('Tamam! Hazır sözlerle devam.','Kuzgo')}),dugme('15 ve üstü',()=>{yaz('ks.yas','15');sonra()}));
  d.append(i);g.append(d)
 }
 async function kipAc(k,on){
@@ -281,14 +327,14 @@ function kisiler(g){
  if(ben('text')||ben('voice')){
   const d=el('div','ks-kisi');d.append(el('b','','Bu odadaki izinlerin'));
   if(ben('text'))d.append(dugme('Yazışmayı kapat',async()=>{await kipAc('text',false);satirlar=[];ac('kisi')}));
-  if(ben('voice'))d.append(dugme('Sesi kapat',async()=>{sesKapat(true);await kipAc('voice',false);ac('kisi')}));
+  if(ben('voice'))d.append(dugme('Sesi kapat',async()=>{istiyor='';micIste=false;sesKapat(true);await kipAc('voice',false);ac('kisi')}));
   g.append(d)
  }
  if(bilgi.shut.length)g.append(dugme('Engellediklerimin hepsini kaldır',async()=>{dusen.clear();isle(await iste('temizle'));durumDegisti();ac('kisi')},'ks-duz'));
 }
 async function engelle(j){
  const r=await iste('engelle',{seat:j});if(!isle(r)){balon('Olmadı, bir daha dener misin?','Kuzgo');return}
- satirlar=satirlar.filter(x=>x.s!==j);sesKapat(true);durumDegisti();
+ satirlar=satirlar.filter(x=>x.s!==j);istiyor='';micIste=false;sesKapat(true);durumDegisti();
  const g=govdeTemiz(),d=el('div','ks-sor');d.append(el('h2','','Engellendi'),el('p','','Bu oyuncunun sözü, yazısı ve sesi artık sana gelmez.'));
  const i=el('div','ks-ikili');i.append(dugme('Oyuna dön',kapat,'ks-soluk'),dugme('Odadan çık',()=>{kapat();document.getElementById('leave').click()},'ks-altin'));d.append(i);g.append(d)
 }
@@ -311,15 +357,16 @@ let pc=null,yol=null,uzak=null,akis=null,verici=null,sesHal='kapali',sesZ=0,sevi
 const Baglanti=window.RTCPeerConnection,ikiKisi=()=>oda?.players.length===2;
 function sesHalYap(h){sesHal=h;mikYaz()}
 function mikYaz(){
- if(!mik)return;const y=mik.lastChild,h=sesHal==='telsiz'&&kayit?'kayit':sesHal==='hazir'&&akis?'acik':sesHal;mik.dataset.hal=h;
- y.textContent=h==='telsiz'?(akis?'Basılı tut, konuş':'Telsizi aç'):h==='kayit'?'Dinliyorum':'';
- mik.setAttribute('aria-label',{kapali:'Mikrofonla konuş',bekle:'Karşı tarafın açması bekleniyor',bagla:'Ses bağlanıyor',hazir:'Mikrofonu aç',acik:'Mikrofonu kapat',telsiz:'Basılı tutup konuş',kayit:'Bırakınca gider'}[h]||'Mikrofon');mik.title=mik.getAttribute('aria-label')
+ kartYaz();if(!mik)return;const y=mik.lastChild,h=sesHal==='telsiz'&&kayit?'kayit':sesHal==='hazir'&&akis?'acik':sesHal==='kapali'&&actim()?'bekle':sesHal;mik.dataset.hal=h;
+ y.textContent={kapali:'Konuş',bekle:'Bekliyor',bagla:'Bağlanıyor',hazir:'Kapalı',acik:'Açık',telsiz:akis?'Basılı tut':'Telsizi aç',kayit:'Dinliyorum'}[h];
+ mik.setAttribute('aria-label',{kapali:'Mikrofonla konuş',bekle:'Mikrofonun hazır, karşı tarafın açması bekleniyor',bagla:'Ses bağlanıyor',hazir:'Mikrofonun kapalı. Aç',acik:'Mikrofonun açık. Kapat',telsiz:akis?'Basılı tutup konuş':'Telsizi aç',kayit:'Bırakınca gider'}[h]);mik.title=mik.getAttribute('aria-label')
 }
 function mikBagla(){
  mik.onclick=()=>{
-  if(sesHal==='telsiz'){if(!akis)mikrofonAl();return}
-  if(oku('ks.yas')!=='15'||!ben('voice')||!ikili('voice')){panel&&sekme==='ses'?kapat():ac('ses');return}
-  if(sesHal==='hazir')akis?mikrofonKis():mikrofonAl()
+  if(sesHal==='telsiz'){if(!akis)micDegis();return}
+  if(sesHal==='hazir'){micDegis();return}
+  if(sesHal==='bagla')return;
+  panel&&sekme==='ses'?kapat():ac('ses')
  };
  const bas=e=>{if(sesHal!=='telsiz'||!akis)return;e.preventDefault();try{mik.setPointerCapture(e.pointerId)}catch{}telsizBas()},cek=()=>{if(basili)telsizBirak()};
  mik.addEventListener('pointerdown',bas);mik.addEventListener('pointerup',cek);mik.addEventListener('pointercancel',cek);
@@ -327,17 +374,55 @@ function mikBagla(){
  mik.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')cek()});
  mik.addEventListener('contextmenu',e=>e.preventDefault())
 }
+function micDegis(){if(akis){micIste=false;mikrofonKis()}else{micIste=true;mikrofonAl()}}
+/* Tek soru: "Ac" hem izni ister hem ses hattini kurar. Yas bilinmiyorsa arada bir kez sorulur. */
 function sesSor(g){
- if(oku('ks.yas')!=='15'){yasSor(g,()=>ac('ses'));return}
- const d=el('div','ks-sor');
- if(!ben('voice')){
-  d.append(el('h2','','Mikrofonla konuş'),el('p','',ikiKisi()?'Yalnız tanıdığın biriyle aç. Ses kaydedilmez. Doğrudan bağlantıda iki cihaz birbirinin internet adresini görebilir.':'Yalnız tanıdıklarınla aç. Düğmeyi basılı tutup konuşursun, bırakınca masaya gider. Ses kaydedilmez.'));
-  const i=el('div','ks-ikili');i.append(dugme('Şimdi değil',kapat,'ks-soluk'),dugme('Aç',async e=>{e.target.disabled=true;sesUyandir();await kipAc('voice',true)},'ks-altin'));d.append(i)
- }else if(!ikili('voice'))d.append(el('h2','','Açtın'),el('p','',ikiKisi()?ad(digeri())+' da açınca konuşabilirsiniz. Mikrofonun şu an kapalı.':'Başka biri de açınca konuşabilirsiniz. Mikrofonun şu an kapalı.'),dugme('Tamam',kapat,'ks-duz'));
- else d.append(el('h2','','Hazır'),el('p','',sesHal==='telsiz'?'Mikrofon düğmesini basılı tutup konuş.':'Konuşmak için mikrofon düğmesine dokun. Kapatmak için yeniden dokun.'),dugme('Tamam',kapat,'ks-duz'));
- g.append(d)
+ const d=el('div','ks-sor'),i=el('div','ks-ikili');
+ if(!actim()){
+  const isteyen=bilgi?karsi('voice')[0]:null;
+  d.append(el('h2','',isteyen!=null?ad(isteyen)+' seninle konuşmak istiyor':yalniz()?'Mikrofonla konuşun':'Mikrofonla konuşalım mı?'),
+   el('p','',(yalniz()?'Arkadaşın girince ses kendiliğinden bağlanır. ':isteyen!=null?'Aç’a basınca konuşmaya başlarsınız. ':ikiKisi()?'İkiniz de Aç’a basınca konuşursunuz. ':'Düğmeyi basılı tutup konuşursun, bırakınca masaya gider. ')+'Yalnız tanıdığınla aç. Ses kaydedilmez, iki cihaz birbirinin internet adresini görebilir.'));
+  i.append(dugme('Şimdi değil',kapat,'ks-soluk'),dugme('Aç',()=>{
+   if(oku('ks.yas')==='15'){sesAc();return}
+   panel.dataset.adim='yas';yasSor(govdeTemiz(),sesAc)
+  },'ks-altin'))
+ }else{
+  d.append(el('h2','','Mikrofonun hazır'),el('p','',yalniz()?'Arkadaşın girince ses kendiliğinden bağlanır.':ikili('voice')?'Hat kuruluyor.':(ikiKisi()?ad(digeri())+' da':'Biri daha')+' Aç’a basınca konuşursunuz.'));
+  i.append(dugme('Vazgeç',()=>{kapat();sesVazgec()},'ks-soluk'),dugme('Tamam',kapat,'ks-altin'))
+ }
+ d.append(i);g.append(d)
 }
-const cal=()=>uzak?.play().catch(e=>{if(e?.name==='NotAllowedError')document.addEventListener('pointerdown',()=>uzak?.play().catch(()=>{}),{once:true,capture:true})});
+async function sesAc(){
+ const bu=anahtar;istiyor=bu;micIste=true;sesUyandir();kapat();mikYaz();
+ const izin=mikrofonAl(); // izin penceresi dokunusun icinde istenir, iPhone baska turlu vermez
+ if(!yalniz()&&bilgi&&!ben('voice')&&!aciliyor){aciliyor=true;const o=await kipAc('voice',true);aciliyor=false;if(!o&&istiyor===bu){istiyor='';micIste=false}}
+ await izin;mikYaz()
+}
+async function sesVazgec(){istiyor='';micIste=false;sesKapat(true);if(bilgi&&ben('voice'))await kipAc('voice',false);mikYaz()}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1,ANDROID=/Android/.test(navigator.userAgent);
+// Instagram gibi uygulamalarin icindeki tarayici mikrofonu acmayabilir: odaya girmeden once soyle
+const GOMULU=/Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/.test(navigator.userAgent),TARAYICI=IOS?'Safari’de':'Chrome’da';
+if(ACIK.ses&&/^#\d{6}$/.test(location.hash)&&(GOMULU||!navigator.mediaDevices?.getUserMedia)){
+ const u=location.href,d=el('div');d.id='ks-uyari';const b=dugme('Bağlantıyı kopyala',async()=>{try{await navigator.clipboard.writeText(u);b.textContent='Kopyalandı'}catch{b.replaceWith(el('p','',u))}});
+ d.append(el('p','','Mikrofonla konuşmak için bağlantıyı '+TARAYICI+' aç.'),b);document.addEventListener('DOMContentLoaded',()=>document.getElementById('join')?.after(d))
+}
+/* Acilmayinca sebebi ve cikis yolu */
+function sorun(ad_){
+ if(ad_==='NotAllowedError'&&GOMULU)ad_='yok';
+ const m={
+  NotAllowedError:['Mikrofon izni kapalı',IOS?(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'iPhone’da Ayarlar’ı aç, bu tarayıcıyı bul ve Mikrofon’a izin ver.':'Adres çubuğundaki sayfa simgesine dokun, Web Sitesi Ayarları’nda Mikrofon’a izin ver.'):ANDROID?'Adres çubuğunun solundaki simgeye dokun, İzinler’den Mikrofon’u aç.':'Adres çubuğundaki simgeye tıkla, Mikrofon’a izin ver.'],
+  NotReadableError:['Mikrofon meşgul','Başka bir uygulama ya da telefon görüşmesi kullanıyor olabilir. Onu kapatıp yeniden dene.'],
+  NotFoundError:['Mikrofon bulunamadı','Mikrofonunu ya da kulaklığını takıp yeniden dene.'],
+  yok:['Burada mikrofon açılmıyor','Bu sayfa başka bir uygulamanın içinde açık. '+TARAYICI+' aç, arkadaşın yeni davet göndersin.']
+ }[ad_]||['Mikrofon açılmadı','Birazdan yeniden dene. Olmazsa sayfayı yenile, odan 60 saniye seni bekler.'];
+ ac('ses');panel.dataset.adim='sorun';const g=govdeTemiz(),d=el('div','ks-sor'),i=el('div','ks-ikili');
+ d.append(el('h2','',m[0]),el('p','',m[1]+(ikili('voice')?' Arkadaşını yine de duyarsın.':'')));
+ i.append(dugme('Tamam',kapat,'ks-soluk'),dugme('Yeniden dene',()=>{kapat();micIste=true;mikrofonAl()},'ks-altin'));d.append(i);g.append(d)
+}
+let tikali=false;
+const cal=()=>uzak?.play().then(()=>{if(tikali){tikali=false;sesKutuYaz()}}).catch(e=>{
+ if(e?.name!=='NotAllowedError'||!uzak?.srcObject)return;tikali=true;sesKutuYaz();document.addEventListener('pointerdown',()=>{if(tikali)cal()},{once:true,capture:true})
+});
 /* iPhone sesi yalniz dokunusla baslatir: Ac dugmesinde hazirlanir */
 function sesUyandir(){
  if(!uzak){uzak=el('audio');uzak.autoplay=true;uzak.setAttribute('playsinline','');uzak.id='ks-uzak';kok.append(uzak)}
@@ -346,7 +431,7 @@ function sesUyandir(){
 }
 function sesKur(){
  if(sesHal==='bagla'||sesHal==='hazir'||sesHal==='telsiz')return;
- if(!ikiKisi()||!Baglanti){telsizeGec();return}
+ if(!ikiKisi()||!Baglanti){telsizeGec(!Baglanti);return}
  sesHalYap('bagla');deneme=0;clearTimeout(sesZ);
  if(bilgi.seat===0)teklif();else sesZ=setTimeout(()=>{if(sesHal==='bagla'){iste('sinyal',{d:JSON.stringify({t:'yeniden'})});sesZ=setTimeout(()=>{if(sesHal==='bagla')telsizeGec()},12000)}},2500)
 }
@@ -356,14 +441,15 @@ function pcYap(no){
  p.ondatachannel=e=>kanalKur(e.channel);
  p.onconnectionstatechange=()=>{
   if(p!==pc)return;const s=p.connectionState;
-  if(s==='connected'){clearTimeout(sesZ);sesHalYap('hazir');if(akis)parcaTak();seviyeBasla()}
+  if(s==='connected'){clearTimeout(sesZ);sesHalYap('hazir');if(akis)parcaTak();else if(micIste)mikrofonAl(true);seviyeBasla()}
   if(s==='failed')koptu(p);
   if(s==='disconnected')setTimeout(()=>{if(p===pc&&p.connectionState!=='connected')koptu(p)},5000)
  };
  return p
 }
-function kanalKur(c){yol=c;c.onopen=()=>mikBildir();c.onmessage=e=>{karsiMik=e.data==='1';sesKutuYaz()}}
-const mikBildir=()=>{try{if(yol?.readyState==='open')yol.send(akis?'1':'0')}catch{}};
+function kanalKur(c){yol=c;c.onopen=()=>mikBildir();c.onmessage=e=>{const x=String(e.data);if(x[0]==='d')karsiDuyuyor=x==='d1';else karsiMik=x==='1';sesKutuYaz();kartYaz()}}
+let karsiDuyuyor=false,duyuyorum=false,acilis=0;
+const mikBildir=()=>{try{if(yol?.readyState==='open'){yol.send(akis?'1':'0');yol.send(duyuyorum?'d1':'d0')}}catch{}};
 const topla=p=>new Promise(r=>{if(p.iceGatheringState==='complete')return r();const z=setTimeout(r,2200);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(z);r()}})});
 async function teklif(){
  deneme++;const no=String(Date.now()),p=pcYap(no);
@@ -371,17 +457,19 @@ async function teklif(){
   p.addTransceiver('audio',{direction:'sendrecv'});kanalKur(p.createDataChannel('m'));
   await p.setLocalDescription(await p.createOffer());await topla(p);if(p!==pc)return;
   await iste('sinyal',{d:JSON.stringify({t:'teklif',no,s:p.localDescription.sdp})});
-  clearTimeout(sesZ);sesZ=setTimeout(()=>{if(p===pc&&p.connectionState!=='connected')koptu(p)},11000)
+  clearTimeout(sesZ);sesZ=setTimeout(()=>{if(p===pc&&p.connectionState!=='connected')koptu(p)},10000)
  }catch{if(p===pc)telsizeGec(true)}
 }
 function koptu(p){
  if(p!==pc||!ikili('voice'))return;
- if(bilgi.seat===0&&deneme<2){sesHalYap('bagla');teklif()}
+ // cevap geldi ama yol yoksa (farkli internetler) ikinci deneme bekletir, dogrudan telsize gecilir
+ if(bilgi.seat===0&&deneme<2&&p.signalingState!=='stable'){sesHalYap('bagla');teklif()}
  else if(bilgi.seat===0)telsizeGec(true);
  else{sesHalYap('bagla');clearTimeout(sesZ);sesZ=setTimeout(()=>{if(sesHal==='bagla')telsizeGec()},14000)}
 }
 async function sinyalGeldi(d){
- let m;try{m=JSON.parse(d)}catch{return}if(!ikili('voice')||!ikiKisi())return;
+ let m;try{m=JSON.parse(d)}catch{return}if(!ikiKisi())return;
+ if(!ikili('voice')){if(ben('voice'))katil();return}
  if(m.t==='telsiz'){if(sesHal!=='telsiz')telsizeGec();return}
  if(m.t==='yeniden'&&bilgi.seat===0){if(sesHal!=='telsiz'&&pc?.connectionState!=='connected'){deneme=0;sesHalYap('bagla');teklif()}else if(sesHal==='telsiz')iste('sinyal',{d:'{"t":"telsiz"}'});else{sesHalYap('bagla');deneme=0;teklif()}return}
  try{
@@ -394,47 +482,76 @@ async function sinyalGeldi(d){
   }else if(m.t==='cevap'&&bilgi.seat===0&&m.no===pcNo&&pc?.signalingState==='have-local-offer')await pc.setRemoteDescription({type:'answer',sdp:m.s})
  }catch{telsizeGec(true)}
 }
-function pcKapat(){const p=pc;pc=null;yol=null;karsiMik=false;clearInterval(seviyeZ);try{p?.close()}catch{}if(uzak)uzak.srcObject=null;sesKutuYaz()}
+function pcKapat(){const p=pc;pc=null;yol=null;karsiMik=karsiDuyuyor=duyuyorum=tikali=false;clearInterval(seviyeZ);clearInterval(olcZ);try{p?.close()}catch{}if(uzak)uzak.srcObject=null;sesKutuYaz()}
 function parcaTak(){const t=akis?.getAudioTracks()[0]||null;const s=pc?.getTransceivers()[0]?.sender;s?.replaceTrack(t).catch(()=>{});mikBildir()}
-async function mikrofonAl(){
- sesUyandir();const n=nesil;
+let aliyor=false;
+async function mikrofonAl(kendi){
+ if(!kendi)sesUyandir();if(aliyor||akis)return;aliyor=true;const n=nesil;
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw {name:'yok'};
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
-  const a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  if(n!==nesil||!ikili('voice')){a.getTracks().forEach(t=>t.stop());return}
-  akis=a;a.getAudioTracks()[0].onended=()=>{if(akis===a)mikrofonKis()};
-  if(sesHal==='telsiz'){await telsizHazirla();balon('Basılı tut, konuş, bırak.','Kuzgo')}else parcaTak();
-  mikYaz();sesKutuYaz()
+  const al=k=>navigator.mediaDevices.getUserMedia({audio:k}),a=await al({echoCancellation:true,noiseSuppression:true,autoGainControl:true}).catch(e=>{if(e?.name==='OverconstrainedError'||e?.name==='TypeError')return al(true);throw e});
+  // karsi taraf daha acmadi: izin alindi, mikrofon bosuna acik durmasin
+  if(n!==nesil||!micIste||!ikili('voice')||document.hidden){a.getTracks().forEach(t=>t.stop());oturumBirak();return}
+  akis=a;acilis=Date.now();const iz=a.getAudioTracks()[0];iz.onended=()=>{if(akis===a)mikrofonKis()};
+  iz.onmute=()=>{if(akis===a)balon('Telefon mikrofonu durdurdu. Kapatıp yeniden aç.','Kuzgo')};
+  if(sesHal==='telsiz'){await telsizHazirla();if(!kendi)balon('Basılı tut, konuş, bırak.','Kuzgo')}else parcaTak()
  }catch(e){
-  oturumBirak();balon(e?.name==='NotAllowedError'?'Mikrofon izni kapalı. Tarayıcı ayarından açabilirsin.':'Mikrofon bulamadım.','Kuzgo')
- }
+  akis?.getTracks().forEach(t=>t.stop());akis=null;oturumBirak();micIste=false;if(n!==nesil)return;
+  if(kendi)balon('Konuşmak için mikrofon düğmesine dokun.','Kuzgo');else sorun(e?.name)
+ }finally{aliyor=false;mikYaz();sesKutuYaz();if(micIste&&!akis&&ikili('voice')&&(sesHal==='hazir'||sesHal==='telsiz')&&!document.hidden&&n===nesil)mikrofonAl(true)}
 }
-function oturumBirak(){try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}}
+/* Dinlerken "playback": iPhone'un sessiz tusu arkadasin sesini kesmesin. Ses kapaninca telefona birakilir */
+function oturumBirak(){try{if(navigator.audioSession)navigator.audioSession.type=sesHal==='hazir'||sesHal==='telsiz'?'playback':'auto'}catch{}}
 function mikrofonKis(){
  if(!akis&&!basili)return;if(basili)telsizBirak(true);
  const a=akis;akis=null;a?.getTracks().forEach(t=>t.stop());islemci?.kaynak.disconnect();islemci=null;if(pc)parcaTak();oturumBirak();mikYaz();sesKutuYaz()
 }
 function sesKapat(tam){
- clearTimeout(sesZ);mikrofonKis();pcKapat();sesHalYap('kapali');
+ clearTimeout(sesZ);const vardi=sesHal!=='kapali';mikrofonKis();pcKapat();sesHalYap('kapali');if(vardi)oturumBirak();
  if(tam){uzak?.remove();uzak=null}
 }
-/* kim konusuyor */
-function seviyeBasla(){clearInterval(seviyeZ);seviyeZ=setInterval(()=>{
- const r=pc?.getReceivers()[0],k=r?.getSynchronizationSources?.()[0];const v=k&&performance.timeOrigin+performance.now()-k.timestamp<1500?k.audioLevel||0:0;
- sesKutu?.querySelectorAll('i').forEach((x,i)=>x.style.height=4+Math.min(12,v*[60,95,70,45][i])+'px')
-},120)}
+/* kim konusuyor, karsi taraf beni duyuyor mu */
+let olcZ=0,paket=0,gelmeyen=0,sessiz=0,uyarildi='',kutuZ=0;
+function seviyeBasla(){
+ clearInterval(seviyeZ);clearInterval(olcZ);paket=gelmeyen=sessiz=0;
+ seviyeZ=setInterval(()=>{
+  const k=pc?.getReceivers()[0]?.getSynchronizationSources?.()[0],v=karsiMik&&k?k.audioLevel||0:0;
+  sesKutu?.querySelectorAll('i').forEach((x,i)=>x.style.height=4+Math.min(12,v*[60,95,70,45][i])+'px')
+ },120);
+ const p=pc;olcZ=setInterval(()=>olc(p),1200);olc(p)
+}
+async function olc(p){
+ if(p!==pc)return;let yeni=0,benim=null;
+ try{(await p.getStats()).forEach(x=>{const t=x.kind||x.mediaType;if(x.type==='inbound-rtp'&&t==='audio')yeni+=x.packetsReceived||0;if(x.type==='media-source'&&t==='audio')benim=x.audioLevel})}catch{return}
+ if(p!==pc)return;const akiyor=yeni>paket;paket=yeni;
+ if(karsiMik&&uzak?.paused&&uzak.srcObject)cal();
+ const d=karsiMik&&akiyor&&!!uzak&&!uzak.paused&&!uzak.muted;if(d!==duyuyorum){duyuyorum=d;mikBildir()}
+ gelmeyen=karsiMik&&!akiyor?gelmeyen+1:0;sessiz=akis&&benim===0?sessiz+1:0;
+ if(gelmeyen===5)balon(ad(digeri())+' duyulmuyor. Mikrofonunu kapatıp açsın.','Kuzgo');
+ if(sessiz===12&&uyarildi!==anahtar){uyarildi=anahtar;balon('Sesin çıkmıyor. Mikrofonunun önü kapalı mı?','Kuzgo')}
+ sesKutuYaz();kartYaz()
+}
+function sesYazi(){
+ if(sesHal!=='hazir')return '';const k=ad(digeri());
+ if(tikali)return 'Sesi duymak için buraya dokun';
+ if(akis)return karsiDuyuyor?k+' seni duyuyor':Date.now()-acilis<6000?'Sesin bağlanıyor…':k+' seni henüz duymuyor';
+ return karsiMik?k+' konuşuyor, seninki kapalı':''
+}
 function sesKutuYaz(){
- if(!kok)return;const varr=!!pc&&karsiMik&&!!oda;
- if(!varr){sesKutu?.remove();sesKutu=null;return}
- if(!sesKutu){sesKutu=el('div');sesKutu.id='ks-ses';const d=el('span','ks-dalga');d.append(el('i'),el('i'),el('i'),el('i'));sesKutu.append(d,el('span'));kok.append(sesKutu)}
- sesKutu.lastChild.textContent=ad(digeri())+' konuşuyor'
+ if(!kok)return;const yazi=oda&&pc&&(tikali||!kart||kart.hidden)?sesYazi():'';
+ if(!yazi){sesKutu?.remove();sesKutu=null;return}
+ if(!sesKutu){sesKutu=dugme('',()=>cal());sesKutu.id='ks-ses';const d=el('span','ks-dalga');d.append(el('i'),el('i'),el('i'),el('i'));sesKutu.append(d,el('span'));kok.append(sesKutu)}
+ sesKutu.firstChild.hidden=!karsiMik;sesKutu.classList.toggle('ks-dokun',tikali);
+ if(sesKutu.lastChild.textContent===yazi)return;
+ // macta sahayi kapatmasin: yeni durum birkac saniye yazar, sonra kuculur
+ sesKutu.lastChild.textContent=yazi;sesKutu.classList.remove('ks-kucuk');clearTimeout(kutuZ);if(!tikali)kutuZ=setTimeout(()=>sesKutu?.classList.add('ks-kucuk'),4500)
 }
 /* telsiz: basili tut, konus, birak. 16 kHz, 4 bit ADPCM; her tarayicida ayni calisir */
 function telsizeGec(haber){
- clearTimeout(sesZ);pcKapat();if(sesHal==='telsiz')return;mikrofonKis();sesHalYap('telsiz');
+ clearTimeout(sesZ);pcKapat();if(sesHal==='telsiz')return;mikrofonKis();sesHalYap('telsiz');oturumBirak();if(micIste)mikrofonAl(true);
  if(haber&&ikiKisi())iste('sinyal',{d:'{"t":"telsiz"}'});
- if(ikiKisi())balon('Hat çekmedi, telsize geçtik.','Kuzgo')
+ if(ikiKisi())balon('Doğrudan hat çekmedi. Mikrofonu basılı tutup konuş, bırakınca gider.','Kuzgo')
 }
 const ISCI='class K extends AudioWorkletProcessor{process(g){const k=g[0][0];if(k)this.port.postMessage(k.slice(0));return true}}registerProcessor("ks-k",K)';
 async function telsizHazirla(){
@@ -468,5 +585,5 @@ function telsizGeldi(s,d,n){
  const k=c.createBufferSource();k.buffer=b;k.connect(c.destination);const t=Math.max(c.currentTime+.3,calinan+.15);calinan=t+b.duration;k.start(t);Ses_('telsiz');uc(true);balon('Telsizden konuşuyor',ad(s));
  window.dispatchEvent(new CustomEvent('ks-telsiz',{detail:{n:x.length}}))
 }
-window.KsDurum=()=>({kod:oda?.code,bilgi,sesHal,mik:!!akis,karsiMik,pc:pc?.connectionState||null,satir:satirlar.length});
+window.KsDurum=()=>({kod:oda?.code,bilgi,sesHal,mik:!!akis,micIste,karsiMik,karsiDuyuyor,duyuyorum,tikali,pc:pc?.connectionState||null,satir:satirlar.length});
 })();

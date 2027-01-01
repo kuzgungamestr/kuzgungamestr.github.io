@@ -1,0 +1,51 @@
+{
+  "ad": "define",
+  "baslik": "Kazı Var define sesleri",
+  "surum": 1,
+  "not": "Bu paket ortak ses.js'e bağlanmaz; kazi-var/v7/ses.js kendi çalar. Üretim: python3 portal/tools/ses-paketi.py yap kazi-var/sanat/v7/define-tarif.json",
+  "ornek": true,
+  "olaylar": {
+    "altin": {
+      "duzey": -16.5,
+      "enuzun": 0.62,
+      "cesit": [
+        [{"kayit": "para", "bas": 1.46, "sure": 0.42, "kalinkes": 220, "incekes": 9500, "cikis": 120}],
+        [{"kayit": "para", "bas": 5.07, "sure": 0.6, "kalinkes": 220, "incekes": 9500, "cikis": 160}]
+      ]
+    },
+    "mucevher": {
+      "duzey": -16.5,
+      "enuzun": 1.1,
+      "cesit": [
+        [
+          {"kayit": "cam", "bas": 0.262, "sure": 1.05, "giris": 2, "cikis": 420},
+          {"kayit": "para", "bas": 7.6, "sure": 0.3, "db": -14, "gecik": 0.02, "kalinkes": 900, "incekes": 9000, "cikis": 120}
+        ]
+      ]
+    },
+    "sandik": {
+      "duzey": -15.5,
+      "enuzun": 1.45,
+      "cesit": [
+        [
+          {"kayit": "paket:sehir/bavul#1", "incekes": 5200, "perde": -3},
+          {"kayit": "para", "bas": 8.62, "sure": 1.0, "db": -5, "gecik": 0.5, "kalinkes": 220, "incekes": 8500, "cikis": 380}
+        ]
+      ]
+    }
+  },
+  "kayitlar": {
+    "para": {
+      "ad": "eizzof, Coins falling in bowl",
+      "sayfa": "https://freesound.org/people/eizzof/sounds/190031/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/coins-falling-in-bowl-190031.ogg"
+    },
+    "cam": {
+      "ad": "Joedozer, Glass Bell",
+      "sayfa": "https://freesound.org/people/Joedozer/sounds/396423/",
+      "lisans": "CC0",
+      "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/glass-bell-396423.ogg"
+    }
+  }
+}

@@ -1,0 +1,574 @@
+{
+ "ad": "baca",
+ "klasor": "tam-bacadan",
+ "baslik": "Tam Bacadan",
+ "surum": 1,
+ "olaylar": {
+  "birak": {
+   "duzey": -25,
+   "enuzun": 0.3,
+   "cesit": [
+    [
+     {
+      "kayit": "savur1",
+      "bas": 0.09,
+      "sure": 0.26
+     }
+    ],
+    [
+     {
+      "kayit": "savur2",
+      "bas": 0.065,
+      "sure": 0.24
+     }
+    ],
+    [
+     {
+      "kayit": "savur3",
+      "bas": 0.06,
+      "sure": 0.24
+     }
+    ]
+   ]
+  },
+  "iyi": {
+   "duzey": -18.5,
+   "enuzun": 0.75,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:bilgi/hediye#1"
+     },
+     {
+      "kayit": "can1",
+      "bas": 0,
+      "sure": 0.6,
+      "gecik": 0.06,
+      "db": -6,
+      "cikis": 260
+     }
+    ],
+    [
+     {
+      "kayit": "paket:bilgi/hediye#2"
+     },
+     {
+      "kayit": "can1",
+      "bas": 0.17,
+      "sure": 0.6,
+      "gecik": 0.06,
+      "db": -6,
+      "cikis": 260
+     }
+    ],
+    [
+     {
+      "kayit": "paket:bilgi/hediye#1",
+      "perde": -1
+     },
+     {
+      "kayit": "can2",
+      "bas": 0.94,
+      "sure": 0.6,
+      "gecik": 0.06,
+      "db": -6,
+      "cikis": 260
+     }
+    ]
+   ]
+  },
+  "tam": {
+   "duzey": -16.5,
+   "enuzun": 0.95,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:bilgi/hediye#1"
+     },
+     {
+      "kayit": "can1",
+      "bas": 0,
+      "sure": 0.8,
+      "gecik": 0.05,
+      "db": -3,
+      "cikis": 300
+     },
+     {
+      "kayit": "paket:kazi/sikke#1",
+      "gecik": 0.1,
+      "db": -9
+     }
+    ],
+    [
+     {
+      "kayit": "paket:bilgi/hediye#2"
+     },
+     {
+      "kayit": "can2",
+      "bas": 0.94,
+      "sure": 0.8,
+      "gecik": 0.05,
+      "db": -3,
+      "cikis": 300
+     },
+     {
+      "kayit": "paket:kazi/sikke#2",
+      "gecik": 0.1,
+      "db": -9
+     }
+    ]
+   ]
+  },
+  "altin": {
+   "duzey": -17,
+   "enuzun": 1.1,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:kutu/para#2"
+     }
+    ]
+   ]
+  },
+  "isik": {
+   "duzey": -27,
+   "enuzun": 0.35,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:fener/isik#1"
+     }
+    ],
+    [
+     {
+      "kayit": "paket:fener/isik#2"
+     }
+    ]
+   ]
+  },
+  "kenar": {
+   "duzey": -20,
+   "enuzun": 0.3,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:kazi/tas#1"
+     }
+    ],
+    [
+     {
+      "kayit": "paket:kazi/tas#2"
+     }
+    ]
+   ]
+  },
+  "yan": {
+   "duzey": -19,
+   "enuzun": 0.32,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:football/duvar#1",
+      "perde": -2
+     }
+    ],
+    [
+     {
+      "kayit": "paket:football/duvar#3",
+      "perde": -2
+     }
+    ]
+   ]
+  },
+  "kar": {
+   "duzey": -22,
+   "enuzun": 0.42,
+   "cesit": [
+    [
+     {
+      "kayit": "kar",
+      "bas": 3.1,
+      "sure": 0.4,
+      "cikis": 90
+     }
+    ],
+    [
+     {
+      "kayit": "kar",
+      "bas": 3.73,
+      "sure": 0.35,
+      "cikis": 90
+     }
+    ],
+    [
+     {
+      "kayit": "kar",
+      "bas": 5.22,
+      "sure": 0.4,
+      "cikis": 90
+     }
+    ]
+   ]
+  },
+  "kedi": {
+   "duzey": -18,
+   "enuzun": 0.9,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:kedi/miyav#1"
+     }
+    ],
+    [
+     {
+      "kayit": "paket:kedi/miyav#2"
+     }
+    ],
+    [
+     {
+      "kayit": "paket:kedi/miyav#3"
+     }
+    ]
+   ]
+  },
+  "anten": {
+   "duzey": -18,
+   "enuzun": 0.55,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:sehir/ipKop#1"
+     },
+     {
+      "kayit": "paket:kedi/tepsi",
+      "bas": 0,
+      "sure": 0.3,
+      "db": -9,
+      "perde": 4
+     }
+    ],
+    [
+     {
+      "kayit": "paket:sehir/ipKop#2"
+     },
+     {
+      "kayit": "paket:kedi/tepsi",
+      "bas": 0.1,
+      "sure": 0.3,
+      "db": -9,
+      "perde": 4
+     }
+    ]
+   ]
+  },
+  "canak": {
+   "duzey": -17,
+   "enuzun": 0.8,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:kedi/tepsi",
+      "perde": -3
+     }
+    ]
+   ]
+  },
+  "kardan": {
+   "duzey": -19,
+   "enuzun": 0.5,
+   "cesit": [
+    [
+     {
+      "kayit": "kar",
+      "bas": 0.19,
+      "sure": 0.42,
+      "cikis": 100
+     },
+     {
+      "kayit": "paket:salkim/pat#1",
+      "db": -3
+     }
+    ],
+    [
+     {
+      "kayit": "kar",
+      "bas": 4.21,
+      "sure": 0.42,
+      "cikis": 100
+     },
+     {
+      "kayit": "paket:salkim/pat#2",
+      "db": -3
+     }
+    ]
+   ]
+  },
+  "guvercin": {
+   "duzey": -18.5,
+   "enuzun": 0.7,
+   "cesit": [
+    [
+     {
+      "kayit": "guver",
+      "bas": 0.32,
+      "sure": 0.65,
+      "cikis": 150
+     }
+    ],
+    [
+     {
+      "kayit": "paket:cati/kus#1"
+     }
+    ]
+   ]
+  },
+  "tok": {
+   "duzey": -15.5,
+   "enuzun": 0.35,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:bilgi/basamak#1",
+      "perde": -4
+     },
+     {
+      "kayit": "paket:football/duvar#2",
+      "db": -4
+     }
+    ],
+    [
+     {
+      "kayit": "paket:bilgi/basamak#3",
+      "perde": -4
+     },
+     {
+      "kayit": "paket:football/duvar#4",
+      "db": -4
+     }
+    ]
+   ]
+  },
+  "bekci": {
+   "duzey": -20,
+   "enuzun": 0.75,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:football/basla#1",
+      "gecik": 0.16
+     }
+    ],
+    [
+     {
+      "kayit": "paket:football/basla#2",
+      "gecik": 0.16
+     }
+    ]
+   ]
+  },
+  "soba": {
+   "duzey": -18,
+   "enuzun": 0.7,
+   "cesit": [
+    [
+     {
+      "kayit": "mesale",
+      "bas": 1.64,
+      "sure": 0.6,
+      "cikis": 160
+     }
+    ],
+    [
+     {
+      "kayit": "mesale",
+      "bas": 3.43,
+      "sure": 0.5,
+      "cikis": 160
+     }
+    ]
+   ]
+  },
+  "inat": {
+   "duzey": -20,
+   "enuzun": 0.4,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:kelime/kap#1"
+     }
+    ],
+    [
+     {
+      "kayit": "paket:kelime/kap#2"
+     }
+    ]
+   ]
+  },
+  "say": {
+   "duzey": -19,
+   "enuzun": 0.09,
+   "cesit": [
+    [
+     {
+      "kayit": "saat",
+      "bas": 0,
+      "sure": 0.08
+     }
+    ],
+    [
+     {
+      "kayit": "saat",
+      "bas": 1.0,
+      "sure": 0.08
+     }
+    ]
+   ]
+  },
+  "gong": {
+   "duzey": -15,
+   "enuzun": 2.4,
+   "cesit": [
+    [
+     {
+      "kayit": "kule",
+      "bas": 5.62,
+      "sure": 2.4,
+      "cikis": 700
+     }
+    ]
+   ]
+  },
+  "fisek": {
+   "duzey": -20,
+   "enuzun": 1.3,
+   "cesit": [
+    [
+     {
+      "kayit": "fisek1",
+      "bas": 0,
+      "sure": 1.2,
+      "cikis": 300
+     }
+    ],
+    [
+     {
+      "kayit": "fisek3",
+      "bas": 0.02,
+      "sure": 1.3,
+      "cikis": 300
+     }
+    ],
+    [
+     {
+      "kayit": "fisek4",
+      "bas": 0,
+      "sure": 1.3,
+      "cikis": 400
+     }
+    ]
+   ]
+  },
+  "kazan": {
+   "duzey": -14,
+   "enuzun": 2.8,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:bilgi/kazan"
+     }
+    ]
+   ]
+  },
+  "kaybet": {
+   "duzey": -14,
+   "enuzun": 1.2,
+   "cesit": [
+    [
+     {
+      "kayit": "paket:fener/kaybet"
+     }
+    ]
+   ]
+  }
+ },
+ "kayitlar": {
+  "savur1": {
+   "ad": "Freesound: Woosh stick swung in the air (Dalesome)",
+   "sayfa": "https://freesound.org/s/352719/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/woosh-stick-swung-in-the-air-352719.ogg"
+  },
+  "savur2": {
+   "ad": "Freesound: MXL993 Yarstick Swoosh 6 (Wdfourtee)",
+   "sayfa": "https://freesound.org/s/192054/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/mxl993-yarstick-swoosh-6-192054.ogg"
+  },
+  "savur3": {
+   "ad": "Freesound: MXL993 Yarstick Swoosh 1 (Wdfourtee)",
+   "sayfa": "https://freesound.org/s/192053/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/mxl993-yarstick-swoosh-1-192053.ogg"
+  },
+  "can1": {
+   "ad": "Freesound: Wind Chime G 003 (GnoteSoundz)",
+   "sayfa": "https://freesound.org/s/169855/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/wind-chime-g-003-169855.ogg"
+  },
+  "can2": {
+   "ad": "Freesound: Wind Chime G 006 (GnoteSoundz)",
+   "sayfa": "https://freesound.org/s/169853/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/wind-chime-g-006-169853.ogg"
+  },
+  "kar": {
+   "ad": "Freesound: Foley Snow Footsteps (jamesrodavidson)",
+   "sayfa": "https://freesound.org/s/187381/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/foley-snow-footsteps-187381.ogg"
+  },
+  "guver": {
+   "ad": "Freesound: Pigeon take off (sinewave1kHz)",
+   "sayfa": "https://freesound.org/s/207387/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/pigeon-take-off-207387.ogg"
+  },
+  "mesale": {
+   "ad": "Freesound: Waving torch (spookymodem)",
+   "sayfa": "https://freesound.org/s/249809/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/waving-torch-249809.ogg"
+  },
+  "saat": {
+   "ad": "Freesound: Clock Tick Tock (Lynx_5969)",
+   "sayfa": "https://freesound.org/s/418896/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/clock-tick-tock-418896.ogg"
+  },
+  "kule": {
+   "ad": "Freesound: Carriage chimes 6 (jmdh)",
+   "sayfa": "https://freesound.org/s/388311/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/carriage-chimes-6-388311.ogg"
+  },
+  "fisek1": {
+   "ad": "Freesound: Single firework (morganpurkis)",
+   "sayfa": "https://freesound.org/s/394174/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/single-firework-394174.ogg"
+  },
+  "fisek3": {
+   "ad": "Freesound: Firework blast (nfrae)",
+   "sayfa": "https://freesound.org/s/167242/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/firework-blast-167242.ogg"
+  },
+  "fisek4": {
+   "ad": "Freesound: Single firework (johnnyguitar01)",
+   "sayfa": "https://freesound.org/s/422079/",
+   "lisans": "CC0",
+   "indir": "https://raw.githubusercontent.com/RezAIT00/rezsfx/main/packs/field/audio/single-firework-422079.ogg"
+  }
+ }
+}

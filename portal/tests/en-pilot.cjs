@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const origin = 'https://kuzgungames.com.tr';
 const sitemap = fs.readFileSync('sitemap.xml','utf8');
-const routes = ['', 'iki-kisilik-futbol/', 'fener-ve-poyraz/', 'refleks-testi/', 'tavla-oyna/', 'cati-kuryesi/'];
+const routes = ['', 'iki-kisilik-futbol/', 'fener-ve-poyraz/', 'refleks-testi/', 'tavla-oyna/', 'cati-kuryesi/', 'tam-bacadan/'];
 const titles = new Set(), descriptions = new Set();
 let files = 0;
 for (const route of routes) {
@@ -25,7 +25,7 @@ for (const route of routes) {
     const nodes = json.flatMap(o=>o['@graph'] || [o]);
     assert(nodes.some(o=>o.url===url && o.inLanguage===lang),path);
     if (route) assert(nodes.some(o=>[].concat(o['@type']).includes('VideoGame') && o.url===url),path);
-    if (path==='/en/') assert.equal(nodes.find(o=>o['@type']==='ItemList').itemListElement.length,5);
+    if (path==='/en/') assert.equal(nodes.find(o=>o['@type']==='ItemList').itemListElement.length,6);
     assert.equal(html.split('/portal/sayac.js').length,2);
     for(const [,ref] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*?\s(?:href|src)="([^"]+)"/g)){
       const link=new URL(ref,url);
@@ -37,6 +37,6 @@ for (const route of routes) {
     console.log('PASS',path);
   }
 }
-assert.equal(titles.size,12);
-assert.equal(descriptions.size,12);
-console.log('Unique titles and descriptions, 12 pages, local references checked:',files);
+assert.equal(titles.size,14);
+assert.equal(descriptions.size,14);
+console.log('Unique titles and descriptions, 14 pages, local references checked:',files);

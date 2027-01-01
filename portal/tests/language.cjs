@@ -78,7 +78,7 @@ console.log('PASS TR/EN platform identity and catalogue metadata');
 // Check the four English game pages in PR #16 independently of their localized titles.
 const aliases = ['Kuzgun Games by Hrafel Studio', 'kuzgungames.com.tr'];
 assert.deepEqual(graph.find(n => n['@type'] === 'WebSite').alternateName, aliases);
-for (const slug of ['cati-kuryesi', 'fener-ve-poyraz', 'iki-kisilik-futbol', 'tavla-oyna']) {
+for (const slug of ['cati-kuryesi', 'fener-ve-poyraz', 'iki-kisilik-futbol', 'tam-bacadan', 'tavla-oyna']) {
   const html = fs.readFileSync('en/' + slug + '/index.html', 'utf8');
   const url = 'https://kuzgungames.com.tr/en/' + slug + '/';
   const nodes = JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])['@graph'];
