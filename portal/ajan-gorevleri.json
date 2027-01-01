@@ -2,6 +2,16 @@
   "surum": 1,
   "gorevler": [
     {
+      "id": "hs-temalar-01",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Mahalle müziği",
+      "durum": "test",
+      "guncel": "2026-12-31T16:47:38.586Z",
+      "not": "İsteğe bağlı gündüz saz ve gece caz. Oyun içi sesler korunuyor. Türkçe ve İngilizce arayüz hazır.",
+      "sonraki": "Yayın sonrası mobil ve masaüstü kontrolü."
+    },
+    {
       "id": "hk-vitrin-2145",
       "oyun": "portal",
       "ajan": "Codex",
@@ -17,9 +27,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2027-01-01T15:11:24.986Z",
-      "not": "PR #44 · Kod f1d37ca88277e6bbba840d0face0d2b05772f132. Yerel V2 ile 8/8 eşleşme, son koltuk, gizli oda, kopma ve 4 kişilik Okey geçti. Rastgelede yazı ve ses kapalı. Giriş (f5374a2) 30 sn Chromium PC 58,4 FPS, mobil emülasyon 59,5 FPS. Son düzeltme bekleme ekranı.",
-      "sonraki": "HRAFEL QA sonucu PR #44 quality kaydında. Canlı sunucuda açık oda desteği yok. 30 dk davet uyumlu sunucu adayı, gerçek ağ, fiziksel telefon, oyuncu ve ses kabulü bekliyor. Yayın yapılmadı."
+      "guncel": "2027-01-01T20:51:07.796Z",
+      "not": "PR #44 · ec650e3f76f1426f686c22cec7569223d13a7092 · HRAFEL QA #192 geçti. Yerel V2 testinde 8/8 eşleşme, son koltuk, gizli oda, aynı koltuğa dönüş ve dört kişilik Okey geçti. Rastgelede yazı ve ses kapalı. Okey girişi 30 sn Chromium PC 59,6 FPS, mobil emülasyon 60 FPS.",
+      "sonraki": "b9471a9 ile uzlaştırıldı. Online kod aynı. Son quality sonucu PR #44 üzerinde. Canlı sunucuda liste desteği yok. 30 dk davet uyumlu sunucu, gerçek ağ, fiziksel cihaz, ses ve oyuncu kabulü bekliyor. Yayın yok."
     },
     {
       "id": "kg-kapaklar-v3",
@@ -65,11 +75,11 @@
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
       "ajan": "Codex",
-      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
+      "baslik": "Mahalle Dolmuşu · V9",
       "durum": "test",
-      "guncel": "2026-12-29T10:57:02.196Z",
-      "not": "Mavi Ankara V4 herkese açık testte. V3 Klasik bağlantısında korunuyor.",
-      "sonraki": "Fiziksel Safari koyu mod, oyuncu gözlemleri, görsel ve ses onayı."
+      "guncel": "2027-01-01T19:52:57.524Z",
+      "not": "V9 · 64 simülasyon, 304 ödeme, 296 dönüş. Kasa ve radyo testleri geçti.",
+      "sonraki": "Tarayıcı ve fiziksel telefon kontrolleri."
     },
     {
       "id": "kg-oyun-ogreticileri",

@@ -93,7 +93,7 @@ function fareSeconds(s){return Math.max(0,(s.finish-s.elapsed)/(s.fare?.answer!=
 function step(s,c={},dt=DT){
  if(s.phase==='done')return [];
  dt=clamp(Number.isFinite(dt)?dt:DT,0,.05);
- const a=current(s),r=road(s),ev=s.events=[],end=()=>{s.index++;s.extra=0;s.aligned=s.radioDone=false;if(s.eventsOn)s.event=s.schedule[s.index]||0;s.baseline=s.comfort;s.elapsed=0;s.optional=s.blocked=s.hit=s.hard=false;
+ const a=current(s),r=road(s),ev=s.events=[],end=()=>{s.index++;s.extra=0;s.turnHold=0;s.aligned=s.radioDone=false;if(s.eventsOn)s.event=s.schedule[s.index]||0;s.baseline=s.comfort;s.elapsed=0;s.optional=s.blocked=s.hit=s.hard=false;
   if(!current(s)){s.phase='done';ev.push('finished')}else s.phase='drive'};
  s.time+=dt;s.elapsed+=dt;
  if(s.phase==='boarding'){
@@ -101,6 +101,7 @@ function step(s,c={},dt=DT){
   if(s.fare?.answer!=null)s.elapsed+=dt*.38;
   if(s.ticket&&timing(s,s.ticket.first)>=0){
    s.fare=s.ticket;s.ticket=null;ev.push('ticket');
+   if(s.v9){s.boardEnd=s.finish;s.finish=s.elapsed+(s.fare.help?17:11)+(s.fare.paid===200?3:0)}
   }
   s.door=Math.min(1,s.elapsed/.44);
   for(let i=0;i<s.queue.length;i++){
@@ -114,6 +115,7 @@ function step(s,c={},dt=DT){
    }
    ev.push('step');
   }
+  if(s.v9&&s.fare?.answer===null&&s.elapsed>=s.finish)settleFare(s,true);
   if(s.elapsed>=s.finish){
    s.phase='closing';s.served++;s.elapsed=0;ev.push('close');
   }
@@ -130,12 +132,17 @@ function step(s,c={},dt=DT){
  if(!dir&&(!s.speed||Math.abs(s.steer)<.005))s.steer=0;
  // Allow slow final alignment only in the five-metre parking area.
  const steeringGain=Math.abs(r.delta)<=5 ? 1 : clamp(s.speed/1.5,0,1);
- const yaw=s.manual?Math.sin(pos(s.id,s.position+6).h-pos(s.id,s.position-6).h):0;
- const turn=(curve(s.position,s.id)+yaw*1.7)*s.speed**2/196;
+ const yaw=s.manual?Math.sin(locate(s,s.position+6).h-locate(s,s.position-6).h):0;
+ const turn=(s.v9?-yaw*3.3:curve(s.position,s.id)+yaw*1.7)*s.speed**2/196;
+ if(s.v9&&s.manual&&!s.aligned&&a.angle&&prev>=a.junction-30&&prev<a.junction){
+  const correct=dir===Math.sign(a.angle);
+  s.turnHold=clamp(s.turnHold+dt*(correct?1:dir?-2:0),0,.40);
+  s.aligned=s.turnHold>=.28;
+ }
  s.roll+=((.068*s.steer+.043*turn)-s.roll)*dt*7;
  s.lane=clamp(s.lane+(s.steer+.065*turn/grip)*dt*steeringGain,.1,.9);
  const hurt=(type,n)=>{s.faults[type]++;s.comfort=Math.max(0,s.comfort-Math.max(1,n-(s.gear.seat?1:0)));ev.push(type)};
- if(s.manual&&a.angle&&prev>=a.junction-30&&prev<a.junction&&dir===Math.sign(a.angle))s.aligned=true;
+ if(!s.v9&&s.manual&&a.angle&&prev>=a.junction-30&&prev<a.junction&&dir===Math.sign(a.angle))s.aligned=true;
  const desired=c.brake?(c.gas?-6:-4.2)*grip:(c.gas?(s.model===1?3.55:3.35)-.081*s.speed:-1.06)-slope*7;
  s.accel+=clamp(desired-s.accel,-18*dt,10*dt);
  s.speed=clamp(s.speed+s.accel*dt,0,14);
@@ -158,7 +165,7 @@ function step(s,c={},dt=DT){
  if(r.bump&&prev<a.mark&&s.position>=a.mark&&Math.abs(s.lane-(a.kind==='B'?1-a.lane:a.lane))<.32){s.spring=6*s.speed;if(s.speed>5)hurt('bump',8)}
  if(s.manual&&a.angle&&prev<a.junction&&s.position>=a.junction){
   if(s.aligned&&s.speed<=8.35){s.turns++;ev.push('turn')}
-  else{s.wrong++;s.speed*=.54;ev.push('assist')}
+  else{s.wrong++;s.speed*=.54;if(s.v9){s.lane=.5;s.comfort=Math.max(0,s.comfort-3)}ev.push('assist')}
  }
  const u=road(s);
  if(c.door&&u.can){
@@ -172,7 +179,7 @@ function step(s,c={},dt=DT){
   s.fare=null;
   const first=s.queue.findIndex(p=>!p.out);
   const reduced=first>=0&&s.queue[first].role===0;
-  s.ticket=first<0?null:{base:price,price:price-(reduced?5:0),paid:50,answer:null,first};
+  s.ticket=first<0?null:s.v9?issue(s,first,price):{base:price,price:price-(reduced?5:0),paid:50,answer:null,first};
   ev.push('door');
  }else if(u.delta < -5){s.missed++;ev.push('missed');end()}
  else if(c.door)ev.push('locked');
@@ -184,7 +191,109 @@ function finishedScore(s){
 const stars=s=>!s.delivered?0:s.missed?1:s.comfort>=85&&s.exact>=Math.ceil(s.served/2)?3:2;
 function curve(x,id){return Math.sin(x/31+id*1.4)}
 function grade(x,id){if(id===7)return .109*Math.sin(x/40+.5)-.021;return (id===0?.092:.077)*Math.sin(x/29+id*1.8)-(id===2?.045:0)}
+// Headings in radians. The optional outer road follows the same stops.
+const profiles=[
+ [0,62,-72,38],[28,-65,81,0,-45],[48,-62,65,0,-53,46],[-90,73,-88,53,0,78],
+ [60,-74,61,0,-45,58,-36],[0,42,-63,54,0,-44],[58,-52,73,0,-79],[50,-82,90,-62,0,65,-44]
+];
+const character=['Dik rampa','Işıklı kavşak','Islak iniş','Dar sokak','Çarşı','Bulvar','Çevre yolu','S virajı'];
+const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+function centerline(l,outer){
+ let x=0,y=0,heading=0;
+ const path=[];
+ for(let i=0;i<l.stops.length;i++){
+  const a=l.stops[i],len=a.at-a.start,angle=profiles[l.id][i]*Math.PI/180;
+  const wide=outer?.62:1,sign=Math.sign(angle)||1;
+  for(let d=a.start;d<a.at;d++){
+   const t=(d-a.start)/len,k=(d-a.junction)/(outer?49:l.id===3?24:33)+.5;
+   const chicane=(l.id===7?.49:l.id===5?.16:.31)*Math.sin(2*Math.PI*t)*Math.sin(Math.PI*t);
+   const h=heading+angle*ease(k)-sign*chicane*wide+(outer?.32*Math.sin(2*Math.PI*t)**3:0);
+   path.push({x,y,h});x+=Math.sin(h);y-=Math.cos(h);
+  }
+  heading+=angle;
+ }
+ for(let j=0;j<=200;j++){path.push({x,y,h:heading});x+=Math.sin(heading);y-=Math.cos(heading)}
+ return path
+}
+const routes=lines.map(l=>[centerline(l,false),centerline(l,true)]);
+function locate(s,d){
+ if(!s.v9)return pos(s.id,d);
+ const path=routes[s.id][+!!s.via],i=clamp(Math.floor(d),0,path.length-2),t=clamp(d-i,0,1),a=path[i],b=path[i+1];
+ return {x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y),h:a.h+t*(b.h-a.h)}
+}
+// V9. Every transaction is a group travelling together or one rider.
+// The remaining passengers pay exact fare. Cash kept by mistake is returned.
+const notes=[1,5,10,20,50,100,200];
+function dispatch(s,career=0,via=false){
+ s.v9=true;s.via=via;s.career=career;s.turnHold=0;s.adjust=0;s.over=0;s.short=0;s.expired=0;s.streak=0;
+ s.stock=s.gear.float?[35,28,24,20,12,6,2]:[12,8,7,7,4,2,1];
+ return s
+}
+function breakdown(sum,stock){
+ const result=[];
+ function search(i,left){
+  if(!left)return true;
+  if(i<0)return false;
+  for(let n=Math.min(stock[i],Math.floor(left/notes[i]));n>=0;n--){
+   const save=result.length;
+   for(let j=0;j<n;j++)result.push(i);
+   if(search(i-1,left-n*notes[i]))return true;
+   result.length=save
+  }
+  return false
+ }
+ return search(notes.length-1,sum)?result:null
+}
+function issue(s,first,base){
+ const riders=s.queue.slice(first),stage=s.index+s.career,seed=s.id*3+s.index+s.career;
+ const count=Math.min(riders.length,stage===0?1:1+seed%3);
+ const students=riders.slice(0,count).filter(p=>p.role===0).length;
+ const price=count*base-5*students;
+ const tender=stage===0?50:[50,100,200,100,50][seed%5];
+ const request=[tender,20,50,100,200].find(n=>n>price&&breakdown(n-price,s.stock));
+ const paid=request||price,tip=!!request&&stage>2&&seed%7===3?5:0;
+ return {first,base,count,students,price,paid,tip,due:paid-price-tip,answer:null,stack:[],sum:0,
+  text:[count>students?(count-students)+' tam':'',students?students+' öğrenci':''].filter(Boolean).join(' + '),
+  help:stage<2,auto:!request};
+}
+function pickNote(s,i){
+ const f=s.fare;
+ if(s.phase!=='boarding'||!f||f.answer!==null)return;
+ if(i===-1){
+  if(f.stack.length){const last=f.stack.pop();s.stock[last]++;f.sum-=notes[last]}
+ }else if(notes[i]&&s.stock[i]&&f.sum+notes[i]<=f.paid){
+  f.stack.push(i);s.stock[i]--;f.sum+=notes[i]
+ }
+}
+function settleFare(s,timeout=false){
+ const f=s.fare;
+ if(s.phase!=='boarding'||!f||f.answer!==null)return;
+ const diff=f.due-f.sum;
+ if(timeout||diff>0){
+  while(f.stack.length)pickNote(s,-1);
+  for(const i of breakdown(f.due,s.stock)||[])pickNote(s,i);
+ }
+ f.answer=f.sum;
+ if(!f.auto)s.stock[notes.indexOf(f.paid)]++;
+ if(timeout||diff){
+  s.errors++;s.streak=0;
+  if(timeout)s.expired++;
+  else if(diff>0)s.short+=diff;
+  else s.over-=diff;
+  const loss=timeout?5:diff>0?2:-diff;
+  s.adjust-=loss;s.revenue-=loss;
+  f.result=timeout?'Kuzgo devraldı · −5 ₺':diff>0?diff+' ₺ eksik, Kuzgo düzeltti · −2 ₺':(-diff)+' ₺ fazla verdin';
+ }else{
+  s.change++;s.streak++;s.tips+=f.tip;
+  const extra=s.streak%3===0?5:0;
+  s.tips+=extra;f.result='Tam üst! +15 puan'+(extra+f.tip?' · +'+(extra+f.tip)+' ₺':'')
+ }
+ // Let boarding finish, but release the unused part of the cash timer.
+ s.finish=Math.max(s.boardEnd,s.elapsed+1.55);
+ return true
+}
 function pay(s,amount){
+ if(s.v9)return;
  if(s.phase!=='boarding'||!s.fare||s.fare.answer!==null)return;
  s.fare.answer=amount;
  if(amount===s.fare.paid-s.fare.price)s.change++;else s.errors++;
@@ -225,6 +334,7 @@ function settle(a,s,date=today()){
  return {tips,fleet,prepaid,satisfaction,bonus,cost,net,unlock};
 }
 const shop=[
+ ['float','Bozuk para çantası',65,'Her sefere daha çok bozuklukla başla'],
  ['service','Motor bakımı',110,'Tüketim −%14'],['tire','Yağmur lastiği',165,'Islak yol tutuşu +%12'],
  ['tank','Mazot kartı',40,'50 ₺ yakıt kredisi'],['wash','Yıkama',15,'3 sefer +3 memnuniyet'],
  ['seat','Koltuk döşemesi',180,'Darbelerde 1 az konfor kaybı'],['rim','Krom jant',75,'Parlak alaşım'],
@@ -250,5 +360,5 @@ function respond(s){
  if(!s||s.radioDone||s.phase!=='drive'||!s.people.some(p=>p.role===4)||road(s).delta<20)return false;
  s.radioDone=true;s.requests++;s.tips+=5;return true
 }
-return {prepare,respond,pos,shop,buy,plan,fareSeconds,account,settle,goals,curve,pay,grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
+return {dispatch,notes,pickNote,settleFare,breakdown,locate,character,profiles,prepare,respond,pos,shop,buy,plan,fareSeconds,account,settle,goals,curve,pay,grade,lines,create,current,road,step,DT,finishedScore,stars,timing,riders,CAP};
 });
