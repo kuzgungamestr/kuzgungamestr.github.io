@@ -75,11 +75,11 @@
       "id": "kg-dolmus-yenileme",
       "oyun": "dolmus-oyunu",
       "ajan": "Codex",
-      "baslik": "Mahalle Dolmuşu — baştan sona yenileme",
+      "baslik": "Mahalle Dolmuşu · V9",
       "durum": "test",
-      "guncel": "2026-12-29T10:57:02.196Z",
-      "not": "Mavi Ankara V4 herkese açık testte. V3 Klasik bağlantısında korunuyor.",
-      "sonraki": "Fiziksel Safari koyu mod, oyuncu gözlemleri, görsel ve ses onayı."
+      "guncel": "2027-01-01T19:52:57.524Z",
+      "not": "V9 · 64 simülasyon, 304 ödeme, 296 dönüş. Kasa ve radyo testleri geçti.",
+      "sonraki": "Tarayıcı ve fiziksel telefon kontrolleri."
     },
     {
       "id": "kg-oyun-ogreticileri",

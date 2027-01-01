@@ -133,3 +133,43 @@ label input{display:block;width:100%;color:#fff;margin:4px 0 10px;box-sizing:bor
 @media(min-aspect-ratio:6/5){.ders #hint:not(:empty){position:absolute;top:96px;left:50%;transform:translateX(-50%);margin:0;max-width:44vw}}
 @media(max-height:530px){.ders #hint:not(:empty){top:74px;font-size:16px;padding:7px 14px}}
 @media(pointer:coarse){.tus{display:none}}
+
+/* V9 · para tepsisi */
+#maneuver{background:linear-gradient(#62e6ba,#62e6ba) left bottom no-repeat;padding-bottom:3px}
+#fare{background:#12263b;border:2px solid #657e8d;border-bottom:6px solid #080f20;width:min(96%,420px);bottom:var(--pad);padding:12px;box-shadow:0 4px 16px #06142575}
+#receiptLine{display:flex;justify-content:space-between;color:#91f3dc;font-size:14px}
+#ask{margin:5px 0;font-size:16px}
+#counted{background:#081928;color:#ffdf87;font:700 14px/1.35 Rubik,system-ui;border-radius:7px;padding:7px;font-variant-numeric:tabular-nums}
+#notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#notes button{color:#182945;font:800 21px/1 Rubik,system-ui;min-height:51px;padding:2px;border:3px double #24355455;border-radius:7px;background:#a3dbc1;box-shadow:0 3px #587281}
+#notes small{color:#16273c;letter-spacing:0;font-size:11px;margin-top:3px}
+#notes button:nth-child(1),#notes button:nth-child(2){background:#ffdb84;border-radius:50%;justify-self:center;width:52px;border:4px double #9d7043}
+#notes button:first-child{background:#e2e4d4}
+#notes button:nth-child(3){background:#fcaea2}
+#notes button:nth-child(5){background:#ffcd8b}
+#notes button:nth-child(6){background:#8cd0ff}
+#notes button:nth-child(7){background:#d7b7ed}
+#notes:after{content:'06  /  ₺';color:#90acb8;font-size:13px;align-self:center}
+#fare button:disabled{opacity:.52}
+#fare #give{color:#17213c;min-height:46px;font-size:18px}
+#fare .row button:not(.gold){color:white}
+#settings article,#pick article{grid-auto-rows:max-content}
+#end{overflow-y:auto;gap:6px}
+@media(max-height:550px){#fare{width:min(54%,370px);right:max(6px,env(safe-area-inset-right));left:auto;transform:none;padding:6px;bottom:5px;max-height:calc(100% - 12px);overflow:auto}
+ #notes{gap:5px;margin:6px 0}#notes button{min-height:44px;font-size:17px}
+ #ask,#counted,#receiptLine{font-size:12px;margin:2px 0;padding:2px}
+ #play:has(#fare:not([hidden])) #radio{visibility:hidden}
+ #play:has(#fare:not([hidden])) #dash{max-width:43vw}
+ #play:has(#fare:not([hidden])) #talk{max-width:40vw}
+}
+@media(max-width:500px) and (max-height:550px){#fare{width:96%}}
+#playlist{display:grid;gap:3px;padding:5px;background:#0e1c33;border-radius:14px}
+#playlist button{background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:center;box-shadow:none;padding:8px 12px;min-height:44px}
+#playlist span{color:#b5c9e6;font-size:12px;font-variant-numeric:tabular-nums}
+#playlist [aria-pressed=true]{background:#204558;color:#83f3d7}
+#settings #resume{position:sticky;bottom:0;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ #fare:not([hidden]){animation:drawer .18s ease-out}
+ @keyframes drawer{from{margin-bottom:-16px;opacity:0}}
+ #radio:has(#station[aria-pressed=true]) #switchStation{color:#86f2c8}
+}

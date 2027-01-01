@@ -20,7 +20,7 @@ window.mahalle=function(canvas,M){
  const sky=[['#4ba8d6','#ffdb9d'],['#43b9e6','#e4f7fd'],['#647b95','#cbd8da'],['#091e34','#4e8390'],['#a76e9c','#ffb471'],['#6569a2','#ffd9a3'],['#45587f','#ffb884'],['#4e91b1','#ffd396']];
  function panorama(){
   box(shade(0,270,...sky[s.id]),-W/2,0,W,320);
-  let offset=-sin(s.position/70)*34-M.pos(s.id,s.position).h*52-(s.lane-.5)*32;
+  let offset=-sin(s.position/70)*34-M.locate(s,s.position).h*52-(s.lane-.5)*32;
   at(offset,0);
   if(s.id!==2)oval(night?'#f8edd1':'#fff2bd',(s.id>=4||s.id===1?-1:1)*W*.29,116,41);
   for(let j=-5;j<=5;j++){
@@ -117,10 +117,10 @@ window.mahalle=function(canvas,M){
  function point(d,x=0){
   let a=points.get(d);
   if(!a){
-   const z=13/(13+max(-8,d)),p=M.pos(s.id,s.position+d);
+   const z=13/(13+max(-8,d)),p=M.locate(s,s.position+d);
    const bend=(p.x-origin.x)*cos(origin.h)+(p.y-origin.y)*sin(origin.h);
    const slope=M.grade(s.position+d*.53,s.id)*cl((149-d)/74);
-   a=[(bend*19-(s.lane-.5)*225)*z-55*s.steer*(1-z),239+377*z-slope*d*z*30,z];points.set(d,a)
+   a=[(bend*(s.v9?27:19)-(s.lane-.5)*225)*z-55*s.steer*(1-z),239+377*z-slope*d*z*(s.v9?41:30),z];points.set(d,a)
   }
   const scale=width+(1-width)*cl(1-d/12);
   return [a[0]+x*a[2]*scale,a[1],a[2]]
@@ -190,7 +190,7 @@ window.mahalle=function(canvas,M){
   if(abs(x-X)>25){at((x+X)/2,(y+Y)/2-73*(z+Z)/2);c.rotate(Math.atan((y-Y-73*(z-Z))/(x-X)));text(shops[store],ivory,0,5*z,15*z,abs(x-X)*.9);end()}
  }
  function street(){
-  points=new Map();origin=M.pos(s.id,s.position);
+  points=new Map();origin=M.locate(s,s.position);
   width=historic()?.82:busy()?1.16:s.id===7?.9:s.id===2?1.08:1;
   panorama();box(night?'#2b3947':'#707778',-W/2,268,W,520);
   for(const side of [-1,1]){
@@ -201,6 +201,7 @@ window.mahalle=function(canvas,M){
    }
   }
   const st=M.current(s),turn=st.junction-s.position;
+  if(s.v9)width*=s.via?1.09:[.94,1,1,.92,.96,1.08,1.12,.97][s.id];
   for(let i=180;i>=-6;i-=2){
    strip(night?'#344154':historic()?'#8b7e75':s.id===2?'#475969':'#515d6b',i,i+2,-440,245);
    if(i>=90)strip('rgba(151,167,172,'+(.75*cl((i-90)/75))+')',i,i+2,-440,245);
@@ -298,6 +299,33 @@ window.mahalle=function(canvas,M){
      box('#704439',-5,-95,10,97);oval('#17614e',0,-115,39,58);oval(s.id===4?'#db7633':'#52984f',-7,-131,33,44);oval(s.id===4?'#f8bb49':'#96bd52',-15,-148,20,23)
     }else{if(night){const x=-side*54;poly('rgba(255,217,137,.075)',x-14,-187,x+14,-187,x+72,0,x-72,0);oval('rgba(255,214,127,.14)',x,0,72,10);oval('rgba(255,231,157,.20)',x,-188,27,18)}pen(ink,5,0,0,0,-170,-side*23,-193,-side*54,-193);box(night?'#ffef9d':ink,-side*54-17,-195,34,10,4)}
     end()
+   }
+  }
+  // Route features are projected with the road in both cameras.
+  if(s.v9){
+   if((s.id===7&&s.index===2||s.id===6&&s.index===1||s.id===2&&s.index===3)&&turn>1&&turn<92){
+    at(...point(turn+5,-72));
+    for(const side of [-1,1]){
+     box('#475364',side*437-28,-367,56,370,3,4);
+     box('#bbaf99',side*437-24,-362,20,360);
+     for(let k=0;k<4;k++)box(k%2?ink:gold,side*437-26,-90+k*20,52,19)
+    }
+    box('#474d59',-1250,-440,2500,94,3,4);box('#b9b5a8',-1250,-437,2500,54);
+    for(let n=-12;n<13;n++)pen(ink,5,n*90,-439,n*90,-480);
+    pen(ink,6,-1200,-480,1200,-480);box('#185482',-170,-448,340,80,6,4);text(st.street+'  ↑',ivory,0,-397,32,320);end()
+   }
+   if((s.id===6||s.id===5)&&s.index===2&&turn>5&&turn<90){
+    at(...point(turn,-226));oval('#ded0aa',0,0,86,18,3);oval('#488763',0,-6,78,14);
+    pen(ink,5,0,-6,0,-95);oval('#1768a9',0,-111,34,34,4);text('↻',ivory,0,-96,44);end()
+   }
+   if(st.angle&&turn>1&&turn<55){
+    const sign=Math.sign(st.angle);
+    for(let n=2;n>=0;n--){
+     const d=turn-4-5*n;if(d<2)continue;
+     at(...point(d,12));c.scale(sign,1);
+     const k=s.aligned?'#64eed0':'#fff1c3';
+     poly(k,-44,-4,1,-4,1,-12,47,0,1,12,1,4,-44,4);end()
+    }
    }
   }
   if(st.angle&&turn>2&&turn<80){
@@ -641,7 +669,7 @@ window.mahalle=function(canvas,M){
   waiters.length=0;end()
  }
  function cabin(){
-  const steer=s.steer*1.15+1.9*(M.pos(s.id,s.position+6).h-M.pos(s.id,s.position-6).h);
+  const steer=s.steer*1.15+1.9*(M.locate(s,s.position+6).h-M.locate(s,s.position-6).h);
   at(0,202);box(ink,-68,-23,136,42,9);box('#90b7c4',-62,-18,124,31,6);
   poly('#445264',-56,12,-13+steer*7,-10,14+steer*7,-10,56,12);
   let back=1-(s.position/60)%1;at(18*steer+12,7-11*back,1-.67*back);box('#c8523e',-11,-11,22,13,3);box(glass,-8,-10,16,5);end();end()
