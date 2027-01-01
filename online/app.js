@@ -81,7 +81,7 @@ function connect(yedek){
  if(yedek)gecis=ws;else{gecis=null;clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';socket=ws}
  const deadline=setTimeout(()=>yedek?ws.close():recover(ws),12000);
  const sendTo=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
- ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:2,yol:1,token:get('token'),name:$('name').value.trim(),icon})};
+ ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:1,okey:2,yol:1,token:get('token'),name:$('name').value.trim(),icon})};
  ws.onclose=e=>{
   clearTimeout(deadline);
   if(gecis===ws){gecis=null;if(socket?.readyState>1)connect();return}
