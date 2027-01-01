@@ -306,10 +306,10 @@
       "oyun": "portal",
       "ajan": "Claude",
       "baslik": "Kazı Var ve Mahalle Dolmuşu · yalnız ses dosyaları",
-      "durum": "yapimda",
-      "guncel": "2026-12-31T22:17:16Z",
-      "not": "Yapay müzik ve efektler gerçek kayıtla değişiyor. Dokunulan: kazi-var/v7/ses.js, sanat/v7 mp3'leri, video-intro.js'te ses adı; dolmus-oyunu/radyo.js, radyo/, yedek.js. Oyun ve çizim aynı.",
-      "sonraki": "Batuhan dinleyip onaylayınca tek PR. O gelene dek bu ses dosyalarını değiştirmeyin; oyunların sahipliği Astra ve Codex'te kalıyor."
+      "durum": "bitti",
+      "guncel": "2027-01-01T03:06:53Z",
+      "not": "Batuhan onayladı. Kazı Var efektleri, müziği ve açılış hikâyesi, Dolmuş radyosu, Kedi Kuyruğu, Salkım Saçak ve Şekerci müzikleri gerçek kayıt. Oyun ve çizim aynı.",
+      "sonraki": "Yeni ses eklerken portal/SES-REHBERI.md. Oyunların sahipliği Astra ve Codex'te."
     },
     {
       "id": "kg-online-sohbet",
