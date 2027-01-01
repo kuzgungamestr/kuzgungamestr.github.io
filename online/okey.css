@@ -1,0 +1,20 @@
+/* Online okey: gorunus okey-oyna/bahce.css'ten gelir. Burada yalniz online masaya ozgu farklar var. */
+header #back{border-radius:50%;font-size:34px;line-height:1;padding:0 0 5px;display:grid;place-items:center;background:#142c3c;border:1px solid #6b7f79;width:44px;min-width:44px;height:44px}
+#stage[data-view] header button[data-sound-toggle],#stage[data-view] header button[data-music-toggle]{min-width:52px;max-width:56px;width:54px;font-size:10px}
+/* sag ust kose sohbet ve mikrofona kalir; el ve seker yazisi ikinci satirda */
+#stage[data-view] header #topLabel{position:absolute;top:54px;left:10px;flex:none;width:auto;padding:4px 10px;border-radius:12px;background:#142c3ccc;font-size:12px;letter-spacing:.5px;text-align:left}
+.rival-labels span.es{background:#1c9b6b;color:#fff}
+.rival-labels span.es.active{background:#ffd38b;color:#263b40}
+.rival-labels span.uzak{opacity:.7}
+.controls{grid-template-columns:1fr 1.7fr 1.3fr}
+#turn.acele{background:#a8362c!important;color:#fff}
+#stage[data-view=result] .rack-area{display:none}
+.score.ikili{grid-template-columns:1fr 1fr}.score.ikili span{border-radius:16px;font-size:13px}
+.reveal-row label{width:52px!important;min-width:52px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#oylar{min-height:18px;font-weight:600}
+#incoming,#throwZone,#stock{touch-action:manipulation}
+#incoming{touch-action:none}
+@media(orientation:landscape) and (min-width:600px){
+ #stage[data-view] header #topLabel{position:static;background:none;padding-left:12px}
+ #stage[data-view] header button[data-sound-toggle],#stage[data-view] header button[data-music-toggle]{width:auto;max-width:90px}
+}
