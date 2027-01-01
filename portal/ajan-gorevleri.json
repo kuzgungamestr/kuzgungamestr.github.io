@@ -2,6 +2,16 @@
   "surum": 1,
   "gorevler": [
     {
+      "id": "hs-temalar-01",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Mahalle müziği",
+      "durum": "test",
+      "guncel": "2026-12-31T16:47:38.586Z",
+      "not": "İsteğe bağlı gündüz saz ve gece caz. Oyun içi sesler korunuyor. Türkçe ve İngilizce arayüz hazır.",
+      "sonraki": "Yayın sonrası mobil ve masaüstü kontrolü."
+    },
+    {
       "id": "hk-vitrin-2145",
       "oyun": "portal",
       "ajan": "Codex",
