@@ -27,9 +27,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2027-01-01T20:51:07.796Z",
-      "not": "PR #44 · ec650e3f76f1426f686c22cec7569223d13a7092 · HRAFEL QA #192 geçti. Yerel V2 testinde 8/8 eşleşme, son koltuk, gizli oda, aynı koltuğa dönüş ve dört kişilik Okey geçti. Rastgelede yazı ve ses kapalı. Okey girişi 30 sn Chromium PC 59,6 FPS, mobil emülasyon 60 FPS.",
-      "sonraki": "b9471a9 ile uzlaştırıldı. Online kod aynı. Son quality sonucu PR #44 üzerinde. Canlı sunucuda liste desteği yok. 30 dk davet uyumlu sunucu, gerçek ağ, fiziksel cihaz, ses ve oyuncu kabulü bekliyor. Yayın yok."
+      "guncel": "2027-01-01T20:57:09.609Z",
+      "not": "PR #44 · Kod 98996da13001087e599efee7c46af05c8c2173c9. Yerel V2 ile 8 oyun, son koltuk, gizlilik, geri dönüş ve dört kişilik Okey geçti. Rastgelede yazı ve ses kapalı. Hazırım tıklamasının kaybolması düzeltildi. Chromium ve WebKit tekrarında oyun başladı.",
+      "sonraki": "HRAFEL QA #192 geçti. Son düzeltme için PR #44 quality kontrolüne bak. Giriş testi (3d8b5d7) PC 59,1 FPS, mobil emülasyon 59,5 FPS. Canlı liste desteği, 30 dk davet uyumlu sunucu, gerçek ağ, fiziksel telefon, ses ve oyuncu kabulü bekliyor. Yayın yok."
     },
     {
       "id": "kg-kapaklar-v3",
