@@ -430,6 +430,16 @@
       "guncel": "2027-01-01T03:20:10Z",
       "not": "Online odada plaka-oyunu/?ko=1 açılır; iki oyuncu aynı tohumla aynı yolda yarışır. Kurallar yalnız plaka-oyunu/motor.js'te, sunucu tohum ve hamle listesi tutar. Eski istemciye eski test açılır.",
       "sonraki": "Fiziksel iPhone denemesi. motor.js kuralları değişirse iki oyuncunun da yeni sürümü aldığını kontrol et."
+    },
+    {
+      "id": "kg-fener-online-akici",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Fener ve Poyraz online akıcı",
+      "durum": "test",
+      "guncel": "2027-01-01T03:57:07Z",
+      "not": "Karakter dokununca hemen yürüyor, arkadaş akarak görünüyor, yan tutulan telefonda ekran kendi karakterini izliyor. Oyun sayfası değişmedi.",
+      "sonraki": "Oda sunucusu güncellemesi onay bekliyor, sonra gerçek iPhone denemesi."
     }
   ]
 }
