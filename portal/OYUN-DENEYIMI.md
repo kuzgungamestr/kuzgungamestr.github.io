@@ -32,7 +32,7 @@ Aşağıdaki örneği gerçek oyun değerleriyle doldur. Oyun kimliği ana sayfa
 {"oyun":"ornek-oyun","ustalik":"Dengeli iniş","sahiplenme":"Kanat deseni","ilerleme":"Tamamlanan parkur","durum":"taslak","kanit":""}
 ~~~
 
-Ana sayfaya eklemeden önce yeni klasörü denetlemek için `node portal/tests/deneyim.cjs ornek-oyun` çalıştır. Katalog güncellendikten sonra `node portal/tests/rehber.cjs` tüm listeyi kontrol eder. Taslak yalnız fikir, pilot test adayı, kabul ise insan incelemesi yapılmış karttır. Pilot ve kabul için kanıt kaydı gerekir. Kabulde ayrıca cihaz ve oyuncu gözlemini belirt. Otomatik kontrol yalnız kayıt yapısını denetler.
+Ana sayfaya eklemeden önce yeni klasörü denetlemek için `node portal/tests/deneyim.cjs ornek-oyun` çalıştır. Katalog güncellendikten sonra `node portal/tests/rehber.cjs` tüm listeyi kontrol eder. Taslak yalnız fikir, pilot test adayı, kabul ise insan incelemesi yapılmış karttır. Pilot ve kabul için kanıt kaydı gerekir. Kabulde `cihaz` alanına fiziksel cihaz ve test sonucunu, `oyuncu` alanına ödülsüz tekrar gözlemini yaz. Kişisel veri ekleme. Otomatik kontrol yalnız kayıt yapısını denetler.
 
 ## Ölçüm ve oyun dışı kapsam
 
