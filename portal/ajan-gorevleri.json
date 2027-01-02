@@ -146,10 +146,10 @@
       "oyun": "yayinci-oyunlari",
       "ajan": "Kuzgo 3",
       "baslik": "Yayıncı Odası — orijinal oyun ekranları",
-      "durum": "yapimda",
-      "guncel": "2027-01-02T06:15:00.000Z",
-      "not": "Batuhan'ın geri bildirimi: 5 formatın ana platformdaki özgün oyun ekranları doğrudan yüklenecek. Yeniden çizilen arayüz birincil olmayacak; oyun dosyaları ve mevcut bağlantılar korunacak.",
-      "sonraki": "Ayrı aday dalında bağlantı, yerleşim ve kalite testleri; HRAFEL OS eşitleme bekliyor."
+      "durum": "test",
+      "guncel": "2027-01-02T06:32:37.478Z",
+      "not": "5 orijinal adres sahneye doğrudan gömülüyor; eski sohbetli ve klasik modlar korunuyor. Yerel 5 rota, geçersiz seçim, sahne ve eski stüdyo testleri geçti; oyun kaynaklarına dokunulmadı.",
+      "sonraki": "GitHub quality ve gerçek tarayıcı testi; HRAFEL OS eşitleme ve fiziksel OBS testi bekliyor."
     },
     {
       "id": "kg-qa-20261230",
