@@ -6,10 +6,10 @@
       "oyun": "portal",
       "ajan": "Codex",
       "baslik": "Oyun deneyimi standardı",
-      "durum": "test",
-      "guncel": "2027-01-02T06:36:37.654Z",
-      "not": "Ustalık, kişiselleştirme ve ilerleme için oyun kartları ve kapsam denetimi.",
-      "sonraki": "Rehber ve yeni oyun denetimini doğrula. Oyuncu kabulü ayrı."
+      "durum": "onay",
+      "guncel": "2027-01-02T06:40:07.358Z",
+      "not": "24 oyun kartı ve rehber denetimi geçti. Bir pilot, 23 taslak. Oyun kodu değişmedi.",
+      "sonraki": "Standart için ana dal incelemesi. Cihaz ve oyuncu kabulü ayrıca açık."
     },
     {
       "id": "hs-temalar-01",
