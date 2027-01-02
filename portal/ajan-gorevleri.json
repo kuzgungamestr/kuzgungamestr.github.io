@@ -27,9 +27,9 @@
       "ajan": "Codex",
       "baslik": "Kuzgun Online",
       "durum": "test",
-      "guncel": "2026-12-30T21:05:14.671Z",
-      "not": "Sekiz oyunlu ortak lobi, dört koltuklu Okey ve üç iki kişilik masa. Yayın onaylandı.",
-      "sonraki": "Canlı masalar ve mobil ağ gecikmesi."
+      "guncel": "2027-01-02T05:55:06.452Z",
+      "not": "PR #44 · Kod 98996da13001087e599efee7c46af05c8c2173c9. QA #200 geçti. PostgreSQL 17 ve Deno ile sekiz oyun, son koltuk, özel oda ve dönüş iki tarayıcıda geçti. Dört kişilik Okey, sanal mikrofon ile iki yönlü WebRTC ve izinli yazı sınandı.",
+      "sonraki": "579f58e tabanında PR quality kontrolü. Rastgelede yazı ve ses kapalı. Önceki 4864272 Okey girişi PC 59,6 FPS ve mobil emülasyon 59,7 FPS. Gerçek ağ, fiziksel telefon ve oyuncu kabulü bekliyor. Yayın durumu PR #44 üzerinde takip ediliyor."
     },
     {
       "id": "kg-kapaklar-v3",

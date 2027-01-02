@@ -20,3 +20,21 @@
 .choices button{min-width:0;min-height:58px;font-size:clamp(14px,4vw,20px);padding:6px;overflow-wrap:anywhere}
 .quiz p{color:#aff6e8;margin-bottom:0}
 @media(max-width:410px){.choices{grid-template-columns:1fr}.choices button{min-height:46px}}
+
+#home:not([data-gorunum="oyun"]) #directory{display:none}
+#directory{background:#101e35;border:1px solid #3e5c76;border-radius:15px;padding:0 12px;margin:14px 0}
+#directory summary{padding:14px 0;cursor:pointer;color:#9decd5}
+#directory[open]{padding-bottom:12px}
+#rooms{display:grid;gap:8px;color:#f2f5ff;font-size:15px;line-height:1.45}
+#rooms button{background:#116852;border:1px solid #47bb93;color:white;font-size:15px}
+#refreshRooms{font-size:14px;margin:10px 0 0}
+
+/* Beklerken sohbet çubuğu Hazırım ve davet düğmelerini örtmesin. */
+@media (min-height:481px){
+ body:has(#room[data-hal="wait"]:not([hidden])):has(#ks #ks-cubuk:not([hidden])) main{padding-bottom:12px}
+ body:has(#room[data-hal="wait"]:not([hidden])) #ks-cubuk{
+  position:static;translate:none;width:fit-content;max-width:100%;margin:0 auto calc(12px + env(safe-area-inset-bottom))
+ }
+ #room[data-hal="wait"] #game>.panel:has([data-op="ready"])::before{aspect-ratio:auto;height:clamp(112px,21dvh,260px)}
+ [data-oyun=okey] #room[data-hal="wait"] #game>.panel:has([data-op="ready"])::before{background-position:center 18%}
+}
