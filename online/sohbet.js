@@ -156,7 +156,7 @@ function goster(){
  kok.hidden=!odada;cubuk.hidden=!var_;document.body.classList.toggle('ks-var',var_);
  if(!var_)return;
  mik.hidden=!ACIK.ses||!ozel();mikYaz();
- const sahnede=oda.phase==='play'&&(oda.game==='mac'||oda.game==='fener');
+ const sahnede=oda.phase==='play'&&(oda.game==='mac'||oda.game==='fener'||oda.game==='plaka'&&!!oda.data?.tohum);
  if(sahnede&&ACIK.ses&&ozel()&&!actim()&&ipucu!==anahtar){ipucu=anahtar;setTimeout(()=>{if(ipucu===anahtar&&!actim())balon('Mikrofon sağdaki düğmede.','Kuzgo')},1800)}
  nokta.hidden=!okunmadi;nokta.textContent=okunmadi>9?'9+':okunmadi
 }
