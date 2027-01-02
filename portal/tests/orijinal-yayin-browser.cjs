@@ -7,7 +7,19 @@ const games=[
  ['miras','/sehir-dedektifi/','/sehir-dedektifi/','#play'],
  ['lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/eski.html','#daily'],
  ['bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/','#basla'],
- ['kutu','/kutu-yarismasi/','/kutu-yarismasi/','#basla']
+ ['kutu','/kutu-yarismasi/','/kutu-yarismasi/','#basla'],
+ ['nobet','/gunun-nobeti/','/gunun-nobeti/','#gunluk'],
+ ['kelime','/kelime-bulmaca/','/kelime-bulmaca/','#start'],
+ ['hafiza','/hafiza-oyunu/','/hafiza-oyunu/','#yeniden'],
+ ['isik','/isiklari-sondur/','/isiklari-sondur/','#yeniden'],
+ ['refleks','/refleks-testi/','/refleks-testi/','#basla'],
+ ['kazi','/kazi-var/','/kazi-var/','#arcade'],
+ ['fener','/fener-ve-poyraz/','/fener-ve-poyraz/','#rooms'],
+ ['mac','/iki-kisilik-futbol/','/iki-kisilik-futbol/','#solo'],
+ ['satranc','/satranc-aksam-masasi/','/satranc-aksam-masasi/','#startQuick'],
+ ['tavla','/tavla-oyna/','/tavla-oyna/','#start'],
+ ['mangala','/mangala-oyna/','/mangala-oyna/','#start'],
+ ['okey','/okey-oyna/','/okey-oyna/','#start']
 ];
 async function profile(engine,viewport,mobile) {
  const browser=await engine.launch({headless:true});
@@ -24,10 +36,21 @@ async function profile(engine,viewport,mobile) {
       return r.fulfill({path:disk,headers:{'X-DNS-Prefetch-Control':'off'}});
     });
     const page=await ctx.newPage();page.setDefaultTimeout(12000);
+    if(id==='plaka'){
+      await page.goto(origin+'/yayinci-oyunlari/',{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('.format .launch').count(),17);
+      assert.equal(await page.locator('.format .classic').count(),5);
+      for(const [group,count] of [['sohbet',9],['meydan',2],['birlikte',6]]){
+        await page.locator('.group-nav a[href="#'+group+'"]').click();
+        assert.equal(await page.locator('#'+group+' .format').count(),count);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'hub horizontal overflow');
+      }
+    }
     await page.goto(origin+'/yayinci-oyunlari/orijinal.html?oyun='+id,{waitUntil:'domcontentloaded'});
     const iframe=page.locator('#game'),inside=page.frameLocator('#game');
     await inside.locator(selector).waitFor({state:'visible'});
     assert.equal(await iframe.getAttribute('src'),source);
+    assert.equal(await page.locator('#alternatives').isVisible(),['plaka','miras','lezzet','bilgi','kutu'].includes(id));
     const gameFrame=page.frames().find(f=>new URL(f.url()).pathname===finalPath);
     assert(gameFrame,id+' did not load the original document');
     const before=await gameFrame.locator(selector).textContent();

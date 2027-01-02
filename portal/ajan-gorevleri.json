@@ -145,11 +145,11 @@
       "id": "kg-yayinci-odasi-20261230",
       "oyun": "yayinci-oyunlari",
       "ajan": "Kuzgo 3",
-      "baslik": "Yayıncı Odası — orijinal oyun ekranları",
+      "baslik": "Yayıncı Odası — orijinal oyun seçkisi",
       "durum": "test",
-      "guncel": "2027-01-02T06:32:37.478Z",
-      "not": "5 orijinal adres sahneye doğrudan gömülüyor; eski sohbetli ve klasik modlar korunuyor. Yerel 5 rota, geçersiz seçim, sahne ve eski stüdyo testleri geçti; oyun kaynaklarına dokunulmadı.",
-      "sonraki": "GitHub quality ve gerçek tarayıcı testi; HRAFEL OS eşitleme ve fiziksel OBS testi bekliyor."
+      "guncel": "2027-01-02T06:45:28.060Z",
+      "not": "İlk 5 formatın yanına 12 özgün oyun eklendi: 17 rota, 3 grup, gerçek kapaklar ve eski 5 yayın seçeneği. Oyun kaynakları, kayıtlar ve online sistem değiştirilmedi.",
+      "sonraki": "Adayın GitHub quality, 17 rota Chromium/WebKit ve OBS düzeni kabulü; HRAFEL OS eşitlemesi bekliyor."
     },
     {
       "id": "kg-qa-20261230",
