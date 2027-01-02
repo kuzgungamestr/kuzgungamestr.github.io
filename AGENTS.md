@@ -9,3 +9,5 @@ Yeni oyun, devam, yeniden yapım ve yayın incelemesinde başlamadan önce günc
 - Oyun değişikliğinde yedi başlığı değerlendir, kanıtı çalışma notuna ekle. Yayın öncesi sekiz ölçütü kontrol et. Yalnız belge veya altyapı değiştiyse ilgili testi çalıştır. Depo kökünden `node portal/tests/rehber.cjs` bağlantıları ve ölçüt sayısını denetler. Görsel kaliteyi ve insanın oynama isteğini otomatik olarak ölçmez.
 
 - Dokunmatik regresyon: oyun sayfalarının head bölümünde /portal/game-touch.css?v=1 bulunmalı; iOS uzun basışında ve çift dokunuşta oyun metni seçilmemeli. Yazı girişleri, paylaşım kodları, normal bağlantılar, kaydırma, klavye ve mevcut pointer kontrolleri korunur. node portal/tests/game-touch.cjs çalıştır; gerçek iPhone kabulünü emülasyondan ayrı kaydet. Yeni oyun sayfasını test kapsamına ekle.
+
+Yeni oyun, yeniden yapım ve oynanış güncellemesinde [oyun deneyimi kartını](portal/OYUN-DENEYIMI.md) doldur. Ustalık, sahiplenme ve ilerlemeyi ayrı ayrı dene. Depo kökünde `node portal/tests/rehber.cjs` çalıştır. Gerçek cihaz ve oyuncu kabulünü ayrıca kaydet.
