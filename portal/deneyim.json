@@ -1,0 +1,194 @@
+[
+  {
+    "oyun": "bilgi-yarismasi",
+    "ustalik": "Doğru cevap",
+    "sahiplenme": "Kürsü",
+    "ilerleme": "Her konuda doğru cevaplanan farklı soru sayısı",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "cati-kuryesi",
+    "ustalik": "Temiz iniş",
+    "sahiplenme": "Çanta",
+    "ilerleme": "Düşmeden tamamlanan teslimat rotaları",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "dolmus-oyunu",
+    "ustalik": "Doğru para üstü",
+    "sahiplenme": "Araç arması",
+    "ilerleme": "Durak kaçırmadan yolcu ulaştırılan seferlerde güvenli duruşlar. 5, 10 ve 15 duruşta terfi",
+    "durum": "pilot",
+    "kanit": "MD-USTA-270102 · sentetik ödeme ve tarayıcı denemeleri. Cihaz ve oyuncu kabulü açık."
+  },
+  {
+    "oyun": "fener-ve-poyraz",
+    "ustalik": "Birlikte bitiriş",
+    "sahiplenme": "İkili flama",
+    "ilerleme": "İki karakterin birlikte bitirdiği bölümler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "gunun-nobeti",
+    "ustalik": "Doğru karar",
+    "sahiplenme": "Yaka kartı",
+    "ilerleme": "Gerekçesiyle doğru verilen vardiya kararları",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "hafiza-oyunu",
+    "ustalik": "İlk denemede çift",
+    "sahiplenme": "Kart sırtı",
+    "ilerleme": "Deste başına en az hamleyle bitiriş",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "iki-kisilik-futbol",
+    "ustalik": "İsabetli şut",
+    "sahiplenme": "Forma",
+    "ilerleme": "Maç başına isabetli şut ve kişisel en iyi",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "isiklari-sondur",
+    "ustalik": "Az hamle",
+    "sahiplenme": "Işık tonu",
+    "ilerleme": "Çözülen düzenler ve düzen başına en az hamle",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "kazi-var",
+    "ustalik": "Eser keşfi",
+    "sahiplenme": "Vitrin",
+    "ilerleme": "Koleksiyonda ilk kez bulunan eserler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "kedi-kuyrugu",
+    "ustalik": "Çarpışmasız dönüş",
+    "sahiplenme": "Tasma",
+    "ilerleme": "Çarpışmadan ulaşılan en uzak nokta",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "kelime-bulmaca",
+    "ustalik": "İpucusuz çözüm",
+    "sahiplenme": "Defter",
+    "ilerleme": "İpucusuz çözülen farklı kelimeler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "kozbekci",
+    "ustalik": "Hasarsız savunma",
+    "sahiplenme": "Fener",
+    "ilerleme": "Savunulan geceler ve hasarsız bitirişler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "kutu-yarismasi",
+    "ustalik": "Seçimi açıklama",
+    "sahiplenme": "Sahne",
+    "ilerleme": "Tamamlanan turların karar günlüğü",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "mangala-oyna",
+    "ustalik": "Taş kazanma",
+    "sahiplenme": "Tahta",
+    "ilerleme": "Öğrenilen taş kazanma taktikleri",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "okey-oyna",
+    "ustalik": "Geçerli per",
+    "sahiplenme": "Istaka",
+    "ilerleme": "Geçerli per kurularak tamamlanan alıştırmalar",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "plaka-oyunu",
+    "ustalik": "Doğru il",
+    "sahiplenme": "Plakalık",
+    "ilerleme": "Bölge bazında doğru eşlenen farklı iller",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "refleks-testi",
+    "ustalik": "Erken basmadan tepki",
+    "sahiplenme": "Sinyal simgesi",
+    "ilerleme": "Erken dokunmasız turların ortanca tepki süresi",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "salkim-sacak",
+    "ustalik": "Zincir",
+    "sahiplenme": "Balon deseni",
+    "ilerleme": "Bir hamlede kurulan en uzun zincir",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "satranc-aksam-masasi",
+    "ustalik": "Taktik çözümü",
+    "sahiplenme": "Taş takımı",
+    "ilerleme": "Yardımsız çözülen farklı taktikler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "sehir-dedektifi",
+    "ustalik": "Yakın tahmin",
+    "sahiplenme": "Harita imi",
+    "ilerleme": "Haritada doğru bulunan farklı şehirler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "sekerci-dukkani",
+    "ustalik": "Kombinasyon",
+    "sahiplenme": "Tezgâh",
+    "ilerleme": "Tamamlanan farklı siparişler",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "serit-kacisi",
+    "ustalik": "Temiz geçiş",
+    "sahiplenme": "Gövde",
+    "ilerleme": "Çarpışmasız sürülen en uzun mesafe",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "tam-bacadan",
+    "ustalik": "İsabet",
+    "sahiplenme": "Paket",
+    "ilerleme": "Tek turda isabet alan farklı bacalar",
+    "durum": "taslak",
+    "kanit": ""
+  },
+  {
+    "oyun": "tavla-oyna",
+    "ustalik": "Taş toplama",
+    "sahiplenme": "Pul",
+    "ilerleme": "Taş toplama alıştırmalarında tamamlanan düzenler",
+    "durum": "taslak",
+    "kanit": ""
+  }
+]
