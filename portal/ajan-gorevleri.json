@@ -2,6 +2,16 @@
   "surum": 1,
   "gorevler": [
     {
+      "id": "md-usta-270102",
+      "oyun": "portal",
+      "ajan": "Codex",
+      "baslik": "Oyun deneyimi standardı",
+      "durum": "test",
+      "guncel": "2027-01-02T06:36:37.654Z",
+      "not": "Ustalık, kişiselleştirme ve ilerleme için oyun kartları ve kapsam denetimi.",
+      "sonraki": "Rehber ve yeni oyun denetimini doğrula. Oyuncu kabulü ayrı."
+    },
+    {
       "id": "hs-temalar-01",
       "oyun": "portal",
       "ajan": "Codex",
