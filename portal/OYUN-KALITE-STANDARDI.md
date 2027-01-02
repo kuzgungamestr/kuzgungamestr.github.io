@@ -32,6 +32,8 @@ Yerel profil (aday yol `profil/index.html`) için oyunun kendi kayıt anahtarın
 
 ### Uygulama sırası ve sahiplik
 
+Yeni oyun, yeniden yapım ve oynanış güncellemesinde [oyun deneyimi kartını](OYUN-DENEYIMI.md) doldur. Ustalık, sahiplenme ve ilerlemeyi ayrı ayrı dene. Depo kökünde `node portal/tests/rehber.cjs` çalıştır. Gerçek cihaz ve oyuncu kabulünü ayrıca kaydet.
+
 - Kedi Kuyruğu, Kazı Var ve Çatı Kuryesi için salt okunur profil pilotu ve Kedi Kuyruğu rekor izi `codex/oyuncu-deneyimi-20261227` dalında incelenir. Ana sayfaya ve Dot’un oyunlarına paralel sürüm çıkarma.
 - [Kelime Rotası günlük ve haftalık sıralaması](../kelime-bulmaca/ranked.html) ile [Mangala davetleri](../mangala-oyna/online.html) için mevcut sayfaları kullan. Onaylı sürümde katılım, listeden çıkma, yeniden bağlanma ve iki farklı tarayıcı testi geçmeden genel erişim ilan etme. Yayıncı odası çok oyunculu skor yarışıdır, iki kişilik Mangala’dan ayrı test edilir.
 - Sıradaki oyuna geçerken mevcut görev listesindeki sırayı koru. İlk beş maddeyi sahneye ve kurala uygula. Son iki başlıkta desteklenen mod, eksik bağlantı ve mahremiyet kararını açıkça yaz.

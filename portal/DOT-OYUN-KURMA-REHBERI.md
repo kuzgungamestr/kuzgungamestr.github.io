@@ -51,6 +51,8 @@ Yedi oyunun yedisi de aynı kalıptan çıktı: **bir yer, bir iş, Kuzgo'nun bi
 
 ## 3. Çalışma sırası
 
+Yeni oyun, yeniden yapım ve oynanış güncellemesinde [oyun deneyimi kartını](OYUN-DENEYIMI.md) doldur. Ustalık, sahiplenme ve ilerlemeyi ayrı ayrı dene. Depo kökünde `node portal/tests/rehber.cjs` çalıştır. Gerçek cihaz ve oyuncu kabulünü ayrıca kaydet.
+
 ### Adım 1: Fikri bul
 Oyunun adından ve temel hareketinden bir **olay** çıkar. Soru şu: *Oyuncu doğru yapınca dünyada ne kımıldar?*
 - Bilgi Merdiveni'nin adı merdivendi ama ekranda merdiven yoktu. Bütün oyun "doğru bilince çocuk bir basamak çıkar, yanlışta düşer" cümlesinden kuruldu.
