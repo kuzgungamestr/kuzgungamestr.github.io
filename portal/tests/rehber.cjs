@@ -9,3 +9,5 @@ for(const file of ['AGENTS.md','CLAUDE.md','portal/DEVIR.md','portal/DESIGN.md',
 assert.match(read('portal/DEVIR.md'),/Yayın kapısı 8\/8/);
 
 console.log('Rehber bağlantıları, 7 başlık ve 8 ölçüt doğrulandı.');
+
+require('./deneyim.cjs');
