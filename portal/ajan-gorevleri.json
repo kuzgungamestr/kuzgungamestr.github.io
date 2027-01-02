@@ -155,11 +155,11 @@
       "id": "kg-yayinci-odasi-20261230",
       "oyun": "yayinci-oyunlari",
       "ajan": "Kuzgo 3",
-      "baslik": "Yayıncı Odası — güncel portal tasarımı",
+      "baslik": "Yayıncı Odası — orijinal oyun ekranları",
       "durum": "test",
-      "guncel": "2026-12-30T06:07:22.287Z",
-      "not": "5 format yeni stüdyo ekranında güncel 4 motorla çalışıyor; klasik ve solo rotalar korunuyor. 75 tam motor turu, 200 temalı dedektif oturumu ve arayüz bağlantı testi geçti.",
-      "sonraki": "Gerçek masaüstü/mobil tarayıcı ve OBS görsel kabulü, HRAFEL OS eşitleme bekliyor. Main/yayın yok."
+      "guncel": "2027-01-02T06:32:37.478Z",
+      "not": "5 orijinal adres sahneye doğrudan gömülüyor; eski sohbetli ve klasik modlar korunuyor. Yerel 5 rota, geçersiz seçim, sahne ve eski stüdyo testleri geçti; oyun kaynaklarına dokunulmadı.",
+      "sonraki": "GitHub quality ve gerçek tarayıcı testi; HRAFEL OS eşitleme ve fiziksel OBS testi bekliyor."
     },
     {
       "id": "kg-qa-20261230",

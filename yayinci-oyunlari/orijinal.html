@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161936">
+<meta name="robots" content="noindex,follow">
+<title>Orijinal Oyun · Yayıncı Odası | Kuzgun Oyun</title>
+<link rel="icon" href="/favicon.ico?v=kuzgo">
+<link rel="stylesheet" href="/portal/home-fonts.css?v=1">
+<link rel="stylesheet" href="/portal/game-touch.css?v=1">
+<link rel="stylesheet" href="orijinal.css?v=1">
+<script src="orijinal.js?v=1" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="/yayinci-oyunlari/">← Yayıncı Odası</a>
+  <div class="identity"><img src="/portal/brand/kuzgo-yuz.svg" width="38" height="38" alt=""><div><p>KUZGUN OYUN · STÜDYO</p><h1 id="name">Orijinal oyun</h1></div></div>
+  <div class="actions" id="actions" hidden>
+    <button id="layout" type="button" aria-pressed="false">16:9 sahne</button>
+    <button id="fullscreen" type="button">Tam ekran</button>
+    <a id="direct" target="_blank" rel="noopener">Ayrı pencere ↗</a>
+  </div>
+</header>
+<main>
+  <section id="stage" class="stage" hidden aria-label="Orijinal oyun sahnesi">
+    <iframe id="game" title="Orijinal Kuzgun oyunu" allow="fullscreen; autoplay" allowfullscreen></iframe>
+  </section>
+  <section id="choose" class="choose">
+    <h2>Oyununu seç</h2>
+    <p id="status" role="status">Yayın sahnesinde oyunun kendi ekranı açılır.</p>
+    <ul>
+      <li><a href="?oyun=plaka">Plaka Kapışması</a></li>
+      <li><a href="?oyun=miras">Şehir Dedektifi</a></li>
+      <li><a href="?oyun=lezzet">Lezzet Dosyaları</a></li>
+      <li><a href="?oyun=bilgi">Bilgi Merdiveni</a></li>
+      <li><a href="?oyun=kutu">Kutu Kapışması</a></li>
+    </ul>
+    <noscript><p>Yayın sahnesi için JavaScript gerekir. <a href="/yayinci-oyunlari/">Oyunları doğrudan açabileceğin listeye dön.</a></p></noscript>
+  </section>
+</main>
+<footer id="info" hidden>
+  <div><span class="dot" aria-hidden="true"></span> Orijinal oyun · OBS Pencere Yakalama <span id="message" role="status"></span></div>
+  <nav aria-label="Diğer yayın seçenekleri"><a id="host">Sohbetli mod</a><a id="classic">Klasik yayın</a></nav>
+</footer>
+</body>
+</html>

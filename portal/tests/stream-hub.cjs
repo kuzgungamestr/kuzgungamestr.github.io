@@ -35,13 +35,13 @@ assert.equal(page.description, h.match(/<meta name="description" content="([^"]+
 assert.equal(formats['@id'], page.url + '#formats');
 assert.equal(page.mainEntity['@id'], formats['@id']);
 
-// Pair each format with its new studio, unchanged solo and classic routes; preserve card order.
+// Pair each format with its original studio, unchanged solo and classic routes; preserve card order.
 const expected = [
-  ['/yayinci-oyunlari/studio.html?oyun=plaka','/plaka-oyunu/','/plaka-oyunu/yayin.html'],
-  ['/yayinci-oyunlari/studio.html?oyun=miras','/sehir-dedektifi/','/sehir-dedektifi/?yayin=1'],
-  ['/yayinci-oyunlari/studio.html?oyun=lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/?tema=lezzet&yayin=1'],
-  ['/yayinci-oyunlari/studio.html?oyun=bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/?yayin=1'],
-  ['/yayinci-oyunlari/studio.html?oyun=kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1']
+  ['/yayinci-oyunlari/orijinal.html?oyun=plaka','/plaka-oyunu/','/plaka-oyunu/yayin.html'],
+  ['/yayinci-oyunlari/orijinal.html?oyun=miras','/sehir-dedektifi/','/sehir-dedektifi/?yayin=1'],
+  ['/yayinci-oyunlari/orijinal.html?oyun=lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/?tema=lezzet&yayin=1'],
+  ['/yayinci-oyunlari/orijinal.html?oyun=bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/?yayin=1'],
+  ['/yayinci-oyunlari/orijinal.html?oyun=kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1']
 ];
 const section = h.match(/<section id="formats"[^>]*>([\s\S]*?)<\/section>/)[1];
 const articles = [...section.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
