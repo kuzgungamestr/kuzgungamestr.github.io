@@ -1,0 +1,14 @@
+(()=>{'use strict';const C=window.KuzgunProfileCore,$=id=>document.getElementById(id);let storage=null;try{storage=window.localStorage}catch{}let profile=C.load(storage),selected=profile.avatar;
+function render(){ $('player-name').textContent=profile.name;$('avatar-preview').dataset.theme=String(profile.avatar)}
+function notice(message){const n=$('notice');n.textContent=message;n.hidden=false;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.hidden=true,3500)}
+function paintAvatars(){for(const button of $('avatars').children)button.setAttribute('aria-pressed',String(Number(button.dataset.value)===selected))}
+for(const [i,name] of C.THEME.entries()){const b=document.createElement('button');b.type='button';b.className='avatar-option';b.dataset.value=String(i);b.dataset.theme=String(i);const img=document.createElement('img');img.src='/portal/brand/kuzgo-yuz.svg';img.alt='';const s=document.createElement('small');s.textContent=name;b.append(img,s);b.setAttribute('aria-label',name+' Kuzgo arması');b.addEventListener('click',()=>{selected=i;paintAvatars();$('form-status').textContent=''});$('avatars').append(b)}
+for(const [id,title,slug] of C.GAMES){const a=document.createElement('a');a.className='game';a.href='/online/?oyun='+encodeURIComponent(id);const img=document.createElement('img');img.alt='';img.loading='lazy';img.src='/kapaklar/v3/'+slug+'.webp';const box=document.createElement('div');const b=document.createElement('b');b.textContent=title;const s=document.createElement('small');s.textContent='Online oyna';box.append(b,s);a.append(img,box);$('games').append(a)}
+$('edit').addEventListener('click',()=>{$('nickname').value=profile.name;selected=profile.avatar;paintAvatars();$('form-status').textContent='';$('editor').showModal();$('nickname').focus()});
+$('nickname').addEventListener('input',()=>$('form-status').textContent='');
+$('close').addEventListener('click',()=>$('editor').close());
+$('form').addEventListener('submit',e=>{e.preventDefault();const result=C.save(storage,{name:$('nickname').value,avatar:selected});if(!result.ok){$('form-status').textContent=result.error;return}profile=result.value;render();$('editor').close();notice('Yerel profil tercihin kaydedildi.')});
+const tabs=[...document.querySelectorAll('[role=tab]')];function activate(tab,focus=false){for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;$(t.getAttribute('aria-controls')).hidden=!active}if(focus)tab.focus()}
+for(const [i,t] of tabs.entries()){t.addEventListener('click',()=>activate(t));t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(n!==null){e.preventDefault();activate(tabs[n],true)}})}
+window.addEventListener('storage',e=>{if(e.key===C.KEY||e.key===null){profile=C.load(storage);render()}});render();paintAvatars();
+})();
