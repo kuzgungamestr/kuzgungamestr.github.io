@@ -28,7 +28,7 @@ begin
  end if;
  if op in ('create','join','match') then perform pg_advisory_xact_lock(431982071);end if;
  select * into r from ko_live.rooms where uid in(a,b,seat3,seat4) for update;
- if found and (r.expires<now() or exists(select 1 from ko_live.people where id in(r.a,r.b,r.seat3,r.seat4) and seen<now()-interval '60 seconds')) then
+ if found and (r.expires<now() or ((r.random_match or r.body->>'phase'<>'wait') and exists(select 1 from ko_live.people where id in(r.a,r.b,r.seat3,r.seat4) and seen<now()-interval '60 seconds'))) then
   delete from ko_live.rooms where code=r.code;r:=null;
  end if;
  if op='forget' then
@@ -36,9 +36,9 @@ begin
  end if;
  if r.code is null and op in ('join','match','create') then
   if op='join' then
-   select x.* into r from ko_live.rooms x join ko_live.people y on x.a=y.id
+   select x.* into r from ko_live.rooms x
     where x.code=args->>'code' and (x.game not in ('okey','mangala','satranc','tavla') or args->>'tables'='true') and not x.random_match and (x.b is null or (x.game='okey' and x.seat4 is null)) and x.expires>now()
-    and y.session is not null and y.seen>now()-interval '10 seconds' for update of x;
+    and x.body->>'phase'='wait' for update of x;
    if not found then msg:='Oda bulunamadı veya dolu.'; end if;
   elsif op='match' then
    select x.* into r from ko_live.rooms x join ko_live.people y on x.a=y.id
@@ -48,13 +48,13 @@ begin
     and y.session is not null and y.seen>now()-interval '10 seconds' order by num_nonnulls(x.a,x.b,x.seat3) desc,x.expires limit 1 for update of x;
   end if;
   if r.code is not null then
-   update ko_live.rooms set b=coalesce(b,uid),seat3=case when b is not null then coalesce(seat3,uid) end,seat4=case when seat3 is not null then uid end,expires=now()+interval '2 minutes',ver=ver+1 where code=r.code returning * into r;
+   update ko_live.rooms set b=coalesce(b,uid),seat3=case when b is not null then coalesce(seat3,uid) end,seat4=case when seat3 is not null then uid end,expires=case when random_match then now()+interval '2 minutes' else now()+interval '30 minutes' end,ver=ver+1 where code=r.code returning * into r;
   elsif op='match' and args->>'target' is not null then
    msg:='Oda artık müsait değil. Başka bir oda seç.';
   elsif op<>'join' then
    loop
     insert into ko_live.rooms(code,a,game,random_match,expires,body) values
-      ((100000+floor(random()*900000))::int::text,uid,args->>'game',op='match',now()+interval '2 minutes',args->'initial')
+      ((100000+floor(random()*900000))::int::text,uid,args->>'game',op='match',now()+case when op='match' then interval '2 minutes' else interval '30 minutes' end,args->'initial')
       on conflict(code) do nothing returning * into r;
     exit when found;
    end loop;

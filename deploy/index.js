@@ -275,7 +275,8 @@ Deno.serve(async req=>{
  }
  if(req.headers.get('upgrade')?.toLowerCase()!=='websocket')return Response.json({service:'kuzgun-online',version:1});
  if(req.headers.get('origin')!=='https://kuzgungames.com.tr')return new Response('Forbidden',{status:403});
+ const rate=digest(secret+'ko-rate'+(req.headers.get('cf-connecting-ip')||req.headers.get('x-forwarded-for')?.split(',')[0]||'guest'));
  const {socket,response}=Deno.upgradeWebSocket(req);
- session(socket,digest(secret+'ko-rate'+(req.headers.get('cf-connecting-ip')||req.headers.get('x-forwarded-for')?.split(',')[0]||'guest')));
+ session(socket,rate);
  return response
 });
