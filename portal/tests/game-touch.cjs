@@ -3,6 +3,7 @@ const root=path.resolve(__dirname,'../..');
 const pages=[
   "online/index.html",
   "yayinci-oyunlari/studio.html",
+  "yayinci-oyunlari/orijinal.html",
   "dolmus-oyunu/harita.html",
   "iki-kisilik-futbol/klasik.html",
   "kazi-var/klasik.html",

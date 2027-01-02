@@ -24,7 +24,7 @@ function inventory(source) {
   assert(pages.includes('dolmus-oyunu/yokus.html'), 'Yokus missing');
   assert(pages.length >= 53, 'route count fell');
   for (const p of pages) assert(/^[\w/-]+\.html$/.test(p), p);
-  for (const required of ['satranc-aksam-masasi/index.html', 'dolmus-oyunu/klasik/index.html'])
+  for (const required of ['satranc-aksam-masasi/index.html', 'dolmus-oyunu/klasik/index.html', 'online/index.html', 'yayinci-oyunlari/orijinal.html'])
     assert(pages.includes(required), required+' missing');
   const special = pages.filter(p => /\/(eski|online|ranked|yayin)\.html$/.test(p));
   assert.deepEqual(special.sort(), Object.keys(targets).sort(), 'review special routes');
