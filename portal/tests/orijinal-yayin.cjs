@@ -8,13 +8,25 @@ const cases=[
  ['miras','/sehir-dedektifi/','/sehir-dedektifi/?yayin=1','Şehir Dedektifi'],
  ['lezzet','/sehir-dedektifi/?tema=lezzet','/sehir-dedektifi/?tema=lezzet&yayin=1','Lezzet Dosyaları'],
  ['bilgi','/bilgi-yarismasi/','/bilgi-yarismasi/?yayin=1','Bilgi Merdiveni'],
- ['kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1','Kutu Kapışması']
+ ['kutu','/kutu-yarismasi/','/kutu-yarismasi/?yayin=1','Kutu Kapışması'],
+ ['nobet','/gunun-nobeti/',null,'Günün Nöbeti'],
+ ['kelime','/kelime-bulmaca/',null,'Kelime Rotası'],
+ ['hafiza','/hafiza-oyunu/',null,'Çiftini Bul'],
+ ['isik','/isiklari-sondur/',null,'Işıkları Söndür'],
+ ['refleks','/refleks-testi/',null,'Yıldırım Refleks'],
+ ['kazi','/kazi-var/',null,'Kazı Var'],
+ ['fener','/fener-ve-poyraz/',null,'Fener ve Poyraz'],
+ ['mac','/iki-kisilik-futbol/',null,'Mahalle Maçı'],
+ ['satranc','/satranc-aksam-masasi/',null,'Kuzgun Satranç'],
+ ['tavla','/tavla-oyna/',null,'Klasik Tavla'],
+ ['mangala','/mangala-oyna/',null,'Mangala'],
+ ['okey','/okey-oyna/',null,'Kahve Masası: Okey']
 ];
 function run(search,fullscreen=true){
  const nodes={},events={};
  function element(id){
   let classes=new Set(),attrs={},listeners={};
-  return nodes[id]??=( {hidden:['stage','actions','info'].includes(id),textContent:'',attrs,listeners,classes,
+  return nodes[id]??=( {hidden:['stage','actions','info','alternatives'].includes(id),textContent:'',attrs,listeners,classes,
     classList:{toggle(c){if(classes.has(c)){classes.delete(c);return false}classes.add(c);return true}},
     setAttribute(k,v){attrs[k]=v},addEventListener(k,v){listeners[k]=v} } );
  }
@@ -35,7 +47,14 @@ for(const [id,route,classic,name] of cases){
  const {element,document}=run('?oyun='+id+'&src=https://evil.example');
  const game=element('game'),stage=element('stage'),layout=element('layout'),full=element('fullscreen');
  assert.equal(game.src,route);assert.equal(element('direct').href,route);
- assert.equal(element('classic').href,classic);assert.equal(element('host').href,'/yayinci-oyunlari/studio.html?oyun='+id);
+ if(classic){
+   assert.equal(element('classic').href,classic);assert.equal(element('host').href,'/yayinci-oyunlari/studio.html?oyun='+id);
+   assert.equal(element('alternatives').hidden,false);
+ } else {
+   assert.equal(element('classic').href,undefined);assert.equal(element('host').href,undefined);
+   assert.equal(element('alternatives').hidden,true,'no fake legacy options');
+ }
+ assert(html.includes('href="?oyun='+id+'"'),id+' chooser entry');
  assert.equal(element('name').textContent,name);
  assert.equal(stage.hidden,false);assert.equal(element('choose').hidden,true);
  assert(hub.includes('class="launch" href="/yayinci-oyunlari/orijinal.html?oyun='+id+'"'));
@@ -55,5 +74,5 @@ for (const query of ['', '?oyun=__proto__','?oyun=constructor','?oyun=https://ev
 assert.equal(run('?oyun=kutu',false).element('fullscreen').hidden,true);
 const failed=run('?oyun=kutu');failed.element('stage').requestFullscreen=async()=>{throw Error('denied')};
 await failed.element('fullscreen').listeners.click();assert.match(failed.element('message').textContent,/Ayrı pencere/);
-console.log('PASS: 5 original routes, retained host links, 16:9 and fullscreen handlers, denied fullscreen fallback, 5 invalid selections, no storage or game DOM manipulation');
+console.log('PASS: 17 original routes, retained five host links and hidden unsupported options, 16:9 and fullscreen handlers, denied fullscreen fallback, 5 invalid selections, no storage or game DOM manipulation');
 })().catch(e=>{console.error(e);process.exitCode=1});
