@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id),icons=['🦊','🐺','🐼','🦉','🐯','🐸'];
 const get=k=>{try{return localStorage.getItem('ko1.'+k)}catch{}},set=(k,v)=>{try{localStorage.setItem('ko1.'+k,v)}catch{}};
-let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false;
+let game='kutu',icon=Number(get('icon'))||0,socket,room,stage,profile,pending,retry,delay=500,online=false,govde=false,yenile,gecis=null;
 const health=$('quality');
 let lastPing=0,average=0,refreshPopulation;
 function pong(sent){
@@ -64,13 +64,17 @@ function recover(ws){
  else say('Bağlanılıyor…');
  connect()
 }
-function connect(){
- clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';
- const ws=socket=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
- const deadline=setTimeout(()=>recover(ws),12000);
- ws.onopen=()=>{if(socket===ws)send({op:'hello',frames:2,tables:1,token:get('token'),name:$('name').value.trim(),icon})};
+// yedek: sunucu soketi kapatmadan once ikincisi acilir, hazir olunca yerine gecer. Oyun kesilmez
+function connect(yedek){
+ const ws=new WebSocket('wss://zlzxqfovwymihraukyui.supabase.co/functions/v1/kuzgun-online-v1');
+ if(yedek)gecis=ws;else{gecis=null;clearTimeout(retry);online=false;$('status').textContent='Bağlanıyor…';socket=ws}
+ const deadline=setTimeout(()=>yedek?ws.close():recover(ws),12000);
+ const sendTo=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
+ ws.onopen=()=>{if(yedek||socket===ws)sendTo({op:'hello',frames:2,tables:1,token:get('token'),name:$('name').value.trim(),icon})};
  ws.onclose=e=>{
-  clearTimeout(deadline);if(socket!==ws)return;
+  clearTimeout(deadline);
+  if(gecis===ws){gecis=null;if(socket?.readyState>1)connect();return}
+  if(socket!==ws||gecis)return;
   stage?.contentWindow.postMessage({stop:true},location.origin);
   online=false;$('status').textContent='Bağlantı kesildi';
   if(e.code===4001||e.code===1008||e.code===4002){home(e.code===4001?'Diğer sekmeye geçtin.':'Bağlantı sınırı. Biraz sonra dene.');return}
@@ -78,12 +82,16 @@ function connect(){
   retry=setTimeout(connect,delay);delay=Math.min(5000,delay*2)
  };
  ws.onmessage=e=>{
-  if(ws!==socket)return;
   const m=JSON.parse(e.data);
+  if(yedek&&gecis!==ws){ws.close();return}
+  if(yedek&&m.t==='hello'){yedek=false;gecis=null;const eski=socket;socket=ws;eski?.close()}
+  if(ws!==socket)return;
   switch(m.t){
    case 'rtt':pong(m.at);break;
    case 'hello':
-    clearTimeout(deadline);online=true;delay=500;lastPing=0;ping();presence();clearTimeout(refreshPopulation);refreshPopulation=setTimeout(presence,4800);if($('notice').textContent==='Bağlanılıyor…')say('');set('token',m.token);$('status').textContent='Bağlı';
+    clearTimeout(deadline);online=true;govde=m.govde===1;clearTimeout(yenile);
+    if(m.renew)yenile=setTimeout(()=>{if(ws!==socket||ws.readyState!==1||document.hidden)return;action('flush');connect(true)},m.renew);
+    delay=500;lastPing=0;ping();presence();clearTimeout(refreshPopulation);refreshPopulation=setTimeout(presence,4800);if($('notice').textContent==='Bağlanılıyor…')say('');set('token',m.token);$('status').textContent='Bağlı';
     if(!m.resume&&room)home('Oda artık açık değil.');
     if(!m.resume&&pending)send(pending);
     pending=null;break;
@@ -163,7 +171,7 @@ function render(){
  else if(inStage){
   if(!stage){
    stage=document.createElement('iframe');stage.title=football?'Mahalle Maçı':'Fener ve Poyraz';
-   stage.src=(football?'/iki-kisilik-futbol/?ko=2&seat=':'./stage.html?v=2&seat=')+r.seat+'&oda='+(r.level+1);el.replaceChildren(stage);
+   stage.src=(football?'/iki-kisilik-futbol/?ko=2&seat=':'./stage.html?v=2&seat=')+r.seat+'&oda='+(r.level+1)+(govde&&!football?'&govde=1':'');el.replaceChildren(stage);
    stage.onload=()=>{if(stage){stage.focus();stage.contentWindow.postMessage({world:room.data},location.origin)}}
   }
  }else boxes(r.data);
@@ -221,7 +229,7 @@ window.onmessage=e=>{
  if(e.origin!==location.origin||e.source!==stage?.contentWindow||!room)return;
  const m=e.data;
  if(m.op==='screen')stage.contentWindow.postMessage({world:room.data},location.origin);
- if(m.op==='input')action('input',{n:m.n});
+ if(m.op==='input')action('input',{n:m.n,b:m.b});
  if(m.op==='pause')action('pause',{value:true})
 };
 document.addEventListener('visibilitychange',()=>{

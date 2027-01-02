@@ -430,6 +430,16 @@
       "guncel": "2027-01-01T01:00:25.397Z",
       "not": "Kullanıcı kararıyla ziyaretçi vitrini kaldırılıyor; yılbaşı teması korunur.",
       "sonraki": "TR/EN kaldırma ve canlı görünüm kontrolü"
+    },
+    {
+      "id": "kg-fener-online-akici",
+      "oyun": "portal",
+      "ajan": "Claude",
+      "baslik": "Fener ve Poyraz online akıcı",
+      "durum": "test",
+      "guncel": "2027-01-01T03:57:07Z",
+      "not": "Karakter dokununca hemen yürüyor, arkadaş akarak görünüyor, yan tutulan telefonda ekran kendi karakterini izliyor. Oyun sayfası değişmedi.",
+      "sonraki": "Oda sunucusu güncellemesi onay bekliyor, sonra gerçek iPhone denemesi."
     }
   ]
 }

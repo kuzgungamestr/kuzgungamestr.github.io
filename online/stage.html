@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fener ve Poyraz · Ortak oyun</title><body style="background:#10182e;color:white;font:16px system-ui"><p>Oda hazırlanıyor…</p><script>
 (async()=>{
  try{
-  const files=await Promise.all(['/fener-ve-poyraz/','./bridge.js?v=2'].map(async u=>{
+  const files=await Promise.all(['/fener-ve-poyraz/','./bridge.js?v=3'].map(async u=>{
    const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error();return r.text()
   }));
   const html=files[0].replaceAll('\r\n','\n');
@@ -11,7 +11,9 @@
    .replace(/<link[^>]+language.css[^>]*>/g,'').replace('function frame(now){','function offlineFrame(now){')
    .replace('function swap(){','function swap(){return;')
    .replace('refresh();updatePad();if(!level)',()=>files[1]+'\nrefresh();updatePad();if(!level)')
-   .replace("if(!level)message('Fener’i altın halkada beklet.');requestAnimationFrame(frame)","connectStage()");
+   .replace("if(!level)message('Fener’i altın halkada beklet.');requestAnimationFrame(frame)","connectStage()")
+   // Yan tutulan telefonda da ekran kendi karakterini izler. Butun oda ⛶ dugmesinde
+   .replace('wide=overview||w/h>1.48,','wide=overview||w/h>1.48&&h>=520,').replace(':Math.max(.65,',':Math.max(w/h>1.48?1:.65,');
   document.open();document.write(out);document.close()
  }catch{document.body.innerHTML='<p>Oda yüklenemedi. Sürümü veya bağlantını kontrol et.</p><button onclick="location.reload()">Tekrar dene</button> <button onclick="parent.postMessage({op:\'pause\',value:true},location.origin)">Menü</button>'}
 })();
